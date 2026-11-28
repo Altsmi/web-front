@@ -16,6 +16,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     v-if="cover"
     type="button"
     class="group block w-full border-2 border-soft p-2 text-left"
+    data-cursor="Open"
     :aria-label="`${project.title}, ${project.images.length} images`"
     @click="open(project, 0, $event.currentTarget as HTMLElement)"
   >

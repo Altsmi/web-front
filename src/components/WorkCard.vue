@@ -7,7 +7,7 @@ const { tag, attrs, isExternal } = useProjectLink(() => projectPath(props.projec
 </script>
 
 <template>
-  <component :is="tag" v-bind="attrs" class="group block space-y-4">
+  <component :is="tag" v-bind="attrs" class="group block space-y-4" data-cursor="View">
     <div class="aspect-656/420 overflow-hidden bg-soft">
       <img
         :src="project.image"

@@ -37,6 +37,7 @@ declare module 'vue' {
     RouterView: typeof import('vue-router')['RouterView']
     SectionHeader: typeof import('./src/components/SectionHeader.vue')['default']
     SectionIndex: typeof import('./src/components/SectionIndex.vue')['default']
+    SiteCursor: typeof import('./src/components/SiteCursor.vue')['default']
     SiteFooter: typeof import('./src/components/SiteFooter.vue')['default']
     SiteNav: typeof import('./src/components/SiteNav.vue')['default']
     StatsBlock: typeof import('./src/components/blocks/StatsBlock.vue')['default']

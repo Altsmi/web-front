@@ -2,6 +2,7 @@
 import { RouterView, useRoute } from 'vue-router'
 import GalleryViewer from '@/components/GalleryViewer.vue'
 import PageTransition from '@/components/PageTransition.vue'
+import SiteCursor from '@/components/SiteCursor.vue'
 import SiteFooter from '@/components/SiteFooter.vue'
 import SiteNav from '@/components/SiteNav.vue'
 
@@ -26,6 +27,7 @@ const route = useRoute()
     </RouterView>
 
     <GalleryViewer />
+    <SiteCursor />
     <div class="grain" aria-hidden="true"></div>
   </div>
 </template>

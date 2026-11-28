@@ -178,6 +178,7 @@ onBeforeUnmount(() => clearTimeout(timer))
         ref="stage"
         role="group"
         aria-roledescription="carousel"
+        data-cursor="Drag"
         aria-label="Creative work"
         tabindex="0"
         @keydown="onKeydown"
