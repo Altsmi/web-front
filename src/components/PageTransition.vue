@@ -5,6 +5,7 @@ import { pageLeft } from '@/router/scrollSignal'
 <template>
   <Transition
     mode="out-in"
+    appear
     enter-active-class="transition duration-500 ease-out"
     enter-from-class="opacity-0"
     leave-active-class="transition duration-200 ease-in"

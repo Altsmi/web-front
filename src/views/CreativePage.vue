@@ -19,7 +19,7 @@ import { designProjects } from '@/data/designProjects'
         v-reveal="(index % 2) * 120"
         class="mb-4 break-inside-avoid md:mb-6"
       >
-        <CreativeCard :project="project" />
+        <CreativeCard :project="project" :eager="index < 4" />
       </li>
     </ul>
   </div>

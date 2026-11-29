@@ -8,6 +8,10 @@ const props = defineProps<{ projects: DesignProject[] }>()
 
 const { open } = useGalleryViewer()
 
+/** Small copy for the deck. The big one is used only in the zoom viewer. */
+const thumb = (src: string) =>
+  src.startsWith('/design_img/') ? src.replace(/\.webp$/, '-thumb.webp') : src
+
 const count = computed(() => props.projects.length)
 const active = ref(0)
 const stage = ref<HTMLElement | null>(null)
@@ -227,7 +231,8 @@ onBeforeUnmount(() => {
           @click="onCard(index, $event)"
         >
           <img
-            :src="project.cover ?? project.images[0]?.src"
+            :src="thumb(project.cover ?? project.images[0]?.src ?? '')"
+            decoding="async"
             :alt="position(index) === 0 ? (project.images[0]?.alt ?? '') : ''"
             draggable="false"
             class="h-full w-full object-cover"

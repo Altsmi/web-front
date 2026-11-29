@@ -1,13 +1,28 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { imageSizes } from '@/data/imageSizes'
 import { useGalleryViewer } from '@/composables/useGalleryViewer'
 import type { DesignProject } from '@/data/designProjects'
 
-const props = defineProps<{ project: DesignProject }>()
+const props = defineProps<{
+  project: DesignProject
+  /** Load right away. Use for the first cards on the page. */
+  eager?: boolean
+}>()
 
 const { open } = useGalleryViewer()
 const cover = computed(() => props.project.images[0])
+/** Small copy for the grid. The big one is used only in the zoom viewer. */
+const thumb = (src: string) =>
+  src.startsWith('/design_img/') ? src.replace(/\.webp$/, '-thumb.webp') : src
 const tags = computed(() => props.project.tools)
+/** Width and height let the browser keep the space before the image loads. */
+const size = computed(() => (cover.value ? imageSizes[cover.value.src] : undefined))
+const loaded = ref(false)
+const img = ref<HTMLImageElement | null>(null)
+onMounted(() => {
+  if (img.value?.complete) loaded.value = true
+})
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 </script>
 
@@ -25,16 +40,26 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
       :class="cover.video ? 'aspect-square' : ''"
     >
       <img
-        :src="cover.src"
+        ref="img"
+        :src="thumb(cover.src)"
         :alt="cover.alt"
-        loading="lazy"
-        class="block w-full transition-transform duration-500 group-hover:scale-[1.02]"
-        :class="cover.video ? 'absolute inset-0 h-full object-cover' : 'h-auto'"
+        :width="size?.[0]"
+        :height="size?.[1]"
+        :loading="eager ? 'eager' : 'lazy'"
+        :fetchpriority="eager ? 'high' : 'auto'"
+        decoding="async"
+        class="block w-full transition-[opacity,transform] duration-500 group-hover:scale-[1.02] motion-reduce:transition-none"
+        :class="[
+          cover.video ? 'absolute inset-0 h-full object-cover' : 'h-auto',
+          loaded ? 'opacity-100' : 'opacity-0',
+        ]"
+        @load="loaded = true"
+        @error="loaded = true"
       />
       <video
         v-if="cover.video"
         :src="cover.video"
-        :poster="cover.src"
+        :poster="thumb(cover.src)"
         :autoplay="!reduceMotion"
         class="pointer-events-none absolute inset-0 h-full w-full object-cover"
         muted

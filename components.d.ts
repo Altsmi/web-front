@@ -17,7 +17,6 @@ declare module 'vue' {
     BlockRenderer: typeof import('./src/components/blocks/BlockRenderer.vue')['default']
     CreativeCard: typeof import('./src/components/CreativeCard.vue')['default']
     CreativeDeck: typeof import('./src/components/CreativeDeck.vue')['default']
-    CreativeTile: typeof import('./src/components/CreativeTile.vue')['default']
     FactsBlock: typeof import('./src/components/blocks/FactsBlock.vue')['default']
     GalleryViewer: typeof import('./src/components/GalleryViewer.vue')['default']
     ImageLightbox: typeof import('./src/components/ImageLightbox.vue')['default']
