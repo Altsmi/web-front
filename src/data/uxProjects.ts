@@ -38,8 +38,8 @@ export const uxProjects: Project[] = [
       'An invoicing app. Contractors send an invoice from the job site in under 2 minutes. Business owners see who has paid and who hasn’t.',
     tags: ['Research', 'Wireframing', 'Prototyping', 'Usability testing'],
     year: '2026',
-    image: '/project_img/invoice/Presentation_02.jpg',
-    alt: 'Ninox landing page on desktop and phone',
+    image: '/projects/ninox/ninox-01-hero-ipad.jpg',
+    alt: 'Hands holding an iPad with the Ninox app',
     role: 'Product and UX/UI Designer',
     timeline: '4 weeks',
     tools: ['Figma', 'FigJam', 'Maze'],
@@ -49,7 +49,7 @@ export const uxProjects: Project[] = [
     story: [
       'Contractors lose time setting up an account just to send one invoice.',
       'Business owners can’t tell who has paid without digging through a list.',
-      'I designed two flows: send an invoice from your phone with no account, and a desktop hub that shows who has paid.',
+      'I designed two flows: send an invoice from your phone with no account, and a desktop hub to track payments, send reminders and manage clients.',
     ],
     services: [
       'Research',
@@ -66,70 +66,46 @@ export const uxProjects: Project[] = [
         rows: [
           [
             {
-              src: '/project_img/invoice/Presentation_01.jpg',
-              alt: 'Ninox mockups on desktop and phone',
+              src: '/projects/ninox/ninox-02-dashboard.jpg',
+              alt: 'Dashboard with totals, cash chart and recent invoices',
             },
           ],
           [
             {
-              src: '/project_img/invoice/desktop_after.jpg',
-              alt: 'Desktop hub with summary cards and invoice table',
-            },
-          ],
-        ],
-      },
-      {
-        title: 'Research',
-        rows: [
-          [
-            {
-              src: '/project_img/invoice/Persona_1.jpg',
-              alt: 'Persona: Marcus Vance, independent field contractor',
+              src: '/projects/ninox/ninox-04-invoices.jpg',
+              alt: 'Invoice list with status filters',
             },
             {
-              src: '/project_img/invoice/Persona_3.jpg',
-              alt: 'Persona: David Chen, small business owner',
+              src: '/projects/ninox/ninox-05-invoice-detail.jpg',
+              alt: 'Invoice detail with payment status',
             },
           ],
           [
             {
-              src: '/project_img/invoice/flow.jpg',
-              alt: 'User flow: guest flow on mobile and hub flow on desktop',
-            },
-          ],
-        ],
-      },
-      {
-        title: 'Design',
-        rows: [
-          [
-            { src: '/project_img/invoice/digital_01.jpg', alt: 'Landing page concept 1' },
-            { src: '/project_img/invoice/digital_02.jpg', alt: 'Landing page concept 2' },
-            { src: '/project_img/invoice/digital_03.jpg', alt: 'Landing page concept 3' },
-          ],
-        ],
-      },
-      {
-        title: 'Test',
-        rows: [
-          [
-            {
-              src: '/project_img/invoice/mobile_before.jpg',
-              alt: 'Before: mobile rate input with small edit links',
-            },
-            {
-              src: '/project_img/invoice/mobile_after.jpg',
-              alt: 'After: mobile rate input with quantity stepper',
+              src: '/projects/ninox/ninox-03-dashboard-remind.jpg',
+              alt: 'Send reminder window over the dashboard',
             },
           ],
           [
             {
-              src: '/project_img/invoice/desktop_before.jpg',
-              alt: 'Before: desktop invoice table with identical gray rows',
+              src: '/projects/ninox/ninox-06-clients.jpg',
+              alt: 'Client list with outstanding amounts',
             },
             {
-              src: '/project_img/invoice/desktop_after.jpg',
-              alt: 'After: desktop invoice table with overdue card and red row tints',
+              src: '/projects/ninox/ninox-07-client-detail.jpg',
+              alt: 'Client detail with invoice history',
+            },
+          ],
+          [
+            {
+              src: '/projects/ninox/ninox-08-reports.jpg',
+              alt: 'Reports with cash flow over time',
+            },
+          ],
+          [
+            {
+              src: '/projects/ninox/ninox-15-mobile-row.jpg',
+              alt: 'Mobile screens: invoices, clients, invoice detail and settings',
             },
           ],
         ],

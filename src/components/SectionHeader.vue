@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import ArrowIcon from '@/components/ArrowIcon.vue'
 
 defineProps<{
   title: string
@@ -15,9 +16,10 @@ defineProps<{
     <RouterLink
       v-if="to && linkLabel"
       :to="to"
-      class="display-caps shrink-0 text-sm tracking-[-0.01em] transition-colors hover:text-accent md:text-lg"
+      class="display-caps inline-flex shrink-0 items-center gap-2 text-sm tracking-[-0.01em] transition-colors hover:text-accent md:text-lg"
     >
       {{ linkLabel }}
+      <ArrowIcon />
     </RouterLink>
   </div>
 </template>

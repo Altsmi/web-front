@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ArrowIcon from '@/components/ArrowIcon.vue'
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useGalleryViewer } from '@/composables/useGalleryViewer'
 import type { DesignProject } from '@/data/designProjects'
@@ -433,7 +434,7 @@ onBeforeUnmount(() => {
               class="text-ui shrink-0 px-1 text-2xl transition-colors duration-150 hover:text-accent"
               @click="prev"
             >
-              ←
+              <ArrowIcon dir="left" />
             </button>
             <ul ref="thumbs" class="flex min-w-0 gap-2 overflow-x-auto">
               <li v-for="(image, i) in sp.images" :key="image.src" class="shrink-0">
@@ -466,7 +467,7 @@ onBeforeUnmount(() => {
               class="text-ui shrink-0 px-1 text-2xl transition-colors duration-150 hover:text-accent"
               @click="next"
             >
-              →
+              <ArrowIcon />
             </button>
             <p class="text-ui shrink-0 pl-1 text-base" aria-live="polite">
               {{ String(index + 1).padStart(2, '0') }} / {{ String(count).padStart(2, '0') }}

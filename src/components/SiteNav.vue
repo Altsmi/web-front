@@ -5,7 +5,7 @@ import { RouterLink, useRoute } from 'vue-router'
 const route = useRoute()
 
 const links = [
-  { label: 'Work', to: '/work', match: '/work' },
+  { label: 'Ux/Ui', to: '/work', match: '/work' },
   { label: 'Creative', to: '/creative', match: '/creative' },
   { label: 'About', to: '/about', match: '/about' },
 ]

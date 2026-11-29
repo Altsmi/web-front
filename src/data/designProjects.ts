@@ -18,6 +18,20 @@ export interface DesignProject {
 
 export const designProjects: DesignProject[] = [
   {
+    slug: 'wild-poster',
+    title: 'Wild Whispers magazine covers',
+    year: '2024',
+    tools: ['Illustrator', 'Photoshop'],
+    description: 'A concept series of nature magazine covers.',
+    images: [
+      { src: '/design_img/wild/wild_1.jpg', alt: 'Poster Mockup' },
+      { src: '/design_img/wild/wild_2.jpg', alt: 'Poster' },
+      { src: '/design_img/wild/wild_3.jpg', alt: 'Poster' },
+      { src: '/design_img/wild/wild_4.jpg', alt: 'Poster' },
+      { src: '/design_img/wild/wild_5.jpg', alt: 'Poster' },
+    ],
+  },
+  {
     slug: 'farm-boy-poster',
     title: 'Farm Boy Poster Design',
     cover: '/design_img/edit/cover.jpg',
@@ -32,20 +46,52 @@ export const designProjects: DesignProject[] = [
     ],
   },
   {
-    slug: 'flower-poster',
-    title: 'The Essence of Growth poster series',
+    slug: 'heartless',
+    title: 'Heartless',
     year: '2026',
-    tools: ['Illustrator', 'Photoshop'],
-    description: 'A concept poster series with halftone flower photos.',
+    tools: ['Photoshop'],
+    description:
+      'Album cover concept combining vintage anatomy illustration, ink textures and torn-paper collage.',
     images: [
-      { src: '/design_img/flower/flower_1.jpg', alt: 'Poster Mockup' },
-      { src: '/design_img/flower/flower_2.jpg', alt: 'Poster' },
-      { src: '/design_img/flower/flower_3.jpg', alt: 'Poster' },
-      { src: '/design_img/flower/flower_4.jpg', alt: 'Poster' },
-      { src: '/design_img/flower/flower_5.jpg', alt: 'Poster' },
-      { src: '/design_img/flower/flower_6.jpg', alt: 'Poster' },
-      { src: '/design_img/flower/flower_7.jpg', alt: 'Poster' },
-      { src: '/design_img/flower/flower_8.jpg', alt: 'Posters' },
+      {
+        src: '/design_img/heartless/heartless_1.jpg',
+        alt: 'Heartless album cover with an engraved anatomical heart over black brush strokes and red paper',
+      },
+    ],
+  },
+  {
+    slug: 'poster-series',
+    title: 'Dark Poster Series',
+    year: '2026',
+    tools: ['Photoshop'],
+    description:
+      'Three experimental posters exploring type, grid and halftone texture around fear and anger.',
+    images: [
+      {
+        src: '/design_img/poster-series/group.jpg',
+        alt: '?',
+      },
+      {
+        src: '/design_img/poster-series/phobia.jpg',
+        alt: 'Social Phobia poster with a figure built from words and a crowd in halftone',
+      },
+      {
+        src: '/design_img/poster-series/void.jpg',
+        alt: 'Void poster with vertical red type and a halftone portrait',
+      },
+    ],
+  },
+  {
+    slug: 'clothing-poster',
+    title: 'Clothing Fest poster series',
+    year: '2024',
+    tools: ['Illustrator', 'Photoshop'],
+    description: 'A concept poster series for a fashion event.',
+    images: [
+      { src: '/design_img/clothing/clothing_1.jpg', alt: 'Poster Mockup' },
+      { src: '/design_img/clothing/clothing_2.jpg', alt: 'Poster' },
+      { src: '/design_img/clothing/clothing_3.jpg', alt: 'Poster' },
+      { src: '/design_img/clothing/clothing_4.jpg', alt: 'Poster' },
     ],
   },
   {
@@ -134,35 +180,6 @@ export const designProjects: DesignProject[] = [
       },
     ],
   },
-
-  {
-    slug: 'climate-poster',
-    title: 'Protect our future poster series',
-    year: '2026',
-    tools: ['Illustrator', 'Photoshop'],
-    description: 'A poster series for climate awareness',
-    images: [
-      { src: '/design_img/climate/climate_1.jpg', alt: 'Poster Mockup' },
-      { src: '/design_img/climate/climate_2.jpg', alt: 'Poster' },
-      { src: '/design_img/climate/climate_3.jpg', alt: 'Poster' },
-      { src: '/design_img/climate/climate_4.jpg', alt: 'Poster' },
-      { src: '/design_img/climate/climate_5.jpg', alt: 'Poster' },
-    ],
-  },
-  {
-    slug: 'wild-poster',
-    title: 'Wild Whispers magazine covers',
-    year: '2024',
-    tools: ['Illustrator', 'Photoshop'],
-    description: 'A concept series of nature magazine covers.',
-    images: [
-      { src: '/design_img/wild/wild_1.jpg', alt: 'Poster Mockup' },
-      { src: '/design_img/wild/wild_2.jpg', alt: 'Poster' },
-      { src: '/design_img/wild/wild_3.jpg', alt: 'Poster' },
-      { src: '/design_img/wild/wild_4.jpg', alt: 'Poster' },
-      { src: '/design_img/wild/wild_5.jpg', alt: 'Poster' },
-    ],
-  },
   {
     slug: 'album-poster',
     title: 'Sacred Pulse album cover',
@@ -205,16 +222,53 @@ export const designProjects: DesignProject[] = [
     ],
   },
   {
-    slug: 'clothing-poster',
-    title: 'Clothing Fest poster series',
-    year: '2024',
+    slug: 'flower-poster',
+    title: 'The Essence of Growth poster series',
+    year: '2026',
     tools: ['Illustrator', 'Photoshop'],
-    description: 'A concept poster series for a fashion event.',
+    description: 'A concept poster series with halftone flower photos.',
     images: [
-      { src: '/design_img/clothing/clothing_1.jpg', alt: 'Poster Mockup' },
-      { src: '/design_img/clothing/clothing_2.jpg', alt: 'Poster' },
-      { src: '/design_img/clothing/clothing_3.jpg', alt: 'Poster' },
-      { src: '/design_img/clothing/clothing_4.jpg', alt: 'Poster' },
+      { src: '/design_img/flower/flower_1.jpg', alt: 'Poster Mockup' },
+      { src: '/design_img/flower/flower_2.jpg', alt: 'Poster' },
+      { src: '/design_img/flower/flower_3.jpg', alt: 'Poster' },
+      { src: '/design_img/flower/flower_4.jpg', alt: 'Poster' },
+      { src: '/design_img/flower/flower_5.jpg', alt: 'Poster' },
+      { src: '/design_img/flower/flower_6.jpg', alt: 'Poster' },
+      { src: '/design_img/flower/flower_7.jpg', alt: 'Poster' },
+      { src: '/design_img/flower/flower_8.jpg', alt: 'Posters' },
+    ],
+  },
+  {
+    slug: 'sketch',
+    title: 'Sketch & Drip',
+    year: '2026',
+    tools: ['Illustrator', 'Photoshop'],
+    description: 'Brand poster and menu design for a small Toronto coffee shop.',
+    images: [
+      {
+        src: '/design_img/sketch/sketch_1.jpg',
+        alt: 'Sketch & Drip poster with a hand-drawn pour-over kettle and coffee cup',
+      },
+      {
+        src: '/design_img/sketch/sketch_2.jpg',
+        alt: 'Sketch & Drip menu with coffee, tea, bakery and breakfast sections',
+      },
+      { src: '/design_img/sketch/sketch_3.jpg', alt: '?' },
+      { src: '/design_img/sketch/sketch_4.jpg', alt: '?' },
+    ],
+  },
+  {
+    slug: 'climate-poster',
+    title: 'Protect our future poster series',
+    year: '2026',
+    tools: ['Illustrator', 'Photoshop'],
+    description: 'A poster series for climate awareness',
+    images: [
+      { src: '/design_img/climate/climate_1.jpg', alt: 'Poster Mockup' },
+      { src: '/design_img/climate/climate_2.jpg', alt: 'Poster' },
+      { src: '/design_img/climate/climate_3.jpg', alt: 'Poster' },
+      { src: '/design_img/climate/climate_4.jpg', alt: 'Poster' },
+      { src: '/design_img/climate/climate_5.jpg', alt: 'Poster' },
     ],
   },
 ]

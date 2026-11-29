@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ArrowIcon from '@/components/ArrowIcon.vue'
 import { useProjectLink } from '@/composables/useProjectLink'
 import { projectPath, type Project } from '@/data/uxProjects'
 
@@ -23,10 +24,9 @@ const { tag, attrs, isExternal } = useProjectLink(() => projectPath(props.projec
       </p>
     </div>
 
-    <span
-      class="text-ui inline-block underline decoration-2 underline-offset-4 group-hover:text-accent"
-    >
-      View case study {{ isExternal ? '↗' : '→' }}
+    <span class="text-ui inline-flex items-center gap-2 group-hover:text-accent">
+      <span class="underline decoration-2 underline-offset-4">View case study</span>
+      <ArrowIcon :dir="isExternal ? 'up-right' : 'right'" />
     </span>
   </component>
 </template>

@@ -16,11 +16,12 @@ const { open } = useLightbox()
   <figure class="space-y-3">
     <button
       type="button"
-      data-cursor="Zoom"
       :aria-label="`Enlarge image: ${props.alt}`"
-      class="relative block w-full border border-project-dividers focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-project-accents rounded"
+      class="relative block w-full border border-project-dividers focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-project-accents"
       :class="cover ? 'aspect-16/10 md:aspect-21/9' : tall ? 'aspect-4/3 overflow-hidden' : ''"
-      @click="open({ src: props.src, alt: props.alt, tall: props.tall })"
+      @click="
+        open({ src: props.src, alt: props.alt, tall: props.tall }, $event.currentTarget as Element)
+      "
     >
       <img
         :src="src"

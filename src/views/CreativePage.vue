@@ -14,8 +14,9 @@ import { designProjects } from '@/data/designProjects'
 
     <ul class="columns-1 gap-4 md:columns-2 md:gap-6">
       <li
-        v-for="project in designProjects"
+        v-for="(project, index) in designProjects"
         :key="project.slug"
+        v-reveal="(index % 2) * 120"
         class="mb-4 break-inside-avoid md:mb-6"
       >
         <CreativeCard :project="project" />

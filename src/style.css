@@ -68,6 +68,29 @@
   --text-lede--font-weight: 500;
 }
 
+/* Motion: hero load-in and the marquee strip. */
+@theme {
+  --animate-rise: rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
 /* The multiply grain repaints every frame. Off while the viewer is open. */
 body.viewer-open .grain {
   display: none;

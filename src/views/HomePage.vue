@@ -51,7 +51,7 @@ const creative = creativeSlugs
 
     <!-- UX/UI work -->
     <section class="space-y-8 md:space-y-10">
-      <SectionHeader title="UX/UI work:" link-label="All work →" to="/work" />
+      <SectionHeader title="UX/UI work:" link-label="All work" to="/work" />
       <ul class="grid gap-12 md:grid-cols-2 md:gap-8">
         <li v-for="project in visibleProjects" :key="project.slug">
           <WorkCard :project="project" />
@@ -61,7 +61,7 @@ const creative = creativeSlugs
 
     <!-- Creative work -->
     <section class="space-y-8 md:space-y-10">
-      <SectionHeader title="Creative work:" link-label="Full grid →" to="/creative" />
+      <SectionHeader title="Creative work:" link-label="Full grid" to="/creative" />
       <CreativeDeck :projects="creative" />
     </section>
     <!-- About -->

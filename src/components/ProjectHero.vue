@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ArrowIcon from '@/components/ArrowIcon.vue'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import ZoomImage from '@/components/ZoomImage.vue'
@@ -32,7 +33,7 @@ const facts = computed(() =>
         aria-label="Back to all work"
         class="display-caps inline-block text-3xl leading-none hover:text-accent"
       >
-        ←
+        <ArrowIcon dir="left" />
       </RouterLink>
       <div class="relative isolate mx-auto mt-4 max-w-280 md:mt-6">
         <div

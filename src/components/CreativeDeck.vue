@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ArrowIcon from '@/components/ArrowIcon.vue'
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { useGalleryViewer } from '@/composables/useGalleryViewer'
 import type { DesignProject } from '@/data/designProjects'
@@ -94,7 +95,7 @@ function goTo(target: number, dir = -1) {
   timer = setTimeout(() => {
     active.value = target
     leaving.value = null
-    timer = setTimeout(() => (busy = false), 450)
+    busy = false
   }, 170)
 }
 
@@ -107,7 +108,7 @@ const next = (dir = -1) => goTo((active.value + 1) % count.value, dir)
 const prev = () => goTo((active.value - 1 + count.value) % count.value)
 
 function onCard(index: number, event: MouseEvent) {
-  if (dragged) return
+  if (moved) return
   if (position(index) === 0) open(props.projects[index]!, 0, event.currentTarget as HTMLElement)
   else goTo(index)
 }
@@ -115,17 +116,30 @@ function onCard(index: number, event: MouseEvent) {
 // Drag the front card with the mouse or a finger. Let go past the threshold and it goes
 // to the back of the deck. Let go early and it springs back.
 let startX = 0
+let startY = 0
 let lastX = 0
 let lastT = 0
 let velocity = 0
 let tracking = false
-let dragged = false
+// True once the pointer travelled far enough to count as a drag. It stays true until the
+// next pointerdown, so the click that follows a drag can never open the viewer.
+let moved = false
+let frame = 0
+let pendingX = 0
+
+function onClickCapture(event: MouseEvent) {
+  if (!moved) return
+  event.stopPropagation()
+  event.preventDefault()
+}
 
 function onPointerDown(event: PointerEvent) {
+  // Only ignore the pointer while the front card is flying out (about 170ms).
   if (busy || event.button > 0) return
   tracking = true
-  dragged = false
+  moved = false
   startX = lastX = event.clientX
+  startY = event.clientY
   lastT = performance.now()
   velocity = 0
 }
@@ -134,26 +148,36 @@ function onPointerMove(event: PointerEvent) {
   if (!tracking) return
   const dx = event.clientX - startX
   if (!dragging.value) {
+    if (Math.abs(event.clientY - startY) >= 6) moved = true
     if (Math.abs(dx) < 6) return
     dragging.value = true
-    dragged = true
+    moved = true
     ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
   }
   const now = performance.now()
   if (now > lastT) velocity = (event.clientX - lastX) / (now - lastT)
   lastX = event.clientX
   lastT = now
-  dragX.value = dx
+  // One update per frame, so the card follows the pointer without re-rendering on every event.
+  pendingX = dx
+  if (!frame) {
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      dragX.value = pendingX
+    })
+  }
 }
 
 function onPointerUp() {
   if (!tracking) return
   tracking = false
   if (!dragging.value) return
-  const dx = dragX.value
+  cancelAnimationFrame(frame)
+  frame = 0
+  const dx = pendingX
+  dragX.value = dx
   const flick = Math.abs(velocity) > 0.6 && Math.abs(dx) > 30
   dragging.value = false
-  setTimeout(() => (dragged = false), 0)
   if (Math.abs(dx) > 80 || flick) next(dx < 0 ? -1 : 1)
   else dragX.value = 0
 }
@@ -163,7 +187,10 @@ function onKeydown(event: KeyboardEvent) {
   else if (event.key === 'ArrowLeft') prev()
 }
 
-onBeforeUnmount(() => clearTimeout(timer))
+onBeforeUnmount(() => {
+  clearTimeout(timer)
+  cancelAnimationFrame(frame)
+})
 </script>
 
 <template>
@@ -182,6 +209,7 @@ onBeforeUnmount(() => clearTimeout(timer))
         aria-label="Creative work"
         tabindex="0"
         @keydown="onKeydown"
+        @click.capture="onClickCapture"
         @pointerdown="onPointerDown"
         @pointermove="onPointerMove"
         @pointerup="onPointerUp"
@@ -240,8 +268,13 @@ onBeforeUnmount(() => clearTimeout(timer))
           {{ current.tools.join(' · ') }}
         </p>
         <p v-if="current.description" class="text-lead max-w-lg">{{ current.description }}</p>
-        <button type="button" class="text-ui hover:text-accent" @click="openFront">
-          View project →
+        <button
+          type="button"
+          class="text-ui inline-flex items-center gap-2 hover:text-accent"
+          @click="openFront"
+        >
+          View project
+          <ArrowIcon />
         </button>
       </div>
     </Transition>
