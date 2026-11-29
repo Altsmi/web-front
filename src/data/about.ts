@@ -12,7 +12,7 @@ export interface Principle {
 export const aboutStatement = 'From Ukraine to Toronto, through graphic design and coffee.'
 
 export const aboutIntro = [
-  'I moved to Toronto three years ago. I’ve worked as a graphic designer for over four years, and I also work as a barista. Now I’m moving into UX/UI, because I like making things that people can actually use.',
+  'I moved to Toronto three years ago. I work as a graphic designer and as a barista. Now I’m moving into UX/UI, because I like making things that people can actually use.',
   'I started in graphic design, so I care about how things look. I moved into UX/UI so I could also care about how things work, and test them with real people.',
 ]
 
@@ -22,7 +22,7 @@ export const background: BackgroundRow[] = [
     title: 'Contract graphic designer',
     meta: 'MediaCorp Canada · since Sept 2024',
   },
-  { label: 'Freelance', title: 'Brand identity', meta: 'Logos and brand systems' },
+  { label: 'Freelance', title: 'Brand identity', meta: 'Logos, posters and album artwork' },
   { label: 'Diploma', title: 'Interactive Media Design', meta: 'Algonquin College' },
   { label: 'Certificate', title: 'Google UX Design', meta: 'Professional Certificate' },
   {
@@ -41,6 +41,10 @@ export const principles: Principle[] = [
   {
     title: 'Test with real people.',
     text: 'I put my designs in front of people and change them based on what I see.',
+  },
+  {
+    title: 'Keep it simple.',
+    text: 'Plain words, clear layouts, and no steps that nobody needs.',
   },
 ]
 

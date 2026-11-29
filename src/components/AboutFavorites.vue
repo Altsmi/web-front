@@ -13,16 +13,16 @@ const favorites: Favorite[] = [
   {
     label: 'Favorite movie',
     value: 'Birdman',
-    image: '/about/movie.jpg',
+    image: '/about/movie.webp',
     alt: 'Birdman movie poster',
   },
   {
     label: 'Favorite song',
     value: 'Bottom',
-    image: '/about/song.jpg',
+    image: '/about/song.webp',
     alt: 'Undertow album cover',
   },
-  { label: 'My cat', value: 'Dexter', image: '/about/cat.jpg', alt: 'Dexter, my cat' },
+  { label: 'My cat', value: 'Dexter', image: '/about/cat.webp', alt: 'Dexter, my cat' },
 ]
 </script>
 

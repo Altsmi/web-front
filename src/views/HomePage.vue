@@ -84,7 +84,7 @@ const creative = creativeSlugs
         <RouterLink to="/about" class="btn btn-outline">More about me</RouterLink>
       </div>
       <img
-        src="/Illya.jpeg"
+        src="/Illya.webp"
         alt="Illya Shpylka"
         class="aspect-420/572 w-full bg-soft object-cover md:order-2"
       />

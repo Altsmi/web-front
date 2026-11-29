@@ -38,7 +38,7 @@ export const uxProjects: Project[] = [
       'An invoicing app. Contractors send an invoice from the job site in under 2 minutes. Business owners see who has paid and who hasn’t.',
     tags: ['Research', 'Wireframing', 'Prototyping', 'Usability testing'],
     year: '2026',
-    image: '/projects/ninox/ninox-01-hero-ipad.jpg',
+    image: '/projects/ninox/ninox-01-hero-ipad.webp',
     alt: 'Hands holding an iPad with the Ninox app',
     role: 'Product and UX/UI Designer',
     timeline: '4 weeks',
@@ -66,45 +66,45 @@ export const uxProjects: Project[] = [
         rows: [
           [
             {
-              src: '/projects/ninox/ninox-02-dashboard.jpg',
+              src: '/projects/ninox/ninox-02-dashboard.webp',
               alt: 'Dashboard with totals, cash chart and recent invoices',
             },
           ],
           [
             {
-              src: '/projects/ninox/ninox-04-invoices.jpg',
+              src: '/projects/ninox/ninox-04-invoices.webp',
               alt: 'Invoice list with status filters',
             },
             {
-              src: '/projects/ninox/ninox-05-invoice-detail.jpg',
+              src: '/projects/ninox/ninox-05-invoice-detail.webp',
               alt: 'Invoice detail with payment status',
             },
           ],
           [
             {
-              src: '/projects/ninox/ninox-03-dashboard-remind.jpg',
+              src: '/projects/ninox/ninox-03-dashboard-remind.webp',
               alt: 'Send reminder window over the dashboard',
             },
           ],
           [
             {
-              src: '/projects/ninox/ninox-06-clients.jpg',
+              src: '/projects/ninox/ninox-06-clients.webp',
               alt: 'Client list with outstanding amounts',
             },
             {
-              src: '/projects/ninox/ninox-07-client-detail.jpg',
+              src: '/projects/ninox/ninox-07-client-detail.webp',
               alt: 'Client detail with invoice history',
             },
           ],
           [
             {
-              src: '/projects/ninox/ninox-08-reports.jpg',
+              src: '/projects/ninox/ninox-08-reports.webp',
               alt: 'Reports with cash flow over time',
             },
           ],
           [
             {
-              src: '/projects/ninox/ninox-15-mobile-row.jpg',
+              src: '/projects/ninox/ninox-15-mobile-row.webp',
               alt: 'Mobile screens: invoices, clients, invoice detail and settings',
             },
           ],
@@ -122,7 +122,7 @@ export const uxProjects: Project[] = [
       'Small studies of single interface pieces, from wireframe to a working interaction. Each one has a problem, a decision and a short video.',
     tags: ['Prototyping', 'Wireframing', 'Interaction design'],
     year: '2026',
-    image: '/ui-studies/cover.jpg',
+    image: '/ui-studies/cover.webp',
     alt: 'Assign task modal in three states: collapsed button, open modal and confirmation',
     role: 'UI Designer',
     glow: '#f2d98a',

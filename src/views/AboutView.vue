@@ -13,7 +13,7 @@ import { aboutIntro, aboutStatement, background } from '@/data/about'
     <!-- Intro -->
     <section class="grid gap-10 md:grid-cols-[minmax(0,6fr)_minmax(0,9fr)] md:gap-16">
       <img
-        src="/Illya.jpeg"
+        src="/Illya.webp"
         alt="Illya Shpylka"
         class="aspect-520/660 w-full bg-soft object-cover"
       />
