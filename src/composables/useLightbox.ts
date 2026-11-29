@@ -9,6 +9,8 @@ export interface LightboxImage {
 export interface LightboxOrigin {
   rect: { left: number; top: number; width: number; height: number }
   src: string
+  /** Natural size of the clicked <img>. Lets the lightbox start flying without decoding the image again. */
+  natural: { w: number; h: number } | null
 }
 
 const current = ref<LightboxImage | null>(null)
@@ -28,6 +30,10 @@ export function useLightbox() {
         ? {
             rect: { left: box.left, top: box.top, width: box.width, height: box.height },
             src: img.currentSrc || img.src,
+            natural:
+              img.complete && img.naturalWidth
+                ? { w: img.naturalWidth, h: img.naturalHeight }
+                : null,
           }
         : null
     current.value = image

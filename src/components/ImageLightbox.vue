@@ -123,6 +123,8 @@ async function openFlight() {
   const id = ++flightId
   const from = origin.value
   origin.value = null
+  // The card already has the image loaded: take its size now instead of loading it again.
+  if (from?.natural && snap.value) sizes.set(snap.value.src, from.natural)
   const originEl = cardImage()
   textIn.value = false
   window.clearTimeout(textTimer)
@@ -198,18 +200,18 @@ watch(current, async (value) => {
   if (value) {
     opener = document.activeElement as HTMLElement | null
     snap.value = value
-    void naturalSize(value.src)
+    if (!origin.value?.natural) void naturalSize(value.src)
     visible.value = true
     document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKeydown)
     await nextTick()
     void openFlight()
-    closeButton.value?.focus()
+    closeButton.value?.focus({ preventScroll: true })
   } else {
     document.body.style.overflow = ''
     window.removeEventListener('keydown', onKeydown)
     void closeFlight()
-    opener?.focus()
+    opener?.focus({ preventScroll: true })
     opener = null
   }
 })
@@ -244,7 +246,8 @@ onBeforeUnmount(() => {
         <button
           ref="closeButton"
           type="button"
-          class="text-ui fixed z-10 top-4 right-4 border-3 border-project-dividers px-4 py-2 text-project-te bg-project-bg transition-opacity duration-300 ease-in-out focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-project-accents motion-reduce:transition-none"
+          aria-label="Close"
+          class="fixed top-4 right-4 z-10 flex size-11 items-center justify-center border-2 border-ink bg-paper text-lg font-extrabold text-ink transition-[opacity,color,background-color] duration-200 ease-in-out hover:bg-ink hover:text-paper hover:outline-2 hover:outline-paper focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper motion-reduce:transition-none md:top-7 md:right-12"
           :class="textIn ? 'opacity-100' : 'opacity-0'"
           @click="close"
           @keydown.tab.prevent
