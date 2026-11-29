@@ -31,11 +31,11 @@ const creative = creativeSlugs
 
       <div class="space-y-6 xl:pb-2">
         <p class="text-lead">
-          <span class="block text-balance">I care about the small stuff:</span>
-          <span class="block text-balance">the button that's easy to find,</span>
-          <span class="block text-balance">the form that works with you.</span>
+          <span class="md:block md:text-balance">I care about the small stuff: </span>
+          <span class="md:block md:text-balance">the button that's easy to find, </span>
+          <span class="md:block md:text-balance">the form that works with you.</span>
         </p>
-        <div class="flex flex-wrap gap-3">
+        <div class="flex flex-col gap-3 md:flex-row md:flex-wrap">
           <RouterLink to="/work" class="btn btn-solid">View work</RouterLink>
           <a
             href="/Illya_Shpylka_Resume_UX-UI.pdf"
