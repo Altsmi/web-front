@@ -7,7 +7,7 @@ export const kinfolk: Project = {
     'A booking website and design system for a fictional family clinic. I built the system first, used it to design a four-step booking flow, then tested the flow with 10 people.',
   tags: ['Design system', 'Wireframing', 'Prototyping', 'Usability testing'],
   year: '2026',
-  image: '/kinfolk/cover.jpg',
+  image: '/kinfolk/cover.webp',
   alt: 'Kinfolk Health home page on desktop',
   featured: true,
   role: 'Product and UX/UI Designer',
@@ -36,7 +36,7 @@ export const kinfolk: Project = {
       change:
         'A dropdown still works when the clinic adds more services. A radio list would get long.',
       after: {
-        src: '/kinfolk/decision-select.jpg',
+        src: '/kinfolk/decision-select.webp',
         alt: 'Service dropdown in default, filled, error and focus states',
       },
     },
@@ -45,7 +45,7 @@ export const kinfolk: Project = {
       change:
         'Whether a doctor takes new patients is plain text under the name, so the tag does one job.',
       after: {
-        src: '/kinfolk/decision-tag.jpg',
+        src: '/kinfolk/decision-tag.webp',
         alt: 'Three doctor cards with a name, a short line and a specialty tag',
       },
     },
@@ -54,7 +54,7 @@ export const kinfolk: Project = {
       change:
         'The flow never asks for a password. People told me they don’t want one just to book.',
       after: {
-        src: '/kinfolk/book-3-details.jpg',
+        src: '/kinfolk/book-3-details.webp',
         alt: 'Booking step 3 asking for name, email and phone only',
       },
     },
@@ -87,7 +87,7 @@ export const kinfolk: Project = {
       ],
       visual: [
         {
-          src: '/kinfolk/color.jpg',
+          src: '/kinfolk/color.webp',
           alt: 'Color palette: green scale, gray scale and status colors',
         },
       ],
@@ -101,7 +101,7 @@ export const kinfolk: Project = {
             'Soft green is the main color. I added a gray scale and error, success, warning and info colors. Every text and button pair I use meets AA contrast, and body text meets AAA. The ratios are listed in the board.',
           ],
           image: {
-            src: '/kinfolk/contrast.jpg',
+            src: '/kinfolk/contrast.webp',
             alt: 'Contrast ratios for text, actions and status colors',
           },
         },
@@ -112,7 +112,7 @@ export const kinfolk: Project = {
           body: [
             'I used Inter. H1 is 48 on desktop and 36 on mobile. Body text is 16. Each size has one job, like page title or helper text.',
           ],
-          image: { src: '/kinfolk/type.jpg', alt: 'Type scale for desktop and mobile' },
+          image: { src: '/kinfolk/type.webp', alt: 'Type scale for desktop and mobile' },
         },
         {
           type: 'text',
@@ -121,7 +121,7 @@ export const kinfolk: Project = {
           body: [
             'Desktop uses 12 columns, tablet 8 and mobile 4. Spacing goes from 4 to 96 in fixed steps, so I never guessed a gap.',
           ],
-          image: { src: '/kinfolk/grid.jpg', alt: 'Spacing steps and grid specs by device' },
+          image: { src: '/kinfolk/grid.webp', alt: 'Spacing steps and grid specs by device' },
         },
         {
           type: 'text',
@@ -130,7 +130,7 @@ export const kinfolk: Project = {
           body: [
             'Four corner sizes and three shadow levels. Cards rest flat with a border and only lift on hover, in menus and in the date picker.',
           ],
-          image: { src: '/kinfolk/radius.jpg', alt: 'Radius values and elevation levels' },
+          image: { src: '/kinfolk/radius.webp', alt: 'Radius values and elevation levels' },
         },
         {
           type: 'text',
@@ -139,7 +139,7 @@ export const kinfolk: Project = {
           body: [
             '32 icons in three sizes: 16, 20 and 24. They cover navigation, contact details, booking and messages.',
           ],
-          image: { src: '/kinfolk/icons.jpg', alt: 'The 32 icons grouped by use' },
+          image: { src: '/kinfolk/icons.webp', alt: 'The 32 icons grouped by use' },
         },
       ],
     },
@@ -156,7 +156,7 @@ export const kinfolk: Project = {
       ],
       visual: [
         {
-          src: '/kinfolk/comp-buttons.jpg',
+          src: '/kinfolk/comp-buttons.webp',
           alt: 'Buttons in three types, two sizes and every state',
         },
       ],
@@ -169,14 +169,14 @@ export const kinfolk: Project = {
           body: [
             'Buttons come in three types and two sizes. Fields show help text and errors. The service field is a dropdown, so it still works when more services are added.',
           ],
-          image: { src: '/kinfolk/comp-fields.jpg', alt: 'Text field states' },
+          image: { src: '/kinfolk/comp-fields.webp', alt: 'Text field states' },
         },
         {
           type: 'images',
           columns: 2,
           items: [
-            { src: '/kinfolk/comp-checkbox-radio.jpg', alt: 'Checkbox and radio states' },
-            { src: '/kinfolk/comp-select.jpg', alt: 'Dropdown and option states' },
+            { src: '/kinfolk/comp-checkbox-radio.webp', alt: 'Checkbox and radio states' },
+            { src: '/kinfolk/comp-select.webp', alt: 'Dropdown and option states' },
           ],
         },
         {
@@ -187,7 +187,7 @@ export const kinfolk: Project = {
             'Service cards show the visit, how long it takes and two actions. Doctor cards add a photo, a name, one short line and a specialty tag.',
           ],
           image: {
-            src: '/kinfolk/comp-cards.jpg',
+            src: '/kinfolk/comp-cards.webp',
             alt: 'Service and doctor cards in three states',
           },
         },
@@ -198,17 +198,17 @@ export const kinfolk: Project = {
           body: [
             'The time slot has five states. Unavailable times are crossed out, so they don’t rely on color alone. The date picker shows today, selected and unavailable days. The stepper shows what is done and where you are.',
           ],
-          image: { src: '/kinfolk/comp-booking-time-slot.jpg', alt: 'Time slot states' },
+          image: { src: '/kinfolk/comp-booking-time-slot.webp', alt: 'Time slot states' },
         },
         {
           type: 'images',
           columns: 2,
           items: [
-            { src: '/kinfolk/comp-booking-slots-date.jpg', alt: 'Slot group and date picker' },
-            { src: '/kinfolk/comp-booking-stepper.jpg', alt: 'Step and stepper states' },
-            { src: '/kinfolk/comp-booking-summary.jpg', alt: 'Booking summary' },
+            { src: '/kinfolk/comp-booking-slots-date.webp', alt: 'Slot group and date picker' },
+            { src: '/kinfolk/comp-booking-stepper.webp', alt: 'Step and stepper states' },
+            { src: '/kinfolk/comp-booking-summary.webp', alt: 'Booking summary' },
             {
-              src: '/kinfolk/comp-booking-confirmation.jpg',
+              src: '/kinfolk/comp-booking-confirmation.webp',
               alt: 'Confirmation block on desktop and mobile',
               tall: true,
             },
@@ -222,7 +222,7 @@ export const kinfolk: Project = {
             'A desktop header with a Services dropdown, a mobile menu that opens and closes, and a footer.',
           ],
           image: {
-            src: '/kinfolk/comp-nav.jpg',
+            src: '/kinfolk/comp-nav.webp',
             alt: 'Desktop header, dropdown, mobile menu and links',
           },
         },
@@ -233,7 +233,7 @@ export const kinfolk: Project = {
           body: [
             'Alerts sit in the page. Toasts show short messages. Tags label things like a doctor’s specialty. Each comes in success, error, warning and info.',
           ],
-          image: { src: '/kinfolk/comp-feedback.jpg', alt: 'Alerts, toasts and tags' },
+          image: { src: '/kinfolk/comp-feedback.webp', alt: 'Alerts, toasts and tags' },
         },
       ],
     },
@@ -248,7 +248,7 @@ export const kinfolk: Project = {
         'Two checks can send you back: no time available, or details that don’t pass',
         'Grayscale wireframes for all 8 screens before any color',
       ],
-      visual: [{ src: '/kinfolk/flow.jpg', alt: 'Booking flow with two decision points' }],
+      visual: [{ src: '/kinfolk/flow.webp', alt: 'Booking flow with two decision points' }],
       defaultOpen: true,
       details: [
         {
@@ -258,7 +258,7 @@ export const kinfolk: Project = {
           body: [
             'Home plus five main pages: Services, Doctors, Book appointment, About and Contact. Services and Doctors have sub-pages, and booking has its five steps.',
           ],
-          image: { src: '/kinfolk/sitemap.jpg', alt: 'Sitemap of the clinic website' },
+          image: { src: '/kinfolk/sitemap.webp', alt: 'Sitemap of the clinic website' },
         },
         {
           type: 'text',
@@ -267,7 +267,7 @@ export const kinfolk: Project = {
           body: [
             'The flow has two checks. If no time is free, the person sees other times or dates. If details don’t pass, they see errors beside the fields. Either way, they stay on the step.',
           ],
-          image: { src: '/kinfolk/flow.jpg', alt: 'Booking flow from start to booking confirmed' },
+          image: { src: '/kinfolk/flow.webp', alt: 'Booking flow from start to booking confirmed' },
         },
         {
           type: 'images',
@@ -275,19 +275,19 @@ export const kinfolk: Project = {
           heading: 'Wireframes',
           columns: 2,
           items: [
-            { src: '/kinfolk/wire-home.jpg', alt: 'Home wireframe', caption: 'Home', tall: true },
+            { src: '/kinfolk/wire-home.webp', alt: 'Home wireframe', caption: 'Home', tall: true },
             {
-              src: '/kinfolk/wire-doctors.jpg',
+              src: '/kinfolk/wire-doctors.webp',
               alt: 'Doctors wireframe',
               caption: 'Doctors',
               tall: true,
             },
             {
-              src: '/kinfolk/wire-book-2.jpg',
+              src: '/kinfolk/wire-book-2.webp',
               alt: 'Date and time wireframe',
               caption: 'Date and time',
             },
-            { src: '/kinfolk/wire-book-3.jpg', alt: 'Details wireframe', caption: 'Details' },
+            { src: '/kinfolk/wire-book-3.webp', alt: 'Details wireframe', caption: 'Details' },
           ],
         },
       ],
@@ -310,7 +310,7 @@ export const kinfolk: Project = {
           topic: 'Home',
           heading: 'Home',
           columns: 1,
-          items: [{ src: '/kinfolk/home.jpg', alt: 'Home page on desktop', tall: true }],
+          items: [{ src: '/kinfolk/home.webp', alt: 'Home page on desktop', tall: true }],
         },
         {
           type: 'images',
@@ -318,9 +318,9 @@ export const kinfolk: Project = {
           heading: 'Services and doctors',
           columns: 2,
           items: [
-            { src: '/kinfolk/services.jpg', alt: 'Services page on desktop', caption: 'Services' },
+            { src: '/kinfolk/services.webp', alt: 'Services page on desktop', caption: 'Services' },
             {
-              src: '/kinfolk/doctors.jpg',
+              src: '/kinfolk/doctors.webp',
               alt: 'Doctors page on desktop',
               caption: 'Doctors',
               tall: true,
@@ -334,27 +334,27 @@ export const kinfolk: Project = {
           columns: 2,
           items: [
             {
-              src: '/kinfolk/book-1-service.jpg',
+              src: '/kinfolk/book-1-service.webp',
               alt: 'Booking step 1: service',
               caption: '1 · Service',
             },
             {
-              src: '/kinfolk/book-2-date-time.jpg',
+              src: '/kinfolk/book-2-date-time.webp',
               alt: 'Booking step 2: date and time',
               caption: '2 · Date and time',
             },
             {
-              src: '/kinfolk/book-3-details.jpg',
+              src: '/kinfolk/book-3-details.webp',
               alt: 'Booking step 3: your details',
               caption: '3 · Your details',
             },
             {
-              src: '/kinfolk/book-4-review.jpg',
+              src: '/kinfolk/book-4-review.webp',
               alt: 'Booking step 4: review',
               caption: '4 · Review',
             },
             {
-              src: '/kinfolk/book-5-confirmation.jpg',
+              src: '/kinfolk/book-5-confirmation.webp',
               alt: 'Booking confirmed',
               caption: 'Confirmation',
             },
@@ -367,17 +367,17 @@ export const kinfolk: Project = {
           columns: 3,
           items: [
             {
-              src: '/kinfolk/home-mobile-top.jpg',
+              src: '/kinfolk/home-mobile-top.webp',
               alt: 'Home page on a phone, top of the page',
               caption: 'Home (top)',
             },
             {
-              src: '/kinfolk/book-2-mobile.jpg',
+              src: '/kinfolk/book-2-mobile.webp',
               alt: 'Date and time on a phone',
               caption: 'Date and time',
             },
             {
-              src: '/kinfolk/book-5-mobile.jpg',
+              src: '/kinfolk/book-5-mobile.webp',
               alt: 'Confirmation on a phone',
               caption: 'Confirmation',
             },

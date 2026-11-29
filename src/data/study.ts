@@ -18,6 +18,15 @@ export interface Decision {
   after: ImageItem
 }
 
+/**
+ * A titled group of images. Each row is one line: 1 image is full width,
+ * 2, 3 or 4 images sit side by side in equal columns.
+ */
+export interface Showcase {
+  title: string
+  rows: ImageItem[][]
+}
+
 export interface Phase {
   id: string
   number?: number
