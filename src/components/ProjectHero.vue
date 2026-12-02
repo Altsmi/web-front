@@ -24,7 +24,27 @@ const facts = computed(() =>
 </script>
 
 <template>
+  <!-- Banner mode: the image shows the name, so it runs full width with just the arrow on top. -->
+  <section v-if="project.titleInBanner" class="relative bg-[#f1edda]">
+    <div class="shell absolute inset-x-0 top-4 z-10 md:top-6">
+      <RouterLink
+        to="/work"
+        aria-label="Back to all work"
+        class="display-caps inline-block text-3xl leading-none hover:text-accent"
+      >
+        <ArrowIcon dir="left" />
+      </RouterLink>
+    </div>
+    <img
+      :src="project.image"
+      :alt="project.alt"
+      class="mx-auto block h-auto w-full max-w-450 min-[1800px]:mask-[linear-gradient(to_right,transparent,black_40px,black_calc(100%_-_40px),transparent)]"
+    />
+    <h1 class="sr-only">{{ project.title }}</h1>
+  </section>
+
   <section
+    v-else
     class="text-paper border-paper border-b-2 bg-[radial-gradient(ellipse_80%_100%_at_50%_45%,#2e353d_0%,#1c2024_60%,#121417_100%)]"
   >
     <div class="shell pt-4 pb-0 md:pt-6">
