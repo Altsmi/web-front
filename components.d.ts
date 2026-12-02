@@ -31,18 +31,14 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     SectionHeader: typeof import('./src/components/SectionHeader.vue')['default']
-    SectionIndex: typeof import('./src/components/SectionIndex.vue')['default']
     SiteCursor: typeof import('./src/components/SiteCursor.vue')['default']
     SiteFooter: typeof import('./src/components/SiteFooter.vue')['default']
     SiteNav: typeof import('./src/components/SiteNav.vue')['default']
     StatsBlock: typeof import('./src/components/blocks/StatsBlock.vue')['default']
     StudyOverview: typeof import('./src/components/StudyOverview.vue')['default']
-    StudyVideo: typeof import('./src/components/StudyVideo.vue')['default']
     TableBlock: typeof import('./src/components/blocks/TableBlock.vue')['default']
     TextBlock: typeof import('./src/components/blocks/TextBlock.vue')['default']
-    UiStudySection: typeof import('./src/components/UiStudySection.vue')['default']
     WorkCard: typeof import('./src/components/WorkCard.vue')['default']
-    WorkRow: typeof import('./src/components/WorkRow.vue')['default']
     ZoomImage: typeof import('./src/components/ZoomImage.vue')['default']
   }
 }

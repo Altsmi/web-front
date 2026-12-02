@@ -8,9 +8,16 @@ export interface Project {
   year: string
   image: string
   alt: string
-  featured?: boolean
+
+  preview?: string
+  previewAlt?: string
   /** Soft color behind the hero image. Defaults to blue. */
   glow?: string
+  /** The hero image already shows the name, so the big title is hidden. */
+  titleInBanner?: boolean
+  /** Color behind the banner (matches the image edges). Defaults to Brew cream. */
+  bannerBg?: string
+  featured?: boolean
   /** Short label for cards, e.g. "Invoicing app". */
   kind?: string
   link?: string
@@ -38,8 +45,12 @@ export const uxProjects: Project[] = [
       'An invoicing app. Contractors send an invoice from the job site in under 2 minutes. Business owners see who has paid and who hasn’t.',
     tags: ['Research', 'Wireframing', 'Prototyping', 'Usability testing'],
     year: '2026',
-    image: '/projects/ninox/ninox-01-hero-ipad.webp',
-    alt: 'Hands holding an iPad with the Ninox app',
+    image: '/projects/ninox/ninox-00-banner.webp',
+    alt: 'Ninox logo next to hands holding an iPad with the Ninox app',
+    preview: '/projects/ninox/ninox-01-hero-ipad.webp',
+    previewAlt: 'Hands holding an iPad with the Ninox app',
+    titleInBanner: true,
+    bannerBg: '#e5eef5',
     role: 'Product and UX/UI Designer',
     timeline: '4 weeks',
     tools: ['Figma', 'FigJam', 'Maze'],
@@ -115,6 +126,85 @@ export const uxProjects: Project[] = [
     phases: [],
   },
   {
+    slug: 'brew',
+    title: 'Brew',
+    kind: 'Coffee app',
+    summary:
+      'A playful coffee app for home brewers. Pick your beans, follow the pour, and share the cup.',
+    tags: ['UI design', 'Interaction design', 'Illustration', 'Design system'],
+    year: '2026',
+    image: '/projects/brew/brew-01-banner.webp',
+    alt: 'Brew: a smiling coffee cup mascot next to three app screens',
+    preview: '/projects/brew/brew-00-preview.webp',
+    previewAlt: 'Brew landing page and app screens',
+    titleInBanner: true,
+    role: 'UX/UI Designer',
+    timeline: 'TODO weeks',
+    tools: ['Figma'],
+    type: 'Self-initiated concept project',
+
+    story: [
+      'Home brewers juggle a scale, a timer and a notes app.',
+      'Brew puts the ratio, the timer and your tasting notes in one place.',
+      'I designed the app, its mascot and a small design system.',
+    ],
+    services: ['UI design', 'Interaction design', 'Mascot illustration', 'Design system'],
+
+    showcase: [
+      {
+        title: 'App design',
+        rows: [
+          [
+            {
+              src: '/projects/brew/brew-02-hero.webp',
+              alt: 'Brew setup, home and result screens',
+            },
+          ],
+          [
+            {
+              src: '/projects/brew/brew-03-mascot.webp',
+              alt: 'The Brew cup mascot as app icons',
+            },
+          ],
+          [
+            {
+              src: '/projects/brew/brew-04-palette.webp',
+              alt: 'Brew colors: cream, orange, green and ink',
+            },
+            {
+              src: '/projects/brew/brew-05-components.webp',
+              alt: 'Brew components: taste pills, button and navigation',
+            },
+          ],
+          [
+            {
+              src: '/projects/brew/brew-06-flow.webp',
+              alt: 'The Brew flow: splash, home, setup, timer and result',
+            },
+          ],
+          [
+            {
+              src: '/projects/brew/brew-07-beans.webp',
+              alt: 'Beans list, bean detail and bean picker',
+            },
+          ],
+          [
+            {
+              src: '/projects/brew/brew-08-tagline.webp',
+              alt: 'Brew mascot with the line "Pick it. Pour it. Share it."',
+            },
+            {
+              src: '/projects/brew/brew-09-bean-detail.webp',
+              alt: 'Bean detail screen with roast date and flavours',
+            },
+          ],
+        ],
+      },
+    ],
+
+    phases: [],
+  },
+  {
     slug: 'ui-studies',
     title: 'UI Studies',
     kind: 'Interaction design',
@@ -137,5 +227,4 @@ export const uxProjects: Project[] = [
   },
 ]
 
-/** Projects shown on Home, Work and in "next project" links. */
 export const visibleProjects = uxProjects

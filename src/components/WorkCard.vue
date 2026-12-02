@@ -11,8 +11,8 @@ const { tag, attrs, isExternal } = useProjectLink(() => projectPath(props.projec
   <component :is="tag" v-bind="attrs" class="group block space-y-4" data-cursor="View">
     <div class="aspect-656/420 overflow-hidden bg-soft">
       <img
-        :src="project.image"
-        :alt="project.alt"
+        :src="project.preview ?? project.image"
+        :alt="project.previewAlt ?? project.alt"
         class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
       />
     </div>
