@@ -25,7 +25,11 @@ const facts = computed(() =>
 
 <template>
   <!-- Banner mode: the image shows the name, so it runs full width with just the arrow on top. -->
-  <section v-if="project.titleInBanner" class="relative bg-[#f1edda]">
+  <section
+    v-if="project.titleInBanner"
+    class="relative bg-[#f1edda]"
+    :style="project.bannerBg ? { backgroundColor: project.bannerBg } : undefined"
+  >
     <div class="shell absolute inset-x-0 top-4 z-10 md:top-6">
       <RouterLink
         to="/work"

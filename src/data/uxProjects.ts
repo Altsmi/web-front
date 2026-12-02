@@ -15,6 +15,8 @@ export interface Project {
   glow?: string
   /** The hero image already shows the name, so the big title is hidden. */
   titleInBanner?: boolean
+  /** Color behind the banner (matches the image edges). Defaults to Brew cream. */
+  bannerBg?: string
   featured?: boolean
   /** Short label for cards, e.g. "Invoicing app". */
   kind?: string
@@ -43,8 +45,12 @@ export const uxProjects: Project[] = [
       'An invoicing app. Contractors send an invoice from the job site in under 2 minutes. Business owners see who has paid and who hasn’t.',
     tags: ['Research', 'Wireframing', 'Prototyping', 'Usability testing'],
     year: '2026',
-    image: '/projects/ninox/ninox-01-hero-ipad.webp',
-    alt: 'Hands holding an iPad with the Ninox app',
+    image: '/projects/ninox/ninox-00-banner.webp',
+    alt: 'Ninox logo next to hands holding an iPad with the Ninox app',
+    preview: '/projects/ninox/ninox-01-hero-ipad.webp',
+    previewAlt: 'Hands holding an iPad with the Ninox app',
+    titleInBanner: true,
+    bannerBg: '#e5eef5',
     role: 'Product and UX/UI Designer',
     timeline: '4 weeks',
     tools: ['Figma', 'FigJam', 'Maze'],

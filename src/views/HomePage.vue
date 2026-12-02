@@ -5,7 +5,13 @@ import CreativeDeck from '@/components/CreativeDeck.vue'
 import WorkCard from '@/components/WorkCard.vue'
 import { aboutStatement, aboutIntro, background } from '@/data/about'
 import { designProjects } from '@/data/designProjects'
-import { visibleProjects } from '@/data/uxProjects'
+import { uxProjects } from '@/data/uxProjects'
+
+// The UX/UI projects shown on Home. Change the slugs to swap them.
+const homeSlugs = ['ninox', 'brew']
+const homeProjects = homeSlugs
+  .map((slug) => uxProjects.find((p) => p.slug === slug))
+  .filter((p) => p !== undefined)
 
 // The four creative pieces shown on Home. Change the slugs to swap them.
 const creativeSlugs = ['edit-poster', 'wild-poster', 'album-poster', 'arcane-branding']
@@ -53,7 +59,7 @@ const creative = creativeSlugs
     <section class="space-y-8 md:space-y-10">
       <SectionHeader title="UX/UI work:" link-label="All work" to="/work" />
       <ul class="grid gap-12 md:grid-cols-2 md:gap-8">
-        <li v-for="project in visibleProjects" :key="project.slug">
+        <li v-for="project in homeProjects" :key="project.slug">
           <WorkCard :project="project" />
         </li>
       </ul>
