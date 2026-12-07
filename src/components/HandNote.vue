@@ -4,17 +4,22 @@
  * Place it with classes (it is position: absolute). The arrow is drawn from `paths`
  * and positioned with `arrowClass`.
  */
-defineProps<{
-  paths: string[]
-  viewBox: string
-  /** Tailwind classes that place and size the arrow relative to the text */
-  arrowClass: string
-}>()
+withDefaults(
+  defineProps<{
+    paths: string[]
+    viewBox: string
+    /** Tailwind classes that place and size the arrow relative to the text */
+    arrowClass: string
+    /** Wait before the note fades in (ms): after the headline, as the arrow starts to draw */
+    delay?: number
+  }>(),
+  { delay: 500 },
+)
 </script>
 
 <template>
   <span
-    v-reveal
+    v-reveal="delay"
     class="font-anno text-red pointer-events-none absolute text-[1.6rem] leading-[1.1] whitespace-nowrap"
   >
     <slot />

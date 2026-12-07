@@ -289,7 +289,7 @@ onBeforeUnmount(() => {
             <template v-else>{{ word }}</template>
           </span>
         </h3>
-        <p class="text-caption text-quiet">{{ current.tools.join(' · ') }}</p>
+
         <p v-if="current.description" class="text-lead max-w-lg">{{ current.description }}</p>
         <button
           type="button"

@@ -417,7 +417,7 @@ const factRows = [
         <template v-for="row in factRows" :key="row.label">
           <XBox class="absolute !size-[52px]" :style="{ left: '36px', top: `${row.y}px` }" />
           <p
-            class="font-note text-quiet absolute text-[28px] leading-[35px] font-bold"
+            class="font-note text-quiet absolute text-[24px] leading-[35px] font-bold"
             :style="{ left: '98px', top: `${row.y + 10}px` }"
           >
             {{ row.label }}

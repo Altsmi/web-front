@@ -144,7 +144,8 @@
   transform-box: fill-box;
   transform-origin: 50% 100%;
   @media (prefers-reduced-motion: no-preference) {
-    :where(.group):hover & {
+    :where(.group):hover &,
+    :where(.logo-play) & {
       animation: bar 0.6s var(--ease-pen) both;
       animation-delay: calc(var(--k, 0) * 70ms);
     }
@@ -158,6 +159,51 @@
   --hatch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 1L1 -1M0 6L6 0M5 7L7 5' stroke='%23141414' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
   /* double hand-drawn rule: a thick line over a thin one. Stretches to any width. */
   --rule-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 8' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23141414' stroke-linecap='round'%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='2.6' d='M-4 2.4C150 1.4 300 3 450 2S750 2.6 1004 1.4'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1.6' d='M6 6.2C200 6.9 330 5.6 520 6.3S850 5.8 996 6.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* First opening: one overlapping sequence. Logo bounce, then the name's letters start while the
+   logo is still moving, and the marker starts when the last letters are landing.
+   Everything waits (paused) until the fonts are ready, so nothing jumps. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.navigated) {
+    & .char {
+      animation-delay: calc(var(--i, 0) * 35ms + 0.2s);
+    }
+    & .hl::before {
+      animation-delay: 0.7s;
+      animation-duration: 0.8s;
+    }
+  }
+  html:not(.navigated):not(.intro-go) {
+    & .char,
+    & .hl::before {
+      animation-play-state: paused;
+    }
+  }
+}
+
+/* After the first page change the page is already sliding in, so the marker, lettering
+   and strokes start right away. data-page is the page being opened. */
+.navigated {
+  & .char {
+    animation-delay: calc(var(--i, 0) * 40ms);
+  }
+  & .hl::before {
+    animation-delay: 0s;
+    animation-duration: 0.7s;
+  }
+  & .draw.is-drawn path {
+    transition-delay: 0s;
+  }
+}
+/* Every page except Home waits a little, so the marker draws as the page lands. */
+.navigated:not([data-page='home']) {
+  & .char {
+    animation-delay: calc(var(--i, 0) * 40ms + 0.3s);
+  }
+  & .hl::before {
+    animation-delay: 0.4s;
+  }
 }
 
 @keyframes char-in {

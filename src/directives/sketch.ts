@@ -146,7 +146,7 @@ function draw(el: HTMLElement, state: State) {
     const i = sw / 2
     // Like the Figma boxes: every side is drawn twice, a few px apart, and each stroke
     // runs well past the corner so the corners cross.
-    const passes = opts.passes ?? 2
+    const passes = opts.passes ?? (opts.dash ? 1 : 2)
     const over = opts.over ?? Math.min(9, Math.max(3, Math.min(w, h) * 0.14))
     const amp = 0.9
     const edge = (k: number) => Math.abs(jitter()) * over * 0.6 + over * 0.4 * (k + 1) * 0.5
@@ -240,8 +240,9 @@ export const sketch: Directive<HTMLElement, SketchOptions | undefined> = {
   },
   unmounted(el) {
     const state = states.get(el)
+    // The drawing stays on the element: a page that is leaving keeps its lines while it slides away.
+    // (The svg is removed together with the element.)
     state?.ro.disconnect()
-    state?.svg.remove()
     states.delete(el)
   },
 }

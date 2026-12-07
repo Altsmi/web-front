@@ -6,7 +6,6 @@ import { visibleProjects } from '@/data/uxProjects'
 <template>
   <div class="shell flex-1 space-y-16 pt-10 pb-16 md:space-y-20 md:pt-16 md:pb-24">
     <header class="space-y-3">
-      <p class="text-caption text-quiet" v-reveal>UX/UI</p>
       <h1 class="marker text-[clamp(2.9rem,7.4vw,6.9rem)] tracking-[0.07em]">
         <span class="hl">Work:</span>
       </h1>
@@ -24,7 +23,7 @@ import { visibleProjects } from '@/data/uxProjects'
         v-sketch.dashed
         class="font-note text-quiet relative hidden min-h-72 place-items-center text-[1.9rem] md:grid"
       >
-        comming soon…
+        coming soon…
       </li>
     </ul>
   </div>
