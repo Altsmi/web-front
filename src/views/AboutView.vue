@@ -12,7 +12,6 @@ const lines = ['From Ukraine to Toronto,', 'through graphic design', 'and coffee
 <template>
   <div class="shell flex-1 space-y-20 pt-10 pb-16 md:space-y-24 md:pt-16 md:pb-24">
     <header class="space-y-4">
-      <p class="text-caption text-quiet" v-reveal>About</p>
       <h1
         class="text-[clamp(1.75rem,3.8vw,3.4rem)] leading-[1.32] tracking-[0.05em]"
         :aria-label="aboutStatement"

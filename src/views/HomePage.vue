@@ -123,12 +123,12 @@ const factRows = [
           class="font-anno text-red absolute text-[36px] leading-[52px] whitespace-nowrap"
           :style="{
             left: '910px',
-            top: '110px',
+            top: '130px',
             transform: 'rotate(3deg)',
             transformOrigin: '0 0',
           }"
         >
-          name = BIG.<br />(the 60-second test)
+          Big name = GOOD.<br />
         </p>
         <SketchMark
           :x="760"
@@ -141,15 +141,7 @@ const factRows = [
         />
 
         <!-- asterisks -->
-        <SketchMark
-          :x="872"
-          :y="330"
-          :w="60"
-          :h="60"
-          color="text-red"
-          :sw="3.4"
-          d="M8 29.1L52 30.9M20.8 10L39.2 50M42 11.6L18 48.4"
-        />
+
         <SketchMark
           :x="820"
           :y="470"
@@ -224,7 +216,7 @@ const factRows = [
 
         <p
           class="font-note absolute text-[34px] leading-[43px] font-bold"
-          :style="{ left: '650px', top: '692px' }"
+          :style="{ left: '680px', top: '692px' }"
         >
           scroll
         </p>
@@ -237,9 +229,10 @@ const factRows = [
           d="M30 4C20.6 18.6 20.6 33.3 30 48M28.9 32L30 48L16 40.3"
         />
 
-        <StageNote :x="189.5" :y="530.3" :w="337.4" :h="167.1" :rot="-3" :tape-x="119" :tape-w="80"
-          >MOVES (physical):<br />prints, sticky notes<br />FIXED: text, nav, buttons</StageNote
-        >
+        <StageNote :x="189.5" :y="530.3" :w="337.4" :h="120" :rot="-3" :tape-x="119" :tape-w="80"
+          >Some things move.<br />
+          Just have fun
+        </StageNote>
       </DesignStage>
     </section>
 

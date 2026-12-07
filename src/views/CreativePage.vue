@@ -6,7 +6,6 @@ import { designProjects } from '@/data/designProjects'
 <template>
   <div class="shell flex-1 space-y-16 pt-10 pb-8 md:space-y-20 md:pt-16">
     <header class="space-y-3">
-      <p class="text-caption text-quiet" v-reveal>Graphic design</p>
       <h1 class="marker text-[clamp(2.9rem,7.4vw,6.9rem)] tracking-[0.07em]">
         <span class="hl">Creative:</span>
       </h1>

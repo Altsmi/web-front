@@ -239,7 +239,7 @@ onBeforeUnmount(() => {
         role="dialog"
         aria-modal="true"
         :aria-label="snap.alt"
-        class="fixed inset-0 z-50 bg-project-text/90 p-4"
+        class="paper-grid fixed inset-0 z-50 bg-paper/97 p-4"
         :class="snap.tall ? 'overflow-y-auto pt-20' : ''"
         @click="close"
       >
@@ -247,7 +247,8 @@ onBeforeUnmount(() => {
           ref="closeButton"
           type="button"
           aria-label="Close"
-          class="fixed top-4 right-4 z-10 flex size-11 items-center justify-center border-2 border-ink bg-paper text-lg font-extrabold text-ink transition-[opacity,color,background-color] duration-200 ease-in-out hover:bg-ink hover:text-paper hover:outline-2 hover:outline-paper focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-paper motion-reduce:transition-none md:top-7 md:right-12"
+          v-sketch.btn
+          class="btn btn-solid fixed top-4 right-4 z-10 size-14 p-0! text-2xl! transition-opacity duration-200 motion-reduce:transition-none md:top-7 md:right-12"
           :class="textIn ? 'opacity-100' : 'opacity-0'"
           @click="close"
           @keydown.tab.prevent

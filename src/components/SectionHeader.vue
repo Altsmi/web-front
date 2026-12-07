@@ -18,7 +18,7 @@ defineProps<{
     <RouterLink
       v-if="to && linkLabel"
       :to="to"
-      class="display-caps inline-flex shrink-0 items-center gap-2 text-sm tracking-[0.06em] transition-colors hover:text-accent md:text-lg"
+      class="display-caps inline-flex shrink-0 items-center gap-2 text-base tracking-[0.06em] transition-colors hover:text-accent md:text-xl"
     >
       {{ linkLabel }}
       <ArrowIcon />

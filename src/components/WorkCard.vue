@@ -30,7 +30,7 @@ const { tag, attrs, isExternal } = useProjectLink(() => projectPath(props.projec
       </div>
 
       <span class="link text-ui inline-flex items-center gap-3 group-hover:text-accent">
-        View case study
+        View work
         <ArrowIcon :dir="isExternal ? 'up-right' : 'right'" />
       </span>
     </component>

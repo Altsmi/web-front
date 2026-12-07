@@ -13,15 +13,15 @@ defineProps<{
   <section id="summary" aria-label="Summary" class="space-y-12 md:space-y-16">
     <dl v-if="overview" class="rule-top grid gap-8 pt-6 md:grid-cols-3 md:gap-8">
       <div class="space-y-3">
-        <dt class="text-ui text-quiet text-sm">Challenge</dt>
+        <dt class="text-ui text-quiet text-base">Challenge</dt>
         <dd class="text-lead">{{ overview.challenge }}</dd>
       </div>
       <div class="space-y-3">
-        <dt class="text-ui text-quiet text-sm">Solution</dt>
+        <dt class="text-ui text-quiet text-base">Solution</dt>
         <dd class="text-lead">{{ overview.solution }}</dd>
       </div>
       <div class="space-y-3">
-        <dt class="text-ui text-quiet text-sm">Result</dt>
+        <dt class="text-ui text-quiet text-base">Result</dt>
         <dd class="text-lead">{{ overview.result }}</dd>
       </div>
     </dl>

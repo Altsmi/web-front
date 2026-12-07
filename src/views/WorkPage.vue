@@ -24,7 +24,7 @@ import { visibleProjects } from '@/data/uxProjects'
         v-sketch.dashed
         class="font-note text-quiet relative hidden min-h-72 place-items-center text-[1.9rem] md:grid"
       >
-        next one is cooking…
+        comming soon…
       </li>
     </ul>
   </div>

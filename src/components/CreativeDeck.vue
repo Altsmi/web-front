@@ -257,20 +257,16 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Label strip, like a measuring tape under the prints -->
-      <div
-        class="font-note mt-4 flex max-w-[27.5rem] border-y-[2.5px] border-ink text-xl"
-        aria-hidden="true"
-      >
-        <span class="flex-[1.6] truncate px-2 py-1 text-center">{{ current.title }}</span>
+      <div class="font-note mt-4 flex max-w-[36rem] border-[2.5px] border-ink text-3xl">
         <span
           v-for="tool in current.tools"
           :key="tool"
-          class="flex-1 truncate border-l-[2.5px] border-ink px-2 py-1 text-center"
+          class="flex-1 truncate border-2 border-ink px-2 py-1 text-center"
         >
           {{ tool }}
         </span>
       </div>
-      <p class="font-note mt-4 text-[1.4rem]" aria-hidden="true">
+      <p class="font-note mt-4 text-[2rem]" aria-hidden="true">
         <span class="pointer-coarse:hidden">drag or click to browse</span>
         <span class="hidden pointer-coarse:inline">swipe to browse</span>
       </p>

@@ -296,7 +296,7 @@
 /* Buttons, nav links and small caps labels */
 @utility text-ui {
   font-family: var(--font-display);
-  font-size: 0.9375rem;
+  font-size: 1.125rem;
   line-height: 1.25;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -490,6 +490,14 @@
       animation: swipe 0.9s var(--ease-pen) 0.5s backwards;
     }
   }
+}
+
+/* The page's grid paper, for full-screen overlays that cover the body */
+@utility paper-grid {
+  background-image:
+    linear-gradient(rgb(70 100 150 / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(70 100 150 / 0.1) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 /* Hatched strip under a card, like a pencil shadow. Needs position: relative. */

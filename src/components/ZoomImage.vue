@@ -43,7 +43,7 @@ const { open } = useLightbox()
         </span>
       </template>
     </button>
-    <figcaption v-if="caption" class="font-sans text-[0.8125rem] text-project-muted">
+    <figcaption v-if="caption" class="font-sans text-base text-project-muted">
       {{ caption }}
     </figcaption>
   </figure>

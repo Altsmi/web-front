@@ -219,6 +219,7 @@ export const sketch: Directive<HTMLElement, SketchOptions | undefined> = {
       strokeLinejoin: 'round',
     })
     if (opts.z !== undefined) svg.style.zIndex = String(opts.z)
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative'
     el.appendChild(svg)
 
     const state: State = {
