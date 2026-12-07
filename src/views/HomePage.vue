@@ -120,6 +120,7 @@ const factRows = [
 
         <!-- name note -->
         <p
+          v-reveal="500"
           class="font-anno text-red absolute text-[36px] leading-[52px] whitespace-nowrap"
           :style="{
             left: '910px',
@@ -194,6 +195,7 @@ const factRows = [
         >
 
         <p
+          v-reveal="700"
           class="font-note text-red absolute text-[34px] leading-[43px] font-bold whitespace-nowrap"
           :style="{
             left: '826px',
@@ -215,6 +217,7 @@ const factRows = [
         />
 
         <p
+          v-reveal="500"
           class="font-note absolute text-[34px] leading-[43px] font-bold"
           :style="{ left: '680px', top: '692px' }"
         >
@@ -451,6 +454,7 @@ const factRows = [
         >
 
         <p
+          v-reveal="300"
           class="font-anno text-red absolute text-[32px] leading-[40px] whitespace-nowrap"
           :style="{
             left: '944px',

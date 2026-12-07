@@ -42,6 +42,8 @@ const settle = () =>
 // One quick tap at a time: ignore a new navigation while a page is still landing.
 const stopGuard = router.beforeEach((to, from) => {
   if (busy) return false
+  // The very first navigation (the site opening) is not a page change: it keeps the intro.
+  if (!from.matched.length) return true
   // From now on pages arrive with the transition: their markers and lettering are already in place.
   document.documentElement.classList.add('navigated')
   document.documentElement.dataset.page = String(to.name)
@@ -86,6 +88,7 @@ onMounted(() => {
   // First opening: start the intro once the fonts are ready (logo first, the rest follows).
   const go = () => {
     document.documentElement.classList.add('intro-go')
+    window.dispatchEvent(new Event('intro-go'))
     if (router.currentRoute.value.name === 'home') playLogo()
   }
   const wait = setTimeout(go, 1500) // safety: never wait longer than this
