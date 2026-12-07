@@ -202,10 +202,10 @@ onBeforeUnmount(() => {
 <template>
   <div
     v-if="current"
-    class="grid items-center gap-10 lg:grid-cols-[minmax(0,628fr)_minmax(0,584fr)] lg:gap-x-32"
+    class="grid items-center gap-10 md:grid-cols-[minmax(0,628fr)_minmax(0,584fr)] md:gap-x-12 lg:gap-x-32"
   >
     <!-- Deck -->
-    <div class="mx-auto w-full max-w-[40rem] lg:mx-0">
+    <div class="mx-auto w-full max-w-[40rem] md:mx-0">
       <div
         class="relative aspect-628/686 w-full touch-pan-y select-none"
         ref="stage"
@@ -245,7 +245,9 @@ onBeforeUnmount(() => {
               class="h-full w-full object-cover"
             />
           </span>
-          <span class="font-note mt-2 block truncate px-1 text-[1.7rem] leading-none font-bold">
+          <span
+            class="font-note mt-2 block truncate px-1 text-[clamp(1.1rem,4.4vw,1.7rem)] md:text-[1.25rem] lg:text-[1.7rem] leading-none font-bold"
+          >
             {{ project.title }}
           </span>
           <span
@@ -257,7 +259,7 @@ onBeforeUnmount(() => {
       </div>
 
       <!-- Label strip, like a measuring tape under the prints -->
-      <div class="font-note mt-4 flex max-w-[36rem] border-[2.5px] border-ink text-3xl">
+      <div class="font-note mt-4 flex max-w-[36rem] border-[2.5px] border-ink text-2xl md:text-3xl">
         <span
           v-for="tool in current.tools"
           :key="tool"
@@ -274,7 +276,7 @@ onBeforeUnmount(() => {
 
     <!-- Info for the front card -->
     <Transition name="fade" mode="out-in">
-      <div :key="current.slug" class="relative space-y-5 pb-24">
+      <div :key="current.slug" class="relative space-y-5 md:pb-6 lg:pb-24">
         <h3
           class="text-[clamp(2.1rem,4.4vw,4rem)] leading-[1.25] tracking-[0.09em]"
           :aria-label="current.title"

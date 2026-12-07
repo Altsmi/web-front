@@ -233,15 +233,14 @@ const factRows = [
         />
 
         <StageNote :x="189.5" :y="530.3" :w="337.4" :h="120" :rot="-3" :tape-x="119" :tape-w="80"
-          >Some things move.<br />
-          Just have fun
+          >UX/UI designer with a graphic design background.
         </StageNote>
       </DesignStage>
     </section>
 
     <section class="shell pt-10 md:pt-16 lg:hidden" aria-labelledby="hero-title-sm">
-      <div class="grid gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(16rem,26rem)] xl:gap-12">
-        <div class="relative">
+      <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-x-10">
+        <div class="relative md:col-span-2">
           <h1
             id="hero-title-sm"
             class="marker text-[clamp(3.5rem,14.2vw,15.6rem)] leading-[0.95] tracking-[-0.03em]"
@@ -269,17 +268,18 @@ const factRows = [
           >
             name = BIG
           </HandNote>
-          <!-- Pick it up and move it -->
-          <p
-            v-drag
-            class="sticky-note phys relative z-10 mt-8 ml-[6%] w-72 md:mt-10"
-            :style="{ '--r': '-3deg' }"
-          >
-            {{ heroNote }}
-          </p>
         </div>
 
-        <div class="relative space-y-6 xl:pt-[17rem]">
+        <!-- Pick it up and move it -->
+        <p
+          v-drag
+          class="sticky-note phys relative z-10 ml-[6%] w-72 md:ml-[4%] md:justify-self-start"
+          :style="{ '--r': '-3deg' }"
+        >
+          {{ heroNote }}
+        </p>
+
+        <div class="relative space-y-6">
           <p class="text-lead">
             <span class="md:block md:text-balance">I care about the small stuff: </span>
             <span class="md:block md:text-balance">the button that's easy to find, </span>
@@ -347,7 +347,7 @@ const factRows = [
             <WorkCard :project="project">
               <HandNote
                 v-if="index === 0"
-                class="top-[calc(100%-4.5rem)] left-72 max-md:hidden"
+                class="top-[calc(100%-4.5rem)] left-72 max-lg:hidden"
                 view-box="0 0 60 40"
                 arrow-class="-top-12 left-2 h-12 w-14"
                 :paths="['M10 38 C 4 26, 14 12, 30 4', 'M18 2 L31 3 L28 15']"
@@ -357,7 +357,7 @@ const factRows = [
               <svg
                 v-if="index === 1"
                 v-draw
-                class="draw text-ink absolute right-8 -bottom-4 h-24 w-16 overflow-visible max-md:hidden"
+                class="draw text-ink absolute right-8 -bottom-4 h-24 w-16 overflow-visible max-lg:hidden"
                 viewBox="0 0 90 120"
                 aria-hidden="true"
                 focusable="false"
@@ -506,9 +506,9 @@ const factRows = [
             <li
               v-for="row in background.slice(0, 3)"
               :key="row.title"
-              class="rule-bottom grid grid-cols-[2.25rem_6rem_1fr] items-center gap-3 py-4 md:grid-cols-[2.25rem_8rem_1fr]"
+              class="rule-bottom grid grid-cols-[2.25rem_1fr] items-start gap-x-4 gap-y-1 py-4"
             >
-              <XBox />
+              <XBox class="row-span-2" />
               <span class="text-caption text-quiet uppercase">{{ row.label }}</span>
               <span>{{ row.title }}, {{ row.meta }}</span>
             </li>
@@ -534,7 +534,7 @@ const factRows = [
           </svg>
           <p
             v-drag
-            class="sticky-note phys absolute top-6 -right-4 z-10 w-40 max-md:hidden"
+            class="sticky-note phys absolute top-6 -right-2 z-10 w-40 max-md:hidden"
             :style="{ '--r': '3deg', '--c': 'var(--color-sticky-green)' }"
           >
             Need to find a better picture!
@@ -542,7 +542,7 @@ const factRows = [
           <HandNote
             class="bottom-6 left-8 -rotate-2"
             view-box="0 0 110 50"
-            arrow-class="-top-9 left-52 h-12 w-28"
+            arrow-class="-top-9 left-52 h-12 w-28 md:left-28 md:w-20"
             :paths="['M4 40 C 30 40, 70 30, 100 8', 'M82 6 L101 7 L96 25']"
           >
             ok this is me.

@@ -31,6 +31,13 @@ const { open } = useLightbox()
         class="block w-full"
         :class="cover ? 'h-full object-cover' : tall ? 'h-full object-cover object-top' : 'h-auto'"
       />
+      <span
+        v-if="!tall"
+        aria-hidden="true"
+        class="text-caption pointer-events-none absolute right-2 bottom-2 border border-project-dividers bg-project-bg px-2 py-0.5 text-base md:hidden"
+      >
+        TAP TO ZOOM ↗
+      </span>
       <template v-if="tall">
         <span
           aria-hidden="true"

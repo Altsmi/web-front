@@ -376,7 +376,7 @@ onBeforeUnmount(() => {
         <!-- Image: as big as the screen allows, never cropped. Click empty space to close. -->
         <div
           ref="stage"
-          class="absolute inset-x-4 top-28 bottom-32 md:inset-x-[6vw] md:top-36 md:bottom-36"
+          class="absolute inset-x-2 top-24 bottom-28 md:inset-x-[6vw] md:top-36 md:bottom-36"
           @click="onStageClick"
           @touchstart.passive="onTouchStart"
           @touchend.passive="onTouchEnd"

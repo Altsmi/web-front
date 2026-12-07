@@ -164,7 +164,7 @@ const links = [
       <!-- The end of the page -->
       <p
         v-if="home"
-        class="group font-note text-quiet absolute right-0 bottom-8 hidden -rotate-2 items-center gap-5 text-[1.75rem] leading-[1.2] md:flex"
+        class="group font-note text-quiet mt-12 flex -rotate-2 items-center justify-end gap-4 text-[1.4rem] leading-[1.2] md:gap-5 md:text-[1.75rem]"
       >
         <span>that's the end.<br />thanks for scrolling!</span>
         <SmileyHat />

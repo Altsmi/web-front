@@ -100,7 +100,7 @@ onBeforeUnmount(() => {
         </RouterLink>
 
         <!-- Desktop nav -->
-        <nav aria-label="Main" class="hidden items-center gap-9 md:flex">
+        <nav aria-label="Main" class="hidden items-center gap-6 md:flex lg:gap-9">
           <RouterLink
             v-for="item in links"
             :key="item.to"
@@ -124,7 +124,7 @@ onBeforeUnmount(() => {
         <a
           href="mailto:illya.shpylka@gmail.com?subject=Hello%20Illya"
           v-sketch.btn
-          class="btn btn-solid max-md:hidden"
+          class="btn btn-solid whitespace-nowrap max-md:hidden"
         >
           Say hello
         </a>
