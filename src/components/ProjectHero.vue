@@ -25,25 +25,23 @@ const facts = computed(() =>
 
 <template>
   <!-- Banner mode: the image shows the name, so it runs full width with just the arrow on top. -->
-  <section
-    v-if="project.titleInBanner"
-    class="relative bg-[#f1edda]"
-    :style="project.bannerBg ? { backgroundColor: project.bannerBg } : undefined"
-  >
-    <div class="shell absolute inset-x-0 top-4 z-10 md:top-6">
-      <RouterLink
-        to="/work"
-        aria-label="Back to all work"
-        class="display-caps inline-block text-3xl leading-none hover:text-accent"
-      >
-        <ArrowIcon dir="left" />
-      </RouterLink>
+  <section v-if="project.titleInBanner" class="shell pt-4 md:pt-6">
+    <RouterLink
+      to="/work"
+      aria-label="Back to all work"
+      class="text-ui inline-flex items-center gap-2 hover:text-accent"
+    >
+      <ArrowIcon dir="left" />
+      Back to work
+    </RouterLink>
+    <!-- The banner already shows the name, so it sits in a drawn frame with a hatched shadow. -->
+    <div
+      v-sketch.thick
+      class="hatch-shadow mt-5 overflow-hidden bg-[#f1edda] md:mt-6"
+      :style="project.bannerBg ? { backgroundColor: project.bannerBg } : undefined"
+    >
+      <img :src="project.image" :alt="project.alt" class="mx-auto block h-auto w-full" />
     </div>
-    <img
-      :src="project.image"
-      :alt="project.alt"
-      class="mx-auto block h-auto w-full max-w-450 min-[1800px]:mask-[linear-gradient(to_right,transparent,black_40px,black_calc(100%_-_40px),transparent)]"
-    />
     <h1 class="sr-only">{{ project.title }}</h1>
   </section>
 
@@ -78,11 +76,13 @@ const facts = computed(() =>
     </div>
   </section>
 
-  <div class="shell pt-8">
-    <dl class="grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4 md:gap-x-8">
+  <div class="shell pt-10 md:pt-12">
+    <dl
+      class="rule-top rule-bottom grid grid-cols-2 gap-y-6 py-6 md:grid-cols-4 [&>div:nth-child(n+2)]:md:border-l-2 [&>div:nth-child(n+2)]:md:border-ink [&>div]:md:pl-5 [&>div:first-child]:md:pl-1"
+    >
       <div v-for="fact in facts" :key="fact.label" class="space-y-1">
-        <dt class="text-ui text-quiet text-xs">{{ fact.label }}</dt>
-        <dd class="display-caps text-lg leading-tight tracking-[-0.02em] md:text-xl">
+        <dt class="text-caption text-quiet uppercase">{{ fact.label }}</dt>
+        <dd class="text-lg leading-tight font-bold md:text-xl">
           {{ fact.value }}
         </dd>
       </div>

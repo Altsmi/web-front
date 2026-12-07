@@ -1,5 +1,8 @@
 <template>
-  <li class="text-ui inline-flex items-center border-2 border-ink px-4 py-1.5 text-sm">
+  <li
+    v-sketch.pill
+    class="text-ui relative isolate inline-flex items-center bg-paper px-5 py-1.5 text-sm"
+  >
     <slot />
   </li>
 </template>

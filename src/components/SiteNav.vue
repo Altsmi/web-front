@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
+import DesignStage from '@/components/DesignStage.vue'
+import RuleLine from '@/components/RuleLine.vue'
+import SketchLogo from '@/components/SketchLogo.vue'
 
 const route = useRoute()
 
@@ -46,21 +49,26 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <header class="shell">
-    <div class="rule-bottom flex items-center justify-between gap-6 py-4 md:py-5">
-      <RouterLink to="/" aria-label="Home" class="shrink-0">
-        <img src="/logo_classic.svg" alt="" class="h-9 w-auto md:h-12" />
+  <header>
+    <!-- Wide screens: the nav exactly as drawn in Figma -->
+    <DesignStage :h="130" class="hidden lg:block">
+      <RouterLink
+        to="/"
+        aria-label="Home"
+        class="group absolute"
+        :style="{ left: '36px', top: '18px' }"
+      >
+        <SketchLogo class="h-[76px] w-[220px]" />
       </RouterLink>
-
-      <!-- Desktop nav -->
-      <nav aria-label="Main" class="hidden items-center gap-9 md:flex">
+      <nav aria-label="Main">
         <RouterLink
-          v-for="item in links"
+          v-for="(item, i) in links"
           :key="item.to"
           :to="item.to"
           :aria-current="isActive(item.match) ? 'page' : undefined"
-          class="display-caps border-b-[3px] border-transparent pb-1 text-lg tracking-[-0.01em] transition-colors hover:text-accent"
-          :class="isActive(item.match) ? '!border-ink' : ''"
+          class="nav-link absolute !p-0"
+          :class="{ 'is-active': isActive(item.match) }"
+          :style="{ left: `${[520, 620, 760][i]}px`, top: '34px' }"
         >
           {{ item.label }}
         </RouterLink>
@@ -68,31 +76,73 @@ onBeforeUnmount(() => {
           href="/Illya_Shpylka_Resume_UX-UI.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          class="display-caps border-b-[3px] border-transparent pb-1 text-lg tracking-[-0.01em] transition-colors hover:text-accent"
+          class="nav-link absolute !p-0"
+          :style="{ left: '872px', top: '34px' }"
         >
           Resume
         </a>
       </nav>
-
       <a
         href="mailto:illya.shpylka@gmail.com?subject=Hello%20Illya"
-        class="btn btn-solid max-md:hidden"
+        v-sketch.btn
+        class="btn btn-solid absolute !p-0 text-[24px]"
+        :style="{ left: '1182px', top: '26px', width: '206px', height: '60px' }"
       >
         Say hello
       </a>
+      <RuleLine :x="40" :y="100" :w="1370" />
+    </DesignStage>
 
-      <!-- Phone: one button opens the menu -->
-      <button
-        ref="menuButton"
-        type="button"
-        class="btn btn-outline min-h-11 px-5 py-2.5 md:hidden"
-        aria-haspopup="dialog"
-        aria-controls="mobile-menu"
-        :aria-expanded="open"
-        @click="open = true"
-      >
-        Menu
-      </button>
+    <div class="shell lg:hidden">
+      <div class="rule-bottom flex items-center justify-between gap-6 py-4 md:py-5">
+        <RouterLink to="/" aria-label="Home" class="group shrink-0">
+          <SketchLogo class="h-9 w-auto md:h-12" />
+        </RouterLink>
+
+        <!-- Desktop nav -->
+        <nav aria-label="Main" class="hidden items-center gap-9 md:flex">
+          <RouterLink
+            v-for="item in links"
+            :key="item.to"
+            :to="item.to"
+            :aria-current="isActive(item.match) ? 'page' : undefined"
+            class="nav-link"
+            :class="{ 'is-active': isActive(item.match) }"
+          >
+            {{ item.label }}
+          </RouterLink>
+          <a
+            href="/Illya_Shpylka_Resume_UX-UI.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link"
+          >
+            Resume
+          </a>
+        </nav>
+
+        <a
+          href="mailto:illya.shpylka@gmail.com?subject=Hello%20Illya"
+          v-sketch.btn
+          class="btn btn-solid max-md:hidden"
+        >
+          Say hello
+        </a>
+
+        <!-- Phone: one button opens the menu -->
+        <button
+          ref="menuButton"
+          type="button"
+          v-sketch.btn
+          class="btn btn-outline min-h-11 px-5 py-2.5 md:hidden"
+          aria-haspopup="dialog"
+          aria-controls="mobile-menu"
+          :aria-expanded="open"
+          @click="open = true"
+        >
+          Menu
+        </button>
+      </div>
     </div>
 
     <!-- Phone menu -->
@@ -111,12 +161,13 @@ onBeforeUnmount(() => {
         class="bg-paper fixed inset-0 z-50 flex flex-col overflow-y-auto md:hidden"
       >
         <div class="shell flex w-full items-center justify-between gap-6 py-4">
-          <RouterLink to="/" aria-label="Home" class="shrink-0">
-            <img src="/logo_classic.svg" alt="" class="h-9 w-auto" />
+          <RouterLink to="/" aria-label="Home" class="group shrink-0">
+            <SketchLogo class="h-9 w-auto" />
           </RouterLink>
           <button
             ref="closeButton"
             type="button"
+            v-sketch.btn
             class="btn btn-solid min-h-11 px-5 py-2.5"
             @click="open = false"
           >
@@ -148,6 +199,7 @@ onBeforeUnmount(() => {
         <div class="shell w-full pb-8">
           <a
             href="mailto:illya.shpylka@gmail.com?subject=Hello%20Illya"
+            v-sketch.btn
             class="btn btn-solid w-full"
           >
             Say hello

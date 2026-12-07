@@ -69,8 +69,9 @@ function toggle(index: number) {
               type="button"
               :aria-expanded="openIndex === index"
               :aria-controls="`${phase.id}-panel`"
+              v-sketch.btn
               class="btn px-4 py-2 text-sm"
-              :class="openIndex === index ? 'btn-solid' : 'btn-outline'"
+              :class="openIndex === index ? 'btn-solid is-on' : 'btn-outline'"
               @click="toggle(index)"
             >
               {{ group.label }}

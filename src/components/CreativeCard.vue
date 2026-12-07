@@ -8,7 +8,14 @@ const props = defineProps<{
   project: DesignProject
   /** Load right away. Use for the first cards on the page. */
   eager?: boolean
+  /** Position in the grid. Decides how the print is turned and what holds it up. */
+  index?: number
 }>()
+
+// Each print is turned a little differently, like they were pinned up by hand.
+const tilts = ['-1.2deg', '1deg', '-0.6deg', '1.4deg']
+const tilt = computed(() => tilts[(props.index ?? 0) % tilts.length])
+const holder = computed(() => ((props.index ?? 0) % 3 === 1 ? 'pin' : 'tape'))
 
 const { open } = useGalleryViewer()
 const cover = computed(() => props.project.images[0])
@@ -30,12 +37,15 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   <button
     v-if="cover"
     type="button"
-    class="group block w-full border-2 border-soft p-2 text-left"
+    class="group relative block w-full rotate-(--r) bg-white p-3 pb-4 text-left shadow-[5px_10px_22px_rgb(0_0_0/0.26)] transition-[rotate,translate] duration-300 hover:-translate-y-1 hover:rotate-0 motion-reduce:transition-none"
+    :style="{ '--r': tilt }"
     data-cursor="Open"
     :aria-label="`${project.title}, ${project.images.length} images`"
     @click="open(project, 0, $event.currentTarget as HTMLElement)"
   >
+    <i :class="holder" aria-hidden="true"></i>
     <span
+      v-sketch="{ w: 3 }"
       class="relative block overflow-hidden bg-soft"
       :class="cover.video ? 'aspect-square' : ''"
     >
@@ -69,12 +79,10 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
         tabindex="-1"
         aria-hidden="true"
       ></video>
-      <span class="absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5">
-        <span class="text-ui bg-paper px-3 py-1.5 text-xs text-ink">{{ project.title }}</span>
-        <span v-for="tag in tags" :key="tag" class="text-ui bg-ink px-3 py-1.5 text-xs text-paper">
-          {{ tag }}
-        </span>
-      </span>
     </span>
+    <span class="font-note mt-3 block px-1 text-3xl leading-[1.1] font-bold">
+      {{ project.title }}
+    </span>
+    <span class="text-caption text-quiet block px-1">{{ tags.join(' · ') }}</span>
   </button>
 </template>

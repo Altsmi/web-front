@@ -8,25 +8,51 @@ const { tag, attrs, isExternal } = useProjectLink(() => projectPath(props.projec
 </script>
 
 <template>
-  <component :is="tag" v-bind="attrs" class="group block space-y-4" data-cursor="View">
-    <div class="aspect-656/420 overflow-hidden bg-soft">
-      <img
-        :src="project.preview ?? project.image"
-        :alt="project.previewAlt ?? project.alt"
-        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-      />
-    </div>
+  <div class="relative">
+    <component :is="tag" v-bind="attrs" class="group block space-y-5" data-cursor="View">
+      <!-- Drawn frame with a hatched shadow, like a sketched screen -->
+      <div
+        v-sketch.thick
+        class="hatch-shadow aspect-656/420 overflow-hidden bg-soft transition-transform duration-300 group-hover:-translate-y-1 group-hover:-rotate-[0.7deg]"
+      >
+        <img
+          :src="project.preview ?? project.image"
+          :alt="project.previewAlt ?? project.alt"
+          class="h-full w-full object-cover"
+        />
+      </div>
 
-    <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-      <h3 class="text-card">{{ project.title }}</h3>
-      <p v-if="project.kind" class="text-caption text-quiet uppercase">
-        UX/UI · {{ project.kind }}
+      <div class="space-y-1 pt-3">
+        <h3 class="text-card">
+          <span class="hl">{{ project.title }}</span>
+        </h3>
+        <p v-if="project.kind" class="text-caption text-quiet">UX/UI · {{ project.kind }}</p>
+      </div>
+
+      <span class="link text-ui inline-flex items-center gap-3 group-hover:text-accent">
+        View case study
+        <ArrowIcon :dir="isExternal ? 'up-right' : 'right'" />
+      </span>
+    </component>
+
+    <!-- Sticky note you can move around. It sits outside the link, so dragging never opens it.
+         The layer has the same shape as the image, so the note's position is a % of the image. -->
+    <div v-if="project.note" class="pointer-events-none absolute inset-x-0 top-0 aspect-656/420">
+      <p
+        v-drag
+        class="sticky-note phys pointer-events-auto absolute z-10 w-[26%] min-w-40"
+        :style="{
+          top: project.note.top,
+          right: project.note.right,
+          '--r': project.note.tilt,
+          '--c': project.note.color,
+        }"
+      >
+        {{ project.note.text }}
       </p>
     </div>
 
-    <span class="text-ui inline-flex items-center gap-2 group-hover:text-accent">
-      <span class="underline decoration-2 underline-offset-4">View case study</span>
-      <ArrowIcon :dir="isExternal ? 'up-right' : 'right'" />
-    </span>
-  </component>
+    <!-- Margin scribbles, e.g. a HandNote or a doodle -->
+    <slot />
+  </div>
 </template>

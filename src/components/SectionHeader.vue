@@ -10,13 +10,15 @@ defineProps<{
 </script>
 
 <template>
-  <div class="flex items-center gap-4 md:gap-6">
-    <h2 class="text-section shrink-0">{{ title }}</h2>
-    <span class="h-0.5 flex-1 bg-ink" aria-hidden="true"></span>
+  <div class="flex items-center gap-4 md:gap-7">
+    <h2 class="text-heading shrink-0">
+      <span class="hl">{{ title }}</span>
+    </h2>
+    <span class="rule-line mt-3 flex-1" aria-hidden="true"></span>
     <RouterLink
       v-if="to && linkLabel"
       :to="to"
-      class="display-caps inline-flex shrink-0 items-center gap-2 text-sm tracking-[-0.01em] transition-colors hover:text-accent md:text-lg"
+      class="display-caps inline-flex shrink-0 items-center gap-2 text-sm tracking-[0.06em] transition-colors hover:text-accent md:text-lg"
     >
       {{ linkLabel }}
       <ArrowIcon />
