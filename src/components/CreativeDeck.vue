@@ -280,7 +280,7 @@ onBeforeUnmount(() => {
           :aria-label="current.title"
         >
           <span
-            v-for="(word, index) in current.title.split(' ')"
+            v-for="(word, index) in current.title.split('  ')"
             :key="index"
             class="block"
             aria-hidden="true"
