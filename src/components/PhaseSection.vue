@@ -61,7 +61,7 @@ function toggle(index: number) {
       </div>
 
       <div v-if="groups.length" class="space-y-4">
-        <p class="text-ui text-quiet text-sm">Details</p>
+        <p class="text-ui text-quiet text-base">Details</p>
         <ul class="flex flex-wrap gap-2">
           <li v-for="(group, index) in groups" :key="group.label">
             <button
@@ -69,8 +69,9 @@ function toggle(index: number) {
               type="button"
               :aria-expanded="openIndex === index"
               :aria-controls="`${phase.id}-panel`"
-              class="btn px-4 py-2 text-sm"
-              :class="openIndex === index ? 'btn-solid' : 'btn-outline'"
+              v-sketch.btn
+              class="btn px-4 py-2 text-base"
+              :class="openIndex === index ? 'btn-solid is-on' : 'btn-outline'"
               @click="toggle(index)"
             >
               {{ group.label }}

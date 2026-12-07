@@ -29,6 +29,8 @@ const flyer = ref<{ src: string; home: string | null; from: Box; ix: number; iy:
 const flyerTop = ref<HTMLImageElement | null>(null)
 /** The picture the card showed. Used so the flight ends on exactly what the card shows. */
 let homeSrc = ''
+/** The picture that was open when the viewer started. If you flipped to another one, it just fades. */
+let openedSrc = ''
 const flying = ref(false)
 /** Side text fades in after the image has started moving. */
 const textIn = ref(false)
@@ -122,10 +124,18 @@ function flightFrames(big: Box, small: Box) {
   }
 }
 
-async function flyBetween(big: Box, small: Box, src: string, grow: boolean, duration: number) {
+async function flyBetween(
+  big: Box,
+  small: Box,
+  src: string,
+  grow: boolean,
+  duration: number,
+  /** The picture is not the one the card shows: skip the card-picture crossfade. */
+  other = false,
+) {
   const f = flightFrames(big, small)
   // Card picture and modal picture can differ (cover vs another image). Cross-fade so nothing snaps.
-  const home = homeSrc && !sameImage(homeSrc, src) ? homeSrc : null
+  const home = !other && homeSrc && !sameImage(homeSrc, src) ? homeSrc : null
   flyer.value = { src, home, from: big, ix: f.ix, iy: f.iy }
   await nextTick()
   const easing = 'cubic-bezier(0.2, 0.8, 0.2, 1)'
@@ -167,6 +177,7 @@ async function openFlight() {
   const from = origin.value
   origin.value = null
   homeSrc = from?.src ?? ''
+  openedSrc = cur.value?.src ?? ''
   const originEl = cardImage()
   textIn.value = false
   window.clearTimeout(textTimer)
@@ -209,6 +220,7 @@ async function closeFlight() {
   textIn.value = false
   const originEl = cardImage()
   const home = originEl?.isConnected ? originEl.getBoundingClientRect() : null
+  const changed = cur.value?.src !== openedSrc
   const from = reduced() || !home || home.width === 0 ? null : await modalImageBox()
   const src = cur.value?.src
 
@@ -228,14 +240,15 @@ async function closeFlight() {
     { left: home.left, top: home.top, width: home.width, height: home.height },
     src,
     false,
-    300,
+    changed ? 340 : 300,
+    changed,
   )
   if (id !== flightId) return
   // Hand over: show the real card picture first, then fade the copy out on top of it.
   if (originEl) originEl.style.visibility = ''
   try {
     await flyerEl.value?.animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration: 120,
+      duration: changed ? 220 : 120,
       fill: 'forwards',
     }).finished
   } catch {
@@ -352,14 +365,18 @@ onBeforeUnmount(() => {
         role="dialog"
         aria-modal="true"
         :aria-label="sp.title"
-        class="fixed inset-0 z-50 text-paper"
+        class="fixed inset-0 z-50 text-ink"
       >
-        <div class="absolute inset-0 bg-ink/95" aria-hidden="true" @click="close"></div>
+        <div
+          class="paper-grid absolute inset-0 bg-paper/97"
+          aria-hidden="true"
+          @click="close"
+        ></div>
 
         <!-- Image: as big as the screen allows, never cropped. Click empty space to close. -->
         <div
           ref="stage"
-          class="absolute inset-x-4 top-28 bottom-32 md:inset-x-[6vw] md:top-36 md:bottom-36"
+          class="absolute inset-x-2 top-24 bottom-28 md:inset-x-[6vw] md:top-36 md:bottom-36"
           @click="onStageClick"
           @touchstart.passive="onTouchStart"
           @touchend.passive="onTouchEnd"
@@ -401,10 +418,10 @@ onBeforeUnmount(() => {
           :class="textIn ? 'opacity-100' : 'opacity-0'"
         >
           <div>
-            <h2 class="max-w-[22ch] text-2xl leading-[0.95] tracking-[-0.03em] md:text-4xl">
-              {{ sp.title }}
+            <h2 class="max-w-[24ch] text-2xl leading-[1.1] md:text-4xl">
+              <span class="hl">{{ sp.title }}</span>
             </h2>
-            <p class="text-caption mt-2 hidden text-line md:block">
+            <p class="mt-3 hidden text-2xl text-quiet md:block">
               {{ sp.tools.join(' · ') }}
             </p>
           </div>
@@ -412,7 +429,8 @@ onBeforeUnmount(() => {
             ref="closeButton"
             type="button"
             aria-label="Close"
-            class="pointer-events-auto flex size-11 shrink-0 items-center justify-center border-2 border-ink bg-paper text-lg font-extrabold text-ink transition-colors duration-150 hover:bg-ink hover:text-paper hover:outline-2 hover:outline-paper"
+            v-sketch.btn
+            class="btn btn-solid pointer-events-auto size-14 shrink-0 p-0! text-2xl!"
             @click="close"
           >
             ✕
@@ -426,12 +444,13 @@ onBeforeUnmount(() => {
         >
           <div
             v-if="multi"
-            class="flex max-w-full items-center gap-3 border border-paper/50 bg-paper/15 p-3 backdrop-blur-xl md:gap-4"
+            v-sketch.box
+            class="relative flex max-w-full items-center gap-3 bg-paper p-4 md:gap-4"
           >
             <button
               type="button"
               aria-label="Previous image"
-              class="text-ui shrink-0 px-1 text-2xl transition-colors duration-150 hover:text-accent"
+              class="shrink-0 px-1 text-3xl transition-colors duration-150 hover:text-accent"
               @click="prev"
             >
               <ArrowIcon dir="left" />
@@ -444,7 +463,7 @@ onBeforeUnmount(() => {
                   :aria-current="i === index ? 'true' : undefined"
                   class="block border-[3px] transition-[opacity,border-color] duration-200"
                   :class="
-                    i === index ? 'border-paper' : 'border-transparent opacity-55 hover:opacity-100'
+                    i === index ? 'border-ink' : 'border-transparent opacity-55 hover:opacity-100'
                   "
                   @click="go(i)"
                 >
@@ -464,16 +483,16 @@ onBeforeUnmount(() => {
             <button
               type="button"
               aria-label="Next image"
-              class="text-ui shrink-0 px-1 text-2xl transition-colors duration-150 hover:text-accent"
+              class="shrink-0 px-1 text-3xl transition-colors duration-150 hover:text-accent"
               @click="next"
             >
               <ArrowIcon />
             </button>
-            <p class="text-ui shrink-0 pl-1 text-base" aria-live="polite">
+            <p class="shrink-0 pl-1 text-xl font-bold" aria-live="polite">
               {{ String(index + 1).padStart(2, '0') }} / {{ String(count).padStart(2, '0') }}
             </p>
           </div>
-          <p v-else class="text-ui text-xs text-line">Esc to close</p>
+          <p v-else class="text-xl text-quiet">Esc to close</p>
         </div>
       </div>
     </Transition>

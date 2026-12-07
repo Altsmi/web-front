@@ -1,5 +1,14 @@
 import type { Decision, Glance, Overview, Phase, Showcase } from '@/data/study'
 
+/** A sticky note on the project card. Position is a % of the card's image, so it scales. */
+export interface ProjectNote {
+  text: string
+  color: string
+  top: string
+  right: string
+  tilt: string
+}
+
 export interface Project {
   slug: string
   title: string
@@ -20,6 +29,8 @@ export interface Project {
   featured?: boolean
   /** Short label for cards, e.g. "Invoicing app". */
   kind?: string
+  /** Short line for the sticky note on the card. */
+  note?: ProjectNote
   link?: string
   role: string
   timeline: string
@@ -41,6 +52,13 @@ export const uxProjects: Project[] = [
     slug: 'ninox',
     title: 'Ninox',
     kind: 'Invoicing app',
+    note: {
+      text: 'send an invoice in under 2 min!!',
+      color: 'var(--color-accent)',
+      top: '-9.8%',
+      right: '-4.7%',
+      tilt: '2deg',
+    },
     summary:
       'An invoicing app. Contractors send an invoice from the job site in under 2 minutes. Business owners see who has paid and who hasn’t.',
     tags: ['Research', 'Wireframing', 'Prototyping', 'Usability testing'],
@@ -129,6 +147,13 @@ export const uxProjects: Project[] = [
     slug: 'brew',
     title: 'Brew',
     kind: 'Coffee app',
+    note: {
+      text: 'coffee log. fun + personal',
+      color: 'var(--color-sticky-blue)',
+      top: '87.5%',
+      right: '-13.3%',
+      tilt: '-2.5deg',
+    },
     summary:
       'A playful coffee app for home brewers. Pick your beans, follow the pour, and share the cup.',
     tags: ['UI design', 'Interaction design', 'Illustration', 'Design system'],

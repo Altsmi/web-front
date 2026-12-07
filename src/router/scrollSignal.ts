@@ -1,6 +1,6 @@
 let release: (() => void) | null = null
 
-export function waitForPageLeave(maxWait = 500): Promise<void> {
+export function waitForPageLeave(maxWait = 1500): Promise<void> {
   return new Promise((resolve) => {
     const timer = setTimeout(done, maxWait)
 

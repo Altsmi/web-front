@@ -17,7 +17,8 @@ const { open } = useLightbox()
     <button
       type="button"
       :aria-label="`Enlarge image: ${props.alt}`"
-      class="relative block w-full border border-project-dividers focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-project-accents"
+      v-sketch="{ w: 3 }"
+      class="relative block w-full bg-soft"
       :class="cover ? 'aspect-16/10 md:aspect-21/9' : tall ? 'aspect-4/3 overflow-hidden' : ''"
       @click="
         open({ src: props.src, alt: props.alt, tall: props.tall }, $event.currentTarget as Element)
@@ -30,6 +31,13 @@ const { open } = useLightbox()
         class="block w-full"
         :class="cover ? 'h-full object-cover' : tall ? 'h-full object-cover object-top' : 'h-auto'"
       />
+      <span
+        v-if="!tall"
+        aria-hidden="true"
+        class="text-caption pointer-events-none absolute right-2 bottom-2 border border-project-dividers bg-project-bg px-2 py-0.5 text-base md:hidden"
+      >
+        TAP TO ZOOM ↗
+      </span>
       <template v-if="tall">
         <span
           aria-hidden="true"
@@ -42,7 +50,7 @@ const { open } = useLightbox()
         </span>
       </template>
     </button>
-    <figcaption v-if="caption" class="font-sans text-[0.8125rem] text-project-muted">
+    <figcaption v-if="caption" class="font-sans text-base text-project-muted">
       {{ caption }}
     </figcaption>
   </figure>

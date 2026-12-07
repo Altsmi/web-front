@@ -29,11 +29,12 @@ function position(index: number) {
 }
 
 // Where each card sits. x and y are % of the card's own size.
+// r is how far the print is turned, in degrees: they lie on the desk a bit crooked.
 const slots = [
-  { x: 0, y: 0, opacity: 1, shade: 0, z: 30 },
-  { x: 12.8, y: -4.5, opacity: 1, shade: 0.22, z: 20 },
-  { x: 25.6, y: -8.7, opacity: 1, shade: 0.5, z: 10 },
-  { x: 25.6, y: -8.7, opacity: 0, shade: 0.5, z: 0 },
+  { x: 0, y: 0, r: -2, opacity: 1, shade: 0, z: 30 },
+  { x: 12.8, y: -4.5, r: 5, opacity: 1, shade: 0.22, z: 20 },
+  { x: 25.6, y: -8.7, r: -6, opacity: 1, shade: 0.5, z: 10 },
+  { x: 25.6, y: -8.7, r: -6, opacity: 0, shade: 0.5, z: 0 },
 ]
 
 // Drag state: the front card follows the pointer 1:1
@@ -53,6 +54,7 @@ function slotFor(index: number) {
   return {
     x: lerp(from.x, to.x, t),
     y: lerp(from.y, to.y, t),
+    r: lerp(from.r, to.r, t),
     opacity: lerp(from.opacity, to.opacity, t),
     shade: lerp(from.shade, to.shade, t),
     z: from.z,
@@ -68,14 +70,14 @@ function cardStyle(index: number) {
   }
   if (position(index) === 0 && dragging.value) {
     return {
-      transform: `translate(${dragX.value}px, 0) rotate(${dragX.value / 25}deg)`,
+      transform: `translate(${dragX.value}px, 0) rotate(${dragX.value / 25 + slots[0]!.r}deg)`,
       zIndex: 40,
       transition: 'none',
     }
   }
   const slot = slotFor(index)
   return {
-    transform: `translate(${slot.x}%, ${slot.y}%)`,
+    transform: `translate(${slot.x}%, ${slot.y}%) rotate(${slot.r}deg)`,
     opacity: slot.opacity,
     zIndex: slot.z,
     transition: dragging.value ? 'none' : undefined,
@@ -200,10 +202,10 @@ onBeforeUnmount(() => {
 <template>
   <div
     v-if="current"
-    class="grid items-center gap-10 lg:grid-cols-[minmax(0,628fr)_minmax(0,584fr)] lg:gap-x-32"
+    class="grid items-center gap-10 md:grid-cols-[minmax(0,628fr)_minmax(0,584fr)] md:gap-x-12 lg:gap-x-32"
   >
     <!-- Deck -->
-    <div class="mx-auto w-full max-w-[40rem] lg:mx-0">
+    <div class="mx-auto w-full max-w-[40rem] md:mx-0">
       <div
         class="relative aspect-628/686 w-full touch-pan-y select-none"
         ref="stage"
@@ -223,64 +225,96 @@ onBeforeUnmount(() => {
           v-for="(project, index) in projects"
           :key="project.slug"
           type="button"
-          class="absolute top-[8.75%] left-0 block h-[90.4%] w-[79.6%] overflow-hidden border-2 border-ink bg-soft text-left transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none"
+          class="absolute top-[8.75%] left-0 block h-[90.4%] w-[79.6%] bg-white p-3 text-left shadow-[5px_10px_22px_rgb(0_0_0/0.26)] transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none"
           :style="cardStyle(index)"
           :aria-label="position(index) === 0 ? `Open ${project.title}` : `Show ${project.title}`"
           :inert="position(index) > 2"
           :data-front="position(index) === 0 ? 'true' : undefined"
           @click="onCard(index, $event)"
         >
-          <img
-            :src="thumb(project.cover ?? project.images[0]?.src ?? '')"
-            decoding="async"
-            :alt="position(index) === 0 ? (project.images[0]?.alt ?? '') : ''"
-            draggable="false"
-            class="h-full w-full object-cover"
-          />
+          <i :class="index % 2 ? 'pin' : 'tape'" aria-hidden="true"></i>
+          <span
+            v-sketch="{ w: 3 }"
+            class="relative block h-[calc(100%-3rem)] w-full overflow-hidden bg-soft"
+          >
+            <img
+              :src="thumb(project.cover ?? project.images[0]?.src ?? '')"
+              decoding="async"
+              :alt="position(index) === 0 ? (project.images[0]?.alt ?? '') : ''"
+              draggable="false"
+              class="h-full w-full object-cover"
+            />
+          </span>
+          <span
+            class="font-note mt-2 block truncate px-1 text-[clamp(1.1rem,4.4vw,1.7rem)] md:text-[1.25rem] lg:text-[1.7rem] leading-none font-bold"
+          >
+            {{ project.title }}
+          </span>
           <span
             class="pointer-events-none absolute inset-0 bg-paper transition-opacity duration-500 motion-reduce:transition-none"
             :style="{ opacity: shade(index) }"
             aria-hidden="true"
           ></span>
-          <span
-            class="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5 transition-opacity duration-300"
-            :class="position(index) === 0 && leaving !== index ? 'opacity-100' : 'opacity-0'"
-            aria-hidden="true"
-          >
-            <span class="text-ui bg-paper px-3 py-1.5 text-xs text-ink">{{ project.title }}</span>
-            <span
-              v-for="tool in project.tools"
-              :key="tool"
-              class="text-ui bg-ink px-3 py-1.5 text-xs text-paper"
-            >
-              {{ tool }}
-            </span>
-          </span>
         </button>
       </div>
 
-      <p class="text-caption text-quiet mt-4" aria-hidden="true">
-        <span class="pointer-coarse:hidden">Drag or click to browse</span>
-        <span class="hidden pointer-coarse:inline">Swipe to browse</span>
+      <!-- Label strip, like a measuring tape under the prints -->
+      <div class="font-note mt-4 flex max-w-[36rem] border-[2.5px] border-ink text-2xl md:text-3xl">
+        <span
+          v-for="tool in current.tools"
+          :key="tool"
+          class="flex-1 truncate border-2 border-ink px-2 py-1 text-center"
+        >
+          {{ tool }}
+        </span>
+      </div>
+      <p class="font-note mt-4 text-[2rem]" aria-hidden="true">
+        <span class="pointer-coarse:hidden">drag or click to browse</span>
+        <span class="hidden pointer-coarse:inline">swipe to browse</span>
       </p>
     </div>
 
     <!-- Info for the front card -->
     <Transition name="fade" mode="out-in">
-      <div :key="current.slug" class="space-y-5">
-        <h3 class="text-statement">{{ current.title }}</h3>
-        <p class="text-caption text-quiet">
-          {{ current.tools.join(' · ') }}
-        </p>
+      <div :key="current.slug" class="relative space-y-5 md:pb-6 lg:pb-24">
+        <h3
+          class="text-[clamp(2.1rem,4.4vw,4rem)] leading-[1.25] tracking-[0.09em]"
+          :aria-label="current.title"
+        >
+          <span
+            v-for="(word, index) in current.title.split('  ')"
+            :key="index"
+            class="block"
+            aria-hidden="true"
+          >
+            <span v-if="index === 0" class="hl">{{ word }}</span>
+            <template v-else>{{ word }}</template>
+          </span>
+        </h3>
+
         <p v-if="current.description" class="text-lead max-w-lg">{{ current.description }}</p>
         <button
           type="button"
-          class="text-ui inline-flex items-center gap-2 hover:text-accent"
+          class="link text-ui inline-flex items-center gap-3"
           @click="openFront"
         >
           View project
           <ArrowIcon />
         </button>
+        <svg
+          class="text-ink absolute right-0 bottom-0 w-36 overflow-visible max-lg:hidden"
+          viewBox="0 0 150 130"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            d="M100 70 C 100 50, 70 46, 58 66 C 44 90, 78 112, 106 100 C 140 84, 138 36, 100 22 C 56 8, 14 42, 20 86 C 26 120, 66 128, 100 124"
+          />
+        </svg>
       </div>
     </Transition>
 

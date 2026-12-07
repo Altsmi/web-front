@@ -7,19 +7,20 @@ defineProps<{ next?: Project }>()
 </script>
 
 <template>
-  <nav aria-label="Project navigation" class="bg-ink text-paper border-ink border-t-2">
-    <div class="shell flex flex-wrap items-center justify-between gap-6 py-10 md:py-16">
+  <nav aria-label="Project navigation" class="rule-top">
+    <div class="shell flex flex-wrap items-center justify-between gap-8 py-10 md:py-16">
       <RouterLink to="/work" class="text-ui inline-flex items-center gap-2 hover:text-accent">
         <ArrowIcon dir="left" />
         Back to work
       </RouterLink>
       <RouterLink
         v-if="next"
+        v-sketch.btn
         :to="projectPath(next)"
         :aria-label="`Next project: ${next.title}`"
-        class="display-caps text-card inline-flex items-center gap-3 leading-none hover:text-accent"
+        class="btn btn-solid"
       >
-        Next project
+        Next project: {{ next.title }}
         <ArrowIcon />
       </RouterLink>
     </div>

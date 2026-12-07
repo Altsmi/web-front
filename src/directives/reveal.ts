@@ -7,13 +7,21 @@ import type { Directive } from 'vue'
  */
 const observers = new WeakMap<HTMLElement, IntersectionObserver>()
 
+/** On the very first load, wait for the intro to start (fonts ready) so the fade is actually seen. */
+function whenIntroStarts(run: () => void) {
+  if (document.documentElement.classList.contains('intro-go')) return run()
+  window.addEventListener('intro-go', run, { once: true })
+}
+
 export const reveal: Directive<HTMLElement, number | undefined> = {
   mounted(el, binding) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
+    // Hide it first, with no transition, so it never animates *to* hidden.
+    // (If the browser had already drawn it once, the fade would run backwards and look like nothing happens.)
+    el.classList.add('opacity-0', 'translate-y-4')
+    void el.offsetWidth
     el.classList.add(
-      'opacity-0',
-      'translate-y-4',
       'transition-[opacity,translate]',
       'duration-1000',
       'ease-[cubic-bezier(0.16,1,0.3,1)]',
@@ -40,7 +48,7 @@ export const reveal: Directive<HTMLElement, number | undefined> = {
       },
       { threshold: 0.12 },
     )
-    observer.observe(el)
+    whenIntroStarts(() => observer.observe(el))
     observers.set(el, observer)
   },
   unmounted(el) {

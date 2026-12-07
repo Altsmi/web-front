@@ -41,7 +41,9 @@ const rowCols: Record<number, string> = {
         :aria-labelledby="`show-${group.title}`"
         class="rule-top space-y-6 pt-6 md:space-y-8"
       >
-        <h2 :id="`show-${group.title}`" class="text-card">{{ group.title }}</h2>
+        <h2 :id="`show-${group.title}`" class="text-card">
+          <span class="hl">{{ group.title }}</span>
+        </h2>
         <div
           v-for="(row, index) in group.rows"
           :key="index"

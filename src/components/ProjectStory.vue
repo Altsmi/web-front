@@ -18,7 +18,7 @@ defineProps<{ project: Project }>()
         v-if="project.services?.length"
         class="border-line grid gap-2 border-t pt-6 md:grid-cols-[8rem_minmax(0,1fr)]"
       >
-        <p class="text-quiet text-sm">Services</p>
+        <p class="text-quiet text-base">Services</p>
         <ul class="flex flex-wrap gap-2">
           <Pill v-for="service in project.services" :key="service">{{ service }}</Pill>
         </ul>

@@ -33,10 +33,10 @@ defineProps<{
   <!-- Label column + content -->
   <section
     v-else
-    class="grid gap-4 border-t border-project-dividers pt-8 md:grid-cols-[12rem_1fr] md:gap-50 lg:grid-cols-[16rem_1fr]"
+    class="grid gap-4 border-t border-project-dividers pt-8 lg:grid-cols-[16rem_1fr] lg:gap-50"
   >
     <h3 v-if="heading" class="text-lead">{{ heading }}</h3>
-    <div v-else class="hidden md:block" aria-hidden="true"></div>
+    <div v-else class="hidden lg:block" aria-hidden="true"></div>
     <div class="min-w-0 space-y-6">
       <slot />
     </div>
