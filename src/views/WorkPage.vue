@@ -10,7 +10,7 @@ import { visibleProjects } from '@/data/uxProjects'
         <span class="hl">Work:</span>
       </h1>
       <p class="text-lead max-w-2xl pt-3" v-reveal="100">
-        Projects built end to end. Open any project to see the case study.
+        Selected work. Open a project for the full story.
       </p>
     </header>
 

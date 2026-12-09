@@ -29,7 +29,7 @@ const facts = computed(() =>
     <RouterLink
       to="/work"
       aria-label="Back to all work"
-      class="text-ui inline-flex items-center gap-2 hover:text-accent"
+      class="text-3xl inline-flex items-center gap-2 hover:text-accent"
     >
       <ArrowIcon dir="left" />
       Back to work
