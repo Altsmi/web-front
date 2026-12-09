@@ -723,3 +723,44 @@ html {
     cursor: none !important;
   }
 }
+
+/* "Say hello": the lettering is written in from the left, the marker swipes in behind it,
+   the smiley floats and tips his hat. All of it is off with reduced motion. */
+@keyframes smiley-float {
+  50% {
+    transform: translateY(-7px) rotate(2deg);
+  }
+}
+@keyframes hat-tip {
+  30% {
+    transform: rotate(-12deg) translateY(-4px);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wipe {
+    clip-path: inset(-10% 100% -10% -2%);
+    transition:
+      clip-path 1.4s var(--ease-pen) 0.35s,
+      transform 300ms var(--ease-pen);
+    transform-origin: 0 100%;
+  }
+  .wipe.is-in {
+    clip-path: inset(-10% -2% -10% -2%);
+  }
+  .wipe:hover {
+    transform: rotate(-0.8deg) scale(1.012);
+  }
+  .bar-in {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.9s var(--ease-pen) 1.2s;
+  }
+  .bar-in.is-in {
+    clip-path: inset(0 0 0 0);
+  }
+  .smiley-float {
+    animation: smiley-float 3.2s ease-in-out infinite;
+  }
+}

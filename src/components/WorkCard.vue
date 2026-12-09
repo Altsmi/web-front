@@ -23,10 +23,8 @@ const { tag, attrs, isExternal } = useProjectLink(() => projectPath(props.projec
       </div>
 
       <div class="space-y-1 pt-3">
-        <h3 class="text-card">
-          <span class="hl">{{ project.title }}</span>
-        </h3>
-        <p v-if="project.kind" class="text-caption text-quiet">UX/UI - {{ project.kind }}</p>
+        <h3 class="text-card">{{ project.title }}</h3>
+        <p v-if="project.kind" class="text-lede text-quiet">UX/UI - {{ project.kind }}</p>
       </div>
     </component>
 

@@ -13,10 +13,10 @@ defineProps<{ project: Project }>()
   >
     <h2 id="the-project" class="text-card">The project</h2>
     <div class="space-y-6">
-      <p v-for="line in project.story" :key="line" class="text-lead text-quiet">{{ line }}</p>
+      <p v-for="line in project.story" :key="line" class="text-lead text-ink">{{ line }}</p>
       <div
         v-if="project.services?.length"
-        class="border-line grid gap-2 border-t pt-6 md:grid-cols-[8rem_minmax(0,1fr)]"
+        class="border-line grid gap-2 border-t-2 pt-6 md:grid-cols-[8rem_minmax(0,1fr)]"
       >
         <p class="text-quiet text-base">Services</p>
         <ul class="flex flex-wrap gap-2">

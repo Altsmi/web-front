@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ArrowIcon from '@/components/ArrowIcon.vue'
-import { computed, onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useGalleryViewer } from '@/composables/useGalleryViewer'
 import type { DesignProject } from '@/data/designProjects'
 
@@ -21,6 +21,41 @@ let timer: ReturnType<typeof setTimeout> | undefined
 
 const current = computed(() => props.projects[active.value])
 
+// Entrance: the prints are dealt onto the desk one by one when the deck scrolls into view,
+// then the stack fans out for a moment, as if saying "pick one up".
+const dealt = ref(false)
+const dealing = ref(false)
+const fan = ref(false)
+let observer: IntersectionObserver | undefined
+const timers: ReturnType<typeof setTimeout>[] = []
+
+onMounted(() => {
+  if (reduceMotion() || !stage.value) {
+    dealt.value = true
+    return
+  }
+  observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry?.isIntersecting) return
+      observer?.disconnect()
+      dealing.value = true
+      dealt.value = true
+      timers.push(setTimeout(() => (fan.value = true), 1100))
+      timers.push(setTimeout(() => (fan.value = false), 1900))
+      timers.push(setTimeout(() => (dealing.value = false), 1200))
+    },
+    { threshold: 0.35 },
+  )
+  observer.observe(stage.value)
+})
+
+function onEnter(event: PointerEvent) {
+  if (event.pointerType === 'mouse') fan.value = true
+}
+function onLeave() {
+  fan.value = false
+}
+
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** 0 = front, 1 and 2 = behind it, 3+ = tucked away at the bottom of the deck */
@@ -37,6 +72,13 @@ const slots = [
   { x: 25.6, y: -8.7, r: -6, opacity: 0, shade: 0.5, z: 0 },
 ]
 
+// How far each card moves when the stack fans out (same units as slots).
+const fanSlots = [
+  { x: -1, y: -2.2, r: -2 },
+  { x: 3, y: 0.5, r: 2 },
+  { x: 6, y: 1.5, r: -2.5 },
+]
+
 // Drag state: the front card follows the pointer 1:1
 const dragX = ref(0)
 const dragging = ref(false)
@@ -51,10 +93,12 @@ function slotFor(index: number) {
   const from = slots[pos]!
   const to = slots[Math.max(pos - 1, 0)]!
   const t = leaving.value !== null ? 1 : dragging.value && pos > 0 ? progress.value : 0
+  // Hover (or the first peek): the stack spreads out a little and the front print lifts.
+  const f = fan.value && !dragging.value && leaving.value === null && pos < 3 ? fanSlots[pos]! : null
   return {
-    x: lerp(from.x, to.x, t),
-    y: lerp(from.y, to.y, t),
-    r: lerp(from.r, to.r, t),
+    x: lerp(from.x, to.x, t) + (f?.x ?? 0),
+    y: lerp(from.y, to.y, t) + (f?.y ?? 0),
+    r: lerp(from.r, to.r, t) + (f?.r ?? 0),
     opacity: lerp(from.opacity, to.opacity, t),
     shade: lerp(from.shade, to.shade, t),
     z: from.z,
@@ -76,11 +120,25 @@ function cardStyle(index: number) {
     }
   }
   const slot = slotFor(index)
+  if (!dealt.value) {
+    // Waiting off to the left, tilted, until the deck scrolls into view
+    return {
+      transform: `translate(-70%, 22%) rotate(${slot.r - 22}deg)`,
+      opacity: 0,
+      zIndex: slot.z,
+      transition: 'none',
+    }
+  }
+  const pos = Math.min(position(index), 3)
   return {
     transform: `translate(${slot.x}%, ${slot.y}%) rotate(${slot.r}deg)`,
     opacity: slot.opacity,
     zIndex: slot.z,
     transition: dragging.value ? 'none' : undefined,
+    // while dealing: the back print lands first, the front print last
+    ...(dealing.value
+      ? { transitionDuration: '800ms', transitionDelay: `${(3 - pos) * 160}ms` }
+      : {}),
   }
 }
 
@@ -195,6 +253,8 @@ function onKeydown(event: KeyboardEvent) {
 
 onBeforeUnmount(() => {
   clearTimeout(timer)
+  timers.forEach(clearTimeout)
+  observer?.disconnect()
   cancelAnimationFrame(frame)
 })
 </script>
@@ -220,6 +280,8 @@ onBeforeUnmount(() => {
         @pointermove="onPointerMove"
         @pointerup="onPointerUp"
         @pointercancel="onPointerUp"
+        @pointerenter="onEnter"
+        @pointerleave="onLeave"
       >
         <button
           v-for="(project, index) in projects"
@@ -287,8 +349,7 @@ onBeforeUnmount(() => {
             class="block"
             aria-hidden="true"
           >
-            <span v-if="index === 0" class="hl">{{ word }}</span>
-            <template v-else>{{ word }}</template>
+            {{ word }}
           </span>
         </h3>
 
@@ -302,7 +363,8 @@ onBeforeUnmount(() => {
           <ArrowIcon />
         </button>
         <svg
-          class="text-ink absolute right-0 bottom-0 w-36 overflow-visible max-lg:hidden"
+          v-draw
+          class="draw text-ink absolute right-0 bottom-0 w-36 overflow-visible max-lg:hidden"
           viewBox="0 0 150 130"
           fill="none"
           stroke="currentColor"
@@ -312,6 +374,7 @@ onBeforeUnmount(() => {
           focusable="false"
         >
           <path
+            pathLength="1"
             d="M100 70 C 100 50, 70 46, 58 66 C 44 90, 78 112, 106 100 C 140 84, 138 36, 100 22 C 56 8, 14 42, 20 86 C 26 120, 66 128, 100 124"
           />
         </svg>

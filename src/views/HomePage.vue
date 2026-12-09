@@ -79,7 +79,7 @@ const factRows = [
         />
         <PenLetters
           :letters="illya"
-          label="Illya-"
+          label="Illya"
           class="absolute"
           :style="{ left: '40.2px', top: '107.6px' }"
         />
@@ -135,7 +135,7 @@ const factRows = [
 
         <!-- role -->
         <p
-          class="font-note absolute text-[32px] leading-[40px] font-bold whitespace-nowrap uppercase"
+          class="absolute text-[40px] leading-[40px] whitespace-nowrap"
           :style="{ left: '984px', top: '320px' }"
         >
           UX/UI designer
@@ -235,7 +235,7 @@ const factRows = [
             class="marker text-[clamp(3.5rem,14.2vw,15.6rem)] leading-[0.95] tracking-[-0.03em]"
           >
             <span class="block"
-              ><span class="hl"><MarkerText text="Illya-" /></span
+              ><span class="hl"><MarkerText text="Illya" /></span
             ></span>
             <span class="block"
               ><span class="hl"><MarkerText text="Shpylka" :offset="6" /></span
@@ -268,7 +268,7 @@ const factRows = [
         </p>
 
         <div class="relative space-y-6">
-          <p class="font-note text-[1.5rem] leading-tight font-bold uppercase md:text-[1.7rem]">
+          <p class="text-[1.9rem] leading-tight md:text-[2.2rem]">
             UX/UI designer
           </p>
           <p class="text-lead">
@@ -332,7 +332,7 @@ const factRows = [
     <div class="shell space-y-24 pt-24 md:space-y-32 lg:pt-8">
       <!-- UX/UI work -->
       <section class="space-y-10">
-        <SectionHeader title="UX/UI work:" link-label="All work" to="/work" />
+        <SectionHeader title="UX/UI work" link-label="All work" to="/work" />
         <ul class="grid gap-14 md:grid-cols-2 md:gap-10">
           <li v-for="(project, index) in homeProjects" :key="project.slug" v-reveal="index * 120">
             <WorkCard :project="project">

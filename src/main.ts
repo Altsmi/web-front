@@ -6,6 +6,7 @@ import '@fontsource/tasa-orbiter/latin-600.css'
 import '@fontsource/tasa-orbiter/latin-700.css'
 import '@fontsource/tasa-orbiter/latin-800.css'
 
+import { inview } from './directives/inview'
 import App from './App.vue'
 import { drag } from './directives/drag'
 import { draw } from './directives/draw'
@@ -24,6 +25,7 @@ app.directive('reveal', reveal)
 app.directive('sketch', sketch)
 app.directive('drag', drag)
 app.directive('draw', draw)
+app.directive('inview', inview)
 // Wait for the first route (and the heading font) before showing anything.
 // Mounting earlier shows the footer alone for a moment, then swaps pages.
 const fontReady = Promise.race([

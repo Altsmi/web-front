@@ -45,7 +45,8 @@ const links = [
     <DesignStage :h="560">
       <RuleLine :x="40" :y="0" :w="1370" />
       <div
-        class="bg-accent absolute"
+        v-inview
+        class="bar-in bg-accent absolute"
         :style="{
           left: '60px',
           top: '236px',
@@ -57,9 +58,10 @@ const links = [
       />
       <h2 id="hello" class="sr-only">Say hello.</h2>
       <PenLetters
+        v-inview
         :letters="sayHello"
         label=""
-        class="absolute"
+        class="wipe absolute"
         :style="{ left: '44px', top: '120px' }"
       />
       <SketchMark
@@ -72,7 +74,8 @@ const links = [
         d="M8 29.1L52 30.9M20.8 10L39.2 50M42 11.6L18 48.4"
       />
       <svg
-        class="absolute overflow-visible"
+        v-draw
+        class="draw absolute overflow-visible text-[#E5342B]"
         :style="{ left: '44px', top: '334px' }"
         width="884"
         height="18"
@@ -84,22 +87,27 @@ const links = [
         stroke-linejoin="round"
         aria-hidden="true"
       >
-        <path :d="wavePath" />
+        <path pathLength="1" :d="wavePath" />
       </svg>
       <a
-        v-for="b in stageButtons"
+        v-for="(b, i) in stageButtons"
         :key="b.label"
+        v-reveal="1500 + i * 150"
         v-sketch.btn
         :href="b.href"
         :target="b.href.startsWith('mailto') ? undefined : '_blank'"
         rel="noopener noreferrer"
-        class="btn btn-outline absolute !p-0 text-[23px]"
+        class="btn btn-outline group absolute !p-0 text-[23px]"
         :style="{ left: `${b.x}px`, top: '420px', width: `${b.w}px`, height: '64px' }"
       >
         <span class="block text-center" :style="{ width: `${b.w - 34}px` }">{{ b.label }}</span>
-        <ArrowIcon dir="up-right" class="absolute top-4 right-[14px] size-[30px]" />
+        <ArrowIcon
+          dir="up-right"
+          class="absolute top-4 right-[14px] size-[30px] transition-transform duration-200 group-hover:translate-x-[4px] group-hover:-translate-y-[4px]"
+        />
       </a>
       <p
+        v-reveal="2000"
         class="group font-note absolute text-[36px] leading-[40px] font-bold text-[#6b6b6b]"
         :style="{
           left: '1000px',
@@ -111,7 +119,9 @@ const links = [
       >
         that's the end.<br />thanks for scrolling!
       </p>
-      <span class="group absolute" :style="{ left: '1288px', top: '363px' }"><SmileyHat /></span>
+      <span class="group smiley-float absolute" :style="{ left: '1288px', top: '363px' }"
+        ><SmileyHat
+      /></span>
     </DesignStage>
   </section>
 
