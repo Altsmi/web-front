@@ -55,8 +55,8 @@ export const uxProjects: Project[] = [
     note: {
       text: 'send an invoice in under 2 min!!',
       color: 'var(--color-accent)',
-      top: '-9.8%',
-      right: '-4.7%',
+      top: '94%',
+      right: '3%',
       tilt: '2deg',
     },
     summary:
@@ -150,8 +150,8 @@ export const uxProjects: Project[] = [
     note: {
       text: 'coffee log. fun + personal',
       color: 'var(--color-sticky-blue)',
-      top: '87.5%',
-      right: '-13.3%',
+      top: '90%',
+      right: '5%',
       tilt: '-2.5deg',
     },
     summary:
@@ -164,7 +164,7 @@ export const uxProjects: Project[] = [
     previewAlt: 'Brew landing page and app screens',
     titleInBanner: true,
     role: 'UX/UI Designer',
-    timeline: 'TODO weeks',
+    timeline: '2 weeks',
     tools: ['Figma'],
     type: 'Self-initiated concept project',
 

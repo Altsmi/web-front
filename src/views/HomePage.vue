@@ -30,7 +30,7 @@ const creative = creativeSlugs
   .filter((p) => p !== undefined)
 
 // The sticky note under the name. Change the words here.
-const heroNote = 'UX/UI designer with a graphic design background. Toronto.'
+const heroNote = 'Started in graphic design, now designing interfaces.'
 
 /** A wavy line sampled like a pen would draw it: y = mid - amp * sin(...) */
 function wave(x0: number, x1: number, mid: number, amp: number, period: number, phase: number) {
@@ -91,26 +91,7 @@ const factRows = [
         />
 
         <!-- stamp -->
-        <div
-          class="absolute bg-paper"
-          :style="{ left: '1170px', top: '24px', width: '176px', height: '50px' }"
-        />
-        <svg
-          class="absolute overflow-visible"
-          :style="{ left: '1158px', top: '12px' }"
-          width="200"
-          height="74"
-          viewBox="0 0 200 74"
-          fill="none"
-          stroke="#E5342B"
-          stroke-width="3"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
-          <path
-            d="M5.5 13.9C68.1 11.2 130.8 10.2 193.4 10.8M187.2 5.5C188.2 27.1 189 48.7 189.5 70.3M196.3 62.9C131.9 61.5 67.6 60.8 3.3 60.8M12.4 70.7C11.7 48.9 11.3 27.2 11.2 5.4M5.8 10.9C68.6 13.3 131.3 14 194 12.8M185.6 4.6C186.3 26.7 187.3 48.8 188.7 71M193.5 60.3C130.5 61.9 67.4 63 4.3 63.5M11.9 69.9C11.9 48.9 12.4 27.9 13.5 6.9"
-          />
-        </svg>
+
         <p
           class="font-note text-red absolute text-center text-[34px] leading-[43px] font-bold"
           :style="{ left: '1168px', top: '28px', width: '176px', transform: 'rotate(0.15deg)' }"
@@ -151,6 +132,14 @@ const factRows = [
           :sw="3"
           d="M9 25.8L41 24.2M19.6 9.9L30.4 40.1M34 11.8L16 38.2"
         />
+
+        <!-- role -->
+        <p
+          class="font-note absolute text-[32px] leading-[40px] font-bold whitespace-nowrap uppercase"
+          :style="{ left: '984px', top: '320px' }"
+        >
+          UX/UI designer
+        </p>
 
         <!-- intro -->
         <p
@@ -233,7 +222,7 @@ const factRows = [
         />
 
         <StageNote :x="189.5" :y="530.3" :w="337.4" :h="120" :rot="-3" :tape-x="119" :tape-w="80"
-          >UX/UI designer with a graphic design background.
+          >Started in graphic design, now designing interfaces.
         </StageNote>
       </DesignStage>
     </section>
@@ -254,7 +243,6 @@ const factRows = [
           </h1>
           <!-- Stamp, top right of the title -->
           <p
-            v-sketch.box
             class="font-note absolute top-0 right-0 hidden -rotate-6 px-3 py-1 text-xl text-red md:block"
             aria-hidden="true"
           >
@@ -280,6 +268,9 @@ const factRows = [
         </p>
 
         <div class="relative space-y-6">
+          <p class="font-note text-[1.5rem] leading-tight font-bold uppercase md:text-[1.7rem]">
+            UX/UI designer
+          </p>
           <p class="text-lead">
             <span class="md:block md:text-balance">I care about the small stuff: </span>
             <span class="md:block md:text-balance">the button that's easy to find, </span>
@@ -463,7 +454,7 @@ const factRows = [
             transformOrigin: '0 0',
           }"
         >
-          ok this is me.
+          this is me.
         </p>
         <SketchMark
           :x="1098"

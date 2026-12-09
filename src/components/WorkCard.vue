@@ -26,13 +26,8 @@ const { tag, attrs, isExternal } = useProjectLink(() => projectPath(props.projec
         <h3 class="text-card">
           <span class="hl">{{ project.title }}</span>
         </h3>
-        <p v-if="project.kind" class="text-caption text-quiet">UX/UI · {{ project.kind }}</p>
+        <p v-if="project.kind" class="text-caption text-quiet">UX/UI - {{ project.kind }}</p>
       </div>
-
-      <span class="link text-ui inline-flex items-center gap-3 group-hover:text-accent">
-        View work
-        <ArrowIcon :dir="isExternal ? 'up-right' : 'right'" />
-      </span>
     </component>
 
     <!-- Sticky note you can move around. It sits outside the link, so dragging never opens it.
@@ -40,7 +35,7 @@ const { tag, attrs, isExternal } = useProjectLink(() => projectPath(props.projec
     <div v-if="project.note" class="pointer-events-none absolute inset-x-0 top-0 aspect-656/420">
       <p
         v-drag
-        class="sticky-note phys pointer-events-auto absolute z-10 w-[26%] min-w-40 max-lg:right-3! max-md:w-[48%] max-md:min-w-0"
+        class="sticky-note phys pointer-events-auto absolute z-10 w-[26%] min-w-40 max-md:w-[48%] max-md:min-w-0"
         :style="{
           top: project.note.top,
           right: project.note.right,

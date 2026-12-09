@@ -61,10 +61,10 @@ const lines = ['From Ukraine to Toronto,', 'through graphic design', 'and coffee
         <HandNote
           class="bottom-6 left-8 -rotate-2"
           view-box="0 0 110 50"
-          arrow-class="-top-9 left-52 h-12 w-28"
+          arrow-class="-top-9 left-32 h-12 w-28"
           :paths="['M4 40 C 30 40, 70 30, 100 8', 'M82 6 L101 7 L96 25']"
         >
-          ok this is me.
+          this is me.
         </HandNote>
       </div>
     </section>
