@@ -5,10 +5,10 @@ defineProps<{ block: PhaseData }>()
 </script>
 
 <template>
-  <header class="flex items-baseline gap-4 border-t-2 border-project-muted pt-6 md:gap-8">
+  <header class="flex items-baseline gap-4 border-t-2 border-quiet pt-6 md:gap-8">
     <span
       v-if="block.number"
-      class="text-display leading-none text-project-accents"
+      class="text-display leading-none text-accent"
       aria-hidden="true"
     >
       {{ String(block.number).padStart(2, '0') }}

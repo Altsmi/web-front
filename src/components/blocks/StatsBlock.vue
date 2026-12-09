@@ -11,15 +11,15 @@ defineProps<{ block: StatsData }>()
       <li
         v-for="item in block.items"
         :key="item.label"
-        class="space-y-2 md:border-r border-t border-project-dividers pt-4"
+        class="space-y-2 md:border-r border-t border-line pt-4"
       >
         <p class="text-[2.5rem] leading-none font-bold md:text-[3.5rem]">{{ item.value }}</p>
         <p class="text-ui">{{ item.label }}</p>
-        <p v-if="item.note" class="max-w-prose font-sans text-base text-project-muted">
+        <p v-if="item.note" class="max-w-prose font-sans text-base text-quiet">
           {{ item.note }}
         </p>
       </li>
     </ul>
-    <p v-if="block.note" class="font-sans text-base text-project-muted">{{ block.note }}</p>
+    <p v-if="block.note" class="font-sans text-base text-quiet">{{ block.note }}</p>
   </BlockFrame>
 </template>

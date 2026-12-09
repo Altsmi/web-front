@@ -12,7 +12,7 @@ defineProps<{ block: TableData }>()
     <!-- Desktop table -->
     <table class="hidden w-full border-collapse text-left md:table">
       <thead>
-        <tr class="border-b-2 border-project-text">
+        <tr class="border-b-2 border-ink">
           <th
             v-for="column in block.columns"
             :key="column"
@@ -23,11 +23,11 @@ defineProps<{ block: TableData }>()
           </th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-project-dividers">
+      <tbody class="divide-y divide-line">
         <tr
           v-for="(row, rowIndex) in block.rows"
           :key="rowIndex"
-          :class="rowIndex === block.highlightRow ? 'text-project-accents' : ''"
+          :class="rowIndex === block.highlightRow ? 'text-accent' : ''"
         >
           <template v-for="(cell, cellIndex) in row" :key="cellIndex">
             <th
@@ -44,16 +44,16 @@ defineProps<{ block: TableData }>()
     </table>
 
     <!-- Mobile list -->
-    <ul class="divide-y divide-project-dividers border-y border-project-dividers md:hidden">
+    <ul class="divide-y divide-line border-y border-line md:hidden">
       <li
         v-for="(row, rowIndex) in block.rows"
         :key="rowIndex"
         class="space-y-3 py-5"
-        :class="rowIndex === block.highlightRow ? 'text-project-accents' : ''"
+        :class="rowIndex === block.highlightRow ? 'text-accent' : ''"
       >
         <p class="font-semibold">{{ row[0] }}</p>
         <div v-for="(cell, cellIndex) in row.slice(1)" :key="cellIndex" class="space-y-1">
-          <p class="text-ui text-project-labels">{{ block.columns[cellIndex + 1] }}</p>
+          <p class="text-ui text-quiet">{{ block.columns[cellIndex + 1] }}</p>
           <p>{{ cell }}</p>
         </div>
       </li>

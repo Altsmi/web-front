@@ -4,11 +4,6 @@ export interface BackgroundRow {
   meta: string
 }
 
-export interface Principle {
-  title: string
-  text: string
-}
-
 export const aboutStatement = 'From Ukraine to Toronto, through graphic design and coffee.'
 
 export const aboutIntro = [
@@ -31,21 +26,6 @@ export const background: BackgroundRow[] = [
     meta: 'Modern Fundamentals · University of Virginia',
   },
   { label: 'Also', title: 'Barista + technical mentor', meta: 'Specialty coffee' },
-]
-
-export const principles: Principle[] = [
-  {
-    title: 'Start with the problem.',
-    text: 'I write down who it’s for and what goes wrong today, before I draw anything.',
-  },
-  {
-    title: 'Test with real people.',
-    text: 'I put my designs in front of people and change them based on what I see.',
-  },
-  {
-    title: 'Keep it simple.',
-    text: 'Plain words, clear layouts, and no steps that nobody needs.',
-  },
 ]
 
 export const tools = ['Figma', 'FigJam', 'Maze', 'Vue', 'Tailwind', 'TypeScript']

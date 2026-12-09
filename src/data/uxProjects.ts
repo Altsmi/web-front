@@ -12,9 +12,7 @@ export interface ProjectNote {
 export interface Project {
   slug: string
   title: string
-  summary: string
   tags: string[]
-  year: string
   image: string
   alt: string
 
@@ -26,7 +24,6 @@ export interface Project {
   titleInBanner?: boolean
   /** Color behind the banner (matches the image edges). Defaults to Brew cream. */
   bannerBg?: string
-  featured?: boolean
   /** Short label for cards, e.g. "Invoicing app". */
   kind?: string
   /** Short line for the sticky note on the card. */
@@ -59,10 +56,7 @@ export const uxProjects: Project[] = [
       right: '3%',
       tilt: '2deg',
     },
-    summary:
-      'An invoicing app. Contractors send an invoice from the job site in under 2 minutes. Business owners see who has paid and who hasn’t.',
     tags: ['Research', 'Wireframing', 'Prototyping', 'Usability testing'],
-    year: '2026',
     image: '/projects/ninox/ninox-00-banner.webp',
     alt: 'Ninox logo next to hands holding an iPad with the Ninox app',
     preview: '/projects/ninox/ninox-01-hero-ipad.webp',
@@ -155,10 +149,7 @@ export const uxProjects: Project[] = [
       right: '5%',
       tilt: '-2.5deg',
     },
-    summary:
-      'A playful coffee app for home brewers. Pick your beans, follow the pour, and share the cup.',
     tags: ['UI design', 'Interaction design', 'Illustration', 'Design system'],
-    year: '2026',
     image: '/projects/brew/brew-01-banner.webp',
     alt: 'Brew: a smiling coffee cup mascot next to three app screens',
     preview: '/projects/brew/brew-00-preview.webp',
@@ -234,10 +225,7 @@ export const uxProjects: Project[] = [
     slug: 'ui-studies',
     title: 'UI Studies',
     kind: 'Interaction design',
-    summary:
-      'Small studies of single interface pieces, from wireframe to a working interaction. Each one has a problem, a decision and a short video.',
     tags: ['Prototyping', 'Wireframing', 'Interaction design'],
-    year: '2026',
     image: '/ui-studies/cover.webp',
     alt: 'Assign task modal in three states: collapsed button, open modal and confirmation',
     role: 'UI Designer',

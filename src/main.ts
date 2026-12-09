@@ -1,6 +1,5 @@
 import './style.css'
 import { createApp } from 'vue'
-import { createPinia } from 'pinia'
 import '@fontsource/tasa-orbiter/latin-500.css'
 import '@fontsource/tasa-orbiter/latin-600.css'
 import '@fontsource/tasa-orbiter/latin-700.css'
@@ -19,7 +18,6 @@ if ('scrollRestoration' in history) {
 }
 
 const app = createApp(App)
-app.use(createPinia())
 app.use(router)
 app.directive('reveal', reveal)
 app.directive('sketch', sketch)

@@ -1,10 +1,14 @@
 # Portfolio Website
 
-Personal portfolio site showcasing design and development work, with 
-embedded, hosted project apps.
+Personal UX/UI portfolio of Illya Shpylka. Sketchbook style: paper grid, black ink, orange highlighter.
 
 ## Stack
-- Vue 3
-- TypeScript
-- Tailwind CSS
-- Asp.Net core
+- Vue 3 + TypeScript
+- Vue Router
+- Tailwind CSS v4
+
+## Scripts
+- `npm run dev` – start the dev server
+- `npm run build` – type-check and build to `dist/`
+- `npm run preview` – serve the build locally
+- `npm run lint` – oxlint + eslint

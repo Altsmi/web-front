@@ -8,11 +8,9 @@ export interface DesignImage {
 export interface DesignProject {
   slug: string
   title: string
-  year?: string
   cover?: string
   tools: string[]
   description?: string
-  fit?: 'cover' | 'contain'
   images: DesignImage[]
 }
 
@@ -20,7 +18,6 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'wild-poster',
     title: 'Wild Whispers magazine covers',
-    year: '2024',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept series of nature magazine covers.',
     images: [
@@ -34,8 +31,6 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'farm-boy-poster',
     title: 'Farm Boy Poster Design',
-    cover: '/design_img/edit/cover.webp',
-    year: '2026',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A poster for Farm Boy',
     images: [
@@ -48,7 +43,6 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'heartless',
     title: 'Heartless',
-    year: '2026',
     tools: ['Photoshop'],
     description:
       'Album cover concept combining vintage anatomy illustration, ink textures and torn-paper collage.',
@@ -62,7 +56,6 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'poster-series',
     title: 'Dark Poster Series',
-    year: '2026',
     tools: ['Photoshop'],
     description:
       'Three experimental posters exploring type, grid and halftone texture around fear and anger.',
@@ -84,7 +77,6 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'clothing-poster',
     title: 'Clothing Fest poster series',
-    year: '2024',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept poster series for a fashion event.',
     images: [
@@ -97,7 +89,6 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'swift_branding',
     title: 'Swift Venture Branding.',
-    year: '2025',
     cover: '/design_img/swift/swift_cover.webp',
     tools: ['Photoshop', 'Illustrator', 'Figma'],
     description: 'A brand identity for a delivery company.',
@@ -133,7 +124,6 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'arcane-branding',
     title: 'Arcane bookstore brand identity.',
-    year: '2024',
     cover: '/design_img/arcane/arcane_cover.webp',
     tools: ['Photoshop', 'Illustrator', 'Figma'],
     description: 'A brand identity for an online and offline bookstore.',
@@ -183,7 +173,6 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'album-poster',
     title: 'Sacred Pulse album cover',
-    year: '2025',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept vinyl album cover with a red line-drawn heart.',
     images: [
@@ -195,7 +184,6 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'solaris-poster',
     title: 'Solaris poster series',
-    year: '2025',
     tools: ['Illustrator', 'Photoshop', 'InDesign'],
     description: 'A concept poster series on space.',
     images: [
@@ -211,7 +199,6 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'edit-poster',
     title: 'Monochrome exhibition poster',
-    year: '2024',
     tools: ['InDesign', 'Photoshop'],
     description: 'A concept poster for a gallery exhibition.',
     images: [
@@ -224,7 +211,6 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'flower-poster',
     title: 'The Essence of Growth poster series',
-    year: '2026',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept poster series with halftone flower photos.',
     images: [
@@ -241,7 +227,6 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'sketch',
     title: 'Sketch & Drip',
-    year: '2026',
     tools: ['Illustrator', 'Photoshop'],
     description: 'Brand poster and menu design for a small Toronto coffee shop.',
     images: [
@@ -260,7 +245,6 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'climate-poster',
     title: 'Protect our future poster series',
-    year: '2026',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A poster series for climate awareness',
     images: [

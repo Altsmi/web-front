@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import ArrowIcon from '@/components/ArrowIcon.vue'
 import { useProjectLink } from '@/composables/useProjectLink'
 import { projectPath, type Project } from '@/data/uxProjects'
 
 const props = defineProps<{ project: Project }>()
-const { tag, attrs, isExternal } = useProjectLink(() => projectPath(props.project))
+const { tag, attrs } = useProjectLink(() => projectPath(props.project))
 </script>
 
 <template>

@@ -8,14 +8,14 @@ defineProps<{ block: FactsData }>()
 <template>
   <BlockFrame :heading="block.heading" :image="block.image">
     <p v-if="block.intro" class="max-w-prose">{{ block.intro }}</p>
-    <dl class="divide-y divide-project-dividers border-y border-project-dividers">
+    <dl class="divide-y divide-line border-y border-line">
       <div
         v-for="item in block.items"
         :key="item.label"
         class="grid gap-2 py-5"
         :class="block.image ? '' : 'lg:grid-cols-[14rem_1fr] lg:gap-8'"
       >
-        <dt class="text-ui text-project-labels">{{ item.label }}</dt>
+        <dt class="text-ui text-quiet">{{ item.label }}</dt>
         <dd class="max-w-prose">{{ item.text }}</dd>
       </div>
     </dl>

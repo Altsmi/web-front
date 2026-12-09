@@ -34,7 +34,6 @@ export interface Phase {
   takeaway: string
   points: string[]
   visual?: ImageItem[]
-  detailsLabel?: string
   defaultOpen?: boolean
   details: Block[]
 }
