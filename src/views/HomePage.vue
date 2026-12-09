@@ -67,7 +67,7 @@ const factRows = [
       <h1 id="hero-title" class="sr-only">Illya Shpylka, UX/UI designer</h1>
       <DesignStage :h="780">
         <div
-          class="absolute bg-accent"
+          class="swipe-bar absolute bg-accent"
           :style="{
             left: '56px',
             top: '350px',
@@ -75,17 +75,21 @@ const factRows = [
             height: '62px',
             transform: 'rotate(1deg)',
             transformOrigin: '0 0',
+            '--i': 6,
           }"
         />
         <PenLetters
           :letters="illya"
           label="Illya"
+          drop
           class="absolute"
           :style="{ left: '40.2px', top: '107.6px' }"
         />
         <PenLetters
           :letters="shpylka"
           label="Shpylka"
+          drop
+          :offset="6"
           class="absolute"
           :style="{ left: '44.3px', top: '299.5px' }"
         />
@@ -268,9 +272,7 @@ const factRows = [
         </p>
 
         <div class="relative space-y-6">
-          <p class="text-[1.9rem] leading-tight md:text-[2.2rem]">
-            UX/UI designer
-          </p>
+          <p class="text-[1.9rem] leading-tight md:text-[2.2rem]">UX/UI designer</p>
           <p class="text-lead">
             <span class="md:block md:text-balance">I care about the small stuff: </span>
             <span class="md:block md:text-balance">the button that's easy to find, </span>

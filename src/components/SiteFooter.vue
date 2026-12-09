@@ -61,7 +61,7 @@ const links = [
         v-inview
         :letters="sayHello"
         label=""
-        class="wipe absolute"
+        class="wipe wipe-tilt absolute"
         :style="{ left: '44px', top: '120px' }"
       />
       <SketchMark

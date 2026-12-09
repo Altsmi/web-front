@@ -7,6 +7,12 @@ import type { Directive } from 'vue'
  */
 const observers = new WeakMap<HTMLElement, IntersectionObserver>()
 
+/** On the very first load, wait for the intro to start (fonts ready) so the animation is actually seen. */
+function whenIntroStarts(run: () => void) {
+  if (document.documentElement.classList.contains('intro-go')) return run()
+  window.addEventListener('intro-go', run, { once: true })
+}
+
 export const inview: Directive<HTMLElement> = {
   mounted(el) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -23,7 +29,7 @@ export const inview: Directive<HTMLElement> = {
     )
     // Watch the parent: the element itself is clipped to nothing until `is-in`,
     // and a fully clipped target never counts as intersecting.
-    observer.observe(el.parentElement ?? el)
+    whenIntroStarts(() => observer.observe(el.parentElement ?? el))
     observers.set(el, observer)
   },
   unmounted(el) {

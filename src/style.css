@@ -121,6 +121,25 @@
   }
 }
 
+/* One letter of the big hand-drawn name (SVG group). Drops in like .char, in drawing units. */
+@utility glyph {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: glyph-in 0.75s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i, 0) * 55ms + 0.15s)
+      backwards;
+  }
+}
+
+/* The orange bar behind the name swipes in from the left, like .hl does for a word. */
+@utility swipe-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: swipe 0.9s var(--ease-pen) 0.5s backwards;
+  }
+}
+
 /* The logo's bars bounce when you hover it. Put .group on the link. */
 @utility logo-bar {
   transform-box: fill-box;
@@ -137,6 +156,8 @@
 /* Hand-drawn bits that stay the same everywhere */
 :root {
   --ease-pen: cubic-bezier(0.2, 0.7, 0.1, 1);
+  /* steady write-on: gentle start, even middle, soft landing */
+  --ease-write: cubic-bezier(0.4, 0, 0.3, 1);
   /* diagonal pencil hatching */
   --hatch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 1L1 -1M0 6L6 0M5 7L7 5' stroke='%23141414' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
   /* double hand-drawn rule: a thick line over a thin one. Stretches to any width. */
@@ -148,17 +169,21 @@
    Everything waits (paused) until the fonts are ready, so nothing jumps. */
 @media (prefers-reduced-motion: no-preference) {
   html:not(.navigated) {
-    & .char {
+    & .char,
+    & .glyph {
       animation-delay: calc(var(--i, 0) * 35ms + 0.2s);
     }
-    & .hl::before {
+    & .hl::before,
+    & .swipe-bar {
       animation-delay: 0.7s;
       animation-duration: 0.8s;
     }
   }
   html:not(.navigated):not(.intro-go) {
     & .char,
-    & .hl::before {
+    & .glyph,
+    & .hl::before,
+    & .swipe-bar {
       animation-play-state: paused;
     }
   }
@@ -167,10 +192,12 @@
 /* After the first page change the page is already sliding in, so the marker, lettering
    and strokes start right away. data-page is the page being opened. */
 .navigated {
-  & .char {
+  & .char,
+  & .glyph {
     animation-delay: calc(var(--i, 0) * 40ms);
   }
-  & .hl::before {
+  & .hl::before,
+  & .swipe-bar {
     animation-delay: 0s;
     animation-duration: 0.7s;
   }
@@ -180,10 +207,12 @@
 }
 /* Every page except Home waits a little, so the marker draws as the page lands. */
 .navigated:not([data-page='home']) {
-  & .char {
+  & .char,
+  & .glyph {
     animation-delay: calc(var(--i, 0) * 40ms + 0.3s);
   }
-  & .hl::before {
+  & .hl::before,
+  & .swipe-bar {
     animation-delay: 0.4s;
   }
 }
@@ -192,6 +221,13 @@
   from {
     opacity: 0;
     transform: translateY(0.45em) rotate(-9deg);
+  }
+}
+
+@keyframes glyph-in {
+  from {
+    opacity: 0;
+    transform: translateY(70px) rotate(-9deg);
   }
 }
 
@@ -219,7 +255,6 @@
       transform: translateY(8px);
     }
   }
-
 }
 
 /* 1. Base tag styles */
@@ -676,20 +711,22 @@ html {
 @media (prefers-reduced-motion: no-preference) {
   .wipe {
     clip-path: inset(-10% 100% -10% -2%);
+    will-change: clip-path;
     transition:
-      clip-path 1.4s var(--ease-pen) 0.35s,
+      clip-path 0.9s var(--ease-write) var(--wipe-delay, 0.15s),
       transform 300ms var(--ease-pen);
     transform-origin: 0 100%;
   }
   .wipe.is-in {
     clip-path: inset(-10% -2% -10% -2%);
   }
-  .wipe:hover {
+  .wipe-tilt:hover {
     transform: rotate(-0.8deg) scale(1.012);
   }
   .bar-in {
     clip-path: inset(0 100% 0 0);
-    transition: clip-path 0.9s var(--ease-pen) 1.2s;
+    will-change: clip-path;
+    transition: clip-path var(--bar-dur, 0.6s) var(--ease-write) var(--bar-delay, 0.8s);
   }
   .bar-in.is-in {
     clip-path: inset(0 0 0 0);
