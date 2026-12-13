@@ -132,11 +132,11 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
   <div class="desk" :class="{ open, lifted, zoomfit: ZOOM }">
     <div id="stage" ref="stage">
       <header class="topbar">
-        <span>{{ crumb }}</span>
+        <span></span>
         <nav aria-label="Contact links">
           <a :href="mailto()">Email →</a>
           <a :href="site.linkedin" target="_blank" rel="noopener">LinkedIn →</a>
-          <a :href="site.resume" target="_blank" rel="noopener">Résumé →</a>
+          <a :href="site.resume" target="_blank" rel="noopener">Resume →</a>
         </nav>
       </header>
       <button type="button" class="closefolder" :tabindex="open ? 0 : -1" @click="go('cover')">
