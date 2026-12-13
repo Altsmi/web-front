@@ -17,7 +17,8 @@ const closeBtn = ref<HTMLButtonElement>()
 const away = ref<string>('')
 let backT = 0
 
-const on = computed(() => !!props.slug)
+// Set one frame after the paper exists, so the first open slides up too.
+const on = ref(!!props.slug)
 const next = computed(() => (shown.value ? nextCase(shown.value.slug) : undefined))
 
 watch(
@@ -30,8 +31,12 @@ watch(
       away.value = ''
       await nextTick()
       if (scroller.value) scroller.value.scrollTop = 0
+      void scroller.value?.offsetHeight // start from the closed position
+      on.value = true
+      await nextTick()
       closeBtn.value?.focus({ preventScroll: true })
     } else if (sc) {
+      on.value = false
       // Slide the paper down from where it is now, then reset.
       away.value = `translateY(${sc.scrollTop + sc.clientHeight + 200}px)`
       backT = window.setTimeout(() => {
