@@ -4,7 +4,8 @@ import { mailto, site } from '@/data/site'
 
 /**
  * "Leave a note": on Send the card folds in half, slides into the envelope and the flap closes.
- * The site has no server, so it then opens the visitor's mail app with the note filled in.
+ * The note is sent by Web3Forms (free) to the email on your Web3Forms account. Set
+ * VITE_WEB3FORMS_KEY (see .env.example). Without it, Send opens the visitor's mail app instead.
  * After a few seconds everything plays back so another note can be written.
  */
 const props = defineProps<{ active: boolean }>()
@@ -42,28 +43,71 @@ async function resetNow() {
   instant.value = false
 }
 
+const KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined
+const result = reactive({ ok: true, title: '', small: '' })
+const honey = ref(false)
+
+/** Sends the note through Web3Forms. Without a key, falls back to the visitor's mail app. */
+async function deliver(): Promise<boolean> {
+  const subject = `Portfolio note from ${form.name}`
+  if (!KEY) {
+    window.location.href = mailto(subject, `${form.message}\n\n${form.name}\n${form.email}`)
+    return true
+  }
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: KEY,
+        subject,
+        from_name: 'Portfolio',
+        name: form.name,
+        email: form.email,
+        message: form.message,
+        botcheck: honey.value,
+      }),
+    })
+    const data = (await res.json()) as { success?: boolean }
+    return res.ok && !!data.success
+  } catch {
+    return false
+  }
+}
+
 function send() {
   if (busy()) return
   ;(document.activeElement as HTMLElement | null)?.blur()
-  const body = `${form.message}\n\n${form.name}\n${form.email}`.trim()
+  const sending = deliver()
   const at = (t: number, fn: () => void) => timers.push(window.setTimeout(fn, t))
   st.fold = true
   at(160, () => (st.folded = true))
   at(560, () => (st.inenv = true))
   at(1080, () => (st.flap = true))
-  at(1400, () => {
+  at(1400, async () => {
+    const ok = await sending
+    if (!st.fold) return // reset while waiting (left Contact)
+    Object.assign(result, {
+      ok,
+      title: ok ? 'in the envelope. thanks!' : 'it didn’t go through.',
+      small: ok
+        ? KEY
+          ? `I’ll reply to ${form.email}.`
+          : 'Your mail app opens with the note, ready to send.'
+        : `Try again, or email me at ${site.email}.`,
+    })
     st.msg = true
-    window.location.href = mailto(`Note from ${form.name || 'your portfolio'}`, body)
+    const back = (t: number, fn: () => void) => at(t - 1400, fn)
+    back(ok ? 4600 : 5200, () => (st.msg = false))
+    back(ok ? 4800 : 5400, () => (st.flap = false))
+    back(ok ? 5220 : 5820, () => (st.inenv = false))
+    back(ok ? 5800 : 6400, () => (st.unfold = true))
+    back(ok ? 6250 : 6850, () => {
+      st.folded = st.unfold = false
+      if (ok) Object.assign(form, { name: '', email: '', message: '' })
+    })
+    back(ok ? 6300 : 6900, () => (st.fold = false))
   })
-  at(4600, () => (st.msg = false))
-  at(4800, () => (st.flap = false))
-  at(5220, () => (st.inenv = false))
-  at(5800, () => (st.unfold = true))
-  at(6250, () => {
-    st.folded = st.unfold = false
-    Object.assign(form, { name: '', email: '', message: '' })
-  })
-  at(6300, () => (st.fold = false))
 }
 
 // Leaving Contact mid-send: reset once the page has flipped out of view, not in front of you.
@@ -105,6 +149,15 @@ onBeforeUnmount(() => {
       <input id="n-email" v-model="form.email" type="email" autocomplete="email" required />
       <label for="n-msg">Message</label>
       <textarea id="n-msg" v-model="form.message" rows="2" required></textarea>
+      <input
+        v-model="honey"
+        type="checkbox"
+        name="botcheck"
+        class="sr-only"
+        tabindex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+      />
       <button class="btn" type="submit">Send note →</button>
     </form>
     <div class="envback"></div>
@@ -132,7 +185,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <p class="sentmsg" :class="{ on: st.msg }" role="status">
-      in the envelope. thanks!<small>Your mail app opens with the note, ready to send.</small>
+      {{ result.title }}<small>{{ result.small }}</small>
     </p>
   </div>
 </template>
