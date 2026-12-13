@@ -76,7 +76,7 @@ export const designProjects: DesignProject[] = [
   },
   {
     slug: 'clothing-poster',
-    title: 'Clothing Fest poster series',
+    title: 'Clothing Festival',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept poster series for a fashion event.',
     images: [
@@ -88,7 +88,7 @@ export const designProjects: DesignProject[] = [
   },
   {
     slug: 'swift_branding',
-    title: 'Swift Venture Branding.',
+    title: 'Swift Venture',
     cover: '/design_img/swift/swift_cover.webp',
     tools: ['Photoshop', 'Illustrator', 'Figma'],
     description: 'A brand identity for a delivery company.',

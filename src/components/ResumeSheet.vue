@@ -5,7 +5,7 @@ import { site } from '@/data/site'
 
 <template>
   <div class="resume">
-    <span class="rstamp" aria-hidden="true">Résumé</span>
+    <span class="rstamp" aria-hidden="true">Resume</span>
     <h3>Experience</h3>
     <div v-for="row in background" :key="row.title + row.meta" class="job">
       <span class="k">{{ row.label }}</span>
@@ -14,6 +14,6 @@ import { site } from '@/data/site'
         ><span class="jm">{{ row.meta }}</span>
       </div>
     </div>
-    <a class="btn" :href="site.resume" target="_blank" rel="noopener">Download résumé (PDF) →</a>
+    <a class="btn" :href="site.resume" target="_blank" rel="noopener">Download resume (PDF) →</a>
   </div>
 </template>
