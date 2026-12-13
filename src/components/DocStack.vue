@@ -62,7 +62,12 @@ const tilt = (j: number) => (j === 0 ? 0 : j % 2 ? -1 : 1)
       <div class="doc-body" :inert="c.slug !== top">
         <h3>{{ c.title }}</h3>
         <p class="meta">{{ c.kind }} · {{ c.timeline }}</p>
-        <img class="pic" :src="(c.card ?? c.hero).src" :alt="(c.card ?? c.hero).alt" />
+        <img
+          class="pic"
+          decoding="async"
+          :src="(c.card ?? c.hero).src"
+          :alt="(c.card ?? c.hero).alt"
+        />
         <div class="pr"><span class="k">Problem</span><PlaceholderText :text="c.problem" /></div>
         <div class="pr"><span class="k">Result</span><PlaceholderText :text="c.result" /></div>
         <div class="cta">

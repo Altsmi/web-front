@@ -4,7 +4,7 @@ import { site } from '@/data/site'
 
 <template>
   <figure class="polaroid">
-    <img :src="site.photo" :alt="`Photo of ${site.name}`" />
+    <img decoding="async" :src="site.photo" :alt="`Photo of ${site.name}`" />
     <figcaption>{{ site.photoCaption }}</figcaption>
   </figure>
 </template>

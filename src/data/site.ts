@@ -7,7 +7,7 @@ export const site = {
   email: 'illya.shpylka@gmail.com',
   linkedin: 'https://www.linkedin.com/in/illya-shpylka-a60315198/',
   resume: '/Illya_Shpylka_Resume_UX-UI.pdf',
-  photo: '/Illya.webp',
+  photo: '/Illya-sm.webp',
   photoCaption: 'Toronto',
 }
 

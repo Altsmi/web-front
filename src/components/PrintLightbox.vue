@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { designProjects, findDesign, type DesignProject } from '@/data/designProjects'
+import { designProjects, findDesign, thumbOf, type DesignProject } from '@/data/designProjects'
 
 /** A creative project lifted off the desk: big print on the left, caption card on the right. */
 const props = defineProps<{ slug: string | null }>()
@@ -116,7 +116,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
             :aria-pressed="i === index"
             @click="pick(i)"
           >
-            <img :src="im.src.replace(/\.webp$/, '-thumb.webp')" alt="" />
+            <img :src="thumbOf(im.src)" alt="" />
           </button>
         </div>
       </template>

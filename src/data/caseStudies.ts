@@ -38,7 +38,7 @@ export interface CaseStudy {
   kind: string
   /** Top image of the case file. */
   hero: CaseImage
-  /** Image on the sheet in the Work stack. Falls back to `hero`. */
+  /** Image on the sheet in the Work stack (keep it about 960px wide). Falls back to `hero`. */
   card?: CaseImage
   /** One or two lines under the title. */
   summary: string
@@ -62,7 +62,7 @@ export const caseStudies: CaseStudy[] = [
       alt: 'Ninox logo next to hands holding an iPad with the Ninox app',
     },
     card: {
-      src: '/projects/ninox/ninox-01-hero-ipad.webp',
+      src: '/projects/ninox/ninox-01-hero-ipad-card.webp',
       alt: 'Hands holding an iPad with the Ninox app',
     },
     summary:
@@ -146,7 +146,7 @@ export const caseStudies: CaseStudy[] = [
       alt: 'Brew: a smiling coffee cup mascot next to three app screens',
     },
     card: {
-      src: '/projects/brew/brew-00-preview.webp',
+      src: '/projects/brew/brew-00-preview-card.webp',
       alt: 'Brew landing page and app screens',
     },
     summary: 'Brew puts the ratio, the timer and your tasting notes in one place.',
@@ -212,6 +212,10 @@ export const caseStudies: CaseStudy[] = [
     kind: 'Interaction design',
     hero: {
       src: '/ui-studies/cover.webp',
+      alt: 'Assign task modal in three states: collapsed button, open modal and confirmation',
+    },
+    card: {
+      src: '/ui-studies/cover-card.webp',
       alt: 'Assign task modal in three states: collapsed button, open modal and confirmation',
     },
     summary: 'Small studies of single interface pieces, from wireframe to a working interaction.',

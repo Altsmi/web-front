@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import AboutText from '@/components/AboutText.vue'
 import CaseFile from '@/components/CaseFile.vue'
 import ContactInfo from '@/components/ContactInfo.vue'
@@ -68,21 +68,13 @@ function nextFile(slug: string) {
   openCase(slug)
 }
 
-const hx = ref('30%')
-const onMove = (e: PointerEvent) => (hx.value = `${15 + (70 * e.clientX) / innerWidth}%`)
-onMounted(() => addEventListener('pointermove', onMove))
 onBeforeUnmount(() => {
-  removeEventListener('pointermove', onMove)
   timers.forEach(clearTimeout)
 })
 </script>
 
 <template>
-  <div
-    class="mob"
-    :class="{ open: K > 0, lifted: !!caseSlug || !!printSlug }"
-    :style="{ '--hx': hx }"
-  >
+  <div class="mob" :class="{ open: K > 0, lifted: !!caseSlug || !!printSlug }">
     <header class="bar">
       <LogoMark />
       <button type="button" class="closex" :tabindex="K > 0 ? 0 : -1" @click="go('cover')">

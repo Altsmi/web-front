@@ -115,18 +115,12 @@ function nextFile(slug: string) {
   openCase(slug)
 }
 
-/* ---------- sticker shine ---------- */
-const hx = ref('30%')
-const onMove = (e: MouseEvent) => (hx.value = `${15 + (70 * e.clientX) / innerWidth}%`)
-
 onMounted(() => {
   fit()
   addEventListener('resize', fit)
-  addEventListener('mousemove', onMove)
 })
 onBeforeUnmount(() => {
   removeEventListener('resize', fit)
-  removeEventListener('mousemove', onMove)
   timers.forEach(clearTimeout)
 })
 
@@ -135,7 +129,7 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
 </script>
 
 <template>
-  <div class="desk" :class="{ open, lifted, zoomfit: ZOOM }" :style="{ '--hx': hx }">
+  <div class="desk" :class="{ open, lifted, zoomfit: ZOOM }">
     <div id="stage" ref="stage">
       <header class="topbar">
         <span>{{ crumb }}</span>

@@ -71,7 +71,7 @@ const height = computed(() =>
       @click="$emit('open', p.slug)"
     >
       <span v-if="mobile" class="tp" aria-hidden="true"></span>
-      <img :src="img" alt="" loading="lazy" draggable="false" />
+      <img :src="img" alt="" loading="lazy" decoding="async" draggable="false" />
       <span v-if="!mobile" class="tag">{{ p.title }}</span>
     </button>
     <template v-if="!mobile">

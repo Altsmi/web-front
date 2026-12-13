@@ -257,8 +257,11 @@ export const designProjects: DesignProject[] = [
   },
 ]
 
-/** Small version of an image for the collage and thumbnails (made next to each full image). */
-export const thumbOf = (src: string) => src.replace(/\.webp$/, '-thumb.webp')
+/**
+ * Small version (480px wide) for the collage and thumbnails. Each full image has one next to it:
+ * name.webp → name-sm.webp. Small images keep the page flips smooth.
+ */
+export const thumbOf = (src: string) => src.replace(/\.webp$/, '-sm.webp')
 
 /** The image used on the desk: the cover if there is one, else the first image. */
 export const deskImage = (p: DesignProject) => p.cover ?? p.images[0]?.src ?? ''
