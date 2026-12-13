@@ -55,21 +55,22 @@ const tilt = (j: number) => (j === 0 ? 0 : j % 2 ? -1 : 1)
       class="doc"
       :class="{ top: c.slug === top, shuf: c.slug === shuf, rise: c.slug === rise }"
       :style="{ zIndex: order.indexOf(c.slug) + 1, '--j': j, transform: `rotate(${tilt(j)}deg)` }"
-      :inert="c.slug !== top"
     >
       <button type="button" class="itab" tabindex="-1" @click="emit('pick', c.slug)">
         {{ c.title }}
       </button>
-      <h3>{{ c.title }}</h3>
-      <p class="meta">{{ c.kind }} · {{ c.timeline }}</p>
-      <img class="pic" :src="(c.card ?? c.hero).src" :alt="(c.card ?? c.hero).alt" />
-      <div class="pr"><span class="k">Problem</span><PlaceholderText :text="c.problem" /></div>
-      <div class="pr"><span class="k">Result</span><PlaceholderText :text="c.result" /></div>
-      <div class="cta">
-        <button type="button" class="btn" @click="emit('open', c.slug)">Open case file →</button>
-        <button type="button" class="lnk" @click="emit('pick', nextCase(c.slug).slug)">
-          Next: {{ nextCase(c.slug).title }} →
-        </button>
+      <div class="doc-body" :inert="c.slug !== top">
+        <h3>{{ c.title }}</h3>
+        <p class="meta">{{ c.kind }} · {{ c.timeline }}</p>
+        <img class="pic" :src="(c.card ?? c.hero).src" :alt="(c.card ?? c.hero).alt" />
+        <div class="pr"><span class="k">Problem</span><PlaceholderText :text="c.problem" /></div>
+        <div class="pr"><span class="k">Result</span><PlaceholderText :text="c.result" /></div>
+        <div class="cta">
+          <button type="button" class="btn" @click="emit('open', c.slug)">Open case file →</button>
+          <button type="button" class="lnk" @click="emit('pick', nextCase(c.slug).slug)">
+            Next: {{ nextCase(c.slug).title }} →
+          </button>
+        </div>
       </div>
     </div>
     <div class="paperclip" aria-hidden="true"></div>
