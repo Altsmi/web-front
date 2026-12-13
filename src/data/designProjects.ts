@@ -96,29 +96,29 @@ export const designProjects: DesignProject[] = [
       {
         src: '/design_img/swift/swift_1.webp',
         alt: 'Describe image 1',
-        caption: '01 · Logo construction and app icon',
+        caption: 'Logo construction and app icon',
       },
       {
         src: '/design_img/swift/swift_2.webp',
         alt: 'Describe image 2',
-        caption: '02 · Brand system: logo, colour and type',
+        caption: 'Brand system: logo, colour and type',
       },
       {
         src: '/design_img/swift/swift_3.webp',
         alt: 'Describe image 3',
-        caption: '03 · Brand in use: signage, outdoor and app',
+        caption: 'Brand in use: signage, outdoor and app',
       },
       {
         src: '/design_img/swift/swift_4.webp',
         alt: 'Describe image 4',
-        caption: '04 · Outdoor billboard',
+        caption: 'Outdoor billboard',
       },
       {
         src: '/design_img/swift/swift_5.webp',
         alt: 'Describe image 5',
-        caption: '05 · Merchandise: cap',
+        caption: 'Merchandise: cap',
       },
-      { src: '/design_img/swift/swift_6.webp', alt: 'Describe image 6', caption: '06 · Packaging' },
+      { src: '/design_img/swift/swift_6.webp', alt: 'Describe image 6', caption: 'Packaging' },
     ],
   },
   {
@@ -131,42 +131,42 @@ export const designProjects: DesignProject[] = [
       {
         src: '/design_img/arcane/arcane_5.webp',
         alt: 'Clear zip bag of white character stickers with a red Arcane label on black, next to a character bookmark sticking out of a red hardcover book.',
-        caption: '01 · Stickers and bookmark',
+        caption: 'Stickers and bookmark',
       },
       {
         src: '/design_img/arcane/arcane_1.webp',
         alt: 'Open book with a red ribbon on a dark background, the red Arcane wordmark above it, and the lines “A journey through mystical lore” and “Online & offline bookstore”.',
-        caption: '02 · Wordmark and positioning',
+        caption: 'Wordmark and positioning',
       },
       {
         src: '/design_img/arcane/arcane_2.webp',
         alt: 'Black lanyard and library pass card with a character illustration and barcode, beside the written task and solution for the Arcane bookstore.',
-        caption: '03 · Brief: task and solution',
+        caption: 'Brief: task and solution',
       },
       {
         src: '/design_img/arcane/arcane_3.webp',
         alt: 'Colour palette of Bone White #F9F6EE, Black Oil #0C0C0C and Punch Red #D62828, with photos of an ink bottle and a stack of books.',
-        caption: '04 · Colour palette',
+        caption: 'Colour palette',
       },
       {
         src: '/design_img/arcane/arcane_4.webp',
         alt: 'Three canvas tote bags, each with a different character illustration and the red Arcane wordmark.',
-        caption: '05 · Character system: tote bags',
+        caption: 'Character system: tote bags',
       },
       {
         src: '/design_img/arcane/arcane_7.webp',
         alt: 'Two Arcane business cards with character illustrations and contact details, beside a black-and-white photo of a person facing a tall bookshelf.',
-        caption: '06 · Business cards',
+        caption: 'Business cards',
       },
       {
         src: '/design_img/arcane/arcane_6.webp',
         alt: 'Two social media post mockups: a hand taking a book from a shelf inside a white circle, and a post reading “Symbol of guiding wisdom” above a shelf of books.',
-        caption: '07 · Social media',
+        caption: 'Social media',
       },
       {
         src: '/design_img/arcane/arcane_8.webp',
         alt: 'Rooftop billboard reading “Ancient wisdom meets modern design.” with the Arcane wordmark, arcane.com, Toronto, ON and a round photo of a library.',
-        caption: '08 · Outdoor billboard',
+        caption: 'Outdoor billboard',
       },
     ],
   },
@@ -256,3 +256,11 @@ export const designProjects: DesignProject[] = [
     ],
   },
 ]
+
+/** Small version of an image for the collage and thumbnails (made next to each full image). */
+export const thumbOf = (src: string) => src.replace(/\.webp$/, '-thumb.webp')
+
+/** The image used on the desk: the cover if there is one, else the first image. */
+export const deskImage = (p: DesignProject) => p.cover ?? p.images[0]?.src ?? ''
+
+export const findDesign = (slug?: string) => designProjects.find((p) => p.slug === slug)

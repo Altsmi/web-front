@@ -1,37 +1,34 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { RouterView, useRoute } from 'vue-router'
-import GalleryViewer from '@/components/GalleryViewer.vue'
-import PageTransition from '@/components/PageTransition.vue'
-import SiteCursor from '@/components/SiteCursor.vue'
-import SiteFooter from '@/components/SiteFooter.vue'
-import SiteNav from '@/components/SiteNav.vue'
-import { isCaseStudy, settledName } from '@/router/pageState'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import BinderDesk from '@/components/BinderDesk.vue'
+import BinderMobile from '@/components/BinderMobile.vue'
+import { useFolder } from '@/composables/useFolder'
+import { useMedia } from '@/composables/useMedia'
+import { caseStudies } from '@/data/caseStudies'
 
-const route = useRoute()
-settledName.value = String(route.name)
+const mobile = useMedia('(max-width: 899px)')
+const { section, caseSlug, printSlug, go, closeCase, closePrint } = useFolder()
 
-// Case study pages have their own top (back arrow), so the site nav stays off.
-// It stays until a case study has landed, and comes back the moment you leave one.
-const showNav = computed(() => !(isCaseStudy(route.name) && isCaseStudy(settledName.value)))
+// Which case sheet is on top of the Work stack.
+const file = ref(caseSlug.value ?? caseStudies[0]!.slug)
+watch(caseSlug, (s) => {
+  if (s) file.value = s
+})
+
+function onKey(e: KeyboardEvent) {
+  if (e.key !== 'Escape') return
+  if (printSlug.value) closePrint()
+  else if (caseSlug.value) closeCase()
+  else if (section.value !== 'cover') go('cover')
+}
+onMounted(() => addEventListener('keydown', onKey))
+onBeforeUnmount(() => removeEventListener('keydown', onKey))
 </script>
 
 <template>
-  <div class="relative flex min-h-dvh flex-col overflow-x-clip">
-    <SiteNav v-if="showNav" />
-
-    <RouterView v-slot="{ Component, route: viewRoute }">
-      <PageTransition>
-        <div :key="viewRoute.path" class="flex flex-1 flex-col">
-          <main class="flex flex-1 flex-col">
-            <component :is="Component" />
-          </main>
-          <SiteFooter v-if="!isCaseStudy(viewRoute.name)" :home="viewRoute.name === 'home'" />
-        </div>
-      </PageTransition>
-    </RouterView>
-
-    <GalleryViewer />
-    <SiteCursor />
-  </div>
+  <main>
+    <h1 class="sr-only">Illya Shpylka, UX/UI designer</h1>
+    <BinderMobile v-if="mobile" :file="file" @file="file = $event" />
+    <BinderDesk v-else :file="file" @file="file = $event" />
+  </main>
 </template>
