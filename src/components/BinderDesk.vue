@@ -1,0 +1,243 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import AboutText from '@/components/AboutText.vue'
+import CaseFile from '@/components/CaseFile.vue'
+import ContactInfo from '@/components/ContactInfo.vue'
+import CreativeCollage from '@/components/CreativeCollage.vue'
+import DocStack from '@/components/DocStack.vue'
+import LogoMark from '@/components/LogoMark.vue'
+import NameSticker from '@/components/NameSticker.vue'
+import NoteEnvelope from '@/components/NoteEnvelope.vue'
+import PolaroidPhoto from '@/components/PolaroidPhoto.vue'
+import PrintLightbox from '@/components/PrintLightbox.vue'
+import ResumeSheet from '@/components/ResumeSheet.vue'
+import WorkList from '@/components/WorkList.vue'
+import { SECTIONS, useFolder } from '@/composables/useFolder'
+import { background } from '@/data/about'
+import { mailto, site } from '@/data/site'
+import type { Section } from '@/router'
+
+/**
+ * Desktop: a 1440 × 900 stage, scaled to fit the window. The binder is a stack of pages
+ * that flip left like a book. Each divider shows its section on the right (front) and
+ * the next section's stapled sheet on the left (back).
+ */
+const { section, caseSlug, printSlug, go, openCase, closeCase, openPrint, stepPrint, closePrint } =
+  useFolder()
+const emit = defineEmits<{ file: [slug: string] }>()
+const props = defineProps<{ file: string }>()
+
+const TAB: Record<
+  Exclude<Section, 'cover'>,
+  { top: number; color: string; inner: string; text: string }
+> = {
+  work: { top: 30, color: 'var(--work)', inner: 'var(--work-in)', text: 'var(--cream)' },
+  creative: {
+    top: 208,
+    color: 'var(--creative)',
+    inner: 'var(--creative-in)',
+    text: 'var(--cream)',
+  },
+  about: { top: 386, color: 'var(--about)', inner: 'var(--about-in)', text: 'var(--ink)' },
+  contact: { top: 564, color: 'var(--contact)', inner: 'var(--contact-in)', text: 'var(--ink)' },
+}
+const pages = SECTIONS.map((s, i) => ({
+  s,
+  next: SECTIONS[i + 1],
+  tab: s === 'cover' ? undefined : TAB[s],
+}))
+
+/* ---------- scale the stage ---------- */
+const stage = ref<HTMLElement>()
+const ZOOM = typeof CSS !== 'undefined' && CSS.supports('zoom', '1')
+function fit() {
+  const el = stage.value
+  if (!el) return
+  const s = Math.min(innerWidth / 1440, innerHeight / 900)
+  if (ZOOM) el.style.zoom = String(s)
+  else el.style.transform = `translate(-50%, -50%) scale(${s})`
+}
+
+/* ---------- page flips ---------- */
+const K = ref(SECTIONS.indexOf(section.value))
+const ps = reactive(pages.map(() => ({ transform: '', delay: 0, z: 0 })))
+const peek = ref(-1)
+const timers: number[] = []
+
+function place(i: number, k: number) {
+  const flip = i < k
+  const n = flip ? k - 1 - i : i - k
+  return `translate(${flip ? -n * 4 : n * 4}px, ${n * 5}px) rotateY(${flip ? -180 : 0}deg)`
+}
+function setZ() {
+  ps.forEach((p, i) => (p.z = i < K.value ? 10 + i : 30 - i))
+}
+function flipTo(k: number) {
+  if (k === K.value) return
+  timers.forEach(clearTimeout)
+  timers.length = 0
+  peek.value = -1
+  const prev = K.value
+  K.value = k
+  let last = 0
+  ps.forEach((p, i) => {
+    const was = i < prev
+    const now = i < k
+    let d = 0
+    if (was !== now) {
+      const n = k > prev ? i - prev : prev - 1 - i
+      d = n * 150
+      last = Math.max(last, d)
+      const z = 60 + (k > prev ? i : 10 - i)
+      timers.push(window.setTimeout(() => (p.z = z), d))
+    }
+    p.delay = d
+    p.transform = place(i, k)
+  })
+  timers.push(window.setTimeout(setZ, last + 700))
+}
+ps.forEach((p, i) => (p.transform = place(i, K.value)))
+setZ()
+watch(section, (s) => flipTo(SECTIONS.indexOf(s)))
+
+const open = computed(() => K.value > 0)
+const crumb = computed(() => {
+  const c = caseSlug.value
+  return c ? `illya shpylka / work / ${c}` : `illya shpylka / portfolio / ${section.value}`
+})
+
+function pickFile(slug: string) {
+  emit('file', slug)
+  if (section.value !== 'work') go('work')
+}
+function nextFile(slug: string) {
+  emit('file', slug)
+  openCase(slug)
+}
+
+onMounted(() => {
+  fit()
+  addEventListener('resize', fit)
+})
+onBeforeUnmount(() => {
+  removeEventListener('resize', fit)
+  timers.forEach(clearTimeout)
+})
+
+const now = background[0]
+const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
+</script>
+
+<template>
+  <div class="desk" :class="{ open, lifted, zoomfit: ZOOM }">
+    <div id="stage" ref="stage">
+      <header class="topbar">
+        <span></span>
+        <nav aria-label="Contact links">
+          <a :href="mailto()">Email →</a>
+          <a :href="site.linkedin" target="_blank" rel="noopener">LinkedIn →</a>
+          <a :href="site.resume" target="_blank" rel="noopener">Resume →</a>
+        </nav>
+      </header>
+      <button type="button" class="closefolder" :tabindex="open ? 0 : -1" @click="go('cover')">
+        ← Close folder
+      </button>
+      <p v-if="now" class="now">
+        <span>Now</span><b>{{ now.title }},<br />{{ now.meta.split(' · ')[0] }}</b>
+      </p>
+      <p class="foot">© {{ new Date().getFullYear() }} {{ site.name }}</p>
+
+      <div class="folder">
+        <div
+          v-for="(pg, i) in pages"
+          :key="pg.s"
+          class="page"
+          :class="[pg.s, { peek: peek === i }]"
+          :style="{
+            transform: ps[i]!.transform,
+            transitionDelay: `${ps[i]!.delay}ms`,
+            zIndex: ps[i]!.z,
+          }"
+        >
+          <!-- front -->
+          <div
+            class="face front"
+            :style="pg.tab ? { backgroundColor: pg.tab.color } : undefined"
+            @click="pg.s === 'cover' && !open && go('work')"
+          >
+            <template v-if="pg.s === 'cover'">
+              <div class="lback"></div>
+              <div class="lstaple"></div>
+              <div class="acr"></div>
+              <LogoMark class="cmark" />
+              <div class="spine"></div>
+              <NameSticker />
+              <button type="button" class="sr-only" @click="go('work')">Open the folder</button>
+            </template>
+            <div v-else class="content" :inert="K !== i">
+              <DocStack
+                v-if="pg.s === 'work'"
+                :active="props.file"
+                :animate="section === 'work'"
+                @pick="pickFile"
+                @open="openCase"
+              />
+              <CreativeCollage v-else-if="pg.s === 'creative'" @open="openPrint" />
+              <template v-else-if="pg.s === 'about'">
+                <ResumeSheet class="sheet" />
+                <PolaroidPhoto />
+              </template>
+              <NoteEnvelope v-else-if="pg.s === 'contact'" :active="section === 'contact'" />
+            </div>
+            <button
+              v-if="pg.tab"
+              type="button"
+              class="tab r"
+              :style="{ top: `${pg.tab.top}px`, backgroundColor: pg.tab.color, color: pg.tab.text }"
+              @click.stop="go(pg.s)"
+              @mouseenter="peek = i"
+              @mouseleave="peek = -1"
+            >
+              <span>{{ pg.s }}</span>
+            </button>
+          </div>
+
+          <!-- back -->
+          <div class="face back" :style="pg.tab ? { backgroundColor: pg.tab.inner } : undefined">
+            <template v-if="pg.next">
+              <div class="under"></div>
+              <div class="sheet lsheet" :inert="K !== i + 1">
+                <WorkList v-if="pg.next === 'work'" :active="props.file" @pick="pickFile" />
+                <div v-else-if="pg.next === 'creative'" class="intro2">
+                  <h2 class="sh-title">Creative</h2>
+                  <p>
+                    Graphic design, posters and brand work. The side of me that cares about type and
+                    layout.
+                  </p>
+                </div>
+                <AboutText v-else-if="pg.next === 'about'" />
+                <ContactInfo v-else-if="pg.next === 'contact'" />
+              </div>
+              <div class="staple"></div>
+            </template>
+            <button
+              v-if="pg.tab"
+              type="button"
+              class="tab l"
+              tabindex="-1"
+              :style="{ top: `${pg.tab.top}px`, backgroundColor: pg.tab.color, color: pg.tab.text }"
+              @click.stop="go(pg.s)"
+              @mouseenter="peek = i"
+              @mouseleave="peek = -1"
+            >
+              <span>{{ pg.s }}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <CaseFile :slug="caseSlug" @close="closeCase" @next="nextFile" />
+      <PrintLightbox :slug="printSlug" @close="closePrint" @go="stepPrint" />
+    </div>
+  </div>
+</template>

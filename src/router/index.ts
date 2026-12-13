@@ -1,67 +1,62 @@
-import { createRouter, createWebHistory, START_LOCATION } from 'vue-router'
-import HomePage from '../views/HomePage.vue'
-import { uxProjects } from '@/data/uxProjects'
-import { waitForPageLeave } from './scrollSignal'
+import { createRouter, createWebHistory } from 'vue-router'
+import { findCase } from '@/data/caseStudies'
+import { findDesign } from '@/data/designProjects'
 
-async function waitForElement(selector: string) {
-  for (let i = 0; i < 60 && !document.querySelector(selector); i++) {
-    await new Promise((resolve) => requestAnimationFrame(resolve))
-  }
-}
+/**
+ * The whole site is one binder on one screen. The URL only says which section is open,
+ * plus an open case file or print, so links and the back button still work.
+ * Every route renders nothing: the binder in App.vue reads the route.
+ */
+const Empty = { render: () => null }
+
+export type Section = 'cover' | 'work' | 'creative' | 'about' | 'contact'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    { path: '/', name: 'cover', component: Empty, meta: { section: 'cover' } },
+    { path: '/work', name: 'work', component: Empty, meta: { section: 'work' } },
     {
-      path: '/',
-      name: 'home',
-      component: HomePage,
+      path: '/work/:slug',
+      name: 'case',
+      component: Empty,
+      meta: { section: 'work' },
+      beforeEnter: (to) => !!findCase(String(to.params.slug)) || { name: 'work' },
     },
+    { path: '/creative', name: 'creative', component: Empty, meta: { section: 'creative' } },
     {
-      path: '/work',
-      name: 'work',
-      component: () => import('@/views/WorkPage.vue'),
+      path: '/creative/:slug',
+      name: 'print',
+      component: Empty,
+      meta: { section: 'creative' },
+      beforeEnter: (to) => !!findDesign(String(to.params.slug)) || { name: 'creative' },
     },
-    {
-      path: '/creative',
-      name: 'creative',
-      component: () => import('@/views/CreativePage.vue'),
-    },
-    {
-      path: '/about',
-      name: 'about',
-      component: () => import('@/views/AboutView.vue'),
-    },
-    {
-      path: '/work/ux-ui/ui-studies',
-      name: 'work-ux-ui-studies',
-      component: () => import('@/views/work/UiStudiesPage.vue'),
-    },
-    {
-      path: '/work/ux-ui/:slug',
-      name: 'work-ux-ui-project',
-      component: () => import('@/views/work/ProjectPage.vue'),
-      props: true,
-      beforeEnter: (to) => uxProjects.some((p) => p.slug === to.params.slug) || { path: '/work' },
-    },
+    { path: '/about', name: 'about', component: Empty, meta: { section: 'about' } },
+    { path: '/contact', name: 'contact', component: Empty, meta: { section: 'contact' } },
+    // Old addresses from the previous site.
+    { path: '/work/ux-ui/:slug', redirect: (to) => `/work/${String(to.params.slug)}` },
     { path: '/work/design', redirect: '/creative' },
-    { path: '/work/dev', redirect: '/work' },
-    { path: '/work/:pathMatch(.*)*', redirect: '/work' },
-    {
-      path: '/:pathMatch(.*)*',
-      redirect: '/',
-    },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
-  async scrollBehavior(to, from, savedPosition) {
-    if (from !== START_LOCATION && from.path !== to.path) await waitForPageLeave()
-    if (savedPosition) return savedPosition
-    if (to.hash) {
-      await waitForElement(to.hash)
-      const desktop = window.matchMedia('(min-width: 1024px)').matches
-      return { el: to.hash, top: desktop ? 32 : 80 }
-    }
-    return { top: 0 }
-  },
+})
+
+const TITLES: Record<string, string> = {
+  cover: 'Illya Shpylka · UX/UI designer',
+  work: 'Work · Illya Shpylka',
+  creative: 'Creative · Illya Shpylka',
+  about: 'About · Illya Shpylka',
+  contact: 'Contact · Illya Shpylka',
+}
+
+router.afterEach((to) => {
+  const item =
+    to.name === 'case'
+      ? findCase(String(to.params.slug))?.title
+      : to.name === 'print'
+        ? findDesign(String(to.params.slug))?.title
+        : undefined
+  const section = String(to.meta.section ?? 'cover')
+  document.title = item ? `${item} · Illya Shpylka` : (TITLES[section] ?? TITLES.cover!)
 })
 
 export default router
