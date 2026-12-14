@@ -1147,12 +1147,23 @@ textarea:focus-visible {
   color: var(--red);
 }
 .stack.live .doc .itab {
-  animation: tab-up 0.5s var(--ease) backwards;
-  animation-delay: calc(450ms + var(--j) * 90ms);
+  animation: tab-up 0.45s var(--ease) backwards;
+  /* Waits for the page flip to land. */
+  animation-delay: calc(820ms + var(--j) * 90ms);
 }
+/* Out of sight while the page isn't open, so a slow hand flip never shows them. */
+.stack:not(.live) .doc .itab {
+  visibility: hidden;
+}
+/* Rises from behind the sheet edge: the part still below the edge is cut off. */
 @keyframes tab-up {
   from {
-    translate: 0 28px;
+    translate: 0 30px;
+    clip-path: inset(0 0 34px 0);
+  }
+  to {
+    translate: 0 0;
+    clip-path: inset(0 0 0 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {

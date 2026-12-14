@@ -312,7 +312,8 @@
 /* Its free edge rises a touch, as if the flip were starting. Done flat (foreshortened,
    not real 3D) so the pages under it can never poke through. */
 .desk .page.cover.peek .face.front {
-  transform: scaleX(0.972) skewY(-0.5deg);
+  /* No sideways shrink: the edge stays under the pointer, so the hover can't flicker. */
+  transform: skewY(-0.8deg);
 }
 .desk .page.cover.peek .face.front .acr {
   box-shadow:
@@ -1354,6 +1355,11 @@ button.row:hover b,
 }
 .desk .grip.l {
   left: 0;
+}
+/* The cover's grab zone: a wide strip along its whole free edge. */
+.desk .page.cover .grip.r {
+  right: -10px;
+  width: 120px;
 }
 .desk .folder:active,
 .desk .folder:active .grip {
