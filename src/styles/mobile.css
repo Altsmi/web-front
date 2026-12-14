@@ -758,3 +758,7 @@ html:has(.mob),
 html:has(.mob) body {
   overscroll-behavior-x: none;
 }
+.mob .cquotes blockquote {
+  font-size: 18px;
+  padding-left: 16px;
+}

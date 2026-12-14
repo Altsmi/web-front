@@ -542,6 +542,25 @@ textarea:focus-visible {
   width: 100%;
   height: auto;
 }
+/* Pull quotes: big sans, a red rule on the left, typed quote marks */
+.cquotes {
+  display: grid;
+  gap: 20px;
+}
+.cquotes blockquote {
+  position: relative;
+  padding-left: 22px;
+  border-left: 3px solid var(--red);
+  font: 700 22px/1.35 var(--sans);
+  letter-spacing: -0.01em;
+  max-width: 640px;
+}
+.cquotes blockquote::before {
+  content: '“';
+}
+.cquotes blockquote::after {
+  content: '”';
+}
 /* An image that's still missing: a dashed red box saying what goes there. */
 .cph {
   display: grid;

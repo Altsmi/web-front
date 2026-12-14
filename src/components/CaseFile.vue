@@ -96,6 +96,12 @@ const cols = (n: number) => `cols-${Math.min(Math.max(n, 1), 4)}`
         <section v-for="sec in shown.sections" :key="sec.title" class="csec">
           <h2>{{ sec.title }}</h2>
 
+          <div v-if="sec.quotes?.length" class="cquotes">
+            <blockquote v-for="q in sec.quotes" :key="q">
+              <PlaceholderText :text="q" />
+            </blockquote>
+          </div>
+
           <div v-if="sec.text?.length" class="ctext">
             <p v-for="p in sec.text" :key="p"><PlaceholderText :text="p" /></p>
           </div>
