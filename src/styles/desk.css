@@ -533,7 +533,7 @@ button.row:hover b,
 /* Creative: pocket sheet */
 .desk .sleeves {
   position: absolute;
-  inset: 22px 22px 22px 34px;
+  inset: 22px;
 }
 .desk .sleeves ul {
   position: absolute;

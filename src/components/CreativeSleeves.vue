@@ -51,7 +51,6 @@ watch(printSlug, (slug) => {
 
 <template>
   <div class="sleeves">
-    <span class="holes" aria-hidden="true"><b></b><b></b><b></b></span>
     <ul>
       <li v-for="{ p, img, behind, label } in pockets" :key="p.slug" class="slot">
         <div class="pk-in" :style="{ '--ar': ar[p.slug] ?? 0.8 }">

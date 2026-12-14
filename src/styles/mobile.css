@@ -327,7 +327,7 @@
 .mob .sleeves {
   position: relative;
   margin: 20px -6px 0;
-  padding: 12px 10px 12px 22px;
+  padding: 12px 10px;
 }
 .mob .pk-in {
   /* No hover on touch: less room above the print. */
