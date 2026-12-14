@@ -619,49 +619,50 @@ textarea:focus-visible {
   z-index: 2;
   pointer-events: none;
   opacity: 1;
-  animation: shuffle 0.75s var(--ease) forwards;
+  /* z-index runs as its own animation: mixed into the move it would keep the move off the GPU. */
+  animation:
+    shuffle 0.75s var(--ease) forwards,
+    lv-z 0.75s linear forwards;
 }
 .lb.on .big.lv.l {
-  animation-name: shuffle-l;
+  animation-name: shuffle-l, lv-z;
+}
+@keyframes lv-z {
+  0%,
+  45% {
+    z-index: 2;
+  }
+  46%,
+  100% {
+    z-index: 0;
+  }
 }
 @keyframes shuffle {
   0% {
-    z-index: 2;
     transform: translateX(var(--dx, 0px)) rotate(-1.2deg);
   }
   45% {
-    z-index: 2;
     transform: translate(58%, -2%) rotate(5deg);
-  }
-  46% {
-    z-index: 0;
   }
   85% {
     opacity: 1;
   }
   100% {
-    z-index: 0;
     transform: translate(10px, 4px) rotate(1.2deg);
     opacity: 0;
   }
 }
 @keyframes shuffle-l {
   0% {
-    z-index: 2;
     transform: translateX(var(--dx, 0px)) rotate(-1.2deg);
   }
   45% {
-    z-index: 2;
     transform: translate(-58%, -2%) rotate(-7deg);
-  }
-  46% {
-    z-index: 0;
   }
   85% {
     opacity: 1;
   }
   100% {
-    z-index: 0;
     transform: translate(10px, 4px) rotate(1.2deg);
     opacity: 0;
   }

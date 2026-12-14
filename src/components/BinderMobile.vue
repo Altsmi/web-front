@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch, watchEffect } from 'vue'
 import AboutText from '@/components/AboutText.vue'
 import CaseFile from '@/components/CaseFile.vue'
 import ContactInfo from '@/components/ContactInfo.vue'
@@ -9,7 +9,7 @@ import LogoMark from '@/components/LogoMark.vue'
 import NameSticker from '@/components/NameSticker.vue'
 import NoteEnvelope from '@/components/NoteEnvelope.vue'
 import PolaroidPhoto from '@/components/PolaroidPhoto.vue'
-import PrintLightbox from '@/components/PrintLightbox.vue'
+import PrintLayer from '@/components/PrintLayer.vue'
 import ResumeSheet from '@/components/ResumeSheet.vue'
 import WindowLight from '@/components/WindowLight.vue'
 import WorkList from '@/components/WorkList.vue'
@@ -20,8 +20,7 @@ import { SECTIONS, useFolder } from '@/composables/useFolder'
  * and a fixed column of tabs on the right jumps to any section, forward or back.
  * Each section is one stapled sheet that scrolls.
  */
-const { section, caseSlug, printSlug, go, openCase, closeCase, openPrint, stepPrint, closePrint } =
-  useFolder()
+const { section, caseSlug, printSlug, go, openCase, closeCase, openPrint } = useFolder()
 const emit = defineEmits<{ file: [slug: string] }>()
 const props = defineProps<{ file: string }>()
 
@@ -138,10 +137,14 @@ onBeforeUnmount(() => {
   timers.forEach(clearTimeout)
   removeEventListener('pointermove', onMove)
 })
+// Set straight on the element: as a template class it would re-render the whole binder
+// each time a print or case opens.
+const deskEl = ref<HTMLElement | null>(null)
+watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !!printSlug.value))
 </script>
 
 <template>
-  <div class="mob" :class="{ open: K > 0, lifted: !!caseSlug || !!printSlug }">
+  <div ref="deskEl" class="mob" :class="{ open: K > 0 }">
     <header class="bar">
       <LogoMark />
       <button type="button" class="closex" :tabindex="K > 0 ? 0 : -1" @click="go('cover')">
@@ -223,7 +226,7 @@ onBeforeUnmount(() => {
     </nav>
 
     <CaseFile :slug="caseSlug" @close="closeCase" @next="nextFile" />
-    <PrintLightbox :slug="printSlug" @close="closePrint" @go="stepPrint" />
+    <PrintLayer />
     <WindowLight />
   </div>
 </template>

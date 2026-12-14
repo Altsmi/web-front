@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import PlaceholderText from '@/components/PlaceholderText.vue'
-import { designProjects, findDesign, thumbOf, type DesignProject } from '@/data/designProjects'
+import {
+  designProjects,
+  findDesign,
+  largeOf,
+  thumbOf,
+  type DesignProject,
+} from '@/data/designProjects'
 
 /**
  * A creative project lifted off the board: the print on the left, caption card on the right.
@@ -25,7 +31,8 @@ const on = computed(() => !!props.slug)
 const images = computed(() => {
   const p = shown.value
   if (!p) return []
-  return p.cover ? [{ src: p.cover, alt: p.title }, ...p.images] : p.images
+  const all = p.cover ? [{ src: p.cover, alt: p.title }, ...p.images] : p.images
+  return all.map((im) => ({ ...im, src: largeOf(im.src) }))
 })
 const image = computed(() => images.value[index.value])
 const multi = computed(() => images.value.length > 1)
@@ -129,6 +136,15 @@ function overSource(src: HTMLElement, b = big.value!) {
 const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms))
 const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
 
+async function warmSet(slug: string) {
+  for (const x of images.value.slice(1)) {
+    if (props.slug !== slug) return
+    const i = new Image()
+    i.src = x.src
+    await i.decode().catch(() => {})
+  }
+}
+
 /** True until the opening flight starts: the caption card waits for it. */
 const flying = ref(false)
 
@@ -153,10 +169,12 @@ async function flyOut(slug: string) {
   b.style.transition = 'transform 0.55s cubic-bezier(0.45, 0, 0.2, 1)'
   b.style.transform = ''
   b.style.opacity = ''
-  // Load the rest of the set now, so a drag shows the next print, not blank paper.
-  for (const x of images.value) new Image().src = x.src
   window.setTimeout(() => {
-    if (props.slug === slug) b.style.transition = ''
+    if (props.slug !== slug) return
+    b.style.transition = ''
+    // Once it has landed, get the rest of the set ready one by one, so a drag shows the
+    // next print and decoding never competes with the flight.
+    void warmSet(slug)
   }, 580)
 }
 

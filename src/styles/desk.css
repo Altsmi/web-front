@@ -230,9 +230,8 @@
 }
 .desk:not(.open) .page.work .face.front .content {
   filter: blur(7px) saturate(0.8);
-}
-.desk .page.work .face.front .content {
-  transition: filter 0.5s;
+  /* Never animate a blur: it repaints the whole sheet every frame. Snap it on once the cover is shut. */
+  transition: filter 0s 0.8s;
 }
 .desk .lback {
   position: absolute;

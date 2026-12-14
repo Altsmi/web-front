@@ -707,11 +707,10 @@
 }
 
 /* Closed: the smoked cover hides what's under it. Open overlay: hide the top bar. */
-.mob .pg:not(.cover) .sheetwrap {
-  transition: filter 0.5s;
-}
 .mob:not(.open) .pg:not(.cover) .sheetwrap {
   filter: blur(8px) saturate(0.8);
+  /* Snap the blur on once the cover is shut: an animated blur repaints every frame. */
+  transition: filter 0s 0.8s;
 }
 .mob .bar {
   transition: opacity 0.3s;

@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
 import { useFolder } from '@/composables/useFolder'
-import { deskImage, designProjects, thumbOf, type DesignProject } from '@/data/designProjects'
+import {
+  deskImage,
+  designProjects,
+  largeOf,
+  thumbOf,
+  type DesignProject,
+} from '@/data/designProjects'
 
 /**
  * The Creative page: a clear plastic pocket sheet clipped into the binder.
@@ -50,7 +56,7 @@ const clear = () => {
 /** Start loading the full print as soon as the pointer is on it, so the flight out is smooth. */
 const warm = new Set<string>()
 function preload(p: DesignProject) {
-  const src = deskImage(p)
+  const src = largeOf(deskImage(p))
   if (!src || warm.has(src)) return
   warm.add(src)
   const i = new Image()

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch, watchEffect } from 'vue'
 import AboutText from '@/components/AboutText.vue'
 import CaseFile from '@/components/CaseFile.vue'
 import ContactInfo from '@/components/ContactInfo.vue'
@@ -9,7 +9,7 @@ import LogoMark from '@/components/LogoMark.vue'
 import NameSticker from '@/components/NameSticker.vue'
 import NoteEnvelope from '@/components/NoteEnvelope.vue'
 import PolaroidPhoto from '@/components/PolaroidPhoto.vue'
-import PrintLightbox from '@/components/PrintLightbox.vue'
+import PrintLayer from '@/components/PrintLayer.vue'
 import ResumeSheet from '@/components/ResumeSheet.vue'
 import WindowLight from '@/components/WindowLight.vue'
 import WorkList from '@/components/WorkList.vue'
@@ -23,8 +23,7 @@ import type { Section } from '@/router'
  * that flip left like a book. Each divider shows its section on the right (front) and
  * the next section's stapled sheet on the left (back).
  */
-const { section, caseSlug, printSlug, go, openCase, closeCase, openPrint, stepPrint, closePrint } =
-  useFolder()
+const { section, caseSlug, printSlug, go, openCase, closeCase, openPrint } = useFolder()
 const emit = defineEmits<{ file: [slug: string] }>()
 const props = defineProps<{ file: string }>()
 
@@ -210,11 +209,14 @@ onBeforeUnmount(() => {
 })
 
 const now = background[0]
-const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
+// Set straight on the element: as a template class it would re-render the whole binder
+// each time a print or case opens.
+const deskEl = ref<HTMLElement | null>(null)
+watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !!printSlug.value))
 </script>
 
 <template>
-  <div class="desk" :class="{ open, lifted, zoomfit: ZOOM }">
+  <div ref="deskEl" class="desk" :class="{ open, zoomfit: ZOOM }">
     <div id="stage" ref="stage">
       <header class="topbar">
         <span></span>
@@ -350,7 +352,7 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
       </div>
 
       <CaseFile :slug="caseSlug" @close="closeCase" @next="nextFile" />
-      <PrintLightbox :slug="printSlug" @close="closePrint" @go="stepPrint" />
+      <PrintLayer />
       <WindowLight />
     </div>
   </div>

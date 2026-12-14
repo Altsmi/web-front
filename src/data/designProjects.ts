@@ -275,7 +275,13 @@ export const designProjects: DesignProject[] = [
  * Small version (480px wide) for the collage and thumbnails. Each full image has one next to it:
  * name.webp → name-sm.webp. Small images keep the page flips smooth.
  */
-export const thumbOf = (src: string) => src.replace(/\.webp$/, '-sm.webp')
+export const thumbOf = (src: string) => src.replace(/(-lg)?\.webp$/, '-sm.webp')
+
+/**
+ * Screen version (1600px on the long side) for the open print: name.webp → name-lg.webp.
+ * Big enough for a sharp print on retina, about half the decode work of the originals.
+ */
+export const largeOf = (src: string) => src.replace(/(-lg)?\.webp$/, '-lg.webp')
 
 /** The image used on the desk: the cover if there is one, else the first image. */
 export const deskImage = (p: DesignProject) => p.cover ?? p.images[0]?.src ?? ''
