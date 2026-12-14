@@ -28,4 +28,5 @@ export const background: BackgroundRow[] = [
   { label: 'Also', title: 'Barista + technical mentor', meta: 'Specialty coffee' },
 ]
 
-export const tools = ['Figma', 'FigJam', 'Maze', 'Vue', 'Tailwind', 'TypeScript']
+/** The tool stamps on the About sheet. Each one shows where it was used. */
+export const tools = ['Figma', 'Illustrator', 'Photoshop', 'InDesign', 'Claude']

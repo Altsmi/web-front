@@ -2,7 +2,10 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { designProjects, findDesign, thumbOf, type DesignProject } from '@/data/designProjects'
 
-/** A creative project lifted off the desk: big print on the left, caption card on the right. */
+/**
+ * A creative project lifted off the desk: the print on the left, caption card on the right.
+ * The print's paper takes the shape of each image, and resizes as you move through a set.
+ */
 const props = defineProps<{ slug: string | null }>()
 const emit = defineEmits<{ close: []; go: [slug: string] }>()
 
@@ -10,6 +13,9 @@ const shown = ref<DesignProject | undefined>(findDesign(props.slug ?? undefined)
 const index = ref(0)
 const fading = ref(false)
 const closeBtn = ref<HTMLButtonElement>()
+const img = ref<HTMLImageElement>()
+/** Width / height of the image on show. The paper sizes itself from it in CSS. */
+const ar = ref(0.8)
 
 const on = computed(() => !!props.slug)
 const images = computed(() => {
@@ -20,12 +26,20 @@ const images = computed(() => {
 const image = computed(() => images.value[index.value])
 const multi = computed(() => images.value.length > 1)
 
+/** Fade the print out, change it, and fade back in once the new image has loaded. */
 const swap = (fn: () => void) => {
   fading.value = true
-  window.setTimeout(() => {
+  window.setTimeout(async () => {
     fn()
-    fading.value = false
+    await nextTick()
+    if (img.value?.complete) loaded()
   }, 180)
+}
+
+function loaded() {
+  const el = img.value
+  if (el?.naturalWidth) ar.value = el.naturalWidth / el.naturalHeight
+  fading.value = false
 }
 
 watch(
@@ -92,37 +106,48 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
   >
     <div class="dim" @click="emit('close')"></div>
     <button ref="closeBtn" type="button" class="ovx" @click="emit('close')">Close ×</button>
-    <figure class="big" :class="{ pile: multi }">
-      <img v-if="image" :src="image.src" :alt="image.alt" :class="{ fading }" draggable="false" />
-      <figcaption>
-        {{ image && 'caption' in image && image.caption ? image.caption : shown?.title }}
-      </figcaption>
-    </figure>
-    <div v-if="shown" class="cap">
-      <h2>{{ shown.title }}</h2>
-      <div class="kv">
-        <span class="k">Tools</span><b>{{ shown.tools.join(', ') }}</b>
-      </div>
-      <p v-if="shown.description">{{ shown.description }}</p>
-      <template v-if="multi">
-        <span class="k">In this set</span>
-        <div class="thumbs">
-          <button
-            v-for="(im, i) in images"
-            :key="im.src"
-            type="button"
-            :class="{ on: i === index }"
-            :aria-label="`Show print ${i + 1} of ${images.length}`"
-            :aria-pressed="i === index"
-            @click="pick(i)"
-          >
-            <img :src="thumbOf(im.src)" alt="" />
-          </button>
+    <div class="lb-row">
+      <figure class="big" :class="{ pile: multi }" :style="{ '--ar': ar }">
+        <img
+          v-if="image"
+          ref="img"
+          :src="image.src"
+          :alt="image.alt"
+          :class="{ fading }"
+          draggable="false"
+          @load="loaded"
+          @error="loaded"
+        />
+        <figcaption>
+          {{ image && 'caption' in image && image.caption ? image.caption : shown?.title }}
+        </figcaption>
+      </figure>
+      <div v-if="shown" class="cap">
+        <h2>{{ shown.title }}</h2>
+        <div class="kv">
+          <span class="k">Tools</span><b>{{ shown.tools.join(', ') }}</b>
         </div>
-      </template>
-      <div class="lbnav">
-        <button type="button" class="lnk" @click="step(-1)">← Prev</button>
-        <button type="button" class="lnk" @click="step(1)">Next →</button>
+        <p v-if="shown.description">{{ shown.description }}</p>
+        <template v-if="multi">
+          <span class="k">In this set</span>
+          <div class="thumbs">
+            <button
+              v-for="(im, i) in images"
+              :key="im.src"
+              type="button"
+              :class="{ on: i === index }"
+              :aria-label="`Show print ${i + 1} of ${images.length}`"
+              :aria-pressed="i === index"
+              @click="pick(i)"
+            >
+              <img :src="thumbOf(im.src)" alt="" />
+            </button>
+          </div>
+        </template>
+        <div class="lbnav">
+          <button type="button" class="lnk" @click="step(-1)">← Prev</button>
+          <button type="button" class="lnk" @click="step(1)">Next →</button>
+        </div>
       </div>
     </div>
   </div>

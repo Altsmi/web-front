@@ -618,13 +618,26 @@
   padding: 8px 12px;
 }
 
-/* Lightbox */
-.mob .lb .big {
+/* Lightbox: print on top sized to the image, caption card below */
+.mob .lb-row {
   position: absolute;
-  left: 24px;
-  right: 24px;
-  top: 64px;
-  height: 52dvh;
+  inset: 64px 24px max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  pointer-events: none;
+}
+.mob .lb-row > * {
+  pointer-events: auto;
+}
+.mob .lb .big {
+  --mw: calc(100vw - 68px);
+  --mh: calc(56dvh - 44px);
+  position: relative;
+  flex: none;
+  width: calc(min(var(--mw), var(--mh) * var(--ar)) + 20px);
+  height: calc(min(var(--mh), var(--mw) / var(--ar)) + 44px);
   background-color: var(--sheet);
   padding: 10px 10px 34px;
   box-shadow:
@@ -632,7 +645,11 @@
     0 20px 40px rgba(0, 0, 0, 0.5);
   transform: translateY(40px) rotate(-1.2deg);
   opacity: 0;
-  transition: all 0.5s var(--ease);
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.5s var(--ease),
+    width 0.5s var(--ease),
+    height 0.5s var(--ease);
 }
 .mob .lb.on .big {
   transform: rotate(-1.2deg);
@@ -650,12 +667,11 @@
   transform: translate(5px, 2px) rotate(1.2deg);
 }
 .mob .lb .cap {
-  left: 24px;
-  right: 24px;
-  bottom: max(24px, env(safe-area-inset-bottom));
+  align-self: stretch;
+  flex: 0 1 auto;
+  min-height: 0;
   padding: 14px 16px;
   transform: translateY(30px) rotate(0.8deg);
-  max-height: calc(48dvh - 110px);
   overflow-y: auto;
 }
 .mob .lb.on .cap {
