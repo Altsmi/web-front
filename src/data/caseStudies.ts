@@ -178,7 +178,7 @@ export const caseStudies: CaseStudy[] = [
       {
         title: 'Who I designed for',
         text: [
-          'Marcus, an electrician who bills from his van. Secondary: David, an owner who checks unpaid invoices before payroll. Both personas are built from the discovery talks.',
+          'Marcus, an electrician who bills from his van. Secondary: David, an owner who checks unpaid invoices before payroll. Both personas are built from these 10 real people.',
         ],
         images: [
           [
