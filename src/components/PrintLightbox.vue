@@ -34,22 +34,124 @@ const note = computed(
   () => shown.value?.note ?? '[One or two lines about the idea behind this piece]',
 )
 
-/** Fade the print out, change it, and fade back in once the new image has loaded. */
-const swap = (fn: () => void) => {
+/**
+ * How the print changes when the image changes, so a new shape never looks stretched.
+ * deal: the top print slides off and the next one settles up from underneath.
+ * fade: the print fades out and the next one drops in at its own size.
+ * frame: the paper keeps one size for the whole set; only the image changes.
+ * flip: the top print turns away like a page, the next one is underneath.
+ */
+export type Change = 'deal' | 'fade' | 'frame' | 'flip'
+const CHANGES: { id: Change; label: string }[] = [
+  { id: 'deal', label: 'Deal off the stack' },
+  { id: 'fade', label: 'Fade and drop in' },
+  { id: 'frame', label: 'One frame per set' },
+  { id: 'flip', label: 'Flip like a page' },
+]
+const PREVIEW_SWITCH = !!import.meta.env.VITE_PREVIEW_SWITCH
+const change = ref<Change>(
+  (PREVIEW_SWITCH && (localStorage.getItem('print-change') as Change)) || 'deal',
+)
+watch(change, (c) => localStorage.setItem('print-change', c))
+
+interface Leaving {
+  src: string
+  caption: string
+  style: Record<string, string>
+  go: boolean
+}
+const leaving = ref<Leaving | null>(null)
+let settle: (() => void) | null = null
+let leaveTimer = 0
+let lockAr = false
+
+const swap = (fn: () => void, sameSet = false) => {
   turned.value = false
-  fading.value = true
-  window.setTimeout(async () => {
+  const b = big.value
+  if (!b || still() || !image.value) {
     fn()
-    await nextTick()
-    if (img.value?.complete) loaded()
+    return
+  }
+  clearTimeout(leaveTimer)
+  const mode = change.value === 'frame' && !sameSet ? 'fade' : change.value
+
+  if (mode === 'deal' || mode === 'flip') {
+    leaving.value = {
+      src: image.value.src,
+      caption: captionOf(image.value),
+      style: {
+        left: `${b.offsetLeft}px`,
+        top: `${b.offsetTop}px`,
+        width: `${b.offsetWidth}px`,
+        height: `${b.offsetHeight}px`,
+      },
+      go: false,
+    }
+    fading.value = true
+    fn()
+    settle = () => {
+      // The real print is already at its new size underneath; let it rise into place.
+      b.style.transform =
+        mode === 'deal'
+          ? 'translate(14px, 10px) rotate(1.8deg) scale(0.97)'
+          : 'rotate(-1.2deg) scale(0.985)'
+      fading.value = false
+      void b.offsetWidth
+      requestAnimationFrame(() => {
+        b.style.transition = ''
+        b.style.transform = ''
+        if (leaving.value) leaving.value.go = true
+        leaveTimer = window.setTimeout(() => (leaving.value = null), 700)
+      })
+    }
+    void nextTick(() => {
+      if (img.value?.complete) loaded()
+    })
+    return
+  }
+
+  // fade + frame: fade out first, then change.
+  fading.value = true
+  if (mode === 'fade') {
+    b.style.transition = 'opacity 0.18s ease, transform 0.18s ease'
+    b.style.opacity = '0'
+    b.style.transform = 'rotate(-1.2deg) scale(0.96)'
+  }
+  window.setTimeout(() => {
+    lockAr = mode === 'frame'
+    fn()
+    settle = () => {
+      if (mode === 'fade') {
+        b.style.transform = 'translateY(-18px) rotate(-1.2deg) scale(1.03)'
+        b.style.opacity = '0'
+        void b.offsetWidth
+      }
+      requestAnimationFrame(() => {
+        b.style.transition = ''
+        b.style.transform = ''
+        b.style.opacity = ''
+        fading.value = false
+      })
+    }
+    void nextTick(() => {
+      if (img.value?.complete) loaded()
+    })
   }, 180)
 }
 
 function loaded() {
   const el = img.value
-  if (el?.naturalWidth) ar.value = el.naturalWidth / el.naturalHeight
-  fading.value = false
+  if (el?.naturalWidth && !lockAr) ar.value = el.naturalWidth / el.naturalHeight
+  lockAr = false
+  if (settle) {
+    const run = settle
+    settle = null
+    big.value!.style.transition = 'none'
+    void nextTick(run)
+  } else fading.value = false
 }
+
+const captionOf = (im: { caption?: string } | undefined) => im?.caption || shown.value?.title || ''
 
 /** The print on the collage that this project was lifted from. */
 const sourceOf = (slug: string) =>
@@ -131,7 +233,7 @@ watch(
 function step(d: number) {
   const n = images.value.length
   if (n > 1) {
-    swap(() => (index.value = (index.value + d + n) % n))
+    swap(() => (index.value = (index.value + d + n) % n), true)
     return
   }
   const i = designProjects.findIndex((p) => p.slug === shown.value?.slug)
@@ -140,7 +242,7 @@ function step(d: number) {
 }
 
 function pick(i: number) {
-  if (i !== index.value) swap(() => (index.value = i))
+  if (i !== index.value) swap(() => (index.value = i), true)
 }
 
 // Swipe left / right on touch screens.
@@ -185,6 +287,18 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
   >
     <div class="dim" @click="emit('close')"></div>
     <button ref="closeBtn" type="button" class="ovx" @click="emit('close')">Close ×</button>
+    <div v-if="PREVIEW_SWITCH" class="chg" role="group" aria-label="Preview: how the print changes">
+      <span>Change:</span>
+      <button
+        v-for="c in CHANGES"
+        :key="c.id"
+        type="button"
+        :aria-pressed="change === c.id"
+        @click="change = c.id"
+      >
+        {{ c.label }}
+      </button>
+    </div>
     <div class="lb-row">
       <figure
         ref="big"
@@ -205,9 +319,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
               @load="loaded"
               @error="loaded"
             />
-            <figcaption>
-              {{ image && 'caption' in image && image.caption ? image.caption : shown?.title }}
-            </figcaption>
+            <figcaption>{{ captionOf(image) }}</figcaption>
           </div>
           <div class="bk" :aria-hidden="!turned">
             <b>{{ shown?.title }}</b>
@@ -215,6 +327,18 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
           </div>
         </div>
       </figure>
+      <div
+        v-if="leaving"
+        class="big lv"
+        :class="{ go: leaving.go, flip: change === 'flip' }"
+        :style="leaving.style"
+        aria-hidden="true"
+      >
+        <div class="fr">
+          <img :src="leaving.src" alt="" draggable="false" />
+          <figcaption>{{ leaving.caption }}</figcaption>
+        </div>
+      </div>
       <div v-if="shown" class="cap">
         <h2>{{ shown.title }}</h2>
         <div class="kv">

@@ -601,6 +601,62 @@ textarea:focus-visible {
   margin-top: 16px;
 }
 
+/* The print dealt off the pile when the image changes */
+.lb.on .big.lv {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 1;
+  transform: rotate(-1.2deg);
+  transition:
+    transform 0.55s var(--ease),
+    opacity 0.45s 0.1s ease-in;
+}
+.lb.on .big.lv.go {
+  transform: translate(-46%, 6%) rotate(-11deg);
+  opacity: 0;
+}
+
+.lb.on .big.lv.flip {
+  transform-origin: 0 50%;
+  transition:
+    transform 0.65s var(--ease),
+    opacity 0.3s 0.35s ease-in;
+}
+.lb.on .big.lv.flip.go {
+  transform: perspective(1800px) rotate(-1.2deg) rotateY(-110deg);
+  opacity: 0;
+}
+
+/* Preview only: switch between ways the print changes */
+.lb .chg {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  translate: -50% 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  font: 700 11px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.lb .chg span {
+  padding: 6px 4px;
+  opacity: 0.7;
+}
+.lb .chg button {
+  padding: 6px 10px;
+  border: 1.5px solid rgba(234, 227, 204, 0.35);
+}
+.lb .chg button[aria-pressed='true'] {
+  border-color: #e05a4f;
+  color: #fff;
+}
+
 /* Collage: the spot a lifted print leaves behind */
 .print.gone {
   opacity: 0;
