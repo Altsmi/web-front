@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
 import { useFolder } from '@/composables/useFolder'
+import { hoverPrint } from '@/composables/useHoverPrint'
 import {
   deskImage,
   designProjects,
@@ -95,7 +96,7 @@ watch(printSlug, (slug) => {
         v-for="{ p, img, behind, label } in pockets"
         :key="p.slug"
         class="slot"
-        @pointerenter="preload(p)"
+        @pointerenter="(preload(p), (hoverPrint = p.slug))"
         @pointerdown="preload(p)"
       >
         <div class="pk-in" :style="{ '--ar': ar[p.slug] ?? 0.8 }">

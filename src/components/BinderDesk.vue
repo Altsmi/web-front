@@ -10,6 +10,7 @@ import NameSticker from '@/components/NameSticker.vue'
 import NoteEnvelope from '@/components/NoteEnvelope.vue'
 import PolaroidPhoto from '@/components/PolaroidPhoto.vue'
 import PrintLayer from '@/components/PrintLayer.vue'
+import CreativeTable from '@/components/CreativeTable.vue'
 import ResumeSheet from '@/components/ResumeSheet.vue'
 import WindowLight from '@/components/WindowLight.vue'
 import WorkList from '@/components/WorkList.vue'
@@ -249,6 +250,11 @@ watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !
       </div>
 
       <div ref="folder" class="folder" @pointerdown="onDown">
+        <!-- The binder itself: back cover with the spine and screw posts the pages hang on -->
+        <div class="bcover" aria-hidden="true">
+          <span class="post" style="top: 22%"></span>
+          <span class="post" style="top: 78%"></span>
+        </div>
         <div
           v-for="(pg, i) in pages"
           :key="pg.s"
@@ -269,7 +275,10 @@ watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !
             <template v-if="pg.s === 'cover'">
               <div class="lback"></div>
               <div class="lstaple"></div>
-              <div class="acr"></div>
+              <div class="acr">
+                <span class="post" style="top: 22%"></span>
+                <span class="post" style="top: 78%"></span>
+              </div>
               <LogoMark class="cmark" />
               <div class="spine"></div>
               <NameSticker />
@@ -312,17 +321,15 @@ watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !
 
           <!-- back -->
           <div class="face back" :style="pg.tab ? { backgroundColor: pg.tab.inner } : undefined">
+            <div v-if="pg.s === 'cover'" class="acr in" aria-hidden="true">
+              <span class="post" style="top: 22%"></span>
+              <span class="post" style="top: 78%"></span>
+            </div>
             <template v-if="pg.next">
               <div class="under"></div>
               <div class="sheet lsheet" :inert="K !== i + 1">
                 <WorkList v-if="pg.next === 'work'" :active="props.file" @pick="pickFile" />
-                <div v-else-if="pg.next === 'creative'" class="intro2">
-                  <h2 class="sh-title">Creative</h2>
-                  <p>
-                    Graphic design, posters and brand work. The side of me that cares about type and
-                    layout.
-                  </p>
-                </div>
+                <CreativeTable v-else-if="pg.next === 'creative'" />
                 <AboutText v-else-if="pg.next === 'about'" />
                 <ContactInfo v-else-if="pg.next === 'contact'" />
               </div>

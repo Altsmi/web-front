@@ -1139,12 +1139,12 @@ textarea:focus-visible {
     translate 0.25s var(--ease),
     color 0.2s;
 }
-.doc .itab:hover {
-  translate: 0 -5px;
+/* Hover a back tab: its whole sheet slides up a little, so the tab never floats on its own. */
+.doc:not(.top):has(.itab:hover) {
+  translate: 0 -8px;
 }
-.doc.top .itab {
-  /* No lift: the tab has to stay joined to its sheet. */
-  translate: none;
+.doc:not(.top) .itab:hover {
+  color: var(--red);
 }
 .stack.live .doc .itab {
   animation: tab-up 0.5s var(--ease) backwards;

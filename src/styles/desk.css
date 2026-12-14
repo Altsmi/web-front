@@ -206,26 +206,16 @@
     -4px 2px 6px rgba(0, 0, 0, 0.25);
 }
 
-/* Cover: very dark smoked acrylic, the Work sheet showing through */
+/* Cover: very dark smoked acrylic, the Work sheet showing through.
+   It is the binder: a little bigger than the pages, hinged at the spine, with a back cover under them. */
+.desk .page.cover {
+  transform-origin: -26px 50%;
+}
 .desk .page.cover .face {
-  background:
-    linear-gradient(
-      125deg,
-      rgba(255, 255, 255, 0.22),
-      rgba(255, 255, 255, 0) 28%,
-      rgba(255, 255, 255, 0) 66%,
-      rgba(255, 255, 255, 0.1) 82%,
-      rgba(255, 255, 255, 0)
-    ),
-    rgba(18, 19, 20, 0.93);
-  box-shadow:
-    inset 0 0 0 2px rgba(255, 255, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 2px 3px rgba(0, 0, 0, 0.3),
-    0 18px 36px rgba(0, 0, 0, 0.28);
+  background: none;
+  box-shadow: none;
 }
 .desk .page.cover .face.front {
-  background: none;
   cursor: pointer;
 }
 .desk:not(.open) .page.work .face.front .content {
@@ -254,10 +244,12 @@
   background: linear-gradient(#d9dadc, #8e9095);
   box-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
 }
-.desk .acr {
+.desk .acr,
+.desk .bcover {
   position: absolute;
-  inset: 0;
-  border-radius: 10px;
+  /* Overhangs the pages; the extra on the left is the spine. */
+  inset: -12px -10px -12px -26px;
+  border-radius: 12px;
   background:
     linear-gradient(
       125deg,
@@ -270,7 +262,53 @@
     rgba(18, 19, 20, 0.93);
   box-shadow:
     inset 0 0 0 2px rgba(255, 255, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 3px rgba(0, 0, 0, 0.3),
+    0 18px 36px rgba(0, 0, 0, 0.28);
+}
+/* Inside of the front cover: the face is turned, so the spine side is on its right. */
+.desk .acr.in {
+  inset: -12px -26px -12px -10px;
+  background:
+    linear-gradient(235deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 30%),
+    rgba(18, 19, 20, 0.95);
+}
+/* Back cover: the base the whole stack sits in, a little thicker at the edge. */
+.desk .bcover {
+  transform: translateZ(-2px);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.35) 0 26px,
+      rgba(255, 255, 255, 0.06) 26px 27px,
+      transparent 27px
+    ),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 30%), rgb(22, 23, 24);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.14),
+    0 4px 0 -1px rgba(10, 10, 11, 0.9),
+    0 5px 0 -1px rgba(255, 255, 255, 0.08),
+    0 3px 4px rgba(0, 0, 0, 0.4),
+    0 26px 48px rgba(0, 0, 0, 0.45);
+}
+/* Chicago screw posts through the spine */
+.desk .post {
+  position: absolute;
+  left: 6px;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background:
+    linear-gradient(115deg, transparent 44%, rgba(40, 41, 44, 0.85) 45% 55%, transparent 56%),
+    radial-gradient(circle at 35% 30%, #f1f2f4, #a7a9ae 55%, #6d6f74);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.desk .acr.in .post {
+  left: auto;
+  right: 6px;
 }
 .desk .cmark {
   position: absolute;
@@ -282,9 +320,9 @@
 }
 .desk .spine {
   position: absolute;
-  left: 22px;
-  top: 0;
-  bottom: 0;
+  left: 0;
+  top: -12px;
+  bottom: -12px;
   width: 1px;
   background: rgba(255, 255, 255, 0.18);
   box-shadow: 1px 0 0 rgba(0, 0, 0, 0.25);
@@ -391,6 +429,85 @@ button.row:hover b,
 .desk .intro2 .sh-title {
   font-size: 72px;
 }
+/* Creative left page: a light table showing the print you point at */
+.desk .ctable {
+  justify-content: flex-start;
+  padding-top: 8px;
+}
+.desk .ctable .tbl {
+  flex: 1;
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 26px;
+  align-items: center;
+}
+.desk .ctable .slot-t {
+  position: relative;
+  height: 290px;
+  display: grid;
+  place-items: center;
+}
+.desk .ctable .tprint {
+  grid-area: 1 / 1;
+  position: relative;
+  padding: 10px 10px 26px;
+  background-color: #fbf9f4;
+  rotate: -2deg;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.25),
+    0 10px 18px rgba(0, 0, 0, 0.18);
+}
+.desk .ctable .tprint img {
+  display: block;
+  max-width: 270px;
+  max-height: 254px;
+  width: auto;
+  height: auto;
+}
+.desk .ctable .tape {
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  width: 84px;
+  height: 22px;
+  margin-left: -42px;
+  rotate: 3deg;
+  background: rgba(236, 229, 210, 0.72);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+}
+.desk .ctable .tcap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.desk .ctable .tcap b {
+  font: 700 22px/1.15 var(--sans);
+}
+.desk .ctable .tcap em {
+  font: 700 20px/1.2 var(--hand);
+  font-style: normal;
+  color: var(--red);
+  margin-top: 6px;
+}
+/* A new print is dealt onto the table; the old one lifts away under it */
+.deal-enter-active {
+  transition:
+    transform 0.32s var(--ease),
+    opacity 0.2s;
+}
+.deal-leave-active {
+  transition: opacity 0.25s;
+}
+.deal-enter-from {
+  opacity: 0;
+  transform: translate(10px, -16px) rotate(4deg);
+}
+.deal-leave-to {
+  opacity: 0;
+}
 .desk .intro2 p {
   font-size: 19px;
   line-height: 1.6;
@@ -416,7 +533,9 @@ button.row:hover b,
     0 2px 3px rgba(0, 0, 0, 0.25),
     0 14px 28px rgba(0, 0, 0, 0.25);
   border-radius: 2px;
-  transition: transform 0.45s var(--ease);
+  transition:
+    transform 0.45s var(--ease),
+    translate 0.25s var(--ease);
 }
 .doc:not(.top) {
   background-color: #f1ece0;
