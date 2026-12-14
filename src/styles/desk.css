@@ -544,7 +544,8 @@ button.row:hover b,
   rotate: var(--r);
   transition:
     transform 0.3s var(--ease),
-    box-shadow 0.3s;
+    box-shadow 0.3s,
+    opacity 0.3s ease-out;
 }
 .print img {
   width: 100%;

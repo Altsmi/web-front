@@ -166,10 +166,10 @@ function overSource(src: HTMLElement) {
   const s = src.getBoundingClientRect()
   const dx = (s.left + s.width / 2 - (d.left + d.width / 2)) / k
   const dy = (s.top + s.height / 2 - (d.top + d.height / 2)) / k
-  const sx = src.offsetWidth / b.offsetWidth
-  const sy = src.offsetHeight / b.offsetHeight
+  // One scale for both sides, so the print never looks squashed on the way.
+  const sc = Math.min(src.offsetWidth / b.offsetWidth, src.offsetHeight / b.offsetHeight)
   const r = getComputedStyle(src).rotate
-  return `translate(${dx}px, ${dy}px) rotate(${r === 'none' ? '0deg' : r}) scale(${sx}, ${sy})`
+  return `translate(${dx}px, ${dy}px) rotate(${r === 'none' ? '0deg' : r}) scale(${sc})`
 }
 
 function flyOut(slug: string) {
@@ -186,21 +186,47 @@ function flyOut(slug: string) {
   b.style.opacity = ''
 }
 
+/**
+ * Closing: show the set's first image again (the one on the board), match the
+ * paper to it, then fly back to the spot and hand over to the board print as it lands.
+ */
 function flyHome(slug: string) {
   const b = big.value
   const src = sourceOf(slug)
+  settle = null
+  leaving.value = null
+  fading.value = false
   if (!b || !src || still()) return
-  b.style.transform = overSource(src)
+  b.style.transition = 'none'
   b.style.opacity = '1'
-  window.setTimeout(() => {
-    if (props.slug) return
-    b.style.transition = 'none'
-    b.style.transform = ''
-    b.style.opacity = ''
+  if (index.value !== 0) index.value = 0
+  const thumb = src.querySelector('img')
+  if (thumb?.naturalWidth) ar.value = thumb.naturalWidth / thumb.naturalHeight
+  void nextTick(() => {
+    b.style.transform = 'rotate(-1.2deg)'
+    const to = overSource(src)
     void b.offsetWidth
-    b.style.transition = ''
-  }, 520)
+    b.style.transition = 'transform 0.5s var(--ease), opacity 0.22s 0.3s ease-in'
+    b.style.transform = to
+    b.style.opacity = '0'
+    window.setTimeout(() => {
+      if (props.slug) return
+      b.style.transition = 'none'
+      b.style.transform = ''
+      b.style.opacity = ''
+      void b.offsetWidth
+      b.style.transition = ''
+    }, 560)
+  })
 }
+
+/** Load every image in a set up front, so stepping through it doesn't wait. */
+const preload = () =>
+  images.value.forEach((im) => {
+    const i = new Image()
+    i.decoding = 'async'
+    i.src = im.src
+  })
 
 watch(
   () => props.slug,
@@ -213,6 +239,7 @@ watch(
     const apply = () => {
       shown.value = findDesign(slug)
       index.value = 0
+      preload()
     }
     if (old && shown.value?.slug !== slug) swap(apply)
     else {

@@ -658,9 +658,16 @@ textarea:focus-visible {
 }
 
 /* Collage: the spot a lifted print leaves behind */
+.print {
+  transition:
+    transform 0.3s var(--ease),
+    box-shadow 0.3s,
+    opacity 0.3s ease-out;
+}
 .print.gone {
   opacity: 0;
   pointer-events: none;
+  transition: none;
 }
 .collage .ghost {
   position: absolute;

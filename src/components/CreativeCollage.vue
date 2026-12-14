@@ -64,7 +64,7 @@ let timer = 0
 watch(printSlug, (slug) => {
   clearTimeout(timer)
   if (slug) out.value = slug
-  else timer = window.setTimeout(() => (out.value = null), 520)
+  else timer = window.setTimeout(() => (out.value = null), 300)
 })
 
 const height = computed(() =>
