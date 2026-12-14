@@ -13,7 +13,6 @@ const emit = defineEmits<{ close: []; go: [slug: string] }>()
 
 const shown = ref<DesignProject | undefined>(findDesign(props.slug ?? undefined))
 const index = ref(0)
-const fading = ref(false)
 const closeBtn = ref<HTMLButtonElement>()
 const img = ref<HTMLImageElement>()
 const root = ref<HTMLDivElement>()
@@ -34,157 +33,62 @@ const note = computed(
   () => shown.value?.note ?? '[One or two lines about the idea behind this piece]',
 )
 
-/**
- * How the print changes when the image changes, so a new shape never looks stretched.
- * deal: the top print slides off and the next one settles up from underneath.
- * fade: the print fades out and the next one drops in at its own size.
- * frame: the paper keeps one size for the whole set; only the image changes.
- * flip: the top print turns away like a page, the next one is underneath.
- */
-export type Change = 'deal' | 'fade' | 'frame' | 'flip'
-const CHANGES: { id: Change; label: string }[] = [
-  { id: 'deal', label: 'Deal off the stack' },
-  { id: 'fade', label: 'Fade and drop in' },
-  { id: 'frame', label: 'One frame per set' },
-  { id: 'flip', label: 'Flip like a page' },
-]
-const PREVIEW_SWITCH = !!import.meta.env.VITE_PREVIEW_SWITCH
-const change = ref<Change>(
-  (PREVIEW_SWITCH && (localStorage.getItem('print-change') as Change)) || 'deal',
-)
-watch(change, (c) => localStorage.setItem('print-change', c))
-
 interface Leaving {
   id: number
   src: string
   caption: string
   style: Record<string, string>
-  go: boolean
 }
-/** Copies of prints on their way off the pile. Several can be in the air at once. */
+/**
+ * Prints being shuffled: each slides out to the side and tucks under the pile,
+ * showing the next one, already at its own size, underneath. Several can be moving at once.
+ */
 const leaving = ref<Leaving[]>([])
 let leavingId = 0
-let settle: (() => void) | null = null
-let lockAr = false
-let fadeTimer = 0
-let fadeWaiting: (() => void) | null = null
 
 /** Width / height of every image we've already loaded, so the paper can size itself at once. */
 const sizes = new Map<string, number>()
 
-const swap = (fn: () => void, sameSet = false) => {
+/** Best guess at an image's shape before it loads: its own size, else its small preview's. */
+function shapeOf(src: string, fallback?: HTMLImageElement | null) {
+  const known = sizes.get(src)
+  if (known) return known
+  const t =
+    root.value?.querySelector<HTMLImageElement>(`.thumbs img[src="${CSS.escape(thumbOf(src))}"]`) ??
+    fallback
+  return t?.naturalWidth ? t.naturalWidth / t.naturalHeight : undefined
+}
+
+const swap = (fn: () => void) => {
   turned.value = false
   const b = big.value
-  // Still waiting for the last image: just aim at the new one, the animation already running carries on.
-  if (fadeWaiting) {
-    const prev = fadeWaiting
-    fadeWaiting = () => {
-      prev()
-      fn()
-    }
-    return
-  }
-  if (!b || still() || !image.value || settle) {
-    fn()
-    if (b && settle) void nextTick(() => img.value?.complete && loaded())
-    return
-  }
-  const mode = change.value === 'frame' && !sameSet ? 'fade' : change.value
-
-  if (mode === 'deal' || mode === 'flip') {
-    const copy: Leaving = {
+  const from = image.value
+  if (b && from && !still()) {
+    leaving.value.push({
       id: ++leavingId,
-      src: image.value.src,
-      caption: captionOf(image.value),
+      src: from.src,
+      caption: captionOf(from),
       style: {
         left: `${b.offsetLeft}px`,
         top: `${b.offsetTop}px`,
         width: `${b.offsetWidth}px`,
         height: `${b.offsetHeight}px`,
       },
-      go: false,
-    }
-    leaving.value.push(copy)
-    fn()
-    settle = () => {
-      // The real print is already at its new size underneath; let it rise into place.
-      b.style.transform =
-        mode === 'deal'
-          ? 'translate(14px, 10px) rotate(1.8deg) scale(0.97)'
-          : 'rotate(-1.2deg) scale(0.985)'
-      fading.value = false
-      void b.offsetWidth
-      requestAnimationFrame(() => {
-        b.style.transition = ''
-        b.style.transform = ''
-        const c = leaving.value.find((l) => l.id === copy.id)
-        if (c) c.go = true
-        window.setTimeout(() => {
-          leaving.value = leaving.value.filter((l) => l.id !== copy.id)
-        }, 700)
-      })
-    }
-    const known = image.value && sizes.get(image.value.src)
-    if (known) {
-      // Size known: go now. The small preview shows until the full image arrives.
-      ar.value = known
-      runSettle()
-    } else {
-      fading.value = true
-      void nextTick(() => img.value?.complete && loaded())
-    }
-    return
+    })
+    const id = leavingId
+    window.setTimeout(() => {
+      leaving.value = leaving.value.filter((l) => l.id !== id)
+    }, 800)
   }
-
-  // fade + frame: fade out first, then change.
-  fading.value = true
-  if (mode === 'fade') {
-    b.style.transition = 'opacity 0.18s ease, transform 0.18s ease'
-    b.style.opacity = '0'
-    b.style.transform = 'rotate(-1.2deg) scale(0.96)'
-  }
-  fadeWaiting = fn
-  clearTimeout(fadeTimer)
-  fadeTimer = window.setTimeout(() => {
-    lockAr = mode === 'frame'
-    const run = fadeWaiting
-    fadeWaiting = null
-    run?.()
-    settle = () => {
-      if (mode === 'fade') {
-        b.style.transform = 'translateY(-18px) rotate(-1.2deg) scale(1.03)'
-        b.style.opacity = '0'
-        void b.offsetWidth
-      }
-      requestAnimationFrame(() => {
-        b.style.transition = ''
-        b.style.transform = ''
-        b.style.opacity = ''
-        fading.value = false
-      })
-    }
-    void nextTick(() => img.value?.complete && loaded())
-  }, 180)
-}
-
-function runSettle() {
-  const run = settle
-  settle = null
-  if (!run) return
-  big.value!.style.transition = 'none'
-  void nextTick(run)
+  fn()
 }
 
 function loaded() {
   const el = img.value
-  if (el?.naturalWidth) {
-    const r = el.naturalWidth / el.naturalHeight
-    sizes.set(image.value?.src ?? '', r)
-    if (!lockAr) ar.value = r
-  }
-  lockAr = false
-  if (settle) runSettle()
-  else fading.value = false
+  if (!el?.naturalWidth) return
+  const r = el.naturalWidth / el.naturalHeight
+  if (image.value) sizes.set(image.value.src, r)
+  ar.value = r
 }
 
 const captionOf = (im: { caption?: string } | undefined) => im?.caption || shown.value?.title || ''
@@ -229,11 +133,7 @@ function flyOut(slug: string) {
 function flyHome(slug: string) {
   const b = big.value
   const src = sourceOf(slug)
-  settle = null
-  clearTimeout(fadeTimer)
-  fadeWaiting = null
   leaving.value = []
-  fading.value = false
   if (!b || !src || still()) return
   b.style.transition = 'none'
   b.style.transform = 'rotate(-1.2deg)'
@@ -275,13 +175,14 @@ watch(
       shown.value = findDesign(slug)
       index.value = 0
       preload()
+      const first = images.value[0]
+      const r = first && shapeOf(first.src, sourceOf(slug)?.querySelector('img'))
+      if (r) ar.value = r
     }
     if (old && shown.value?.slug !== slug) swap(apply)
     else {
-      // Fresh open: size the paper from the collage print so it can fly straight out.
+      // Fresh open: the paper already has the print's shape, so it can fly straight out.
       apply()
-      const thumb = sourceOf(slug)?.querySelector('img')
-      if (thumb?.naturalWidth) ar.value = thumb.naturalWidth / thumb.naturalHeight
       await nextTick()
       flyOut(slug)
     }
@@ -295,7 +196,7 @@ watch(
 function step(d: number) {
   const n = images.value.length
   if (n > 1) {
-    swap(() => (index.value = (index.value + d + n) % n), true)
+    swapTo((index.value + d + n) % n)
     return
   }
   const i = designProjects.findIndex((p) => p.slug === shown.value?.slug)
@@ -303,8 +204,18 @@ function step(d: number) {
   if (nextP) emit('go', nextP.slug)
 }
 
+/** Show another print of the set, at its own shape straight away. */
+function swapTo(i: number) {
+  const next = images.value[i]
+  swap(() => {
+    index.value = i
+    const r = next && shapeOf(next.src)
+    if (r) ar.value = r
+  })
+}
+
 function pick(i: number) {
-  if (i !== index.value) swap(() => (index.value = i), true)
+  if (i !== index.value) swapTo(i)
 }
 
 // Swipe left / right on touch screens.
@@ -349,18 +260,6 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
   >
     <div class="dim" @click="emit('close')"></div>
     <button ref="closeBtn" type="button" class="ovx" @click="emit('close')">Close ×</button>
-    <div v-if="PREVIEW_SWITCH" class="chg" role="group" aria-label="Preview: how the print changes">
-      <span>Change:</span>
-      <button
-        v-for="c in CHANGES"
-        :key="c.id"
-        type="button"
-        :aria-pressed="change === c.id"
-        @click="change = c.id"
-      >
-        {{ c.label }}
-      </button>
-    </div>
     <div class="lb-row">
       <figure
         ref="big"
@@ -373,10 +272,10 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
           <div class="fr" :aria-hidden="turned">
             <img
               v-if="image"
+              :key="image.src"
               ref="img"
               :src="image.src"
               :alt="image.alt"
-              :class="{ fading }"
               :style="{ backgroundImage: `url(${thumbOf(image.src)})` }"
               draggable="false"
               @load="loaded"
@@ -390,14 +289,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
           </div>
         </div>
       </figure>
-      <div
-        v-for="l in leaving"
-        :key="l.id"
-        class="big lv"
-        :class="{ go: l.go, flip: change === 'flip' }"
-        :style="l.style"
-        aria-hidden="true"
-      >
+      <div v-for="l in leaving" :key="l.id" class="big lv" :style="l.style" aria-hidden="true">
         <div class="fr">
           <img :src="l.src" alt="" draggable="false" />
           <figcaption>{{ l.caption }}</figcaption>

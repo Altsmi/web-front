@@ -755,21 +755,3 @@ html:has(.mob),
 html:has(.mob) body {
   overscroll-behavior-x: none;
 }
-
-/* Preview only: change switch sits top left, clear of the caption card */
-.mob .lb .chg {
-  top: 12px;
-  bottom: auto;
-  left: 12px;
-  right: 90px;
-  translate: none;
-  justify-content: flex-start;
-  font-size: 9px;
-  gap: 4px;
-}
-.mob .lb .chg span {
-  display: none;
-}
-.mob .lb .chg button {
-  padding: 4px 6px;
-}

@@ -610,60 +610,37 @@ textarea:focus-visible {
     transform 0.2s;
 }
 
-/* The print dealt off the pile when the image changes */
+/* Shuffle: the top print slides out to the side, then tucks under the pile */
+.lb.on .big:not(.lv) {
+  z-index: 1;
+}
 .lb.on .big.lv {
   position: absolute;
   z-index: 2;
   pointer-events: none;
   opacity: 1;
-  transform: rotate(-1.2deg);
-  transition:
-    transform 0.55s var(--ease),
-    opacity 0.45s 0.1s ease-in;
+  animation: shuffle 0.75s var(--ease) forwards;
 }
-.lb.on .big.lv.go {
-  transform: translate(-46%, 6%) rotate(-11deg);
-  opacity: 0;
-}
-
-.lb.on .big.lv.flip {
-  transform-origin: 0 50%;
-  transition:
-    transform 0.65s var(--ease),
-    opacity 0.3s 0.35s ease-in;
-}
-.lb.on .big.lv.flip.go {
-  transform: perspective(1800px) rotate(-1.2deg) rotateY(-110deg);
-  opacity: 0;
-}
-
-/* Preview only: switch between ways the print changes */
-.lb .chg {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  translate: -50% 0;
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  font: 700 11px var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--cream);
-}
-.lb .chg span {
-  padding: 6px 4px;
-  opacity: 0.7;
-}
-.lb .chg button {
-  padding: 6px 10px;
-  border: 1.5px solid rgba(234, 227, 204, 0.35);
-}
-.lb .chg button[aria-pressed='true'] {
-  border-color: #e05a4f;
-  color: #fff;
+@keyframes shuffle {
+  0% {
+    z-index: 2;
+    transform: rotate(-1.2deg);
+  }
+  45% {
+    z-index: 2;
+    transform: translate(58%, -2%) rotate(5deg);
+  }
+  46% {
+    z-index: 0;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    z-index: 0;
+    transform: translate(10px, 4px) rotate(1.2deg);
+    opacity: 0;
+  }
 }
 
 /* Creative: clear plastic pocket sheet */
@@ -811,9 +788,6 @@ textarea:focus-visible {
   object-fit: contain;
   transition: opacity 0.18s;
   user-select: none;
-}
-.lb .big img.fading {
-  opacity: 0;
 }
 .thumbs {
   display: flex;
