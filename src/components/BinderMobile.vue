@@ -69,8 +69,74 @@ function nextFile(slug: string) {
   openCase(slug)
 }
 
+/* ---------- swipe to flip ---------- */
+const held = ref({ i: -1, ang: 0 })
+let sx = 0
+let sy = 0
+let fwd = true
+let prog = 0
+let started = false
+let lastX = 0
+let lastT = 0
+let vel = 0
+let w = 1
+const SKIP = 'input, textarea, a, .stamp'
+
+function onDown(e: PointerEvent) {
+  if (caseSlug.value || printSlug.value) return
+  if ((e.target as HTMLElement).closest(SKIP)) return
+  sx = lastX = e.clientX
+  sy = e.clientY
+  lastT = performance.now()
+  w = (e.currentTarget as HTMLElement).clientWidth
+  started = false
+  addEventListener('pointermove', onMove)
+  addEventListener('pointerup', onUp, { once: true })
+  addEventListener('pointercancel', onUp, { once: true })
+}
+function onMove(e: PointerEvent) {
+  const dx = e.clientX - sx
+  const dy = e.clientY - sy
+  const now = performance.now()
+  vel = (e.clientX - lastX) / Math.max(1, now - lastT)
+  lastX = e.clientX
+  lastT = now
+  if (!started) {
+    if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.2) return
+    const k = K.value
+    fwd = dx < 0
+    if (fwd && k < SECTIONS.length - 1) held.value.i = k
+    else if (!fwd && k > 0) held.value.i = k - 1
+    else return
+    started = true
+    z.value[held.value.i] = 90
+  }
+  prog = Math.min(1, Math.max(0, (fwd ? -dx : dx) / (w * 0.8)))
+  held.value.ang = fwd ? -178 * prog : -178 * (1 - prog)
+}
+function onUp() {
+  removeEventListener('pointermove', onMove)
+  removeEventListener('pointerup', onUp)
+  removeEventListener('pointercancel', onUp)
+  if (!started) return
+  const eat = (ev: Event) => {
+    ev.stopPropagation()
+    ev.preventDefault()
+  }
+  addEventListener('click', eat, { capture: true, once: true })
+  setTimeout(() => removeEventListener('click', eat, { capture: true }), 0)
+  started = false
+  held.value.i = -1
+  const flick = fwd ? vel < -0.4 : vel > 0.4
+  if (prog > 0.3 || flick) go(SECTIONS[fwd ? K.value + 1 : K.value - 1]!)
+  else timers.push(window.setTimeout(setZ, 760))
+}
+const hold = (i: number) =>
+  held.value.i === i ? { transform: `rotateY(${held.value.ang}deg)`, transition: 'none' } : {}
+
 onBeforeUnmount(() => {
   timers.forEach(clearTimeout)
+  removeEventListener('pointermove', onMove)
 })
 </script>
 
@@ -83,13 +149,13 @@ onBeforeUnmount(() => {
       </button>
     </header>
 
-    <div class="fold">
+    <div class="fold" @pointerdown="onDown">
       <div
         v-for="(t, n) in TABS"
         :key="t.s"
         class="pg"
         :class="{ flip: flipped[n + 1] }"
-        :style="{ zIndex: z[n + 1] }"
+        :style="{ zIndex: z[n + 1], ...hold(n + 1) }"
       >
         <div class="face pl" :style="{ backgroundColor: t.color }">
           <div class="under"></div>
@@ -130,7 +196,7 @@ onBeforeUnmount(() => {
       <div
         class="pg cover"
         :class="{ flip: flipped[0] }"
-        :style="{ zIndex: z[0] }"
+        :style="{ zIndex: z[0], ...hold(0) }"
         @click="K === 0 && go('work')"
       >
         <div class="face">

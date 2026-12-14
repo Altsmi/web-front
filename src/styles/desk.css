@@ -1202,3 +1202,29 @@ button.row:hover b,
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Flip by hand */
+.desk .page.held {
+  transition: none;
+}
+.desk .folder img {
+  -webkit-user-drag: none;
+}
+.desk .grip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 28px;
+  cursor: grab;
+  z-index: 1;
+}
+.desk .grip.r {
+  right: 0;
+}
+.desk .grip.l {
+  left: 0;
+}
+.desk .folder:active,
+.desk .folder:active .grip {
+  cursor: grabbing;
+}

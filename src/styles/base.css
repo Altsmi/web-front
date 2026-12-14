@@ -653,7 +653,7 @@ textarea:focus-visible {
   inset: -10%;
   background: url('/textures/leaves.webp') center / cover no-repeat;
   mix-blend-mode: multiply;
-  opacity: 0.45;
+  opacity: 0.16;
   animation: sway 18s ease-in-out infinite alternate;
   will-change: transform;
 }
@@ -893,4 +893,31 @@ textarea:focus-visible {
 }
 .st-cap b {
   color: var(--ink);
+}
+
+/* File tabs on the Work stack: rise in one by one, lift on hover */
+.doc .itab {
+  transition:
+    translate 0.25s var(--ease),
+    color 0.2s;
+}
+.doc .itab:hover {
+  translate: 0 -5px;
+}
+.doc.top .itab {
+  translate: 0 -3px;
+}
+.stack.live .doc .itab {
+  animation: tab-up 0.5s var(--ease) backwards;
+  animation-delay: calc(450ms + var(--j) * 90ms);
+}
+@keyframes tab-up {
+  from {
+    translate: 0 28px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack.live .doc .itab {
+    animation: none;
+  }
 }

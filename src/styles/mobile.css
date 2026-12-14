@@ -721,3 +721,12 @@
 .mob .st-in b {
   font-size: 10px;
 }
+
+/* Swipe to flip */
+.mob .fold {
+  touch-action: pan-y;
+}
+html:has(.mob),
+html:has(.mob) body {
+  overscroll-behavior-x: none;
+}

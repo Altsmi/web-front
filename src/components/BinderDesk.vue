@@ -50,11 +50,14 @@ const pages = SECTIONS.map((s, i) => ({
 
 /* ---------- scale the stage ---------- */
 const stage = ref<HTMLElement>()
+const folder = ref<HTMLElement>()
+let scale = 1
 const ZOOM = typeof CSS !== 'undefined' && CSS.supports('zoom', '1')
 function fit() {
   const el = stage.value
   if (!el) return
   const s = Math.min(innerWidth / 1440, innerHeight / 900)
+  scale = s
   if (ZOOM) el.style.zoom = String(s)
   else el.style.transform = `translate(-50%, -50%) scale(${s})`
 }
@@ -101,6 +104,88 @@ ps.forEach((p, i) => (p.transform = place(i, K.value)))
 setZ()
 watch(section, (s) => flipTo(SECTIONS.indexOf(s)))
 
+/* ---------- flip by hand: drag a page like a real binder ---------- */
+const dragI = ref(-1)
+let sx = 0
+let sy = 0
+let fwd = true
+let prog = 0
+let started = false
+let lastX = 0
+let lastT = 0
+let vel = 0
+const SKIP = 'input, textarea, select, a, .stamp, .rtag, .postcard'
+
+function hinge() {
+  return folder.value?.getBoundingClientRect().left ?? 0
+}
+function onDown(e: PointerEvent) {
+  if (e.button !== 0 || caseSlug.value || printSlug.value) return
+  if ((e.target as HTMLElement).closest(SKIP)) return
+  sx = lastX = e.clientX
+  sy = e.clientY
+  lastT = performance.now()
+  started = false
+  fwd = e.clientX >= hinge()
+  addEventListener('pointermove', onMove)
+  addEventListener('pointerup', onUp, { once: true })
+  addEventListener('pointercancel', onUp, { once: true })
+}
+function onMove(e: PointerEvent) {
+  const dx = (e.clientX - sx) / scale
+  const dy = (e.clientY - sy) / scale
+  const now = performance.now()
+  vel = (e.clientX - lastX) / scale / Math.max(1, now - lastT)
+  lastX = e.clientX
+  lastT = now
+  if (!started) {
+    if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return
+    const k = K.value
+    if (fwd && dx < 0 && k < pages.length - 1) dragI.value = k
+    else if (!fwd && dx > 0 && k > 0) dragI.value = k - 1
+    else return
+    started = true
+    peek.value = -1
+    ps[dragI.value]!.z = 90
+    ps[dragI.value]!.delay = 0
+  }
+  prog = Math.min(1, Math.max(0, (fwd ? -dx : dx) / 520))
+  const ang = fwd ? -180 * prog : -180 * (1 - prog)
+  ps[dragI.value]!.transform = `rotateY(${ang}deg)`
+}
+function onUp() {
+  removeEventListener('pointermove', onMove)
+  removeEventListener('pointerup', onUp)
+  removeEventListener('pointercancel', onUp)
+  if (!started) return
+  // A drag is not a click: swallow the click that follows it.
+  const eat = (ev: Event) => {
+    ev.stopPropagation()
+    ev.preventDefault()
+  }
+  addEventListener('click', eat, { capture: true, once: true })
+  setTimeout(() => removeEventListener('click', eat, { capture: true }), 0)
+  const i = dragI.value
+  dragI.value = -1
+  started = false
+  const flick = fwd ? vel < -0.5 : vel > 0.5
+  if (prog > 0.35 || flick) {
+    go(SECTIONS[fwd ? K.value + 1 : K.value - 1]!)
+  } else {
+    ps[i]!.transform = place(i, K.value)
+    timers.push(window.setTimeout(setZ, 700))
+  }
+}
+
+/* ---------- arrow keys flip too ---------- */
+function onKey(e: KeyboardEvent) {
+  if (caseSlug.value || printSlug.value) return
+  if ((e.target as HTMLElement).closest?.('input, textarea')) return
+  const k = K.value
+  if (e.key === 'ArrowRight' && k < pages.length - 1) go(SECTIONS[k + 1]!)
+  else if (e.key === 'ArrowLeft' && k > 0) go(SECTIONS[k - 1]!)
+}
+
 const open = computed(() => K.value > 0)
 
 function pickFile(slug: string) {
@@ -115,9 +200,12 @@ function nextFile(slug: string) {
 onMounted(() => {
   fit()
   addEventListener('resize', fit)
+  addEventListener('keydown', onKey)
 })
 onBeforeUnmount(() => {
   removeEventListener('resize', fit)
+  removeEventListener('keydown', onKey)
+  removeEventListener('pointermove', onMove)
   timers.forEach(clearTimeout)
 })
 
@@ -158,12 +246,12 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
         </a>
       </div>
 
-      <div class="folder">
+      <div ref="folder" class="folder" @pointerdown="onDown">
         <div
           v-for="(pg, i) in pages"
           :key="pg.s"
           class="page"
-          :class="[pg.s, { peek: peek === i }]"
+          :class="[pg.s, { peek: peek === i, held: dragI === i }]"
           :style="{
             transform: ps[i]!.transform,
             transitionDelay: `${ps[i]!.delay}ms`,
@@ -200,6 +288,13 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
               </template>
               <NoteEnvelope v-else-if="pg.s === 'contact'" :active="section === 'contact'" />
             </div>
+            <span
+              v-if="pg.next"
+              class="grip r"
+              aria-hidden="true"
+              @mouseenter="peek = i"
+              @mouseleave="peek = -1"
+            ></span>
             <button
               v-if="pg.tab"
               type="button"
@@ -231,6 +326,13 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
               </div>
               <div class="staple"></div>
             </template>
+            <span
+              v-if="pg.next"
+              class="grip l"
+              aria-hidden="true"
+              @mouseenter="peek = i"
+              @mouseleave="peek = -1"
+            ></span>
             <button
               v-if="pg.tab"
               type="button"

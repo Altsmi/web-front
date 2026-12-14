@@ -48,7 +48,7 @@ const tilt = (j: number) => (j === 0 ? 0 : j % 2 ? -1 : 1)
 </script>
 
 <template>
-  <div class="stack">
+  <div class="stack" :class="{ live: animate }">
     <div
       v-for="(c, j) in caseStudies"
       :key="c.slug"
