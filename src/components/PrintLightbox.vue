@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import PlaceholderText from '@/components/PlaceholderText.vue'
 import { designProjects, findDesign, thumbOf, type DesignProject } from '@/data/designProjects'
 
 /**
- * A creative project lifted off the desk: the print on the left, caption card on the right.
- * The print's paper takes the shape of each image, and resizes as you move through a set.
+ * A creative project lifted off the board: the print on the left, caption card on the right.
+ * The print flies out of its spot on the collage and back into it when closed.
+ * Its paper takes the shape of each image, and it can be turned over to read a note.
  */
 const props = defineProps<{ slug: string | null }>()
 const emit = defineEmits<{ close: []; go: [slug: string] }>()
@@ -14,6 +16,9 @@ const index = ref(0)
 const fading = ref(false)
 const closeBtn = ref<HTMLButtonElement>()
 const img = ref<HTMLImageElement>()
+const root = ref<HTMLDivElement>()
+const big = ref<HTMLElement>()
+const turned = ref(false)
 /** Width / height of the image on show. The paper sizes itself from it in CSS. */
 const ar = ref(0.8)
 
@@ -25,9 +30,13 @@ const images = computed(() => {
 })
 const image = computed(() => images.value[index.value])
 const multi = computed(() => images.value.length > 1)
+const note = computed(
+  () => shown.value?.note ?? '[One or two lines about the idea behind this piece]',
+)
 
 /** Fade the print out, change it, and fade back in once the new image has loaded. */
 const swap = (fn: () => void) => {
+  turned.value = false
   fading.value = true
   window.setTimeout(async () => {
     fn()
@@ -42,20 +51,80 @@ function loaded() {
   fading.value = false
 }
 
+/** The print on the collage that this project was lifted from. */
+const sourceOf = (slug: string) =>
+  document.querySelector<HTMLElement>(`.print[data-slug="${CSS.escape(slug)}"]`)
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** A transform that puts the big print exactly over its spot on the collage. */
+function overSource(src: HTMLElement) {
+  const b = big.value!
+  const k = root.value!.getBoundingClientRect().width / root.value!.offsetWidth || 1
+  const d = b.getBoundingClientRect()
+  const s = src.getBoundingClientRect()
+  const dx = (s.left + s.width / 2 - (d.left + d.width / 2)) / k
+  const dy = (s.top + s.height / 2 - (d.top + d.height / 2)) / k
+  const sx = src.offsetWidth / b.offsetWidth
+  const sy = src.offsetHeight / b.offsetHeight
+  const r = getComputedStyle(src).rotate
+  return `translate(${dx}px, ${dy}px) rotate(${r === 'none' ? '0deg' : r}) scale(${sx}, ${sy})`
+}
+
+function flyOut(slug: string) {
+  const b = big.value
+  const src = sourceOf(slug)
+  if (!b || !src || still()) return
+  b.style.transition = 'none'
+  b.style.transform = 'none'
+  b.style.opacity = '1'
+  b.style.transform = overSource(src)
+  void b.offsetWidth
+  b.style.transition = ''
+  b.style.transform = ''
+  b.style.opacity = ''
+}
+
+function flyHome(slug: string) {
+  const b = big.value
+  const src = sourceOf(slug)
+  if (!b || !src || still()) return
+  b.style.transform = overSource(src)
+  b.style.opacity = '1'
+  window.setTimeout(() => {
+    if (props.slug) return
+    b.style.transition = 'none'
+    b.style.transform = ''
+    b.style.opacity = ''
+    void b.offsetWidth
+    b.style.transition = ''
+  }, 520)
+}
+
 watch(
   () => props.slug,
-  async (slug) => {
-    if (!slug) return
-    const wasOpen = !!shown.value && on.value
+  async (slug, old) => {
+    turned.value = false
+    if (!slug) {
+      if (old) flyHome(old)
+      return
+    }
     const apply = () => {
       shown.value = findDesign(slug)
       index.value = 0
     }
-    if (wasOpen && shown.value?.slug !== slug) swap(apply)
-    else apply()
+    if (old && shown.value?.slug !== slug) swap(apply)
+    else {
+      // Fresh open: size the paper from the collage print so it can fly straight out.
+      apply()
+      const thumb = sourceOf(slug)?.querySelector('img')
+      if (thumb?.naturalWidth) ar.value = thumb.naturalWidth / thumb.naturalHeight
+      await nextTick()
+      flyOut(slug)
+    }
     await nextTick()
     closeBtn.value?.focus({ preventScroll: true })
   },
+  { flush: 'post' },
 )
 
 /** Within a set: next print. Single print: next project. */
@@ -76,12 +145,21 @@ function pick(i: number) {
 
 // Swipe left / right on touch screens.
 let sx: number | null = null
-const down = (e: PointerEvent) => (sx = e.clientX)
+let swiped = false
+const down = (e: PointerEvent) => {
+  sx = e.clientX
+  swiped = false
+}
 const up = (e: PointerEvent) => {
   if (sx === null) return
   const dx = e.clientX - sx
   sx = null
-  if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1)
+  swiped = Math.abs(dx) > 40
+  if (swiped) step(dx < 0 ? 1 : -1)
+}
+/** Clicking the print turns it over, unless the click ended a swipe. */
+const turn = () => {
+  if (!swiped) turned.value = !turned.value
 }
 
 function onKey(e: KeyboardEvent) {
@@ -95,6 +173,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
 
 <template>
   <div
+    ref="root"
     class="lb"
     :class="{ on }"
     role="dialog"
@@ -107,20 +186,34 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
     <div class="dim" @click="emit('close')"></div>
     <button ref="closeBtn" type="button" class="ovx" @click="emit('close')">Close ×</button>
     <div class="lb-row">
-      <figure class="big" :class="{ pile: multi }" :style="{ '--ar': ar }">
-        <img
-          v-if="image"
-          ref="img"
-          :src="image.src"
-          :alt="image.alt"
-          :class="{ fading }"
-          draggable="false"
-          @load="loaded"
-          @error="loaded"
-        />
-        <figcaption>
-          {{ image && 'caption' in image && image.caption ? image.caption : shown?.title }}
-        </figcaption>
+      <figure
+        ref="big"
+        class="big"
+        :class="{ pile: multi, turned }"
+        :style="{ '--ar': ar }"
+        @click="turn"
+      >
+        <div class="leaf">
+          <div class="fr" :aria-hidden="turned">
+            <img
+              v-if="image"
+              ref="img"
+              :src="image.src"
+              :alt="image.alt"
+              :class="{ fading }"
+              draggable="false"
+              @load="loaded"
+              @error="loaded"
+            />
+            <figcaption>
+              {{ image && 'caption' in image && image.caption ? image.caption : shown?.title }}
+            </figcaption>
+          </div>
+          <div class="bk" :aria-hidden="!turned">
+            <b>{{ shown?.title }}</b>
+            <p><PlaceholderText :text="note" /></p>
+          </div>
+        </div>
       </figure>
       <div v-if="shown" class="cap">
         <h2>{{ shown.title }}</h2>
@@ -144,6 +237,9 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
             </button>
           </div>
         </template>
+        <button type="button" class="lnk turn" :aria-pressed="turned" @click="turned = !turned">
+          {{ turned ? 'Turn back ↻' : 'Turn over ↻' }}
+        </button>
         <div class="lbnav">
           <button type="button" class="lnk" @click="step(-1)">← Prev</button>
           <button type="button" class="lnk" @click="step(1)">Next →</button>

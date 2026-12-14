@@ -638,8 +638,6 @@
   flex: none;
   width: calc(min(var(--mw), var(--mh) * var(--ar)) + 20px);
   height: calc(min(var(--mh), var(--mw) / var(--ar)) + 44px);
-  background-color: var(--sheet);
-  padding: 10px 10px 34px;
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.4),
     0 20px 40px rgba(0, 0, 0, 0.5);
@@ -654,6 +652,25 @@
 .mob .lb.on .big {
   transform: rotate(-1.2deg);
   opacity: 1;
+}
+.mob .lb .fr {
+  padding: 10px 10px 34px;
+}
+.mob .lb .bk {
+  padding: 20px;
+}
+.mob .lb .bk b {
+  font-size: 26px;
+  line-height: 1.05;
+}
+.mob .lb .bk p {
+  font-size: 20px;
+  line-height: 1.25;
+  margin-top: 10px;
+}
+.mob .lb .cap .turn {
+  margin-top: 10px;
+  font-size: 11px;
 }
 .mob .lb .big figcaption {
   left: 12px;

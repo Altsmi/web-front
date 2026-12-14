@@ -221,7 +221,8 @@ textarea:focus-visible {
 .resume,
 .card,
 .paperdoc,
-.lb .big,
+.lb .fr,
+.lb .bk,
 .lb .cap,
 .addr,
 .lsheet,
@@ -564,6 +565,68 @@ textarea:focus-visible {
   background: rgba(233, 225, 201, 0.85);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
   z-index: 3;
+}
+
+/* Lightbox shared: a print that turns over */
+.lb .big {
+  perspective: 1800px;
+  cursor: pointer;
+}
+.lb .leaf {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.7s var(--ease);
+}
+.lb .big.turned .leaf {
+  transform: rotateY(180deg);
+}
+.lb .fr,
+.lb .bk {
+  position: absolute;
+  inset: 0;
+  background-color: var(--sheet);
+  backface-visibility: hidden;
+}
+.lb .bk {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--hand);
+  font-weight: 700;
+}
+.lb .cap .turn {
+  display: inline-block;
+  margin-top: 16px;
+}
+
+/* Collage: the spot a lifted print leaves behind */
+.print.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+.collage .ghost {
+  position: absolute;
+  rotate: var(--r);
+  border: 2px dashed rgba(251, 248, 241, 0.55);
+  pointer-events: none;
+}
+.collage .ghost .tp {
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  width: 64px;
+  height: 18px;
+  margin-left: -32px;
+  rotate: -4deg;
+  background: rgba(233, 222, 190, 0.82);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb .leaf {
+    transition: none;
+  }
 }
 
 /* Lightbox shared */

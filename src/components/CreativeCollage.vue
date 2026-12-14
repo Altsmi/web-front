@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { useFolder } from '@/composables/useFolder'
 import { deskImage, designProjects, thumbOf } from '@/data/designProjects'
 
 /**
@@ -53,6 +54,19 @@ const prints = computed(() =>
     return { p, img: thumbOf(deskImage(p)), style: { ...style, '--r': `${r}deg` } }
   }),
 )
+/**
+ * The print that is lifted off the board. It leaves its tape and an outline behind.
+ * When it's put back, wait for it to fly home before showing it again.
+ */
+const { printSlug } = useFolder()
+const out = ref(printSlug.value)
+let timer = 0
+watch(printSlug, (slug) => {
+  clearTimeout(timer)
+  if (slug) out.value = slug
+  else timer = window.setTimeout(() => (out.value = null), 520)
+})
+
 const height = computed(() =>
   props.mobile ? `${Math.ceil(designProjects.length / MOB.length) * 980}px` : undefined,
 )
@@ -60,20 +74,24 @@ const height = computed(() =>
 
 <template>
   <div class="collage" :style="{ height }">
-    <button
-      v-for="{ p, img, style } in prints"
-      :key="p.slug"
-      type="button"
-      class="print"
-      :class="{ pile: p.images.length + (p.cover ? 1 : 0) > 1 }"
-      :style="style"
-      :aria-label="`Open ${p.title}`"
-      @click="$emit('open', p.slug)"
-    >
-      <span v-if="mobile" class="tp" aria-hidden="true"></span>
-      <img :src="img" alt="" loading="lazy" decoding="async" draggable="false" />
-      <span v-if="!mobile" class="tag">{{ p.title }}</span>
-    </button>
+    <template v-for="{ p, img, style } in prints" :key="p.slug">
+      <span v-if="out === p.slug" class="ghost" :style="style" aria-hidden="true">
+        <span class="tp"></span>
+      </span>
+      <button
+        type="button"
+        class="print"
+        :class="{ pile: p.images.length + (p.cover ? 1 : 0) > 1, gone: out === p.slug }"
+        :style="style"
+        :data-slug="p.slug"
+        :aria-label="`Open ${p.title}`"
+        @click="$emit('open', p.slug)"
+      >
+        <span v-if="mobile" class="tp" aria-hidden="true"></span>
+        <img :src="img" alt="" loading="lazy" decoding="async" draggable="false" />
+        <span v-if="!mobile" class="tag">{{ p.title }}</span>
+      </button>
+    </template>
     <template v-if="!mobile">
       <span class="tape" style="left: 120px; top: 10px; width: 90px; rotate: -5deg"></span>
       <span class="tape" style="left: 410px; top: 20px; width: 80px; rotate: 4deg"></span>

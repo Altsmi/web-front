@@ -963,8 +963,6 @@ button.row:hover b,
   flex: none;
   width: calc(min(var(--mw), var(--mh) * var(--ar)) + 48px);
   height: calc(min(var(--mh), var(--mw) / var(--ar)) + 94px);
-  padding: 24px 24px 70px;
-  background-color: var(--sheet);
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.4),
     0 24px 50px rgba(0, 0, 0, 0.5);
@@ -979,6 +977,21 @@ button.row:hover b,
 .desk .lb.on .big {
   transform: rotate(-1.2deg);
   opacity: 1;
+}
+.desk .lb .fr {
+  padding: 24px 24px 70px;
+}
+.desk .lb .bk {
+  padding: 48px;
+}
+.desk .lb .bk b {
+  font-size: 44px;
+  line-height: 1.05;
+}
+.desk .lb .bk p {
+  font-size: 30px;
+  line-height: 1.25;
+  margin-top: 18px;
 }
 .lb .big figcaption {
   position: absolute;

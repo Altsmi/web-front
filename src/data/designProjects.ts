@@ -11,6 +11,8 @@ export interface DesignProject {
   cover?: string
   tools: string[]
   description?: string
+  /** One or two lines about the idea, shown on the back of the print. Leave out to show a placeholder. */
+  note?: string
   images: DesignImage[]
 }
 
