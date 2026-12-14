@@ -3,7 +3,7 @@ import { onBeforeUnmount, ref, watch } from 'vue'
 import AboutText from '@/components/AboutText.vue'
 import CaseFile from '@/components/CaseFile.vue'
 import ContactInfo from '@/components/ContactInfo.vue'
-import CreativeCollage from '@/components/CreativeCollage.vue'
+import CreativeSleeves from '@/components/CreativeSleeves.vue'
 import DocStack from '@/components/DocStack.vue'
 import LogoMark from '@/components/LogoMark.vue'
 import NameSticker from '@/components/NameSticker.vue'
@@ -176,7 +176,7 @@ onBeforeUnmount(() => {
                   Graphic design, posters and brand work. The side of me that cares about type and
                   layout.
                 </p>
-                <CreativeCollage mobile @open="openPrint" />
+                <CreativeSleeves mobile @open="openPrint" />
               </template>
               <template v-else-if="t.s === 'about'">
                 <PolaroidPhoto />

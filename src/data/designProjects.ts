@@ -8,6 +8,8 @@ export interface DesignImage {
 export interface DesignProject {
   slug: string
   title: string
+  /** Short name for the strip under the print in its sleeve. Falls back to the title. */
+  label?: string
   cover?: string
   tools: string[]
   description?: string
@@ -20,6 +22,7 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'wild-poster',
     title: 'Wild Whispers magazine covers',
+    label: 'Wild Whispers',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept series of nature magazine covers.',
     images: [
@@ -33,6 +36,7 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'farm-boy-poster',
     title: 'Farm Boy Poster Design',
+    label: 'Farm Boy',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A poster for Farm Boy',
     images: [
@@ -58,6 +62,7 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'poster-series',
     title: 'Dark Poster Series',
+    label: 'Dark Posters',
     tools: ['Photoshop'],
     description:
       'Three experimental posters exploring type, grid and halftone texture around fear and anger.',
@@ -79,6 +84,7 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'clothing-poster',
     title: 'Clothing Festival',
+    label: 'Clothing Fest',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept poster series for a fashion event.',
     images: [
@@ -126,6 +132,7 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'arcane-branding',
     title: 'Arcane bookstore brand identity.',
+    label: 'Arcane',
     cover: '/design_img/arcane/arcane_cover.webp',
     tools: ['Photoshop', 'Illustrator', 'Figma'],
     description: 'A brand identity for an online and offline bookstore.',
@@ -175,6 +182,7 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'album-poster',
     title: 'Sacred Pulse album cover',
+    label: 'Sacred Pulse',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept vinyl album cover with a red line-drawn heart.',
     images: [
@@ -186,6 +194,7 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'solaris-poster',
     title: 'Solaris poster series',
+    label: 'Solaris',
     tools: ['Illustrator', 'Photoshop', 'InDesign'],
     description: 'A concept poster series on space.',
     images: [
@@ -201,6 +210,7 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'edit-poster',
     title: 'Monochrome exhibition poster',
+    label: 'Monochrome',
     tools: ['InDesign', 'Photoshop'],
     description: 'A concept poster for a gallery exhibition.',
     images: [
@@ -213,6 +223,7 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'flower-poster',
     title: 'The Essence of Growth poster series',
+    label: 'Essence of Growth',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept poster series with halftone flower photos.',
     images: [
@@ -247,6 +258,7 @@ export const designProjects: DesignProject[] = [
   {
     slug: 'climate-poster',
     title: 'Protect our future poster series',
+    label: 'Protect our future',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A poster series for climate awareness',
     images: [

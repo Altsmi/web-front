@@ -3,7 +3,7 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import AboutText from '@/components/AboutText.vue'
 import CaseFile from '@/components/CaseFile.vue'
 import ContactInfo from '@/components/ContactInfo.vue'
-import CreativeCollage from '@/components/CreativeCollage.vue'
+import CreativeSleeves from '@/components/CreativeSleeves.vue'
 import DocStack from '@/components/DocStack.vue'
 import LogoMark from '@/components/LogoMark.vue'
 import NameSticker from '@/components/NameSticker.vue'
@@ -281,7 +281,7 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
                 @pick="pickFile"
                 @open="openCase"
               />
-              <CreativeCollage v-else-if="pg.s === 'creative'" @open="openPrint" />
+              <CreativeSleeves v-else-if="pg.s === 'creative'" @open="openPrint" />
               <template v-else-if="pg.s === 'about'">
                 <ResumeSheet class="sheet" />
                 <PolaroidPhoto />
