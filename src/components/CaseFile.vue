@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import PlaceholderText from '@/components/PlaceholderText.vue'
+import ResultFlap from '@/components/ResultFlap.vue'
 import { findCase, nextCase, type CaseStudy } from '@/data/caseStudies'
 
 /**
@@ -68,8 +69,11 @@ const cols = (n: number) => `cols-${Math.min(Math.max(n, 1), 4)}`
           <span class="tape" aria-hidden="true"></span>
         </figure>
 
-        <h1 class="cf-title">{{ shown.title }}</h1>
-        <p class="lead"><PlaceholderText :text="shown.summary" /></p>
+        <div class="cf-head">
+          <h1 class="cf-title">{{ shown.title }}</h1>
+          <p class="lead"><PlaceholderText :text="shown.summary" /></p>
+          <ResultFlap :key="shown.slug" :text="shown.result" />
+        </div>
         <dl class="metarow">
           <div>
             <dt class="k">Role</dt>

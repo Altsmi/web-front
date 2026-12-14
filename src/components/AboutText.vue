@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { aboutIntro, aboutStatement, tools } from '@/data/about'
-import { site } from '@/data/site'
+import ToolStamps from '@/components/ToolStamps.vue'
+import { aboutIntro, aboutStatement } from '@/data/about'
 </script>
 
 <template>
@@ -9,10 +9,5 @@ import { site } from '@/data/site'
   <p class="lead-line">{{ aboutStatement }}</p>
   <p v-for="line in aboutIntro" :key="line">{{ line }}</p>
   <div class="kv"><span class="k">Now</span><b>Open to junior UX/UI roles</b></div>
-  <div class="kv">
-    <span class="k">Based</span><b>{{ site.based }}</b>
-  </div>
-  <div class="kv">
-    <span class="k">Tools</span><b>{{ tools.join(', ') }}</b>
-  </div>
+  <ToolStamps />
 </template>

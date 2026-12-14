@@ -318,7 +318,7 @@
   overflow: hidden;
 }
 .desk .lsheet p {
-  margin: 16px 0;
+  margin: 14px 0;
 }
 .desk .lsheet .lead-line {
   font: 700 19px/1.4 var(--sans);
@@ -1029,4 +1029,176 @@ button.row:hover b,
 }
 .desk .lbnav {
   margin-top: 18px;
+}
+
+/* Result flap: hinged on the paper's right edge, folded in over the header */
+.desk .cf-head {
+  position: relative;
+}
+.desk .cf-head .lead {
+  max-width: 540px;
+}
+.desk .rflap {
+  position: absolute;
+  left: calc(100% + 72px);
+  top: 22px;
+  width: 230px;
+  height: 172px;
+}
+.desk .rf-card {
+  transform-origin: 0 50%;
+}
+
+/* Tool stamps on the About sheet */
+.desk .stamps ul {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+/* Postcard and resume tag tucked behind the closed cover */
+.desk .peekers {
+  position: absolute;
+  left: 400px;
+  top: 96px;
+  width: 600px;
+  height: 740px;
+  transition:
+    opacity 0.3s,
+    visibility 0s;
+}
+.desk.open .peekers {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    visibility 0s 0.2s;
+}
+.postcard,
+.rtag {
+  position: absolute;
+  background-color: var(--paper);
+  background-image: var(--tex-paper);
+  background-size: 256px;
+  background-blend-mode: multiply;
+  color: var(--ink);
+  box-shadow:
+    0 2px 3px rgba(0, 0, 0, 0.3),
+    0 12px 24px rgba(0, 0, 0, 0.3);
+  transition: transform 0.45s var(--ease);
+  text-align: left;
+}
+.postcard {
+  left: 330px;
+  top: -64px;
+  width: 220px;
+  height: 140px;
+  padding: 12px 14px;
+  border-radius: 3px;
+  transform: rotate(3deg);
+  display: flex;
+  flex-direction: column;
+}
+.postcard:hover,
+.postcard:focus-visible {
+  transform: translateY(-66px) rotate(1deg);
+}
+.pc-g {
+  font: 700 24px/1 var(--hand);
+  color: var(--red);
+}
+.postcard b {
+  font: 400 21px/1 var(--display);
+  margin-top: 4px;
+}
+.pc-s {
+  font-size: 11px;
+  margin-top: 8px;
+  max-width: 140px;
+  color: var(--mute);
+}
+.pc-stamp {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 40px;
+  height: 48px;
+  padding: 10px 6px;
+  background: var(--red);
+  outline: 2px dashed #fffdf8;
+  outline-offset: -3px;
+  display: grid;
+  place-items: center;
+}
+.pc-stamp .logo {
+  width: 100%;
+  filter: brightness(0) invert(1);
+}
+.rtag {
+  left: -96px;
+  top: 430px;
+  width: 200px;
+  height: 76px;
+  padding: 10px 30px 10px 14px;
+  border-radius: 10px 4px 4px 10px;
+  transform: rotate(-4deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.rtag::after {
+  content: '';
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: #0e100f;
+}
+.rtag:hover,
+.rtag:focus-visible {
+  transform: translateX(-74px) rotate(-2deg);
+}
+.rtag .bars {
+  height: 26px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 2px,
+    transparent 2px 4px,
+    var(--ink) 4px 5px,
+    transparent 5px 8px,
+    var(--ink) 8px 11px,
+    transparent 11px 12px
+  );
+}
+.rtag small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.rtag:hover small {
+  color: var(--red);
+}
+.desk .stamps {
+  margin-top: 6px;
+  padding-top: 8px;
+}
+.desk .stamps > .k {
+  display: none;
+}
+.desk .stamps ul {
+  margin-top: 4px;
+  gap: 8px;
+}
+.desk .st-in {
+  height: 34px;
+  padding: 4px 7px;
+}
+.desk .st-cap {
+  min-height: 0;
+  margin-top: 8px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

@@ -11,6 +11,7 @@ import NoteEnvelope from '@/components/NoteEnvelope.vue'
 import PolaroidPhoto from '@/components/PolaroidPhoto.vue'
 import PrintLightbox from '@/components/PrintLightbox.vue'
 import ResumeSheet from '@/components/ResumeSheet.vue'
+import WindowLight from '@/components/WindowLight.vue'
 import WorkList from '@/components/WorkList.vue'
 import { SECTIONS, useFolder } from '@/composables/useFolder'
 import { background } from '@/data/about'
@@ -101,10 +102,6 @@ setZ()
 watch(section, (s) => flipTo(SECTIONS.indexOf(s)))
 
 const open = computed(() => K.value > 0)
-const crumb = computed(() => {
-  const c = caseSlug.value
-  return c ? `illya shpylka / work / ${c}` : `illya shpylka / portfolio / ${section.value}`
-})
 
 function pickFile(slug: string) {
   emit('file', slug)
@@ -146,6 +143,20 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
         <span>Now</span><b>{{ now.title }},<br />{{ now.meta.split(' · ')[0] }}</b>
       </p>
       <p class="foot">© {{ new Date().getFullYear() }} {{ site.name }}</p>
+
+      <!-- Tucked behind the closed cover: a postcard on top, the resume tag on the side -->
+      <div class="peekers" :inert="open">
+        <button type="button" class="postcard" @click="go('about')">
+          <span class="pc-g">Greetings from</span>
+          <b>{{ site.based }}</b>
+          <span class="pc-s">{{ site.role }}, {{ site.status.toLowerCase() }}</span>
+          <span class="pc-stamp" aria-hidden="true"><LogoMark /></span>
+        </button>
+        <a class="rtag" :href="site.resume" target="_blank" rel="noopener">
+          <span class="bars" aria-hidden="true"></span>
+          <small>Resume · PDF →</small>
+        </a>
+      </div>
 
       <div class="folder">
         <div
@@ -238,6 +249,7 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
 
       <CaseFile :slug="caseSlug" @close="closeCase" @next="nextFile" />
       <PrintLightbox :slug="printSlug" @close="closePrint" @go="stepPrint" />
+      <WindowLight />
     </div>
   </div>
 </template>

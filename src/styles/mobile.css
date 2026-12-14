@@ -697,3 +697,27 @@
   padding: 9px 12px;
   white-space: nowrap;
 }
+
+/* Result flap: on a phone it flips over in place */
+.mob .rflap {
+  position: relative;
+  height: 160px;
+  margin-top: 18px;
+}
+.mob .rf-card {
+  transform-origin: 50% 50%;
+}
+.mob .rf-front p {
+  font-size: 16px;
+}
+
+/* Tool stamps */
+.mob .stamps ul {
+  grid-template-columns: repeat(3, 1fr);
+}
+.mob .st-in {
+  padding: 5px 5px;
+}
+.mob .st-in b {
+  font-size: 10px;
+}

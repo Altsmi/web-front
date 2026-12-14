@@ -11,6 +11,7 @@ import NoteEnvelope from '@/components/NoteEnvelope.vue'
 import PolaroidPhoto from '@/components/PolaroidPhoto.vue'
 import PrintLightbox from '@/components/PrintLightbox.vue'
 import ResumeSheet from '@/components/ResumeSheet.vue'
+import WindowLight from '@/components/WindowLight.vue'
 import WorkList from '@/components/WorkList.vue'
 import { SECTIONS, useFolder } from '@/composables/useFolder'
 
@@ -157,5 +158,6 @@ onBeforeUnmount(() => {
 
     <CaseFile :slug="caseSlug" @close="closeCase" @next="nextFile" />
     <PrintLightbox :slug="printSlug" @close="closePrint" @go="stepPrint" />
+    <WindowLight />
   </div>
 </template>
