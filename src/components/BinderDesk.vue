@@ -70,8 +70,10 @@ const timers: number[] = []
 
 function place(i: number, k: number) {
   const flip = i < k
-  const n = flip ? k - 1 - i : i - k
-  return `translate(${flip ? -n * 4 : n * 4}px, ${n * 5}px) rotateY(${flip ? -180 : 0}deg)`
+  // The cover is the binder: it never shifts. Pages on the left keep their own spot,
+  // so the pile doesn't creep down as more pages turn.
+  const n = i === 0 ? 0 : flip ? i - 1 : i - k
+  return `translate(${flip ? -n * 3 : n * 4}px, ${flip ? n * 2 : n * 5}px) rotateY(${flip ? -180 : 0}deg)`
 }
 function setZ() {
   ps.forEach((p, i) => (p.z = i < K.value ? 10 + i : 30 - i))
@@ -321,10 +323,7 @@ watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !
 
           <!-- back -->
           <div class="face back" :style="pg.tab ? { backgroundColor: pg.tab.inner } : undefined">
-            <div v-if="pg.s === 'cover'" class="acr in" aria-hidden="true">
-              <span class="post" style="top: 22%"></span>
-              <span class="post" style="top: 78%"></span>
-            </div>
+            <div v-if="pg.s === 'cover'" class="acr in" aria-hidden="true"></div>
             <template v-if="pg.next">
               <div class="under"></div>
               <div class="sheet lsheet" :inert="K !== i + 1">

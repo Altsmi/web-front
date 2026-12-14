@@ -218,11 +218,6 @@
 .desk .page.cover .face.front {
   cursor: pointer;
 }
-.desk:not(.open) .page.work .face.front .content {
-  filter: blur(7px) saturate(0.8);
-  /* Never animate a blur: it repaints the whole sheet every frame. Snap it on once the cover is shut. */
-  transition: filter 0s 0.8s;
-}
 .desk .lback {
   position: absolute;
   right: 14px;
@@ -306,9 +301,28 @@
     0 1px 2px rgba(0, 0, 0, 0.6),
     inset 0 0 0 1px rgba(255, 255, 255, 0.25);
 }
-.desk .acr.in .post {
-  left: auto;
-  right: 6px;
+/* One set of posts at a time: the cover's when shut, the spine's when open. */
+.desk:not(.open) .bcover .post {
+  opacity: 0;
+}
+/* Hover the shut cover: it lifts a little on its hinge, like the start of a flip. */
+.desk .page.cover .face.front {
+  transform-origin: -26px 50%;
+}
+/* Its free edge rises a touch, as if the flip were starting. Done flat (foreshortened,
+   not real 3D) so the pages under it can never poke through. */
+.desk .page.cover.peek .face.front {
+  transform: scaleX(0.972) skewY(-0.5deg);
+}
+.desk .page.cover.peek .face.front .acr {
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 4px 6px rgba(0, 0, 0, 0.35),
+    18px 26px 44px rgba(0, 0, 0, 0.42);
+}
+.desk .page.cover.peek .face.back {
+  transform: rotateY(180deg);
 }
 .desk .cmark {
   position: absolute;
@@ -1250,7 +1264,7 @@ button.row:hover b,
   filter: brightness(0) invert(1);
 }
 .rtag {
-  left: -96px;
+  left: -150px;
   top: 430px;
   width: 200px;
   height: 76px;
