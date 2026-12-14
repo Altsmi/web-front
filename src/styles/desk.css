@@ -973,6 +973,30 @@ button.row:hover b,
 }
 .lb.on .cap {
   opacity: 1;
+  /* Wait until the print is out, so the card never fades in over the sleeves. */
+  transition-delay: 0.25s;
+}
+.lb.flying .cap {
+  opacity: 0;
+  transition: none;
+}
+.lb .nextp {
+  /* The next print in its own shape, where it will sit once it's on top. */
+  position: absolute;
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  z-index: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.desk .lb .nextp {
+  width: calc(min(var(--mw), var(--mh) * var(--ar)) + 48px);
+  height: calc(min(var(--mh), var(--mw) / var(--ar)) + 94px);
+}
+.mob .lb .nextp {
+  width: calc(min(var(--mw), var(--mh) * var(--ar)) + 20px);
+  height: calc(min(var(--mh), var(--mw) / var(--ar)) + 44px);
 }
 .lb .cap h2 {
   font: 400 30px/1.1 var(--display);

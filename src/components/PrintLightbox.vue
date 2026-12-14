@@ -129,6 +129,9 @@ function overSource(src: HTMLElement, b = big.value!) {
 const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms))
 const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
 
+/** True until the opening flight starts: the caption card waits for it. */
+const flying = ref(false)
+
 /** Opening: start over the print in its sleeve, then fly out once the big image is ready. */
 async function flyOut(slug: string) {
   const b = big.value
@@ -138,15 +141,23 @@ async function flyOut(slug: string) {
   b.style.transform = 'none'
   b.style.opacity = '1'
   b.style.transform = overSource(src)
+  flying.value = true
   // Don't start the flight while the image is still decoding: those frames would be dropped.
   const im = img.value
   if (im && !im.complete) await Promise.race([im.decode().catch(() => {}), wait(160)])
   await frame()
+  flying.value = false
   if (props.slug !== slug) return
   void b.offsetWidth
-  b.style.transition = ''
+  // An even curve: the default one front-loads the move, so it reads as a jump.
+  b.style.transition = 'transform 0.55s cubic-bezier(0.45, 0, 0.2, 1)'
   b.style.transform = ''
   b.style.opacity = ''
+  // Load the rest of the set now, so a drag shows the next print, not blank paper.
+  for (const x of images.value) new Image().src = x.src
+  window.setTimeout(() => {
+    if (props.slug === slug) b.style.transition = ''
+  }, 580)
 }
 
 /** The parts of an overSource() transform, to stop part way. */
@@ -227,8 +238,14 @@ async function flyHome(slug: string) {
   b.style.transform = to2
   b.style.opacity = '0'
   if (c) {
-    c.style.transition = 'transform 0.3s var(--ease), opacity 0.2s 0.08s ease-in'
-    c.style.transform = `translate(${mid.x + 110}px, ${mid.y - 16}px) rotate(7deg) scale(${mid.s})`
+    // It goes home too, tucked under the cover like the prints behind it in the sleeve.
+    c.style.transition = 'none'
+    c.style.transform = 'rotate(-1.2deg)'
+    const p2 = parts(overSource(src, c))
+    c.style.transform = midT(mid.s)
+    void c.offsetWidth
+    c.style.transition = 'transform 0.26s cubic-bezier(0, 0, 0.2, 1), opacity 0.06s 0.2s linear'
+    c.style.transform = `translate(${p2.x + 4}px, ${p2.y - 6}px) rotate(1.6deg) scale(${p2.s})`
     c.style.opacity = '0'
   }
   window.setTimeout(reset, 300)
@@ -312,6 +329,8 @@ const down = (e: PointerEvent) => {
   dragX = 0
 }
 /** The top print only: the pile under it stays put while it's dragged. */
+/** The print waiting underneath while the top one is dragged aside. */
+const peek = ref<{ src: string; caption: string; ar: number } | null>(null)
 const leafOf = () => big.value?.querySelector<HTMLElement>('.leaf') ?? null
 const move = (e: PointerEvent) => {
   const l = leafOf()
@@ -319,6 +338,11 @@ const move = (e: PointerEvent) => {
   const k = root.value!.getBoundingClientRect().width / root.value!.offsetWidth || 1
   dragX = (e.clientX - sx) / k
   if (Math.abs(dragX) < 6) return
+  const n = images.value.length
+  const under = n > 1 ? images.value[(index.value + (dragX < 0 ? 1 : -1) + n) % n] : undefined
+  peek.value = under
+    ? { src: under.src, caption: captionOf(under), ar: shapeOf(under.src) ?? ar.value }
+    : null
   l.style.transition = 'none'
   l.style.translate = `${dragX}px 0`
   l.style.rotate = `${dragX / 60}deg`
@@ -347,6 +371,9 @@ const up = (e: PointerEvent) => {
     window.setTimeout(() => (l.style.transition = ''), 320)
   }
   dragX = 0
+  // After a swipe the new print is already in place; otherwise wait for the spring-back.
+  if (swiped) peek.value = null
+  else window.setTimeout(() => (peek.value = null), 320)
 }
 /** Clicking the print turns it over, unless the click ended a swipe. */
 const turn = () => {
@@ -366,7 +393,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
   <div
     ref="root"
     class="lb"
-    :class="{ on }"
+    :class="{ on, flying }"
     role="dialog"
     aria-modal="true"
     :aria-label="shown?.title ?? 'Print'"
@@ -386,6 +413,10 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
         :style="{ '--ar': ar }"
         @click="turn"
       >
+        <div v-if="peek" class="fr nextp" :style="{ '--ar': peek.ar }" aria-hidden="true">
+          <img :src="peek.src" alt="" draggable="false" />
+          <figcaption>{{ peek.caption }}</figcaption>
+        </div>
         <div class="leaf">
           <div class="fr" :aria-hidden="turned">
             <img
