@@ -139,9 +139,6 @@
 .desk .page.peek .face.back {
   transform: rotateY(180deg) translateX(-12px);
 }
-.desk.lifted .face {
-  filter: brightness(0.22) saturate(0.7);
-}
 .desk .content {
   position: absolute;
   inset: 0;
@@ -708,7 +705,8 @@ button.row:hover b,
 .lb .dim {
   position: absolute;
   inset: 0;
-  background: rgba(10, 9, 9, 0.85);
+  /* Dims the binder on its own layer; a filter on the pages would repaint them every frame. */
+  background: rgba(10, 9, 9, 0.9);
   opacity: 0;
   transition: opacity 0.5s;
 }
@@ -910,14 +908,14 @@ button.row:hover b,
   height: calc(min(var(--mh), var(--mw) / var(--ar)) + 94px);
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.4),
-    0 24px 50px rgba(0, 0, 0, 0.5);
+    0 18px 32px rgba(0, 0, 0, 0.45);
   transform: translateY(60px) rotate(-1.2deg) scale(0.9);
   opacity: 0;
   transition:
     transform 0.5s var(--ease),
-    opacity 0.5s var(--ease),
-    width 0.5s var(--ease),
-    height 0.5s var(--ease);
+    opacity 0.5s var(--ease);
+  /* Its own layer: flying and shuffling move it without repainting it. */
+  will-change: transform;
 }
 .desk .lb.on .big {
   transform: rotate(-1.2deg);
