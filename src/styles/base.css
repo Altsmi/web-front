@@ -601,6 +601,15 @@ textarea:focus-visible {
   margin-top: 16px;
 }
 
+.lb .fr img {
+  background: center / contain no-repeat;
+}
+.lb:not(.on) .cap {
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
 /* The print dealt off the pile when the image changes */
 .lb.on .big.lv {
   position: absolute;

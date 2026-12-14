@@ -55,28 +55,45 @@ const change = ref<Change>(
 watch(change, (c) => localStorage.setItem('print-change', c))
 
 interface Leaving {
+  id: number
   src: string
   caption: string
   style: Record<string, string>
   go: boolean
 }
-const leaving = ref<Leaving | null>(null)
+/** Copies of prints on their way off the pile. Several can be in the air at once. */
+const leaving = ref<Leaving[]>([])
+let leavingId = 0
 let settle: (() => void) | null = null
-let leaveTimer = 0
 let lockAr = false
+let fadeTimer = 0
+let fadeWaiting: (() => void) | null = null
+
+/** Width / height of every image we've already loaded, so the paper can size itself at once. */
+const sizes = new Map<string, number>()
 
 const swap = (fn: () => void, sameSet = false) => {
   turned.value = false
   const b = big.value
-  if (!b || still() || !image.value) {
-    fn()
+  // Still waiting for the last image: just aim at the new one, the animation already running carries on.
+  if (fadeWaiting) {
+    const prev = fadeWaiting
+    fadeWaiting = () => {
+      prev()
+      fn()
+    }
     return
   }
-  clearTimeout(leaveTimer)
+  if (!b || still() || !image.value || settle) {
+    fn()
+    if (b && settle) void nextTick(() => img.value?.complete && loaded())
+    return
+  }
   const mode = change.value === 'frame' && !sameSet ? 'fade' : change.value
 
   if (mode === 'deal' || mode === 'flip') {
-    leaving.value = {
+    const copy: Leaving = {
+      id: ++leavingId,
       src: image.value.src,
       caption: captionOf(image.value),
       style: {
@@ -87,7 +104,7 @@ const swap = (fn: () => void, sameSet = false) => {
       },
       go: false,
     }
-    fading.value = true
+    leaving.value.push(copy)
     fn()
     settle = () => {
       // The real print is already at its new size underneath; let it rise into place.
@@ -100,13 +117,22 @@ const swap = (fn: () => void, sameSet = false) => {
       requestAnimationFrame(() => {
         b.style.transition = ''
         b.style.transform = ''
-        if (leaving.value) leaving.value.go = true
-        leaveTimer = window.setTimeout(() => (leaving.value = null), 700)
+        const c = leaving.value.find((l) => l.id === copy.id)
+        if (c) c.go = true
+        window.setTimeout(() => {
+          leaving.value = leaving.value.filter((l) => l.id !== copy.id)
+        }, 700)
       })
     }
-    void nextTick(() => {
-      if (img.value?.complete) loaded()
-    })
+    const known = image.value && sizes.get(image.value.src)
+    if (known) {
+      // Size known: go now. The small preview shows until the full image arrives.
+      ar.value = known
+      runSettle()
+    } else {
+      fading.value = true
+      void nextTick(() => img.value?.complete && loaded())
+    }
     return
   }
 
@@ -117,9 +143,13 @@ const swap = (fn: () => void, sameSet = false) => {
     b.style.opacity = '0'
     b.style.transform = 'rotate(-1.2deg) scale(0.96)'
   }
-  window.setTimeout(() => {
+  fadeWaiting = fn
+  clearTimeout(fadeTimer)
+  fadeTimer = window.setTimeout(() => {
     lockAr = mode === 'frame'
-    fn()
+    const run = fadeWaiting
+    fadeWaiting = null
+    run?.()
     settle = () => {
       if (mode === 'fade') {
         b.style.transform = 'translateY(-18px) rotate(-1.2deg) scale(1.03)'
@@ -133,22 +163,28 @@ const swap = (fn: () => void, sameSet = false) => {
         fading.value = false
       })
     }
-    void nextTick(() => {
-      if (img.value?.complete) loaded()
-    })
+    void nextTick(() => img.value?.complete && loaded())
   }, 180)
+}
+
+function runSettle() {
+  const run = settle
+  settle = null
+  if (!run) return
+  big.value!.style.transition = 'none'
+  void nextTick(run)
 }
 
 function loaded() {
   const el = img.value
-  if (el?.naturalWidth && !lockAr) ar.value = el.naturalWidth / el.naturalHeight
+  if (el?.naturalWidth) {
+    const r = el.naturalWidth / el.naturalHeight
+    sizes.set(image.value?.src ?? '', r)
+    if (!lockAr) ar.value = r
+  }
   lockAr = false
-  if (settle) {
-    const run = settle
-    settle = null
-    big.value!.style.transition = 'none'
-    void nextTick(run)
-  } else fading.value = false
+  if (settle) runSettle()
+  else fading.value = false
 }
 
 const captionOf = (im: { caption?: string } | undefined) => im?.caption || shown.value?.title || ''
@@ -187,44 +223,43 @@ function flyOut(slug: string) {
 }
 
 /**
- * Closing: show the set's first image again (the one on the board), match the
- * paper to it, then fly back to the spot and hand over to the board print as it lands.
+ * Closing: fly back to the spot on the board at one even scale,
+ * fading out as it lands while the board print fades back in.
  */
 function flyHome(slug: string) {
   const b = big.value
   const src = sourceOf(slug)
   settle = null
-  leaving.value = null
+  clearTimeout(fadeTimer)
+  fadeWaiting = null
+  leaving.value = []
   fading.value = false
   if (!b || !src || still()) return
   b.style.transition = 'none'
+  b.style.transform = 'rotate(-1.2deg)'
   b.style.opacity = '1'
-  if (index.value !== 0) index.value = 0
-  const thumb = src.querySelector('img')
-  if (thumb?.naturalWidth) ar.value = thumb.naturalWidth / thumb.naturalHeight
-  void nextTick(() => {
-    b.style.transform = 'rotate(-1.2deg)'
-    const to = overSource(src)
+  const to = overSource(src)
+  void b.offsetWidth
+  b.style.transition = 'transform 0.5s var(--ease), opacity 0.25s 0.25s ease-in'
+  b.style.transform = to
+  b.style.opacity = '0'
+  window.setTimeout(() => {
+    if (props.slug) return
+    b.style.transition = 'none'
+    b.style.transform = ''
+    b.style.opacity = ''
     void b.offsetWidth
-    b.style.transition = 'transform 0.5s var(--ease), opacity 0.22s 0.3s ease-in'
-    b.style.transform = to
-    b.style.opacity = '0'
-    window.setTimeout(() => {
-      if (props.slug) return
-      b.style.transition = 'none'
-      b.style.transform = ''
-      b.style.opacity = ''
-      void b.offsetWidth
-      b.style.transition = ''
-    }, 560)
-  })
+    b.style.transition = ''
+  }, 560)
 }
 
 /** Load every image in a set up front, so stepping through it doesn't wait. */
 const preload = () =>
   images.value.forEach((im) => {
+    if (sizes.has(im.src)) return
     const i = new Image()
     i.decoding = 'async'
+    i.onload = () => sizes.set(im.src, i.naturalWidth / i.naturalHeight)
     i.src = im.src
   })
 
@@ -342,6 +377,7 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
               :src="image.src"
               :alt="image.alt"
               :class="{ fading }"
+              :style="{ backgroundImage: `url(${thumbOf(image.src)})` }"
               draggable="false"
               @load="loaded"
               @error="loaded"
@@ -355,15 +391,16 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
         </div>
       </figure>
       <div
-        v-if="leaving"
+        v-for="l in leaving"
+        :key="l.id"
         class="big lv"
-        :class="{ go: leaving.go, flip: change === 'flip' }"
-        :style="leaving.style"
+        :class="{ go: l.go, flip: change === 'flip' }"
+        :style="l.style"
         aria-hidden="true"
       >
         <div class="fr">
-          <img :src="leaving.src" alt="" draggable="false" />
-          <figcaption>{{ leaving.caption }}</figcaption>
+          <img :src="l.src" alt="" draggable="false" />
+          <figcaption>{{ l.caption }}</figcaption>
         </div>
       </div>
       <div v-if="shown" class="cap">
