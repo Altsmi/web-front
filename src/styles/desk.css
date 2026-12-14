@@ -830,6 +830,15 @@ button.row:hover b,
   z-index: 200;
   pointer-events: none;
 }
+/* The case file lives outside the stage, so it covers the whole window on any screen shape. */
+.desk > .case {
+  position: fixed;
+  zoom: var(--s, 1);
+}
+/* The lightbox stays on the stage: stretch its dim past the stage edges. */
+.desk .lb .dim {
+  inset: -2000px;
+}
 .desk .case.on,
 .desk .lb.on {
   pointer-events: auto;
@@ -870,7 +879,7 @@ button.row:hover b,
   box-shadow:
     0 2px 3px rgba(0, 0, 0, 0.3),
     0 20px 40px rgba(0, 0, 0, 0.4);
-  transform: translateY(900px);
+  transform: translateY(var(--wh, 900px));
   transition: transform 0.9s var(--ease);
   cursor: auto;
 }
@@ -1007,7 +1016,9 @@ button.row:hover b,
   transform: scale(0.96);
 }
 .desk .pocket {
-  left: 230px;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   bottom: -70px;
   width: 980px;
   height: 200px;

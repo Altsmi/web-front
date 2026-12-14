@@ -58,6 +58,10 @@ function fit() {
   if (!el) return
   const s = Math.min(innerWidth / 1440, innerHeight / 900)
   scale = s
+  // The case file sits outside the stage: it zooms by the same amount and needs the
+  // window height in stage pixels to slide in from below the screen.
+  deskEl.value?.style.setProperty('--s', String(s))
+  deskEl.value?.style.setProperty('--wh', `${Math.ceil(innerHeight / s)}px`)
   if (ZOOM) el.style.zoom = String(s)
   else el.style.transform = `translate(-50%, -50%) scale(${s})`
 }
@@ -357,9 +361,10 @@ watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !
         </div>
       </div>
 
-      <CaseFile :slug="caseSlug" @close="closeCase" @next="nextFile" />
       <PrintLayer />
       <WindowLight />
     </div>
+    <!-- Outside the stage so the case file fills any screen shape; it zooms itself to match. -->
+    <CaseFile :slug="caseSlug" @close="closeCase" @next="nextFile" />
   </div>
 </template>
