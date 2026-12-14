@@ -31,6 +31,16 @@ export interface CaseSection {
   images?: CaseImage[][]
 }
 
+/** The one strongest result of the case, shown big on the fold-out flap. */
+export interface CaseOutcome {
+  /** The number or short fact, e.g. "62%" or "1m 42s". */
+  value: string
+  /** What it means, in one line. */
+  label: string
+  /** Where it comes from, e.g. "Maze test, 10 people". */
+  source?: string
+}
+
 export interface CaseStudy {
   slug: string
   title: string
@@ -45,6 +55,8 @@ export interface CaseStudy {
   /** One line each, shown on the sheet in the Work stack. */
   problem: string
   result: string
+  /** The strongest result, on the fold-out flap at the top of the case file. */
+  outcome: CaseOutcome
   role: string
   timeline: string
   tools: string[]
@@ -68,7 +80,12 @@ export const caseStudies: CaseStudy[] = [
     summary:
       'Send an invoice from your phone with no account, and track who has paid from one desktop hub.',
     problem: 'Contractors lose time setting up an account just to send one invoice.',
-    result: '10 of 10 testers finished without help. Average time to send: 1m 42s.',
+    result: 'Testers sent a first invoice from a phone in 1m 42s on average, with no account.',
+    outcome: {
+      value: '1m 42s',
+      label: 'to send a first invoice from a phone, no account needed',
+      source: 'Average, 10 testers in Maze',
+    },
     role: 'Product and UX/UI Designer',
     timeline: '4 weeks',
     tools: ['Figma', 'FigJam', 'Maze'],
@@ -76,14 +93,23 @@ export const caseStudies: CaseStudy[] = [
     sections: [
       {
         title: 'The project',
-        text: [
-          'Contractors lose time setting up an account just to send one invoice.',
-          'Business owners can’t tell who has paid without digging through a list.',
-          'I designed two flows: send an invoice from your phone with no account, and a desktop hub to track payments, send reminders and manage clients.',
-        ],
-        stats: [
-          { value: '10 / 10', label: 'testers finished without help' },
-          { value: '1m 42s', label: 'average time to send an invoice from a phone' },
+        list: [
+          {
+            title: 'Problem',
+            text: 'Contractors lose time setting up an account just to send one invoice. Business owners can’t tell who has paid without digging through a list.',
+          },
+          {
+            title: 'Approach',
+            text: 'I split it into the two jobs people actually do: sending an invoice on the go, and checking payments at a desk. [Add what you did first: interviews, competitor review, sketches]',
+          },
+          {
+            title: 'Solution',
+            text: 'Send an invoice from your phone with no account. A desktop hub tracks who has paid, sends reminders and keeps client details.',
+          },
+          {
+            title: 'Outcome',
+            text: 'Every tester got through the phone flow on their own: 10 of 10 sent an invoice without asking for help.',
+          },
         ],
       },
       {
@@ -152,6 +178,11 @@ export const caseStudies: CaseStudy[] = [
     summary: 'Brew puts the ratio, the timer and your tasting notes in one place.',
     problem: 'Home brewers juggle a scale, a timer and a notes app.',
     result: '[One line: what testing or feedback showed]',
+    outcome: {
+      value: '[Number]',
+      label: '[Your strongest result, e.g. how many testers finished a brew without help]',
+      source: '[Where it comes from]',
+    },
     role: 'UX/UI Designer',
     timeline: '2 weeks',
     tools: ['Figma'],
@@ -159,10 +190,17 @@ export const caseStudies: CaseStudy[] = [
     sections: [
       {
         title: 'The project',
-        text: [
-          'Home brewers juggle a scale, a timer and a notes app.',
-          'Brew puts the ratio, the timer and your tasting notes in one place.',
-          'I designed the app, its mascot and a small design system.',
+        list: [
+          { title: 'Problem', text: 'Home brewers juggle a scale, a timer and a notes app.' },
+          {
+            title: 'Approach',
+            text: '[How you got there: who you talked to, what you compared, what you sketched]',
+          },
+          {
+            title: 'Solution',
+            text: 'Brew puts the ratio, the timer and your tasting notes in one place. I designed the app, its mascot and a small design system.',
+          },
+          { title: 'Outcome', text: '[What testing or feedback showed]' },
         ],
       },
       {
@@ -222,6 +260,10 @@ export const caseStudies: CaseStudy[] = [
     problem:
       'In team chat, a request like “can you do this?” has no owner, no deadline and no reminder.',
     result: '[One line: what you learned from the studies]',
+    outcome: {
+      value: '[Number]',
+      label: '[Your strongest result or learning from the studies]',
+    },
     role: 'UI Designer',
     timeline: 'Ongoing',
     tools: ['Figma'],

@@ -1,10 +1,20 @@
 <script setup lang="ts">
-import { isPlaceholder } from '@/data/caseStudies'
+import { computed } from 'vue'
 
-defineProps<{ text: string }>()
+const props = defineProps<{ text: string }>()
+
+// Split out every "[...]" so a placeholder inside a sentence shows in red too.
+const parts = computed(() =>
+  props.text
+    .split(/(\[[^\]]*\]?)/)
+    .filter(Boolean)
+    .map((t) => ({ t, ph: t.startsWith('[') })),
+)
 </script>
 
-<!-- Text that starts with "[" is a placeholder: it shows in red until it's replaced. -->
+<!-- Text in "[brackets]" is a placeholder: it shows in red until it's replaced. -->
 <template>
-  <span :class="{ ph: isPlaceholder(text) }">{{ text }}</span>
+  <span
+    ><span v-for="(p, i) in parts" :key="i" :class="{ ph: p.ph }">{{ p.t }}</span></span
+  >
 </template>
