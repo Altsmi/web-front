@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
 import { useFolder } from '@/composables/useFolder'
-import { deskImage, designProjects, thumbOf } from '@/data/designProjects'
+import { deskImage, designProjects, thumbOf, type DesignProject } from '@/data/designProjects'
 
 /**
  * The Creative page: a clear plastic pocket sheet clipped into the binder.
@@ -47,6 +47,17 @@ const clear = () => {
   timers.forEach(clearTimeout)
   timers = []
 }
+/** Start loading the full print as soon as the pointer is on it, so the flight out is smooth. */
+const warm = new Set<string>()
+function preload(p: DesignProject) {
+  const src = deskImage(p)
+  if (!src || warm.has(src)) return
+  warm.add(src)
+  const i = new Image()
+  i.src = src
+  void i.decode().catch(() => {})
+}
+
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function open(slug: string) {
@@ -54,7 +65,7 @@ function open(slug: string) {
   clear()
   pulled.value = slug
   if (still()) emit('open', slug)
-  else timers.push(window.setTimeout(() => emit('open', slug), 240))
+  else timers.push(window.setTimeout(() => emit('open', slug), 200))
 }
 
 watch(printSlug, (slug) => {
@@ -65,8 +76,8 @@ watch(printSlug, (slug) => {
   }
   // Wait for the print to fly home above its sleeve, then slide it back in.
   timers.push(
-    window.setTimeout(() => (out.value = null), 480),
-    window.setTimeout(() => (pulled.value = null), 520),
+    window.setTimeout(() => (out.value = null), 490),
+    window.setTimeout(() => (pulled.value = null), 530),
   )
 })
 </script>
@@ -74,7 +85,13 @@ watch(printSlug, (slug) => {
 <template>
   <div class="sleeves">
     <ul>
-      <li v-for="{ p, img, behind, label } in pockets" :key="p.slug" class="slot">
+      <li
+        v-for="{ p, img, behind, label } in pockets"
+        :key="p.slug"
+        class="slot"
+        @pointerenter="preload(p)"
+        @pointerdown="preload(p)"
+      >
         <div class="pk-in" :style="{ '--ar': ar[p.slug] ?? 0.8 }">
           <span class="pk-back" aria-hidden="true"></span>
           <span

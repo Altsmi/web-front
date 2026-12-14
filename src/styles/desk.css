@@ -890,10 +890,14 @@ button.row:hover b,
 .desk .lb-row {
   position: absolute;
   inset: 70px 64px 40px;
-  display: flex;
+  /* Fixed columns: the print stays centred in its own space whatever its shape,
+     so the caption card never moves when the image changes. */
+  display: grid;
+  grid-template-columns: 828px 340px;
   align-items: center;
+  justify-items: center;
   justify-content: center;
-  gap: 56px;
+  column-gap: 56px;
   pointer-events: none;
 }
 .desk .lb-row > * {

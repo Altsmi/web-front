@@ -126,7 +126,11 @@ function overSource(src: HTMLElement, b = big.value!) {
   return `translate(${dx}px, ${dy}px) rotate(${r === 'none' ? '0deg' : r}) scale(${sc})`
 }
 
-function flyOut(slug: string) {
+const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms))
+const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
+
+/** Opening: start over the print in its sleeve, then fly out once the big image is ready. */
+async function flyOut(slug: string) {
   const b = big.value
   const src = sourceOf(slug)
   if (!b || !src || still()) return
@@ -134,16 +138,27 @@ function flyOut(slug: string) {
   b.style.transform = 'none'
   b.style.opacity = '1'
   b.style.transform = overSource(src)
+  // Don't start the flight while the image is still decoding: those frames would be dropped.
+  const im = img.value
+  if (im && !im.complete) await Promise.race([im.decode().catch(() => {}), wait(160)])
+  await frame()
+  if (props.slug !== slug) return
   void b.offsetWidth
   b.style.transition = ''
   b.style.transform = ''
   b.style.opacity = ''
 }
 
+/** The parts of an overSource() transform, to stop part way. */
+function parts(t: string) {
+  const n = t.match(/[-\d.]+/g)?.map(Number) ?? []
+  return { x: n[0] ?? 0, y: n[1] ?? 0, s: n[n.length - 1] ?? 1 }
+}
+
 /**
  * Closing, the reverse of opening: fly back above its sleeve at one even scale.
- * If another print of the set is on top, it's dealt aside on the way,
- * so the one that goes back in is the sleeve's own print.
+ * If another print of the set is on top, half way home it's shuffled under
+ * and the sleeve's own print carries on into the sleeve.
  */
 async function flyHome(slug: string) {
   const b = big.value
@@ -154,47 +169,69 @@ async function flyHome(slug: string) {
     index.value = 0
     return
   }
-  let copy: Leaving | null = null
-  if (index.value !== 0) {
-    copy = copyOf(b, 1, true)
-    if (copy) leaving.value.push(copy)
-    const first = images.value[0]
-    index.value = 0
-    const r = first && shapeOf(first.src, src.querySelector('img'))
-    if (r) ar.value = r
-  }
-  b.style.transition = 'none'
-  b.style.transform = 'rotate(-1.2deg)'
-  b.style.opacity = '1'
-  await nextTick()
-  const to = overSource(src)
-  const c = copy && root.value?.querySelector<HTMLElement>(`.lv[data-id="${copy.id}"]`)
-  let away = ''
-  if (c) {
-    c.style.transform = 'rotate(-1.2deg)'
-    // Dealt off to the side about half way home.
-    away = overSource(src, c).replace(/^translate\(([-\d.]+)px, ([-\d.]+)px\)/, (_, x, y) => {
-      return `translate(${Number(x) * 0.5 + 180}px, ${Number(y) * 0.5 - 40}px)`
-    })
-  }
-  void b.offsetWidth
-  b.style.transition = 'transform 0.5s var(--ease), opacity 0.2s 0.32s ease-in'
-  b.style.transform = to
-  b.style.opacity = '0'
-  if (c) {
-    c.style.transition = 'transform 0.45s var(--ease), opacity 0.25s 0.15s ease-in'
-    c.style.transform = away + ' rotate(9deg)'
-    c.style.opacity = '0'
-  }
-  window.setTimeout(() => {
+  const reset = () => {
     leaving.value = []
     if (props.slug) return
     b.style.transition = 'none'
     b.style.transform = ''
     b.style.opacity = ''
+    b.style.zIndex = ''
     void b.offsetWidth
     b.style.transition = ''
-  }, 560)
+  }
+  b.style.transition = 'none'
+  b.style.transform = 'rotate(-1.2deg)'
+  b.style.opacity = '1'
+  b.style.zIndex = '3'
+  const to = overSource(src)
+
+  if (index.value === 0) {
+    void b.offsetWidth
+    b.style.transition = 'transform 0.48s var(--ease), opacity 0.06s 0.44s linear'
+    b.style.transform = to
+    b.style.opacity = '0'
+    window.setTimeout(reset, 520)
+    return
+  }
+
+  // First half: the print on show heads for the sleeve.
+  const t = parts(to)
+  const mid = { x: t.x / 2, y: t.y / 2, s: (1 + t.s) / 2 }
+  const midT = (s: number) => `translate(${mid.x}px, ${mid.y}px) rotate(-1.2deg) scale(${s})`
+  void b.offsetWidth
+  b.style.transition = 'transform 0.22s cubic-bezier(0.4, 0, 1, 1)'
+  b.style.transform = midT(mid.s)
+  await wait(220)
+  if (props.slug) return
+
+  // Half way: it's shuffled under, and the sleeve's own print carries on home.
+  const copy = copyOf(b, 1, true)
+  const oldW = b.offsetWidth
+  if (copy) {
+    copy.style.transform = midT(mid.s)
+    copy.style.zIndex = '2'
+    leaving.value.push(copy)
+  }
+  const first = images.value[0]
+  index.value = 0
+  const r = first && shapeOf(first.src, src.querySelector('img'))
+  if (r) ar.value = r
+  await nextTick()
+  b.style.transition = 'none'
+  b.style.transform = 'rotate(-1.2deg)'
+  const to2 = overSource(src)
+  b.style.transform = midT((mid.s * oldW) / b.offsetWidth)
+  const c = copy && root.value?.querySelector<HTMLElement>(`.lv[data-id="${copy.id}"]`)
+  void b.offsetWidth
+  b.style.transition = 'transform 0.26s cubic-bezier(0, 0, 0.2, 1), opacity 0.06s 0.22s linear'
+  b.style.transform = to2
+  b.style.opacity = '0'
+  if (c) {
+    c.style.transition = 'transform 0.3s var(--ease), opacity 0.2s 0.08s ease-in'
+    c.style.transform = `translate(${mid.x + 110}px, ${mid.y - 16}px) rotate(7deg) scale(${mid.s})`
+    c.style.opacity = '0'
+  }
+  window.setTimeout(reset, 300)
 }
 
 /** Load every image in a set up front, so stepping through it doesn't wait. */
@@ -274,33 +311,40 @@ const down = (e: PointerEvent) => {
   swiped = false
   dragX = 0
 }
+/** The top print only: the pile under it stays put while it's dragged. */
+const leafOf = () => big.value?.querySelector<HTMLElement>('.leaf') ?? null
 const move = (e: PointerEvent) => {
-  const b = big.value
-  if (sx === null || !b || still()) return
+  const l = leafOf()
+  if (sx === null || !l || still()) return
   const k = root.value!.getBoundingClientRect().width / root.value!.offsetWidth || 1
   dragX = (e.clientX - sx) / k
   if (Math.abs(dragX) < 6) return
-  b.style.transition = 'none'
-  b.style.transform = `translateX(${dragX}px) rotate(${-1.2 + dragX / 60}deg)`
+  l.style.transition = 'none'
+  l.style.translate = `${dragX}px 0`
+  l.style.rotate = `${dragX / 60}deg`
 }
 const up = (e: PointerEvent) => {
   if (sx === null) return
   const dx = e.clientX - sx
   sx = null
   swiped = Math.abs(dx) > 40
-  const b = big.value
+  const l = leafOf()
   if (swiped) {
     // The copy takes over from where it was let go; the next print is already underneath.
     step(dx < 0 ? 1 : -1)
-    if (b) {
-      b.style.transition = 'none'
-      b.style.transform = ''
-      void b.offsetWidth
-      b.style.transition = ''
+    if (l) {
+      l.style.transition = 'none'
+      l.style.translate = ''
+      l.style.rotate = ''
+      void l.offsetWidth
+      l.style.transition = ''
     }
-  } else if (b && dragX) {
-    b.style.transition = ''
-    b.style.transform = ''
+  } else if (l && dragX) {
+    l.style.transition =
+      'translate 0.3s var(--ease), rotate 0.3s var(--ease), transform 0.7s var(--ease)'
+    l.style.translate = ''
+    l.style.rotate = ''
+    window.setTimeout(() => (l.style.transition = ''), 320)
   }
   dragX = 0
 }

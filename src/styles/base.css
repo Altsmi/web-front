@@ -789,9 +789,8 @@ textarea:focus-visible {
 .sleeves .pc.print.pull {
   z-index: 4;
   transform: translateY(-72%);
-  transition:
-    transform 0.25s var(--ease),
-    opacity 0.3s ease-out;
+  /* No fade: it takes over from the big print in one frame when it lands. */
+  transition: transform 0.25s var(--ease);
 }
 .slot:has(.pull) {
   z-index: 6;
