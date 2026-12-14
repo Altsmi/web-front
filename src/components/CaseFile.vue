@@ -124,7 +124,7 @@ const cols = (n: number) => `cols-${Math.min(Math.max(n, 1), 4)}`
           </ul>
 
           <div v-for="(row, r) in sec.images ?? []" :key="r" class="crow" :class="cols(row.length)">
-            <figure v-for="im in row" :key="im.src + (im.video ?? '')">
+            <figure v-for="im in row" :key="im.src + im.alt + (im.video ?? '')">
               <video
                 v-if="im.video"
                 :src="im.video"
@@ -135,7 +135,8 @@ const cols = (n: number) => `cols-${Math.min(Math.max(n, 1), 4)}`
                 loop
                 playsinline
               ></video>
-              <img v-else :src="im.src" :alt="im.alt" loading="lazy" />
+              <img v-else-if="im.src" :src="im.src" :alt="im.alt" loading="lazy" />
+              <div v-else class="cph"><PlaceholderText :text="im.alt" /></div>
               <figcaption v-if="im.caption">{{ im.caption }}</figcaption>
             </figure>
           </div>

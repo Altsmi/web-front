@@ -2,11 +2,14 @@
  * UX/UI case files.
  *
  * Every case file has the same top: hero image, then title, then Role / Time / Tools / Platform.
- * After that come named sections ("Research", "Web design", ...). A section can hold text,
+ * After that come named sections, in this order: The project (Problem / Hypothesis / Solution /
+ * Outcome), Preview (best hi-fi screens), Research, Process, What testing changed, the rest of the
+ * design, What I'd do next. A section can hold text,
  * stats, cards, a list and image rows. Leave out what you don't need: a section with only
  * `images` is an image-only section.
  *
- * Text that starts with "[" is a placeholder and shows in red until you replace it.
+ * Text in "[brackets]" is a placeholder and shows in red until you replace it. An image with
+ * an empty `src` shows as a dashed red box with its `alt` text: use it for images still to add.
  */
 
 export interface CaseImage {
@@ -99,8 +102,8 @@ export const caseStudies: CaseStudy[] = [
             text: 'Contractors lose time setting up an account just to send one invoice. Business owners can’t tell who has paid without digging through a list.',
           },
           {
-            title: 'Approach',
-            text: 'I split it into the two jobs people actually do: sending an invoice on the go, and checking payments at a desk. [Add what you did first: interviews, competitor review, sketches]',
+            title: 'Hypothesis',
+            text: '[If contractors can send an invoice from their phone without making an account, they’ll send their first one in under 2 minutes. Keep it only if this is what you believed before testing]',
           },
           {
             title: 'Solution',
@@ -113,12 +116,18 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        title: 'App design',
+        title: 'Preview',
         images: [
           [
             {
               src: '/projects/ninox/ninox-02-dashboard.webp',
               alt: 'Dashboard with totals, cash chart and recent invoices',
+            },
+          ],
+          [
+            {
+              src: '/projects/ninox/ninox-15-mobile-row.webp',
+              alt: 'Mobile screens: invoices, clients, invoice detail and settings',
             },
           ],
           [
@@ -131,6 +140,49 @@ export const caseStudies: CaseStudy[] = [
               alt: 'Invoice detail with payment status',
             },
           ],
+        ],
+      },
+      {
+        title: 'Research',
+        text: [
+          '[Who you talked to and what you looked at, in one or two lines. E.g. 5 interviews with contractors, 4 competing apps]',
+        ],
+        list: [
+          {
+            title: '[A pain people kept mentioning]',
+            text: '[What they said, in their words if you can]',
+          },
+          { title: '[What other apps get wrong]', text: '[One line from your competitor review]' },
+          { title: '[What surprised you]', text: '[The finding that shaped the hypothesis]' },
+        ],
+      },
+      {
+        title: 'Process',
+        text: ['[One line on how you went from research to screens]'],
+        images: [
+          [{ src: '', alt: '[User flow: send a first invoice from the phone, no account]' }],
+          [
+            { src: '', alt: '[Wireframe: mobile invoice]' },
+            { src: '', alt: '[Wireframe: desktop dashboard]' },
+          ],
+        ],
+      },
+      {
+        title: 'What testing changed',
+        list: [
+          {
+            title: '[What testers missed or got stuck on]',
+            text: '[What you changed, and why]',
+          },
+          {
+            title: '[A second change, if there was one]',
+            text: '[What you changed, and why]',
+          },
+        ],
+      },
+      {
+        title: 'Final design',
+        images: [
           [
             {
               src: '/projects/ninox/ninox-03-dashboard-remind.webp',
@@ -153,12 +205,13 @@ export const caseStudies: CaseStudy[] = [
               alt: 'Reports with cash flow over time',
             },
           ],
-          [
-            {
-              src: '/projects/ninox/ninox-15-mobile-row.webp',
-              alt: 'Mobile screens: invoices, clients, invoice detail and settings',
-            },
-          ],
+        ],
+      },
+      {
+        title: 'What I’d do next',
+        list: [
+          { title: '[What you would test next]', text: '[One line]' },
+          { title: '[What you would add or cut]', text: '[One line]' },
         ],
       },
     ],
@@ -193,8 +246,8 @@ export const caseStudies: CaseStudy[] = [
         list: [
           { title: 'Problem', text: 'Home brewers juggle a scale, a timer and a notes app.' },
           {
-            title: 'Approach',
-            text: '[How you got there: who you talked to, what you compared, what you sketched]',
+            title: 'Hypothesis',
+            text: '[If the ratio, timer and notes live in one screen, then ... Write what you believed before testing]',
           },
           {
             title: 'Solution',
@@ -204,9 +257,63 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        title: 'App design',
+        title: 'Preview',
         images: [
           [{ src: '/projects/brew/brew-02-hero.webp', alt: 'Brew setup, home and result screens' }],
+          [
+            {
+              src: '/projects/brew/brew-07-beans.webp',
+              alt: 'Beans list, bean detail and bean picker',
+            },
+          ],
+        ],
+      },
+      {
+        title: 'Research',
+        text: [
+          '[Who you talked to and what you looked at, in one or two lines. E.g. 5 interviews with home brewers, 4 competing apps]',
+        ],
+        list: [
+          {
+            title: '[A pain people kept mentioning]',
+            text: '[What they said, in their words if you can]',
+          },
+          { title: '[What other apps get wrong]', text: '[One line from your competitor review]' },
+          { title: '[What surprised you]', text: '[The finding that shaped the hypothesis]' },
+        ],
+      },
+      {
+        title: 'Process',
+        text: ['[One line on how you went from research to screens]'],
+        images: [
+          [
+            {
+              src: '/projects/brew/brew-06-flow.webp',
+              alt: 'The Brew flow: splash, home, setup, timer and result',
+            },
+          ],
+          [
+            { src: '', alt: '[Wireframe: brew setup]' },
+            { src: '', alt: '[Wireframe: timer]' },
+          ],
+        ],
+      },
+      {
+        title: 'What testing changed',
+        list: [
+          {
+            title: '[What testers missed or got stuck on]',
+            text: '[What you changed, and why]',
+          },
+          {
+            title: '[A second change, if there was one]',
+            text: '[What you changed, and why]',
+          },
+        ],
+      },
+      {
+        title: 'Brand and system',
+        images: [
           [{ src: '/projects/brew/brew-03-mascot.webp', alt: 'The Brew cup mascot as app icons' }],
           [
             {
@@ -220,18 +327,6 @@ export const caseStudies: CaseStudy[] = [
           ],
           [
             {
-              src: '/projects/brew/brew-06-flow.webp',
-              alt: 'The Brew flow: splash, home, setup, timer and result',
-            },
-          ],
-          [
-            {
-              src: '/projects/brew/brew-07-beans.webp',
-              alt: 'Beans list, bean detail and bean picker',
-            },
-          ],
-          [
-            {
               src: '/projects/brew/brew-08-tagline.webp',
               alt: 'Brew mascot with the line "Pick it. Pour it. Share it."',
             },
@@ -240,6 +335,13 @@ export const caseStudies: CaseStudy[] = [
               alt: 'Bean detail screen with roast date and flavours',
             },
           ],
+        ],
+      },
+      {
+        title: 'What I’d do next',
+        list: [
+          { title: '[What you would test next]', text: '[One line]' },
+          { title: '[What you would add or cut]', text: '[One line]' },
         ],
       },
     ],
@@ -270,26 +372,25 @@ export const caseStudies: CaseStudy[] = [
     platform: 'Web app',
     sections: [
       {
-        title: 'Assign task modal',
-        text: [
-          'A modal from a team task app. A lead or senior teammate uses it to give work to someone, with a deadline, priority and reminder.',
-          'In team chat, a request like “can you do this?” has no owner, no deadline and no reminder, so it’s easy to forget.',
-          'The assignee list shows how many tasks each person already has, so a lead can see who has room before assigning.',
-        ],
+        title: 'The project',
         list: [
           {
-            title: 'Reminder',
-            text: 'Reminders are a required choice, so a deadline is never left to memory. Opting out takes one tap.',
+            title: 'Problem',
+            text: 'In team chat, a request like “can you do this?” has no owner, no deadline and no reminder, so it’s easy to forget.',
           },
           {
-            title: 'Priority',
-            text: 'Priority uses a colored dot and a word, so it’s readable without color.',
+            title: 'Hypothesis',
+            text: '[If every request gets an owner, a deadline and a reminder when it’s assigned, then ... Write what you believed before testing]',
           },
           {
-            title: 'Confirmation',
-            text: 'The confirmation says the teammate has been notified, so the lead knows they don’t need to follow up.',
+            title: 'Solution',
+            text: 'An assign task modal. A lead or senior teammate uses it to give work to someone, with a deadline, priority and reminder.',
           },
+          { title: 'Outcome', text: '[What testing or feedback showed]' },
         ],
+      },
+      {
+        title: 'Preview',
         images: [
           [
             {
@@ -298,6 +399,19 @@ export const caseStudies: CaseStudy[] = [
               alt: 'Assigning a task: open the modal, fill it in, assign, and see the confirmation',
             },
           ],
+        ],
+      },
+      {
+        title: 'Research',
+        text: ['[What you looked at: e.g. how Slack, Asana and Linear handle assigning work]'],
+        list: [
+          { title: '[What other apps get wrong]', text: '[One line from your review]' },
+          { title: '[What surprised you]', text: '[The finding that shaped the hypothesis]' },
+        ],
+      },
+      {
+        title: 'Process',
+        images: [
           [
             {
               src: '/ui-studies/assign-task/wireframe.webp',
@@ -322,6 +436,34 @@ export const caseStudies: CaseStudy[] = [
               caption: 'Components',
             },
           ],
+        ],
+      },
+      {
+        title: 'Design decisions',
+        list: [
+          {
+            title: 'Assignee list',
+            text: 'Shows how many tasks each person already has, so a lead can see who has room before assigning.',
+          },
+          {
+            title: 'Reminder',
+            text: 'Reminders are a required choice, so a deadline is never left to memory. Opting out takes one tap.',
+          },
+          {
+            title: 'Priority',
+            text: 'Priority uses a colored dot and a word, so it’s readable without color.',
+          },
+          {
+            title: 'Confirmation',
+            text: 'The confirmation says the teammate has been notified, so the lead knows they don’t need to follow up.',
+          },
+        ],
+      },
+      {
+        title: 'What I’d do next',
+        list: [
+          { title: '[What you would test next]', text: '[One line]' },
+          { title: '[What you would add or cut]', text: '[One line]' },
         ],
       },
     ],
