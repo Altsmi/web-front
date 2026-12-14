@@ -10,7 +10,7 @@ import { deskImage, designProjects, thumbOf } from '@/data/designProjects'
  * straight up out of the pocket. Clicking lifts the print out (see PrintLightbox).
  */
 defineProps<{ mobile?: boolean }>()
-defineEmits<{ open: [slug: string] }>()
+const emit = defineEmits<{ open: [slug: string] }>()
 
 const pockets = computed(() =>
   designProjects.map((p) => {
@@ -36,16 +36,38 @@ const measure = (slug: string, e: Event) => {
 }
 
 /**
- * The print that is lifted out. Its stack stays in the pocket.
- * When it's put back, wait for it to fly home before showing it again.
+ * Opening: the print is pulled up out of its sleeve first, then lifted out (see PrintLightbox).
+ * Closing is the reverse: it lands above its sleeve and slides back down into it.
  */
 const { printSlug } = useFolder()
 const out = ref(printSlug.value)
-let timer = 0
+const pulled = ref(printSlug.value)
+let timers: number[] = []
+const clear = () => {
+  timers.forEach(clearTimeout)
+  timers = []
+}
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function open(slug: string) {
+  if (pulled.value === slug && !printSlug.value) return
+  clear()
+  pulled.value = slug
+  if (still()) emit('open', slug)
+  else timers.push(window.setTimeout(() => emit('open', slug), 240))
+}
+
 watch(printSlug, (slug) => {
-  clearTimeout(timer)
-  if (slug) out.value = slug
-  else timer = window.setTimeout(() => (out.value = null), 300)
+  clear()
+  if (slug) {
+    out.value = pulled.value = slug
+    return
+  }
+  // Wait for the print to fly home above its sleeve, then slide it back in.
+  timers.push(
+    window.setTimeout(() => (out.value = null), 480),
+    window.setTimeout(() => (pulled.value = null), 520),
+  )
 })
 </script>
 
@@ -68,10 +90,10 @@ watch(printSlug, (slug) => {
           <button
             type="button"
             class="pc print"
-            :class="{ gone: out === p.slug }"
+            :class="{ gone: out === p.slug, pull: pulled === p.slug }"
             :data-slug="p.slug"
             :aria-label="`Open ${p.title}`"
-            @click="$emit('open', p.slug)"
+            @click="open(p.slug)"
           >
             <img
               :src="img"

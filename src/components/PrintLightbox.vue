@@ -38,6 +38,10 @@ interface Leaving {
   src: string
   caption: string
   style: Record<string, string>
+  /** Which way it slides off: -1 left, 1 right. */
+  dir: number
+  /** Dealt aside on the way home, while the cover print goes back into its sleeve. */
+  home?: boolean
 }
 /**
  * Prints being shuffled: each slides out to the side and tucks under the pile,
@@ -59,22 +63,33 @@ function shapeOf(src: string, fallback?: HTMLImageElement | null) {
   return t?.naturalWidth ? t.naturalWidth / t.naturalHeight : undefined
 }
 
-const swap = (fn: () => void) => {
+/** A copy of the print on show, at its place in the row. */
+function copyOf(b: HTMLElement, dir: number, home = false): Leaving | null {
+  const from = image.value
+  if (!from) return null
+  return {
+    id: ++leavingId,
+    src: from.src,
+    caption: captionOf(from),
+    style: {
+      left: `${b.offsetLeft}px`,
+      top: `${b.offsetTop}px`,
+      width: `${b.offsetWidth}px`,
+      height: `${b.offsetHeight}px`,
+      '--dx': `${dragX}px`,
+      ...(home ? { opacity: '1', transform: 'rotate(-1.2deg)', transition: 'none' } : {}),
+    },
+    dir,
+    home,
+  }
+}
+
+const swap = (fn: () => void, dir = 1) => {
   turned.value = false
   const b = big.value
-  const from = image.value
-  if (b && from && !still()) {
-    leaving.value.push({
-      id: ++leavingId,
-      src: from.src,
-      caption: captionOf(from),
-      style: {
-        left: `${b.offsetLeft}px`,
-        top: `${b.offsetTop}px`,
-        width: `${b.offsetWidth}px`,
-        height: `${b.offsetHeight}px`,
-      },
-    })
+  const copy = b && !still() ? copyOf(b, dir) : null
+  if (copy) {
+    leaving.value.push(copy)
     const id = leavingId
     window.setTimeout(() => {
       leaving.value = leaving.value.filter((l) => l.id !== id)
@@ -99,8 +114,7 @@ const sourceOf = (slug: string) =>
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /** A transform that puts the big print exactly over its spot on the collage. */
-function overSource(src: HTMLElement) {
-  const b = big.value!
+function overSource(src: HTMLElement, b = big.value!) {
   const k = root.value!.getBoundingClientRect().width / root.value!.offsetWidth || 1
   const d = b.getBoundingClientRect()
   const s = src.getBoundingClientRect()
@@ -127,23 +141,53 @@ function flyOut(slug: string) {
 }
 
 /**
- * Closing: fly back to the spot on the board at one even scale,
- * fading out as it lands while the board print fades back in.
+ * Closing, the reverse of opening: fly back above its sleeve at one even scale.
+ * If another print of the set is on top, it's dealt aside on the way,
+ * so the one that goes back in is the sleeve's own print.
  */
-function flyHome(slug: string) {
+async function flyHome(slug: string) {
   const b = big.value
   const src = sourceOf(slug)
   leaving.value = []
-  if (!b || !src || still()) return
+  turned.value = false
+  if (!b || !src || still()) {
+    index.value = 0
+    return
+  }
+  let copy: Leaving | null = null
+  if (index.value !== 0) {
+    copy = copyOf(b, 1, true)
+    if (copy) leaving.value.push(copy)
+    const first = images.value[0]
+    index.value = 0
+    const r = first && shapeOf(first.src, src.querySelector('img'))
+    if (r) ar.value = r
+  }
   b.style.transition = 'none'
   b.style.transform = 'rotate(-1.2deg)'
   b.style.opacity = '1'
+  await nextTick()
   const to = overSource(src)
+  const c = copy && root.value?.querySelector<HTMLElement>(`.lv[data-id="${copy.id}"]`)
+  let away = ''
+  if (c) {
+    c.style.transform = 'rotate(-1.2deg)'
+    // Dealt off to the side about half way home.
+    away = overSource(src, c).replace(/^translate\(([-\d.]+)px, ([-\d.]+)px\)/, (_, x, y) => {
+      return `translate(${Number(x) * 0.5 + 180}px, ${Number(y) * 0.5 - 40}px)`
+    })
+  }
   void b.offsetWidth
-  b.style.transition = 'transform 0.5s var(--ease), opacity 0.25s 0.25s ease-in'
+  b.style.transition = 'transform 0.5s var(--ease), opacity 0.2s 0.32s ease-in'
   b.style.transform = to
   b.style.opacity = '0'
+  if (c) {
+    c.style.transition = 'transform 0.45s var(--ease), opacity 0.25s 0.15s ease-in'
+    c.style.transform = away + ' rotate(9deg)'
+    c.style.opacity = '0'
+  }
   window.setTimeout(() => {
+    leaving.value = []
     if (props.slug) return
     b.style.transition = 'none'
     b.style.transform = ''
@@ -179,7 +223,7 @@ watch(
       const r = first && shapeOf(first.src, sourceOf(slug)?.querySelector('img'))
       if (r) ar.value = r
     }
-    if (old && shown.value?.slug !== slug) swap(apply)
+    if (old && shown.value?.slug !== slug) swap(apply, -lastStep)
     else {
       // Fresh open: the paper already has the print's shape, so it can fly straight out.
       apply()
@@ -192,45 +236,73 @@ watch(
   { flush: 'post' },
 )
 
+let lastStep = 1
 /** Within a set: next print. Single print: next project. */
 function step(d: number) {
   const n = images.value.length
   if (n > 1) {
-    swapTo((index.value + d + n) % n)
+    swapTo((index.value + d + n) % n, d)
     return
   }
+  lastStep = d
   const i = designProjects.findIndex((p) => p.slug === shown.value?.slug)
   const nextP = designProjects[(i + d + designProjects.length) % designProjects.length]
   if (nextP) emit('go', nextP.slug)
 }
 
 /** Show another print of the set, at its own shape straight away. */
-function swapTo(i: number) {
+function swapTo(i: number, d: number) {
   const next = images.value[i]
   swap(() => {
     index.value = i
     const r = next && shapeOf(next.src)
     if (r) ar.value = r
-  })
+  }, -d)
 }
 
 function pick(i: number) {
-  if (i !== index.value) swapTo(i)
+  if (i !== index.value) swapTo(i, i > index.value ? 1 : -1)
 }
 
-// Swipe left / right on touch screens.
+// Swipe or drag the print left / right. It follows the finger, then is dealt off that way.
 let sx: number | null = null
 let swiped = false
+let dragX = 0
 const down = (e: PointerEvent) => {
+  if (!(e.target as HTMLElement).closest('.big')) return
   sx = e.clientX
   swiped = false
+  dragX = 0
+}
+const move = (e: PointerEvent) => {
+  const b = big.value
+  if (sx === null || !b || still()) return
+  const k = root.value!.getBoundingClientRect().width / root.value!.offsetWidth || 1
+  dragX = (e.clientX - sx) / k
+  if (Math.abs(dragX) < 6) return
+  b.style.transition = 'none'
+  b.style.transform = `translateX(${dragX}px) rotate(${-1.2 + dragX / 60}deg)`
 }
 const up = (e: PointerEvent) => {
   if (sx === null) return
   const dx = e.clientX - sx
   sx = null
   swiped = Math.abs(dx) > 40
-  if (swiped) step(dx < 0 ? 1 : -1)
+  const b = big.value
+  if (swiped) {
+    // The copy takes over from where it was let go; the next print is already underneath.
+    step(dx < 0 ? 1 : -1)
+    if (b) {
+      b.style.transition = 'none'
+      b.style.transform = ''
+      void b.offsetWidth
+      b.style.transition = ''
+    }
+  } else if (b && dragX) {
+    b.style.transition = ''
+    b.style.transform = ''
+  }
+  dragX = 0
 }
 /** Clicking the print turns it over, unless the click ended a swipe. */
 const turn = () => {
@@ -256,7 +328,9 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
     :aria-label="shown?.title ?? 'Print'"
     :inert="!on"
     @pointerdown="down"
+    @pointermove="move"
     @pointerup="up"
+    @pointercancel="up"
   >
     <div class="dim" @click="emit('close')"></div>
     <button ref="closeBtn" type="button" class="ovx" @click="emit('close')">Close ×</button>
@@ -289,7 +363,15 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
           </div>
         </div>
       </figure>
-      <div v-for="l in leaving" :key="l.id" class="big lv" :style="l.style" aria-hidden="true">
+      <div
+        v-for="l in leaving"
+        :key="l.id"
+        class="big lv"
+        :class="{ l: l.dir < 0, home: l.home }"
+        :data-id="l.id"
+        :style="l.style"
+        aria-hidden="true"
+      >
         <div class="fr">
           <img :src="l.src" alt="" draggable="false" />
           <figcaption>{{ l.caption }}</figcaption>

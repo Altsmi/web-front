@@ -621,10 +621,13 @@ textarea:focus-visible {
   opacity: 1;
   animation: shuffle 0.75s var(--ease) forwards;
 }
+.lb.on .big.lv.l {
+  animation-name: shuffle-l;
+}
 @keyframes shuffle {
   0% {
     z-index: 2;
-    transform: rotate(-1.2deg);
+    transform: translateX(var(--dx, 0px)) rotate(-1.2deg);
   }
   45% {
     z-index: 2;
@@ -641,6 +644,34 @@ textarea:focus-visible {
     transform: translate(10px, 4px) rotate(1.2deg);
     opacity: 0;
   }
+}
+@keyframes shuffle-l {
+  0% {
+    z-index: 2;
+    transform: translateX(var(--dx, 0px)) rotate(-1.2deg);
+  }
+  45% {
+    z-index: 2;
+    transform: translate(-58%, -2%) rotate(-7deg);
+  }
+  46% {
+    z-index: 0;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    z-index: 0;
+    transform: translate(10px, 4px) rotate(1.2deg);
+    opacity: 0;
+  }
+}
+/* On the way home: dealt aside while the sleeve's own print flies back in */
+.lb .big.lv.home {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  animation: none;
 }
 
 /* Creative: clear plastic pocket sheet */
@@ -754,7 +785,18 @@ textarea:focus-visible {
     transform: translate(-4px, -11px) rotate(-1.4deg);
   }
 }
-.print.gone {
+/* Pulled up out of the sleeve, before it's lifted out or after it's put back */
+.sleeves .pc.print.pull {
+  z-index: 4;
+  transform: translateY(-72%);
+  transition:
+    transform 0.25s var(--ease),
+    opacity 0.3s ease-out;
+}
+.slot:has(.pull) {
+  z-index: 6;
+}
+.sleeves .pc.print.gone {
   opacity: 0;
   pointer-events: none;
   transition: none;
@@ -785,9 +827,9 @@ textarea:focus-visible {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
 .thumbs img {
-  width: 100%;
+  display: block;
+  width: auto;
   height: 100%;
-  object-fit: cover;
 }
 .thumbs button.on {
   outline: 2px solid var(--red);
@@ -1101,7 +1143,8 @@ textarea:focus-visible {
   translate: 0 -5px;
 }
 .doc.top .itab {
-  translate: 0 -3px;
+  /* No lift: the tab has to stay joined to its sheet. */
+  translate: none;
 }
 .stack.live .doc .itab {
   animation: tab-up 0.5s var(--ease) backwards;
