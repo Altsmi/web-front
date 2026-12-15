@@ -650,6 +650,7 @@ button.row:hover b,
   margin-top: 14px;
 }
 .desk .paperclip {
+  display: none;
   position: absolute;
   right: 36px;
   top: -18px;
@@ -658,6 +659,9 @@ button.row:hover b,
   border: 3px solid #9a9790;
   border-radius: 10px;
   z-index: 50;
+}
+.desk .doc.top .paperclip {
+  display: block;
 }
 
 /* Creative: pocket sheet */
