@@ -137,8 +137,8 @@ export const caseStudies: CaseStudy[] = [
           [
             {
               src: '/projects/brew/brew-11-stages-before.webp',
-              alt: 'Grayscale wireframe of the first version: the next stage starts by itself on a fixed clock',
-              caption: 'before (wireframe, recreated)',
+              alt: 'Lo-fi wireframe of the first version: stages run on a fixed clock and the next one starts by itself',
+              caption: 'before (lo-fi wireframe, recreated)',
             },
           ],
           [
