@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import PlaceholderText from '@/components/PlaceholderText.vue'
 import ResultFlap from '@/components/ResultFlap.vue'
+import CaseSectionBlock from '@/components/CaseSectionBlock.vue'
 import { findCase, nextCase, type CaseStudy } from '@/data/caseStudies'
 
 /**
@@ -48,7 +49,16 @@ watch(
   },
 )
 
-const cols = (n: number) => `cols-${Math.min(Math.max(n, 1), 4)}`
+// With a story, the preview stays on the first sheet and the deep dive sits on the next one.
+const top = computed(() => {
+  const s = shown.value
+  if (!s) return []
+  return s.story?.length ? s.sections.slice(0, 1) : s.sections
+})
+const rest = computed(() => {
+  const s = shown.value
+  return s?.story?.length ? s.sections.slice(1) : []
+})
 </script>
 
 <template>
@@ -71,7 +81,7 @@ const cols = (n: number) => `cols-${Math.min(Math.max(n, 1), 4)}`
 
         <div class="cf-head">
           <h1 class="cf-title">{{ shown.title }}</h1>
-          <p class="lead"><PlaceholderText :text="shown.summary" /></p>
+          <p v-if="!shown.story?.length" class="lead"><PlaceholderText :text="shown.summary" /></p>
           <ResultFlap :key="shown.slug" :outcome="shown.outcome" />
         </div>
         <dl class="metarow">
@@ -93,78 +103,24 @@ const cols = (n: number) => `cols-${Math.min(Math.max(n, 1), 4)}`
           </div>
         </dl>
 
-        <div v-if="shown.overview" class="pso">
-          <div>
-            <span class="k">Problem</span>
-            <p><PlaceholderText :text="shown.overview.problem" /></p>
-          </div>
-          <div>
-            <span class="k">Solution</span>
-            <p><PlaceholderText :text="shown.overview.solution" /></p>
-          </div>
-          <div>
-            <span class="k">Outcome</span>
-            <p><PlaceholderText :text="shown.overview.outcome" /></p>
-          </div>
+        <div v-if="shown.story?.length" class="cstory">
+          <span class="k">The story</span>
+          <p v-for="p in shown.story" :key="p"><PlaceholderText :text="p" /></p>
         </div>
 
-        <section v-for="sec in shown.sections" :key="sec.title" class="csec">
-          <span v-if="sec.label" class="k sec-k">{{ sec.label }}</span>
-          <h2>{{ sec.title }}</h2>
+        <CaseSectionBlock v-for="sec in top" :key="sec.title" :sec="sec" />
 
-          <div v-if="sec.quotes?.length" class="cquotes">
-            <blockquote v-for="q in sec.quotes" :key="q">
-              <PlaceholderText :text="q" />
-            </blockquote>
+        <div v-if="rest.length" class="nextsheet">
+          <span v-if="rest[0]?.label" class="ntab">{{ rest[0].label }}</span>
+          <CaseSectionBlock v-for="sec in rest" :key="sec.title" :sec="sec" />
+          <div class="endrow">
+            <button type="button" class="lnk" @click="emit('close')">↓ Put it back</button>
+            <button v-if="next" type="button" class="lnk red" @click="emit('next', next.slug)">
+              Next file: {{ next.title }} →
+            </button>
           </div>
-
-          <div v-if="sec.text?.length" class="ctext">
-            <p v-for="p in sec.text" :key="p"><PlaceholderText :text="p" /></p>
-          </div>
-
-          <div v-if="sec.stats?.length" class="cstats" :class="cols(sec.stats.length)">
-            <div v-for="s in sec.stats" :key="s.value + s.label">
-              <b><PlaceholderText :text="s.value" /></b>
-              <span><PlaceholderText :text="s.label" /></span>
-              <small v-if="s.source"><PlaceholderText :text="s.source" /></small>
-            </div>
-          </div>
-
-          <div v-if="sec.cards?.length" class="ccards" :class="cols(sec.cards.length)">
-            <div v-for="c in sec.cards" :key="c.title" class="ccard">
-              <span v-if="c.label" class="k">{{ c.label }}</span>
-              <b><PlaceholderText :text="c.title" /></b>
-              <p><PlaceholderText :text="c.text" /></p>
-            </div>
-          </div>
-
-          <ul v-if="sec.list?.length" class="clist">
-            <li v-for="item in sec.list" :key="item.title">
-              <b><PlaceholderText :text="item.title" /></b>
-              <span v-if="item.text"><PlaceholderText :text="item.text" /></span>
-            </li>
-          </ul>
-
-          <div v-for="(row, r) in sec.images ?? []" :key="r" class="crow" :class="cols(row.length)">
-            <figure v-for="im in row" :key="im.src + im.alt + (im.video ?? '')">
-              <video
-                v-if="im.video"
-                :src="im.video"
-                :poster="im.src"
-                :aria-label="im.alt"
-                autoplay
-                muted
-                loop
-                playsinline
-              ></video>
-              <img v-else-if="im.src" :src="im.src" :alt="im.alt" loading="lazy" />
-              <div v-else class="cph"><PlaceholderText :text="im.alt" /></div>
-              <figcaption v-if="im.caption">{{ im.caption }}</figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <div class="endrow">
+        </div>
+        <div v-else class="endrow">
           <button type="button" class="lnk" @click="emit('close')">↓ Put it back</button>
           <button v-if="next" type="button" class="lnk red" @click="emit('next', next.slug)">
             Next file: {{ next.title }} →

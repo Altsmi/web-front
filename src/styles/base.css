@@ -542,19 +542,50 @@ textarea:focus-visible {
   width: 100%;
   height: auto;
 }
-/* Problem / Solution / Outcome: the whole case in three short columns */
-.pso {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
-}
-.pso .k {
+/* The story: the short version of the case, under the meta row */
+.cstory .k {
+  display: block;
   color: var(--red);
 }
-.pso p {
-  margin-top: 8px;
-  font-size: 15px;
-  line-height: 1.55;
+.cstory p {
+  font-family: var(--sans);
+  font-weight: 700;
+  max-width: 640px;
+}
+.cstory strong {
+  color: var(--red);
+}
+/* The deep dive sits on the next sheet, with a paper tab naming its first section */
+.nextsheet {
+  position: relative;
+  background-color: var(--paper);
+  background-image: var(--tex-paper);
+  background-size: 256px;
+  background-blend-mode: multiply;
+  border: 1px solid #d6cfbd;
+  box-shadow: 0 -6px 14px rgba(0, 0, 0, 0.08);
+}
+.nextsheet .ntab {
+  position: absolute;
+  top: -31px;
+  height: 31px;
+  padding: 8px 16px 0;
+  background: var(--paper);
+  border: 1px solid #d6cfbd;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  font: 700 11px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+/* The tab already names the first section */
+.nextsheet > .csec:first-of-type .sec-k {
+  display: none;
+}
+.paperdoc .nextsheet > .csec:first-of-type h2 {
+  border-top: 0;
+  padding-top: 0;
 }
 .paperdoc strong {
   font-weight: 700;

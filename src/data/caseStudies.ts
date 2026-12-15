@@ -66,8 +66,12 @@ export interface CaseStudy {
   result: string
   /** The strongest result, on the fold-out flap at the top of the case file. */
   outcome: CaseOutcome
-  /** Problem / Solution / Outcome in three short columns under the meta row. */
-  overview?: { problem: string; solution: string; outcome: string }
+  /**
+   * The short version under the meta row: problem, solution and outcome in a few
+   * short paragraphs. **bold** turns red. With a story, the first section (the preview)
+   * stays on the top sheet and the rest sits on a second sheet with a tab.
+   */
+  story?: string[]
   role: string
   timeline: string
   tools: string[]
@@ -98,14 +102,11 @@ export const caseStudies: CaseStudy[] = [
       label: 'to send a first invoice from a phone, no account needed',
       source: 'Average of 5 testers, unmoderated Maze test on wireframes',
     },
-    overview: {
-      problem:
-        'Contractors want to bill **right after a job**, but most invoicing apps make them sign up, verify an email and set up a business before they can send anything.',
-      solution:
-        '**Send first, sign up later.** A 3-step invoice on the phone with no account, a Save to Ninox prompt after sending, and a desktop hub that shows who owes money.',
-      outcome:
-        'On wireframes, **5 of 5 testers** sent an invoice without help, and **3 of 5 chose to save an account** after sending.',
-    },
+    story: [
+      'Contractors want to **bill right after a job**, standing on site with a phone. But most invoice apps make them sign up, verify an email and set up a business first.',
+      'So Ninox lets you **send first and sign up later**: a 3-step invoice with no account, then an offer to save it, and a desktop hub that shows who has paid.',
+      'On wireframes, **5 of 5 testers** sent an invoice without help, and 3 of 5 then chose to save an account.',
+    ],
     role: 'Product and UX/UI Designer, self-initiated concept',
     timeline: '4 weeks',
     tools: ['Figma', 'FigJam', 'Maze'],
