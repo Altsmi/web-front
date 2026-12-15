@@ -1211,7 +1211,7 @@ button.row:hover b,
 
 /* Tool stamps on the About sheet */
 .desk .stamps ul {
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 
 /* Postcard and resume tag tucked behind the closed cover */

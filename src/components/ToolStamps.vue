@@ -10,7 +10,13 @@ import { designProjects } from '@/data/designProjects'
  * Only the tools listed in about.ts show, and only if something used them.
  */
 const COLORS = ['#AC2B24', '#2B47C9', '#201D1C', '#3E6B4F', '#7A5A2E', '#E6A1AC']
-const EXTRA: Record<string, string[]> = { Claude: ['This portfolio'] }
+/** What a tool was used for, when no project in the data lists it. "[" = red placeholder. */
+const NOTES: Record<string, string> = {
+  Claude: 'Organizing information',
+  Vue: 'This portfolio',
+  TypeScript: 'This portfolio',
+  'C#': '[Where you used C#]',
+}
 
 const clean = (t: string) => t.replace(/\.$/, '')
 
@@ -20,10 +26,10 @@ const stamps = aboutTools
     used: [
       ...caseStudies.filter((c) => c.tools.includes(name)).map((c) => c.title),
       ...designProjects.filter((p) => p.tools.includes(name)).map((p) => clean(p.title)),
-      ...(EXTRA[name] ?? []),
     ],
+    note: NOTES[name],
   }))
-  .filter((s) => s.used.length)
+  .filter((s) => s.used.length || s.note)
   .map((s, i) => ({ ...s, color: COLORS[i % COLORS.length]!, shape: i % 3 }))
 
 const active = ref<string | null>(null)
@@ -51,7 +57,7 @@ function hit(name: string) {
             <b>{{ s.name }}</b>
           </span>
         </button>
-        <span v-if="active === s.name" class="postmark" aria-hidden="true">
+        <span v-if="active === s.name && s.used.length" class="postmark" aria-hidden="true">
           <small>Used in</small><b>{{ s.used.length }}</b
           ><small>{{ s.used.length === 1 ? 'project' : 'projects' }}</small>
         </span>
@@ -60,7 +66,11 @@ function hit(name: string) {
     <p class="st-cap" aria-live="polite">
       <template v-if="current">
         <b>{{ current.name }}:</b>
-        {{ current.used.join(', ') }}
+        {{ current.used.join(', ')
+        }}<template v-if="current.used.length && current.note">, </template>
+        <span v-if="current.note" :class="{ ph: current.note.startsWith('[') }">{{
+          current.note
+        }}</span>
       </template>
       <template v-else>Click a stamp to see where I used it.</template>
     </p>
