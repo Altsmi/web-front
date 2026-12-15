@@ -55,6 +55,8 @@ const top = computed(() => {
   if (!s) return []
   return s.story?.length ? s.sections.slice(0, 1) : s.sections
 })
+const restEl = ref<HTMLElement>()
+const toRest = () => restEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 const rest = computed(() => {
   const s = shown.value
   return s?.story?.length ? s.sections.slice(1) : []
@@ -110,7 +112,17 @@ const rest = computed(() => {
 
         <CaseSectionBlock v-for="sec in top" :key="sec.title" :sec="sec" />
 
-        <div v-if="rest.length" class="nextsheet">
+        <div v-if="rest.length" class="cutline">
+          <div>
+            <span class="k">That’s the short version</span>
+            <h3>Want the long one? {{ rest[0]?.label ?? 'More' }} is next.</h3>
+          </div>
+          <button type="button" class="btn" @click="toRest">
+            Read the {{ (rest[0]?.label ?? 'rest').toLowerCase() }} ↓
+          </button>
+        </div>
+
+        <div v-if="rest.length" ref="restEl" class="nextsheet">
           <span v-if="rest[0]?.label" class="ntab">{{ rest[0].label }}</span>
           <CaseSectionBlock v-for="sec in rest" :key="sec.title" :sec="sec" />
           <div class="endrow">

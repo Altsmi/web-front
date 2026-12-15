@@ -1287,7 +1287,47 @@ textarea:focus-visible {
   border-top: 0;
   padding-top: 0;
 }
-.paperdoc .csec .sec-k {
-  border-top: 2px solid var(--ink);
-  padding-top: 18px;
+/* Sections start at a dashed cut line with scissors */
+.paperdoc .csec .sec-k,
+.cutline {
+  position: relative;
+  border-top: 2px dashed #bdb5a3;
+  padding-top: 22px;
+}
+.paperdoc .csec .sec-k::before,
+.cutline::before {
+  content: '✂';
+  position: absolute;
+  top: -13px;
+  left: -4px;
+  padding-right: 6px;
+  font: 18px/1 sans-serif;
+  color: #9a9282;
+  background: var(--sheet);
+}
+.nextsheet .csec .sec-k::before {
+  background: var(--paper);
+}
+/* End of the short version: invite to read on */
+.cutline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.cutline .k {
+  display: block;
+  margin-bottom: 6px;
+}
+.cutline h3 {
+  font: 400 30px/1.1 var(--display);
+  letter-spacing: -0.01em;
+}
+.cutline .btn {
+  flex: none;
+  cursor: pointer;
+  background: none;
+}
+.nextsheet {
+  scroll-margin-top: 60px;
 }

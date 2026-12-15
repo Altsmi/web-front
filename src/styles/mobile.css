@@ -770,8 +770,16 @@ html:has(.mob) body {
   line-height: 1.5;
   margin-top: 10px;
 }
+.mob .cutline {
+  margin-top: 40px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.mob .cutline h3 {
+  font-size: 22px;
+}
 .mob .nextsheet {
-  margin: 64px -12px -40px;
+  margin: 56px -12px -40px;
   padding: 0 12px 32px;
   border-bottom: 0;
 }

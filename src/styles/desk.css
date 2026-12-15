@@ -932,8 +932,11 @@ button.row:hover b,
   line-height: 1.5;
   margin-top: 12px;
 }
+.desk .cutline {
+  margin-top: 56px;
+}
 .desk .nextsheet {
-  margin: 96px -32px -72px;
+  margin: 72px -32px -72px;
   padding: 0 32px 56px;
   border-bottom: 0;
 }
