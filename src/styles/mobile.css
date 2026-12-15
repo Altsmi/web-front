@@ -513,15 +513,30 @@
 .mob .paperdoc .lead {
   font: 700 15px/1.45 var(--sans);
 }
-.mob .metarow {
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 12px;
-  padding: 12px 0;
+.mob .cform {
   margin: 18px 0 4px;
 }
-.mob .metarow dd {
-  font-size: 13px;
+.mob .cf-fields {
+  grid-template-columns: 1fr;
+}
+.mob .cf-fields > div {
+  padding: 9px 12px 10px;
+  border-right: 0;
+  border-bottom: 1px solid var(--ink);
+}
+.mob .cf-fields > div:last-child {
+  border-bottom: 0;
+}
+.mob .cf-fields dd {
+  font-size: 14px;
   margin-top: 2px;
+}
+.mob .cf-stub {
+  min-width: 92px;
+  padding: 10px 12px;
+}
+.mob .cf-stub b {
+  font-size: 44px;
 }
 .mob .csec {
   padding-top: 30px;

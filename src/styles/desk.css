@@ -900,12 +900,6 @@ button.row:hover b,
   width: 120px;
   rotate: -2deg;
 }
-.metarow {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  border-block: 1px solid rgba(32, 29, 28, 0.6);
-}
 .desk .paperdoc {
   width: 880px;
   margin: 110px auto 220px;
@@ -920,8 +914,7 @@ button.row:hover b,
   font: 700 20px/1.5 var(--sans);
   max-width: 620px;
 }
-.desk .metarow {
-  padding: 16px 0;
+.desk .cform {
   margin: 28px 0 8px;
 }
 .desk .cstory {

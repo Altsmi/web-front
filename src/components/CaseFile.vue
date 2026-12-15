@@ -55,6 +55,11 @@ const top = computed(() => {
   if (!s) return []
   return s.story?.length ? s.sections.slice(0, 1) : s.sections
 })
+// "4 weeks" shows as a big 4 on the tear-off stub; words like "Ongoing" stay as words.
+const time = computed(() => {
+  const m = /^(\d+)\s*(.*)$/.exec(shown.value?.timeline ?? '')
+  return m ? { num: m[1], unit: m[2] } : { num: '', unit: shown.value?.timeline ?? '' }
+})
 const restEl = ref<HTMLElement>()
 const toRest = () => restEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 const rest = computed(() => {
@@ -89,24 +94,30 @@ const rest = computed(() => {
           </div>
           <ResultFlap :key="shown.slug" :outcome="shown.outcome" />
         </div>
-        <dl class="metarow">
-          <div>
-            <dt class="k">Role</dt>
-            <dd><PlaceholderText :text="shown.role" /></dd>
+        <div class="cform">
+          <dl class="cf-fields">
+            <div>
+              <dt class="k">Role</dt>
+              <dd><PlaceholderText :text="shown.role" /></dd>
+            </div>
+            <div>
+              <dt class="k">Tools</dt>
+              <dd><PlaceholderText :text="shown.tools.join(', ')" /></dd>
+            </div>
+            <div>
+              <dt class="k">Platform</dt>
+              <dd><PlaceholderText :text="shown.platform" /></dd>
+            </div>
+          </dl>
+          <div class="cf-stub">
+            <span class="k">Time</span>
+            <template v-if="time.num">
+              <b>{{ time.num }}</b>
+              <span class="k">{{ time.unit }}</span>
+            </template>
+            <b v-else class="word">{{ time.unit }}</b>
           </div>
-          <div>
-            <dt class="k">Time</dt>
-            <dd><PlaceholderText :text="shown.timeline" /></dd>
-          </div>
-          <div>
-            <dt class="k">Tools</dt>
-            <dd><PlaceholderText :text="shown.tools.join(', ')" /></dd>
-          </div>
-          <div>
-            <dt class="k">Platform</dt>
-            <dd><PlaceholderText :text="shown.platform" /></dd>
-          </div>
-        </dl>
+        </div>
 
         <div v-if="shown.story?.length" class="cstory">
           <span class="k">The story</span>
