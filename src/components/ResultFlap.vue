@@ -85,7 +85,6 @@ const key = (e: KeyboardEvent) => {
       @keydown="key"
     >
       <div class="rf-front">
-        <span class="k">The result</span>
         <b class="rf-num"><PlaceholderText :text="outcome.value" /></b>
         <p><PlaceholderText :text="outcome.label" /></p>
         <small v-if="outcome.source"><PlaceholderText :text="outcome.source" /></small>
