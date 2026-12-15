@@ -1369,3 +1369,21 @@ textarea:focus-visible {
 .nextsheet {
   scroll-margin-top: 60px;
 }
+
+/* quiet sign-off at the bottom of a case file; next file lives on the folder lip */
+.endmark {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 48px 0 0;
+  font: 700 12px/1 var(--mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.endmark::before,
+.endmark::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid rgba(32, 29, 28, 0.3);
+}

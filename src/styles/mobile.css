@@ -597,14 +597,6 @@
 .mob .crow figcaption {
   font-size: 10px;
 }
-.mob .endrow {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 28px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(32, 29, 28, 0.6);
-}
 .mob .pocket {
   left: 0;
   right: 0;

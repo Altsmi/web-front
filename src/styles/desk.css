@@ -975,13 +975,6 @@ button.row:hover b,
 .desk .crow + .crow {
   margin-top: 16px;
 }
-.desk .endrow {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 56px;
-  padding-top: 24px;
-  border-top: 1px solid rgba(32, 29, 28, 0.6);
-}
 .pocket {
   position: absolute;
   background-color: var(--work);

@@ -136,19 +136,9 @@ const rest = computed(() => {
         <div v-if="rest.length" ref="restEl" class="nextsheet">
           <span v-if="rest[0]?.label" class="ntab">{{ rest[0].label }}</span>
           <CaseSectionBlock v-for="sec in rest" :key="sec.title" :sec="sec" />
-          <div class="endrow">
-            <button type="button" class="lnk" @click="emit('close')">↓ Put it back</button>
-            <button v-if="next" type="button" class="lnk red" @click="emit('next', next.slug)">
-              Next file: {{ next.title }} →
-            </button>
-          </div>
+          <p class="endmark">End of file</p>
         </div>
-        <div v-else class="endrow">
-          <button type="button" class="lnk" @click="emit('close')">↓ Put it back</button>
-          <button v-if="next" type="button" class="lnk red" @click="emit('next', next.slug)">
-            Next file: {{ next.title }} →
-          </button>
-        </div>
+        <p v-else class="endmark">End of file</p>
       </article>
     </div>
 
