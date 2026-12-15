@@ -146,7 +146,10 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         label: 'Brand',
-        title: '[One line on the brand idea]',
+        title: 'A brew log that isn’t boring',
+        text: [
+          'Brew is mostly a log of your brews and shots. The mascot and warm colours make it **fun to keep**, and your best cups are easy to **share with friends** or post, so others can brew the same bean.',
+        ],
         images: [
           [{ src: '/projects/brew/brew-03-mascot.webp', alt: 'The Brew cup mascot as app icons' }],
           [
