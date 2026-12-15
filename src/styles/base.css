@@ -1,4 +1,21 @@
 /* Tokens, resets and the small pieces both binders share. */
+
+/* Courier Prime has no arrows, so ← ↑ → ↓ fell back to a thin system glyph.
+   These are drawn to match its stroke weight and width (src/assets/fonts). */
+@font-face {
+  font-family: 'Courier Prime Arrows';
+  font-weight: 400;
+  font-display: block;
+  src: url('../assets/fonts/courier-prime-arrows-400.woff2') format('woff2');
+  unicode-range: U+2190-2193;
+}
+@font-face {
+  font-family: 'Courier Prime Arrows';
+  font-weight: 700;
+  font-display: block;
+  src: url('../assets/fonts/courier-prime-arrows-700.woff2') format('woff2');
+  unicode-range: U+2190-2193;
+}
 :root {
   --ink: #201d1c;
   --mute: #6b6560;
@@ -19,8 +36,8 @@
   --contact-in: #dcd3bf;
 
   --display: 'Archivo Black', 'Arial Black', sans-serif;
-  --sans: 'Archivo', Arial, sans-serif;
-  --mono: 'Courier Prime', 'Courier New', monospace;
+  --sans: 'Courier Prime Arrows', 'Archivo', Arial, sans-serif;
+  --mono: 'Courier Prime Arrows', 'Courier Prime', 'Courier New', monospace;
   --hand: 'Caveat', cursive;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
