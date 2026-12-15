@@ -201,6 +201,8 @@ export const caseStudies: CaseStudy[] = [
               alt: 'Persona card: David, business owner who checks unpaid invoices',
               caption: 'Second user: needs to see who owes money before payroll.',
             },
+          ],
+          [
             {
               src: '/projects/ninox/ninox-25-persona-elena.webp',
               alt: 'Persona card: Elena, creative consultant who bills by milestone',
