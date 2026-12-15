@@ -134,7 +134,13 @@ export const caseStudies: CaseStudy[] = [
           'At first each stage ran on a fixed timer: a **30-second bloom**, then the next pour started on its own. Real pours drift. Now **you start the next stage** when you pour, and the brew report shows any stage you started early.',
         ],
         images: [
-          [{ src: '', alt: '[Old screen: stages on a fixed timer]', caption: 'before' }],
+          [
+            {
+              src: '/projects/brew/brew-11-stages-before.webp',
+              alt: 'Grayscale wireframe of the first version: the next stage starts by itself on a fixed clock',
+              caption: 'before (wireframe, recreated)',
+            },
+          ],
           [
             {
               src: '/projects/brew/brew-10-stages.webp',
