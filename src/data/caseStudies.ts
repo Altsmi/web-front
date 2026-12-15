@@ -108,9 +108,9 @@ export const caseStudies: CaseStudy[] = [
       'Six baristas reviewed it, including a V60 specialist with 10+ years. Their main note: **real pours don’t follow a fixed clock**.',
     ],
     sheet: { tab: 'Brand', cta: 'Open the brand sheet' },
-    role: '[Your role]',
+    role: 'Solo designer: brand, website and app',
     timeline: '2 weeks',
-    tools: ['Figma', '[other tools?]'],
+    tools: ['Figma', 'Illustrator'],
     platform: 'Android app',
     sections: [
       {
@@ -196,7 +196,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         label: 'Reflection',
-        title: 'What I learned',
+        title: 'What I learned, and what’s next',
         list: [
           {
             title: 'Experts catch what mockups hide',
@@ -206,7 +206,10 @@ export const caseStudies: CaseStudy[] = [
             title: 'Follow the pour',
             text: 'A recipe is a plan. The app should **follow the pace of the pour**, not set it.',
           },
-          { title: '[A third learning or next step]', text: '[One line]' },
+          {
+            title: 'More ways to brew',
+            text: 'Next I’d expand Brew to **other brewing methods** and other ways to make coffee.',
+          },
         ],
       },
     ],
