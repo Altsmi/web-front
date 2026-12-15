@@ -93,7 +93,23 @@ const cols = (n: number) => `cols-${Math.min(Math.max(n, 1), 4)}`
           </div>
         </dl>
 
+        <div v-if="shown.overview" class="pso">
+          <div>
+            <span class="k">Problem</span>
+            <p><PlaceholderText :text="shown.overview.problem" /></p>
+          </div>
+          <div>
+            <span class="k">Solution</span>
+            <p><PlaceholderText :text="shown.overview.solution" /></p>
+          </div>
+          <div>
+            <span class="k">Outcome</span>
+            <p><PlaceholderText :text="shown.overview.outcome" /></p>
+          </div>
+        </div>
+
         <section v-for="sec in shown.sections" :key="sec.title" class="csec">
+          <span v-if="sec.label" class="k sec-k">{{ sec.label }}</span>
           <h2>{{ sec.title }}</h2>
 
           <div v-if="sec.quotes?.length" class="cquotes">

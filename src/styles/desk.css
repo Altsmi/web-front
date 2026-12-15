@@ -924,6 +924,9 @@ button.row:hover b,
   padding: 16px 0;
   margin: 28px 0 8px;
 }
+.desk .pso {
+  margin-top: 32px;
+}
 .desk .csec {
   padding-top: 48px;
 }

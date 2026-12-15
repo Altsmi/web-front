@@ -8,6 +8,7 @@
  * stats, cards, a list and image rows. Leave out what you don't need: a section with only
  * `images` is an image-only section.
  *
+ * Wrap words in **double stars** to make them bold, so the text can be skimmed.
  * Text in "[brackets]" is a placeholder and shows in red until you replace it. An image with
  * an empty `src` shows as a dashed red box with its `alt` text: use it for images still to add.
  */
@@ -21,6 +22,9 @@ export interface CaseImage {
 }
 
 export interface CaseSection {
+  /** Small label above the headline, e.g. "Research". */
+  label?: string
+  /** The headline: say what you found or did, not just the section name. */
   title: string
   /** Paragraphs. */
   text?: string[]
@@ -62,6 +66,8 @@ export interface CaseStudy {
   result: string
   /** The strongest result, on the fold-out flap at the top of the case file. */
   outcome: CaseOutcome
+  /** Problem / Solution / Outcome in three short columns under the meta row. */
+  overview?: { problem: string; solution: string; outcome: string }
   role: string
   timeline: string
   tools: string[]
@@ -83,7 +89,7 @@ export const caseStudies: CaseStudy[] = [
       alt: 'Hands holding an iPad with the Ninox app',
     },
     summary:
-      'Send an invoice from your phone with no account, and track who has paid from one desktop hub.',
+      'Send an invoice from your phone with **no account**, then **track who has paid** from one desktop hub.',
     problem:
       'Contractors want to bill right after a job, but most invoicing apps make them sign up first.',
     result: '5 of 5 testers sent an invoice from a phone without help, in 1m 42s on average.',
@@ -92,56 +98,38 @@ export const caseStudies: CaseStudy[] = [
       label: 'to send a first invoice from a phone, no account needed',
       source: 'Average of 5 testers, unmoderated Maze test on wireframes',
     },
-    role: 'Product and UX/UI Designer',
+    overview: {
+      problem:
+        'Contractors want to bill **right after a job**, but most invoicing apps make them sign up, verify an email and set up a business before they can send anything.',
+      solution:
+        '**Send first, sign up later.** A 3-step invoice on the phone with no account, a Save to Ninox prompt after sending, and a desktop hub that shows who owes money.',
+      outcome:
+        'On wireframes, **5 of 5 testers** sent an invoice without help, and **3 of 5 chose to save an account** after sending.',
+    },
+    role: 'Product and UX/UI Designer, self-initiated concept',
     timeline: '4 weeks',
     tools: ['Figma', 'FigJam', 'Maze'],
     platform: 'Mobile web + desktop',
     sections: [
       {
-        title: 'The project',
-        list: [
-          {
-            title: 'Problem',
-            text: 'Contractors finish a job and want to bill right away. Most invoicing apps ask them to sign up, verify an email and set up a business before they can send anything.',
-          },
-          {
-            title: 'Hypothesis',
-            text: 'If people can make and send a full invoice for free, with no sign-up wall and no locked themes, fonts or colours, they will finish it and enjoy the tool. Once they are happy with it, they will be open to signing up for more. I had this problem myself: I couldn’t find a free invoice tool that didn’t make me create an account first or lock half the options.',
-          },
-          {
-            title: 'Solution',
-            text: 'Send first, sign up later. A 3-step invoice on the phone with no account. After sending, a Save to Ninox prompt. Then a desktop hub that shows who owes money and lets you remind them in one click.',
-          },
-          {
-            title: 'Outcome',
-            text: '5 of 5 phone testers sent an invoice without help, and 3 of 5 chose to save an account afterwards.',
-          },
-        ],
-      },
-      {
-        title: 'Preview',
+        label: 'Preview',
+        title: 'Send on site, track at the desk',
         images: [
           [
             {
               src: '/projects/ninox/ninox-16-send-flow.webp',
               alt: 'Four phone screens: who are you billing, add items, review and send, and invoice sent with a Save to Ninox card',
-              caption: 'On site: send an invoice with no account',
-            },
-          ],
-          [
-            {
-              src: '/projects/ninox/ninox-02-dashboard.webp',
-              alt: 'Desktop dashboard with total owed, overdue and collected, and recent invoices',
-              caption: 'Back at the office: see who owes you',
+              caption: 'the send flow, no account needed',
             },
           ],
         ],
       },
       {
-        title: 'Research',
+        label: 'Research',
+        title: 'Nobody lets you send first',
         text: [
-          'One week of discovery: talks with 10 people who send invoices, 5 tradespeople and small business owners (plumbing, construction) and 5 freelance designers who volunteered. Two themes kept coming up: billing from the field takes too long, and owners worry about cash before payday.',
-          'I also compared 3 invoicing tools on how many steps it takes to send a first invoice. None of them let you send first and track later. That is the gap Ninox fills.',
+          'I talked with **10 people who send invoices**: 5 tradespeople and small business owners (plumbing, construction) and 5 freelance designers. Two themes kept coming up: **billing from the field takes too long**, and owners **worry about cash before payday**.',
+          'Then I counted the steps before the first invoice in 3 popular tools. None of them let you send first and track later.',
         ],
         cards: [
           {
@@ -160,84 +148,95 @@ export const caseStudies: CaseStudy[] = [
             text: 'Built for phone, but only a flat list: it doesn’t show who owes you.',
           },
         ],
+      },
+      {
+        label: 'Insights',
+        title: 'Three rules came out of the talks',
         list: [
           {
             title: 'Value before sign-up',
-            text: 'People want to send the bill, not set up accounting. So a contractor should be able to send an invoice from the job site in under 2 minutes, with no account.',
+            text: 'People want to **send the bill, not set up accounting**. So a contractor should be able to send from the job site in under 2 minutes, with no account.',
           },
           {
             title: 'Thumb first, high contrast',
-            text: 'Contractors bill from the van, often with one hand free. So number entry has to be accurate with one thumb.',
+            text: 'Contractors bill **from the van, often with one hand free**. So number entry has to work with one thumb.',
           },
           {
             title: 'Summary first, details second',
-            text: 'Owners can’t see what is still unpaid without digging. So the hub shows who owes money at a glance, with one click to act.',
+            text: 'Owners can’t see what is unpaid **without digging**. So the hub shows who owes money at a glance, with one click to act.',
           },
         ],
       },
       {
-        title: 'Who I designed for',
+        label: 'Hypothesis',
+        title:
+          'If sending is free and needs no account, people will finish, then choose to sign up',
         text: [
-          'Marcus, an electrician who bills from his van. Secondary: David, an owner who checks unpaid invoices before payroll. Both personas are built from these 10 real people.',
-        ],
-        images: [
-          [
-            {
-              src: '/projects/ninox/ninox-20-persona-marcus.webp',
-              alt: 'Persona: Marcus, a licensed electrician who bills from his phone',
-            },
-          ],
-          [
-            {
-              src: '/projects/ninox/ninox-21-persona-david.webp',
-              alt: 'Persona: David, a field service owner who checks unpaid invoices before payroll',
-            },
-          ],
+          'I had this problem myself: every free invoice tool I tried made me **create an account first** or locked half the options. I designed for Marcus, an electrician who bills from his van, with David, an owner who checks unpaid invoices before payroll, as a second user. Both are built from the 10 people I talked with.',
         ],
       },
       {
-        title: 'Process',
+        label: 'Process',
+        title: 'One path, one branch',
         text: [
-          'One path with one branch: job done, who are you billing, add items, review and send. Then Save to Ninox? Yes leads to the desktop hub. No still ends with the client getting the link.',
+          'Job done, who are you billing, add items, review and send. Then **Save to Ninox?** Yes leads to the desktop hub. No still ends with the client getting the link.',
+        ],
+        list: [
+          {
+            title: 'One-tap presets',
+            text: 'Hourly, fixed price and materials add a line in one tap.',
+          },
+          {
+            title: 'Total always in view',
+            text: 'Items stack, and the **total is pinned above the button**.',
+          },
+          {
+            title: 'Send by text or email',
+            text: 'The client gets a link. No account on either side.',
+          },
+          {
+            title: 'Account offered last',
+            text: 'Save to Ninox appears **only after the invoice is sent**.',
+          },
         ],
         images: [
           [
             {
               src: '/projects/ninox/ninox-19-user-flow.webp',
               alt: 'User flow in two lanes: on site with no account, and back at the office signed in, joined at the Save to Ninox decision',
-              caption: 'User flow',
+              caption: 'user flow: phone with no account, then desktop',
             },
           ],
           [
             {
               src: '/projects/ninox/ninox-22-sketches.webp',
               alt: 'Paper sketches of steps 1 to 3, with 3 versions of the items step',
-              caption:
-                'I sketched 3 versions of the items step and combined the best parts: one-tap presets, stacked items, and the total pinned above the button',
+              caption: '3 versions of the items step, combined into one',
             },
           ],
           [
             {
               src: '/projects/ninox/ninox-17-wireframes-phone.webp',
               alt: 'Grayscale wireframes of the 4 phone steps, as tested in Maze',
-              caption: 'Wireframes, as tested',
+              caption: 'wireframes, as tested',
             },
           ],
         ],
       },
       {
-        title: 'What testing changed',
+        label: 'Testing',
+        title: 'Testing changed two things',
         text: [
-          'I tested clickable wireframes in Maze before any visual design: 5 people sent an invoice on a phone, and 5 others found overdue invoices on desktop. Everyone finished without help, and the test showed 6 problems. These 2 changed the design the most.',
+          'I tested clickable wireframes in Maze: **5 people sent an invoice on a phone**, and **5 others found overdue invoices on desktop**. Everyone finished without help. The test showed 6 problems, and these 2 changed the design the most.',
         ],
         list: [
           {
-            title: 'Changing rates was fiddly on the phone',
-            text: '4 of 5 testers struggled to change a rate. The presets still needed typing, and the small Edit links got mis-tapped. Change: a − / + stepper for hours (no keyboard), Edit as a real button, and the total pinned above the button.',
+            title: 'Changing rates was fiddly',
+            text: '**4 of 5** struggled to change a rate, and the small Edit links got mis-tapped. Now: a − / + stepper for hours, Edit as a real button, and the total pinned above the button.',
           },
           {
             title: 'Overdue invoices were hard to spot',
-            text: 'Testers took 14 seconds on average to find who was late, reading row by row through grey rows. The Overdue card already existed but looked like the other two. Change: it now stands out in red with the oldest due date, late rows get a light red tint, and Remind is a real button instead of a text link.',
+            text: 'Testers took **14 seconds** on average to find who was late. Now: the Overdue card stands out in red, late rows get a light red tint, and Remind is a real button.',
           },
         ],
         images: [
@@ -245,106 +244,94 @@ export const caseStudies: CaseStudy[] = [
             {
               src: '/projects/ninox/ninox-23-items-before.webp',
               alt: 'Items step as tested: small [Edit] text links and typed rates',
-              caption: 'Items step, before',
+              caption: 'items step, before',
             },
             {
               src: '/projects/ninox/ninox-24-items-after.webp',
               alt: 'Items step in the final design: Edit buttons, an hours stepper and the total pinned above the button',
-              caption: 'After',
+              caption: 'after',
             },
           ],
           [
             {
               src: '/projects/ninox/ninox-18-wireframe-desktop.webp',
               alt: 'Desktop dashboard wireframe as tested: every row looks the same and Remind is a text link',
-              caption: 'Dashboard, before',
+              caption: 'dashboard, before',
             },
             {
               src: '/projects/ninox/ninox-02-dashboard.webp',
               alt: 'Final dashboard: red Overdue card, tinted late rows and a Remind button',
-              caption: 'After',
+              caption: 'after',
             },
           ],
         ],
       },
       {
-        title: 'What testers said',
+        label: 'What testers said',
+        title: 'People chose to sign up after sending',
         quotes: [
           'Very easy to find my way around and send fast. If the app is free, I’d sign up right away.',
           'I like that I can send an invoice without making an account. I’d probably send a few more before I sign up.',
         ],
         text: [
-          'Quotes are paraphrased. 3 of 5 phone testers saved an account after sending, which supports send first, sign up later. With 5 people it’s a signal, not proof.',
-          '2 testers use older phones and do most of their billing on paper or on a desktop. They liked the product but weren’t used to doing this on a phone. Ninox has to work on older devices and feel familiar to people coming from paper invoices.',
+          '**3 of 5** phone testers saved an account after sending. With 5 people it’s a signal, not proof. Quotes are paraphrased.',
+          '2 testers use older phones and mostly bill on paper. Ninox has to **work on older devices** and feel familiar to people coming from paper invoices.',
         ],
       },
       {
-        title: 'Final design',
+        label: 'Final design',
+        title: 'Built around Marcus’s day',
         text: [
-          'Grouped by Marcus’s day. Each invoice shows its history (sent, viewed, reminded), so Marcus knows whether to call or wait.',
+          'Back at the office, each invoice shows its history (sent, viewed, reminded), so Marcus knows **whether to call or wait**. A reminder is one click from the dashboard.',
         ],
         images: [
           [
             {
               src: '/projects/ninox/ninox-03-dashboard-remind.webp',
               alt: 'Send reminder window over the dashboard',
-              caption: 'Back at the office: remind in one click',
+              caption: 'remind in one click',
             },
           ],
           [
             {
               src: '/projects/ninox/ninox-04-invoices.webp',
               alt: 'Invoice list with status filters',
+              caption: 'invoices by status',
             },
             {
               src: '/projects/ninox/ninox-05-invoice-detail.webp',
               alt: 'Invoice #1042 with its activity timeline',
-            },
-          ],
-          [
-            {
-              src: '/projects/ninox/ninox-06-clients.webp',
-              alt: 'Client list with outstanding amounts',
-              caption: 'Clients and money',
-            },
-            {
-              src: '/projects/ninox/ninox-07-client-detail.webp',
-              alt: 'Client detail with invoice history',
-            },
-          ],
-          [
-            {
-              src: '/projects/ninox/ninox-08-reports.webp',
-              alt: 'Reports with cash flow over time',
+              caption: 'invoice history',
             },
           ],
           [
             {
               src: '/projects/ninox/ninox-15-mobile-row.webp',
               alt: 'Mobile screens: invoices, clients, invoice detail and settings',
-              caption: 'On the go, signed in',
+              caption: 'on the go, signed in',
             },
           ],
         ],
       },
       {
-        title: 'What I’d do next',
+        label: 'Reflection',
+        title: 'What I learned, and what’s next',
         list: [
           {
-            title: 'Test the hi-fi itself',
-            text: 'My tests were on wireframes, so I’d check the new dashboard against the 14-second baseline.',
+            title: 'Ask after, not before',
+            text: 'Asking for sign-up **after the first send** turned the account into something people chose.',
           },
           {
-            title: 'Test outside',
-            text: 'Most sessions ran in an office, so I haven’t tested in sunlight yet. One-handed use felt comfortable to testers.',
+            title: 'Wireframes aren’t the last word',
+            text: 'Every number here comes from wireframes. Next I’d test the hi-fi dashboard against the **14-second** baseline.',
           },
           {
-            title: 'Design the payment page',
-            text: 'What the client sees when the text arrives.',
+            title: 'Billing happens outside',
+            text: 'Most sessions ran in an office. I haven’t tested **in sunlight** yet.',
           },
           {
-            title: 'What I learned',
-            text: 'Asking for sign-up after the first send, not before, turned the account into something people chose.',
+            title: 'The client’s side is next',
+            text: 'Design the payment page the client sees when the text arrives.',
           },
         ],
       },
