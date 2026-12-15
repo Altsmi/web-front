@@ -1196,6 +1196,8 @@ button.row:hover b,
 /* Result flap: hinged on the paper's right edge, folded in over the header */
 .desk .cf-head {
   position: relative;
+  /* room for the result flap when there is no summary line under the title */
+  min-height: 214px;
 }
 .desk .cf-head .lead {
   max-width: 540px;

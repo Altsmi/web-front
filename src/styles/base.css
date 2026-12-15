@@ -632,7 +632,6 @@ textarea:focus-visible {
   aspect-ratio: 4 / 3;
 }
 .crow figcaption {
-  background: var(--sheet);
   padding-top: 8px;
   font-size: 12px;
   letter-spacing: 0.06em;
