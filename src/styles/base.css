@@ -519,11 +519,12 @@ textarea:focus-visible {
 .cf-stub::before {
   content: '✂';
   position: absolute;
-  left: -11px;
-  top: -14px;
+  left: -1px;
+  top: -12px;
   font: 16px/1 sans-serif;
   color: var(--mute);
-  background: var(--sheet);
+  /* sits on the dashed line, blades pointing down the cut */
+  transform: translate(-50%, -50%) rotate(90deg);
 }
 .cf-stub b {
   font: 400 52px/0.9 var(--display);
