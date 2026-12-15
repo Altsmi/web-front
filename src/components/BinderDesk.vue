@@ -120,7 +120,7 @@ let started = false
 let lastX = 0
 let lastT = 0
 let vel = 0
-const SKIP = 'input, textarea, select, a, .stamp, .rtag, .postcard'
+const SKIP = 'input, textarea, select, a, .stamp, .postcard'
 
 function hinge() {
   return folder.value?.getBoundingClientRect().left ?? 0
@@ -241,7 +241,7 @@ watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !
       </p>
       <p class="foot">© {{ new Date().getFullYear() }} {{ site.name }}</p>
 
-      <!-- Tucked behind the closed cover: a postcard on top, the resume tag on the side -->
+      <!-- Tucked behind the closed cover: a postcard on top -->
       <div class="peekers" :inert="open">
         <button type="button" class="postcard" @click="go('about')">
           <span class="pc-g">Greetings from</span>
@@ -249,10 +249,6 @@ watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !
           <span class="pc-s">{{ site.role }}, {{ site.status.toLowerCase() }}</span>
           <span class="pc-stamp" aria-hidden="true"><LogoMark /></span>
         </button>
-        <a class="rtag" :href="site.resume" target="_blank" rel="noopener">
-          <span class="bars" aria-hidden="true"></span>
-          <small>Resume · PDF →</small>
-        </a>
       </div>
 
       <div ref="folder" class="folder" @pointerdown="onDown">

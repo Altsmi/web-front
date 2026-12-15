@@ -1232,8 +1232,7 @@ button.row:hover b,
     opacity 0.2s,
     visibility 0s 0.2s;
 }
-.postcard,
-.rtag {
+.postcard {
   position: absolute;
   background-color: var(--paper);
   background-image: var(--tex-paper);
@@ -1291,54 +1290,6 @@ button.row:hover b,
 .pc-stamp .logo {
   width: 100%;
   filter: brightness(0) invert(1);
-}
-.rtag {
-  left: -150px;
-  top: 430px;
-  width: 200px;
-  height: 76px;
-  padding: 10px 30px 10px 14px;
-  border-radius: 10px 4px 4px 10px;
-  transform: rotate(-4deg);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.rtag::after {
-  content: '';
-  position: absolute;
-  right: 11px;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  margin-top: -4.5px;
-  border-radius: 50%;
-  background: #0e100f;
-}
-.rtag:hover,
-.rtag:focus-visible {
-  transform: translateX(-74px) rotate(-2deg);
-}
-.rtag .bars {
-  height: 26px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--ink) 0 2px,
-    transparent 2px 4px,
-    var(--ink) 4px 5px,
-    transparent 5px 8px,
-    var(--ink) 8px 11px,
-    transparent 11px 12px
-  );
-}
-.rtag small {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.rtag:hover small {
-  color: var(--red);
 }
 .desk .stamps {
   margin-top: 6px;
