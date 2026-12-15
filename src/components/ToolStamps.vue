@@ -15,7 +15,7 @@ const NOTES: Record<string, string> = {
   Claude: 'Organizing information',
   Vue: 'This portfolio',
   TypeScript: 'This portfolio',
-  'C#': '[Where you used C#]',
+  'C#': 'ASP.NET backends and desktop apps in Avalonia',
 }
 
 const clean = (t: string) => t.replace(/\.$/, '')
