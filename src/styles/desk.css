@@ -52,7 +52,7 @@
 }
 .desk .closefolder {
   position: absolute;
-  top: 72px;
+  top: 36px;
   left: 64px;
   color: var(--cream);
   font-weight: 700;
