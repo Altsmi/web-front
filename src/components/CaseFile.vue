@@ -129,12 +129,15 @@ const rest = computed(() => {
         <div v-if="rest.length" class="cutline">
           <span class="k">That’s the short version</span>
           <button type="button" class="btn" @click="toRest">
-            Read the {{ (rest[0]?.label ?? 'rest').toLowerCase() }} ↓
+            {{ shown?.sheet?.cta ?? `Read the ${(rest[0]?.label ?? 'rest').toLowerCase()}` }}
+            ↓
           </button>
         </div>
 
         <div v-if="rest.length" ref="restEl" class="nextsheet">
-          <span v-if="rest[0]?.label" class="ntab">{{ rest[0].label }}</span>
+          <span v-if="shown?.sheet || rest[0]?.label" class="ntab">{{
+            shown?.sheet?.tab ?? rest[0]?.label
+          }}</span>
           <CaseSectionBlock v-for="sec in rest" :key="sec.title" :sec="sec" />
           <p class="endmark">End of file</p>
         </div>

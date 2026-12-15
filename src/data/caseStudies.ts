@@ -72,6 +72,8 @@ export interface CaseStudy {
    * stays on the top sheet and the rest sits on a second sheet with a tab.
    */
   story?: string[]
+  /** Second sheet's tab and stamp text. Defaults to the first section's label. */
+  sheet?: { tab: string; cta: string }
   role: string
   timeline: string
   tools: string[]
@@ -339,36 +341,37 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'brew',
     title: 'Brew',
-    kind: 'Coffee app',
+    kind: 'Branding and app design',
     hero: {
-      src: '/projects/brew/brew-01-banner.webp',
-      alt: 'Brew: a smiling coffee cup mascot next to three app screens',
+      src: '/projects/brew/brew-01-banner-screens.webp',
+      alt: 'Three Brew phone screens: beans, pick a method, and the brew result',
     },
     card: {
       src: '/projects/brew/brew-00-preview-card.webp',
       alt: 'Brew landing page and app screens',
     },
-    summary: 'Brew puts the ratio, the timer and your tasting notes in one place.',
-    problem: 'Home brewers juggle a scale, a timer and a notes app.',
-    result: '[One line: what testing or feedback showed]',
+    summary: 'Brew takes one pour-over from beans to cup, then lets you share it.',
+    problem: 'Most brewing apps run a recipe like a script.',
+    result: '6 baristas reviewed the brew flow.',
     outcome: {
-      value: '[Number]',
-      label: '[Your strongest result, e.g. how many testers finished a brew without help]',
-      source: '[Where it comes from]',
+      value: '6',
+      label: 'baristas reviewed the brew flow',
+      source: 'Mixed experience, including a V60 specialist with 10+ years',
     },
     story: [
-      'Home brewers **juggle a scale, a timer and a notes app** to make one cup. [Who exactly, and when it goes wrong]',
-      'So Brew puts **the ratio, the timer and your tasting notes** in one place. [How it works, in one line]',
-      '[What testing showed, with one real number]',
+      'Most brewing apps run a recipe like a script. I’ve worked **4 years as a barista**, so I designed Brew from what I see behind the bar, not from a survey.',
+      'Brew takes one pour-over from beans to cup: pick a method, set the ratio, follow each stage, then **share the cup** with a friend.',
+      'Six baristas reviewed it, including a V60 specialist with 10+ years. Their main note: **real pours don’t follow a fixed clock**.',
     ],
-    role: 'UX/UI Designer',
+    sheet: { tab: 'Brand', cta: 'Open the brand sheet' },
+    role: '[Your role]',
     timeline: '2 weeks',
-    tools: ['Figma'],
-    platform: 'Mobile app',
+    tools: ['Figma', '[other tools?]'],
+    platform: 'Android app',
     sections: [
       {
         label: 'Preview',
-        title: '[One line that says what the app does]',
+        title: 'Beans in, a shared cup out',
         images: [
           [{ src: '/projects/brew/brew-02-hero.webp', alt: 'Brew setup, home and result screens' }],
           [
@@ -380,60 +383,25 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        label: 'Research',
-        title: '[The finding that started it, as a headline]',
-        text: ['[Who you talked to and what you looked at, e.g. 5 home brewers, 3 coffee apps]'],
-        cards: [
-          { label: '[App 1]', title: '[What it does well]', text: '[What it misses]' },
-          { label: '[App 2]', title: '[What it does well]', text: '[What it misses]' },
-          { label: '[App 3]', title: '[What it does well]', text: '[What it misses]' },
+        label: 'What baristas said',
+        title: 'Pours don’t run on a fixed clock',
+        text: [
+          'I asked **6 baristas** to review the brew flow, from newer baristas to a V60 specialist with 10+ years.',
+          'At first each stage ran on a fixed timer: a **30-second bloom**, then the next pour started on its own. Real pours drift. Now **you start the next stage** when you pour, and the brew report shows any stage you started early.',
         ],
-      },
-      {
-        label: 'Insights',
-        title: '[How many] rules came out of the talks',
-        list: [
-          { title: '[Rule 1]', text: '[What people said that led to it]' },
-          { title: '[Rule 2]', text: '[What people said that led to it]' },
-        ],
-      },
-      {
-        label: 'Hypothesis',
-        title: '[If ..., then ... : what you believed before testing]',
-        text: ['[Who you designed for, in one line]'],
-        images: [[{ src: '', alt: '[Persona card]' }]],
-      },
-      {
-        label: 'Process',
-        title: '[How the flow is shaped, as a headline]',
-        text: ['[One line on the flow, from opening the app to a finished cup]'],
         images: [
+          [{ src: '', alt: '[Old screen: stages on a fixed timer]', caption: 'before' }],
           [
             {
-              src: '/projects/brew/brew-06-flow.webp',
-              alt: 'The Brew flow: splash, home, setup, timer and result',
+              src: '/projects/brew/brew-10-stages.webp',
+              alt: 'Timer with the stage list and a Finish button, next to the brew report with each stage marked on a bar',
+              caption: 'after',
             },
           ],
-          [{ src: '', alt: '[Sketches or wireframes]' }],
         ],
       },
       {
-        label: 'Testing',
-        title: 'Testing changed [how many] things',
-        text: ['[How you tested, with how many people]'],
-        list: [
-          { title: '[What testers got stuck on]', text: '[What you changed]' },
-          { title: '[A second change]', text: '[What you changed]' },
-        ],
-        images: [
-          [
-            { src: '', alt: '[Screen before]', caption: 'before' },
-            { src: '', alt: '[Screen after]', caption: 'after' },
-          ],
-        ],
-      },
-      {
-        label: 'Brand and system',
+        label: 'Brand',
         title: '[One line on the brand idea]',
         images: [
           [{ src: '/projects/brew/brew-03-mascot.webp', alt: 'The Brew cup mascot as app icons' }],
@@ -452,6 +420,29 @@ export const caseStudies: CaseStudy[] = [
               src: '/projects/brew/brew-08-tagline.webp',
               alt: 'Brew mascot with the line "Pick it. Pour it. Share it."',
             },
+          ],
+        ],
+      },
+      {
+        label: 'Flow',
+        title: 'Pick it. Pour it. Share it.',
+        text: [
+          'Pick a method, set the ratio, follow each stage, then **share the cup** with a friend.',
+        ],
+        images: [
+          [
+            {
+              src: '/projects/brew/brew-06-flow.webp',
+              alt: 'The Brew flow: splash, home, setup, timer and result',
+            },
+          ],
+        ],
+      },
+      {
+        label: 'Beans',
+        title: 'Every bag you open, with its roast date',
+        images: [
+          [
             {
               src: '/projects/brew/brew-09-bean-detail.webp',
               alt: 'Bean detail screen with roast date and flavours',
@@ -461,10 +452,17 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         label: 'Reflection',
-        title: 'What I learned, and what’s next',
+        title: 'What I learned',
         list: [
-          { title: '[What you learned]', text: '[One line]' },
-          { title: '[What you’d test or build next]', text: '[One line]' },
+          {
+            title: 'Experts catch what mockups hide',
+            text: 'The baristas found the **fixed timer** problem that I missed, even after 4 years behind the bar.',
+          },
+          {
+            title: 'Follow the pour',
+            text: 'A recipe is a plan. The app should **follow the pace of the pour**, not set it.',
+          },
+          { title: '[A third learning or next step]', text: '[One line]' },
         ],
       },
     ],
