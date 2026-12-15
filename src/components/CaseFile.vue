@@ -127,10 +127,7 @@ const rest = computed(() => {
         <CaseSectionBlock v-for="sec in top" :key="sec.title" :sec="sec" />
 
         <div v-if="rest.length" class="cutline">
-          <div>
-            <span class="k">That’s the short version</span>
-            <h3>Want the long one? {{ rest[0]?.label ?? 'More' }} is next.</h3>
-          </div>
+          <span class="k">That’s the short version</span>
           <button type="button" class="btn" @click="toRest">
             Read the {{ (rest[0]?.label ?? 'rest').toLowerCase() }} ↓
           </button>

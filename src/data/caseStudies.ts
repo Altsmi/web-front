@@ -120,19 +120,16 @@ export const caseStudies: CaseStudy[] = [
             {
               src: '/projects/ninox/ninox-16-send-flow.webp',
               alt: 'Four phone screens: who are you billing, add items, review and send, and invoice sent with a Save to Ninox card',
-              caption: 'the send flow, no account needed',
             },
           ],
           [
             {
               src: '/projects/ninox/ninox-03-dashboard-remind.webp',
               alt: 'Desktop hub: dashboard with a send reminder window',
-              caption: 'the desk: who owes, remind in one click',
             },
             {
               src: '/projects/ninox/ninox-15-mobile-row.webp',
               alt: 'Mobile screens: invoices, clients, invoice detail and settings',
-              caption: 'signed in on the phone',
             },
           ],
         ],
@@ -142,23 +139,23 @@ export const caseStudies: CaseStudy[] = [
         title: 'Nobody lets you send first',
         text: [
           'I talked with **10 people who send invoices**: 5 tradespeople and small business owners (plumbing, construction) and 5 freelance designers. Two themes kept coming up: **billing from the field takes too long**, and owners **worry about cash before payday**.',
-          'Then I counted the steps before the first invoice in 3 popular tools. None of them let you send first and track later.',
+          'Then I counted the steps before the first invoice in 3 popular tools.',
         ],
         cards: [
           {
             label: 'FreshBooks',
             title: '5+ steps',
-            text: 'Sign up, verify email, business setup. Not built for phone. Shows who owes you.',
+            text: 'Sign up, verify email, set up a business.',
           },
           {
             label: 'Wave',
             title: '4+ steps',
-            text: 'Sign up, tax setup. Not built for phone. Shows who owes you.',
+            text: 'Sign up, then tax setup.',
           },
           {
             label: 'Invoice Simple',
             title: '2 steps',
-            text: 'Built for phone, but only a flat list: it doesn’t show who owes you.',
+            text: 'Quick on a phone, but no view of who owes you.',
           },
         ],
       },
@@ -168,15 +165,15 @@ export const caseStudies: CaseStudy[] = [
         list: [
           {
             title: 'Value before sign-up',
-            text: 'People want to **send the bill, not set up accounting**. So a contractor should be able to send from the job site in under 2 minutes, with no account.',
+            text: 'People want to **send the bill, not set up accounting**.',
           },
           {
             title: 'Thumb first, high contrast',
-            text: 'Contractors bill **from the van, often with one hand free**. So number entry has to work with one thumb.',
+            text: 'Contractors bill **from the van, often with one hand free**.',
           },
           {
             title: 'Summary first, details second',
-            text: 'Owners can’t see what is unpaid **without digging**. So the hub shows who owes money at a glance, with one click to act.',
+            text: 'Owners can’t see what is unpaid **without digging**.',
           },
         ],
       },
@@ -185,28 +182,25 @@ export const caseStudies: CaseStudy[] = [
         title:
           'If sending is free and needs no account, people will finish, then choose to sign up',
         text: [
-          'I had this problem myself: every free invoice tool I tried made me **create an account first** or locked half the options. I designed for Marcus, an electrician who bills from his van, with David, an owner who checks unpaid invoices before payroll, and Elena, a freelancer who bills by project, as second users. All three are built from the 10 people I talked with.',
+          'I had this problem myself: every free invoice tool I tried made me **create an account first**. I designed for Marcus, with David and Elena as second users. All three come from the 10 people I talked with.',
         ],
         images: [
           [
             {
               src: '/projects/ninox/ninox-20-persona-marcus.webp',
               alt: 'Persona card: Marcus, electrician who bills from his van',
-              caption: 'Main user: sends the bill before he leaves the job.',
             },
           ],
           [
             {
               src: '/projects/ninox/ninox-21-persona-david.webp',
               alt: 'Persona card: David, business owner who checks unpaid invoices',
-              caption: 'Second user: needs to see who owes money before payroll.',
             },
           ],
           [
             {
               src: '/projects/ninox/ninox-25-persona-elena.webp',
               alt: 'Persona card: Elena, creative consultant who bills by milestone',
-              caption: 'Freelancer: wants reminders that go out without her.',
             },
           ],
         ],
@@ -217,44 +211,23 @@ export const caseStudies: CaseStudy[] = [
         text: [
           'Job done, who are you billing, add items, review and send. Then **Save to Ninox?** Yes leads to the desktop hub. No still ends with the client getting the link.',
         ],
-        list: [
-          {
-            title: 'One-tap presets',
-            text: 'Hourly, fixed price and materials add a line in one tap.',
-          },
-          {
-            title: 'Total always in view',
-            text: 'Items stack, and the **total is pinned above the button**.',
-          },
-          {
-            title: 'Send by text or email',
-            text: 'The client gets a link. No account on either side.',
-          },
-          {
-            title: 'Account offered last',
-            text: 'Save to Ninox appears **only after the invoice is sent**.',
-          },
-        ],
         images: [
           [
             {
               src: '/projects/ninox/ninox-19-user-flow.webp',
               alt: 'User flow in two lanes: on site with no account, and back at the office signed in, joined at the Save to Ninox decision',
-              caption: 'user flow: phone with no account, then desktop',
             },
           ],
           [
             {
               src: '/projects/ninox/ninox-22-sketches.webp',
               alt: 'Paper sketches of steps 1 to 3, with 3 versions of the items step',
-              caption: '3 versions of the items step, combined into one',
             },
           ],
           [
             {
               src: '/projects/ninox/ninox-17-wireframes-phone.webp',
               alt: 'Grayscale wireframes of the 4 phone steps, as tested in Maze',
-              caption: 'wireframes, as tested',
             },
           ],
         ],
@@ -263,7 +236,7 @@ export const caseStudies: CaseStudy[] = [
         label: 'Testing',
         title: 'Testing changed two things',
         text: [
-          'I tested clickable wireframes in Maze: **5 people sent an invoice on a phone**, and **5 others found overdue invoices on desktop**. Everyone finished without help. The test showed 6 problems, and these 2 changed the design the most.',
+          'I tested clickable wireframes in Maze: **5 people sent an invoice on a phone**, and **5 others found overdue invoices on desktop**. The test showed 6 problems, and these 2 changed the design the most.',
         ],
         list: [
           {
@@ -280,7 +253,7 @@ export const caseStudies: CaseStudy[] = [
             {
               src: '/projects/ninox/ninox-23-items-before.webp',
               alt: 'Items step as tested: small [Edit] text links and typed rates',
-              caption: 'items step, before',
+              caption: 'before',
             },
             {
               src: '/projects/ninox/ninox-24-items-after.webp',
@@ -292,7 +265,7 @@ export const caseStudies: CaseStudy[] = [
             {
               src: '/projects/ninox/ninox-18-wireframe-desktop.webp',
               alt: 'Desktop dashboard wireframe as tested: every row looks the same and Remind is a text link',
-              caption: 'dashboard, before',
+              caption: 'before',
             },
             {
               src: '/projects/ninox/ninox-02-dashboard.webp',
@@ -310,7 +283,7 @@ export const caseStudies: CaseStudy[] = [
           'I like that I can send an invoice without making an account. I’d probably send a few more before I sign up.',
         ],
         text: [
-          '**3 of 5** phone testers saved an account after sending. With 5 people it’s a signal, not proof. Quotes are paraphrased.',
+          'With 5 people it’s a signal, not proof. Quotes are paraphrased.',
           '2 testers use older phones and mostly bill on paper. Ninox has to **work on older devices** and feel familiar to people coming from paper invoices.',
         ],
       },
@@ -325,24 +298,20 @@ export const caseStudies: CaseStudy[] = [
             {
               src: '/projects/ninox/ninox-04-invoices.webp',
               alt: 'Invoice list with status filters',
-              caption: 'invoices by status',
             },
             {
               src: '/projects/ninox/ninox-05-invoice-detail.webp',
               alt: 'Invoice #1042 with its activity timeline',
-              caption: 'invoice history',
             },
           ],
           [
             {
               src: '/projects/ninox/ninox-06-clients.webp',
               alt: 'Client list with what each client owes',
-              caption: 'clients and what they owe',
             },
             {
               src: '/projects/ninox/ninox-07-client-detail.webp',
               alt: 'Highland Park client page with contact, note and invoice history',
-              caption: 'one client, full history',
             },
           ],
         ],
@@ -356,12 +325,8 @@ export const caseStudies: CaseStudy[] = [
             text: 'Asking for sign-up **after the first send** turned the account into something people chose.',
           },
           {
-            title: 'Wireframes aren’t the last word',
-            text: 'Every number here comes from wireframes. Next I’d test the hi-fi dashboard against the **14-second** baseline.',
-          },
-          {
-            title: 'Billing happens outside',
-            text: 'Most sessions ran in an office. I haven’t tested **in sunlight** yet.',
+            title: 'Test the real thing',
+            text: 'Every number here comes from wireframes, tested indoors. Next: the hi-fi dashboard against the **14-second** baseline, and the phone flow **in sunlight**.',
           },
           {
             title: 'The client’s side is next',

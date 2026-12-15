@@ -1359,12 +1359,7 @@ textarea:focus-visible {
   gap: 24px;
 }
 .cutline .k {
-  display: block;
-  margin-bottom: 6px;
-}
-.cutline h3 {
-  font: 400 30px/1.1 var(--display);
-  letter-spacing: -0.01em;
+  margin: 0;
 }
 .cutline .btn {
   flex: none;
