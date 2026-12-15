@@ -356,28 +356,19 @@ export const caseStudies: CaseStudy[] = [
       label: '[Your strongest result, e.g. how many testers finished a brew without help]',
       source: '[Where it comes from]',
     },
+    story: [
+      'Home brewers **juggle a scale, a timer and a notes app** to make one cup. [Who exactly, and when it goes wrong]',
+      'So Brew puts **the ratio, the timer and your tasting notes** in one place. [How it works, in one line]',
+      '[What testing showed, with one real number]',
+    ],
     role: 'UX/UI Designer',
     timeline: '2 weeks',
     tools: ['Figma'],
     platform: 'Mobile app',
     sections: [
       {
-        title: 'The project',
-        list: [
-          { title: 'Problem', text: 'Home brewers juggle a scale, a timer and a notes app.' },
-          {
-            title: 'Hypothesis',
-            text: '[If the ratio, timer and notes live in one screen, then ... Write what you believed before testing]',
-          },
-          {
-            title: 'Solution',
-            text: 'Brew puts the ratio, the timer and your tasting notes in one place. I designed the app, its mascot and a small design system.',
-          },
-          { title: 'Outcome', text: '[What testing or feedback showed]' },
-        ],
-      },
-      {
-        title: 'Preview',
+        label: 'Preview',
+        title: '[One line that says what the app does]',
         images: [
           [{ src: '/projects/brew/brew-02-hero.webp', alt: 'Brew setup, home and result screens' }],
           [
@@ -389,22 +380,33 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        title: 'Research',
-        text: [
-          '[Who you talked to and what you looked at, in one or two lines. E.g. 5 interviews with home brewers, 4 competing apps]',
-        ],
-        list: [
-          {
-            title: '[A pain people kept mentioning]',
-            text: '[What they said, in their words if you can]',
-          },
-          { title: '[What other apps get wrong]', text: '[One line from your competitor review]' },
-          { title: '[What surprised you]', text: '[The finding that shaped the hypothesis]' },
+        label: 'Research',
+        title: '[The finding that started it, as a headline]',
+        text: ['[Who you talked to and what you looked at, e.g. 5 home brewers, 3 coffee apps]'],
+        cards: [
+          { label: '[App 1]', title: '[What it does well]', text: '[What it misses]' },
+          { label: '[App 2]', title: '[What it does well]', text: '[What it misses]' },
+          { label: '[App 3]', title: '[What it does well]', text: '[What it misses]' },
         ],
       },
       {
-        title: 'Process',
-        text: ['[One line on how you went from research to screens]'],
+        label: 'Insights',
+        title: '[How many] rules came out of the talks',
+        list: [
+          { title: '[Rule 1]', text: '[What people said that led to it]' },
+          { title: '[Rule 2]', text: '[What people said that led to it]' },
+        ],
+      },
+      {
+        label: 'Hypothesis',
+        title: '[If ..., then ... : what you believed before testing]',
+        text: ['[Who you designed for, in one line]'],
+        images: [[{ src: '', alt: '[Persona card]' }]],
+      },
+      {
+        label: 'Process',
+        title: '[How the flow is shaped, as a headline]',
+        text: ['[One line on the flow, from opening the app to a finished cup]'],
         images: [
           [
             {
@@ -412,27 +414,27 @@ export const caseStudies: CaseStudy[] = [
               alt: 'The Brew flow: splash, home, setup, timer and result',
             },
           ],
+          [{ src: '', alt: '[Sketches or wireframes]' }],
+        ],
+      },
+      {
+        label: 'Testing',
+        title: 'Testing changed [how many] things',
+        text: ['[How you tested, with how many people]'],
+        list: [
+          { title: '[What testers got stuck on]', text: '[What you changed]' },
+          { title: '[A second change]', text: '[What you changed]' },
+        ],
+        images: [
           [
-            { src: '', alt: '[Wireframe: brew setup]' },
-            { src: '', alt: '[Wireframe: timer]' },
+            { src: '', alt: '[Screen before]', caption: 'before' },
+            { src: '', alt: '[Screen after]', caption: 'after' },
           ],
         ],
       },
       {
-        title: 'What testing changed',
-        list: [
-          {
-            title: '[What testers missed or got stuck on]',
-            text: '[What you changed, and why]',
-          },
-          {
-            title: '[A second change, if there was one]',
-            text: '[What you changed, and why]',
-          },
-        ],
-      },
-      {
-        title: 'Brand and system',
+        label: 'Brand and system',
+        title: '[One line on the brand idea]',
         images: [
           [{ src: '/projects/brew/brew-03-mascot.webp', alt: 'The Brew cup mascot as app icons' }],
           [
@@ -458,10 +460,11 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        title: 'What I’d do next',
+        label: 'Reflection',
+        title: 'What I learned, and what’s next',
         list: [
-          { title: '[What you would test next]', text: '[One line]' },
-          { title: '[What you would add or cut]', text: '[One line]' },
+          { title: '[What you learned]', text: '[One line]' },
+          { title: '[What you’d test or build next]', text: '[One line]' },
         ],
       },
     ],
