@@ -1321,6 +1321,12 @@ button.row:hover b,
 .desk .folder img {
   -webkit-user-drag: none;
 }
+/* The face turned away still gets hit-tested in 3D: let only the visible face take the pointer,
+   or a hidden grip under the Work list flickers the peek on hover. */
+.desk .page.turned .face.front,
+.desk .page:not(.turned) .face.back {
+  pointer-events: none;
+}
 .desk .grip {
   position: absolute;
   top: 0;

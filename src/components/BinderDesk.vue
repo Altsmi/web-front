@@ -261,7 +261,7 @@ watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !
           v-for="(pg, i) in pages"
           :key="pg.s"
           class="page"
-          :class="[pg.s, { peek: peek === i, held: dragI === i }]"
+          :class="[pg.s, { peek: peek === i, held: dragI === i, turned: i < K }]"
           :style="{
             transform: ps[i]!.transform,
             transitionDelay: `${ps[i]!.delay}ms`,
