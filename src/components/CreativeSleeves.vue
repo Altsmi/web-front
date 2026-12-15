@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
+import { useAfterFirstPaint } from '@/composables/useAfterFirstPaint'
 import { useFolder } from '@/composables/useFolder'
 import { hoverPrint } from '@/composables/useHoverPrint'
 import {
@@ -47,6 +48,8 @@ const measure = (slug: string, e: Event) => {
  * Closing is the reverse: it lands above its sleeve and slides back down into it.
  */
 const { printSlug } = useFolder()
+/** Thumbs wait until the first screen is done, unless the visitor opened Creative directly. */
+const ready = useAfterFirstPaint(location.pathname.startsWith('/creative'))
 const out = ref(printSlug.value)
 const pulled = ref(printSlug.value)
 let timers: number[] = []
@@ -108,7 +111,13 @@ watch(printSlug, (slug) => {
             :class="`b${k + 1}`"
             aria-hidden="true"
           >
-            <img :src="src" alt="" loading="lazy" decoding="async" draggable="false" />
+            <img
+              :src="ready ? src : undefined"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              draggable="false"
+            />
             <i></i>
           </span>
           <button
@@ -120,7 +129,7 @@ watch(printSlug, (slug) => {
             @click="open(p.slug)"
           >
             <img
-              :src="img"
+              :src="ready ? img : undefined"
               alt=""
               loading="lazy"
               decoding="async"
