@@ -1,18 +1,21 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref, watch, watchEffect } from 'vue'
 import AboutText from '@/components/AboutText.vue'
 import CaseFile from '@/components/CaseFile.vue'
 import ContactInfo from '@/components/ContactInfo.vue'
-import CreativeCollage from '@/components/CreativeCollage.vue'
+import CreativeSleeves from '@/components/CreativeSleeves.vue'
 import DocStack from '@/components/DocStack.vue'
 import LogoMark from '@/components/LogoMark.vue'
 import NameSticker from '@/components/NameSticker.vue'
 import NoteEnvelope from '@/components/NoteEnvelope.vue'
 import PolaroidPhoto from '@/components/PolaroidPhoto.vue'
-import PrintLightbox from '@/components/PrintLightbox.vue'
+import PrintLayer from '@/components/PrintLayer.vue'
+import CreativeTable from '@/components/CreativeTable.vue'
 import ResumeSheet from '@/components/ResumeSheet.vue'
+import WindowLight from '@/components/WindowLight.vue'
 import WorkList from '@/components/WorkList.vue'
 import { SECTIONS, useFolder } from '@/composables/useFolder'
+import { useInertBehind } from '@/composables/useInertBehind'
 import { background } from '@/data/about'
 import { mailto, site } from '@/data/site'
 import type { Section } from '@/router'
@@ -22,8 +25,7 @@ import type { Section } from '@/router'
  * that flip left like a book. Each divider shows its section on the right (front) and
  * the next section's stapled sheet on the left (back).
  */
-const { section, caseSlug, printSlug, go, openCase, closeCase, openPrint, stepPrint, closePrint } =
-  useFolder()
+const { section, caseSlug, printSlug, go, openCase, closeCase, openPrint } = useFolder()
 const emit = defineEmits<{ file: [slug: string] }>()
 const props = defineProps<{ file: string }>()
 
@@ -49,11 +51,18 @@ const pages = SECTIONS.map((s, i) => ({
 
 /* ---------- scale the stage ---------- */
 const stage = ref<HTMLElement>()
+const folder = ref<HTMLElement>()
+let scale = 1
 const ZOOM = typeof CSS !== 'undefined' && CSS.supports('zoom', '1')
 function fit() {
   const el = stage.value
   if (!el) return
   const s = Math.min(innerWidth / 1440, innerHeight / 900)
+  scale = s
+  // The case file sits outside the stage: it zooms by the same amount and needs the
+  // window height in stage pixels to slide in from below the screen.
+  deskEl.value?.style.setProperty('--s', String(s))
+  deskEl.value?.style.setProperty('--wh', `${Math.ceil(innerHeight / s)}px`)
   if (ZOOM) el.style.zoom = String(s)
   else el.style.transform = `translate(-50%, -50%) scale(${s})`
 }
@@ -66,8 +75,10 @@ const timers: number[] = []
 
 function place(i: number, k: number) {
   const flip = i < k
-  const n = flip ? k - 1 - i : i - k
-  return `translate(${flip ? -n * 4 : n * 4}px, ${n * 5}px) rotateY(${flip ? -180 : 0}deg)`
+  // The cover is the binder: it never shifts. Pages on the left keep their own spot,
+  // so the pile doesn't creep down as more pages turn.
+  const n = i === 0 ? 0 : flip ? i - 1 : i - k
+  return `translate(${flip ? -n * 3 : n * 4}px, ${flip ? n * 2 : n * 5}px) rotateY(${flip ? -180 : 0}deg)`
 }
 function setZ() {
   ps.forEach((p, i) => (p.z = i < K.value ? 10 + i : 30 - i))
@@ -100,11 +111,89 @@ ps.forEach((p, i) => (p.transform = place(i, K.value)))
 setZ()
 watch(section, (s) => flipTo(SECTIONS.indexOf(s)))
 
+/* ---------- flip by hand: drag a page like a real binder ---------- */
+const dragI = ref(-1)
+let sx = 0
+let sy = 0
+let fwd = true
+let prog = 0
+let started = false
+let lastX = 0
+let lastT = 0
+let vel = 0
+const SKIP = 'input, textarea, select, a, .stamp, .postcard'
+
+function hinge() {
+  return folder.value?.getBoundingClientRect().left ?? 0
+}
+function onDown(e: PointerEvent) {
+  if (e.button !== 0 || caseSlug.value || printSlug.value) return
+  if ((e.target as HTMLElement).closest(SKIP)) return
+  sx = lastX = e.clientX
+  sy = e.clientY
+  lastT = performance.now()
+  started = false
+  fwd = e.clientX >= hinge()
+  addEventListener('pointermove', onMove)
+  addEventListener('pointerup', onUp, { once: true })
+  addEventListener('pointercancel', onUp, { once: true })
+}
+function onMove(e: PointerEvent) {
+  const dx = (e.clientX - sx) / scale
+  const dy = (e.clientY - sy) / scale
+  const now = performance.now()
+  vel = (e.clientX - lastX) / scale / Math.max(1, now - lastT)
+  lastX = e.clientX
+  lastT = now
+  if (!started) {
+    if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return
+    const k = K.value
+    if (fwd && dx < 0 && k < pages.length - 1) dragI.value = k
+    else if (!fwd && dx > 0 && k > 0) dragI.value = k - 1
+    else return
+    started = true
+    peek.value = -1
+    ps[dragI.value]!.z = 90
+    ps[dragI.value]!.delay = 0
+  }
+  prog = Math.min(1, Math.max(0, (fwd ? -dx : dx) / 520))
+  const ang = fwd ? -180 * prog : -180 * (1 - prog)
+  ps[dragI.value]!.transform = `rotateY(${ang}deg)`
+}
+function onUp() {
+  removeEventListener('pointermove', onMove)
+  removeEventListener('pointerup', onUp)
+  removeEventListener('pointercancel', onUp)
+  if (!started) return
+  // A drag is not a click: swallow the click that follows it.
+  const eat = (ev: Event) => {
+    ev.stopPropagation()
+    ev.preventDefault()
+  }
+  addEventListener('click', eat, { capture: true, once: true })
+  setTimeout(() => removeEventListener('click', eat, { capture: true }), 0)
+  const i = dragI.value
+  dragI.value = -1
+  started = false
+  const flick = fwd ? vel < -0.5 : vel > 0.5
+  if (prog > 0.35 || flick) {
+    go(SECTIONS[fwd ? K.value + 1 : K.value - 1]!)
+  } else {
+    ps[i]!.transform = place(i, K.value)
+    timers.push(window.setTimeout(setZ, 700))
+  }
+}
+
+/* ---------- arrow keys flip too ---------- */
+function onKey(e: KeyboardEvent) {
+  if (caseSlug.value || printSlug.value) return
+  if ((e.target as HTMLElement).closest?.('input, textarea')) return
+  const k = K.value
+  if (e.key === 'ArrowRight' && k < pages.length - 1) go(SECTIONS[k + 1]!)
+  else if (e.key === 'ArrowLeft' && k > 0) go(SECTIONS[k - 1]!)
+}
+
 const open = computed(() => K.value > 0)
-const crumb = computed(() => {
-  const c = caseSlug.value
-  return c ? `illya shpylka / work / ${c}` : `illya shpylka / portfolio / ${section.value}`
-})
 
 function pickFile(slug: string) {
   emit('file', slug)
@@ -118,18 +207,25 @@ function nextFile(slug: string) {
 onMounted(() => {
   fit()
   addEventListener('resize', fit)
+  addEventListener('keydown', onKey)
 })
 onBeforeUnmount(() => {
   removeEventListener('resize', fit)
+  removeEventListener('keydown', onKey)
+  removeEventListener('pointermove', onMove)
   timers.forEach(clearTimeout)
 })
 
 const now = background[0]
-const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
+// Set straight on the element: as a template class it would re-render the whole binder
+// each time a print or case opens.
+const deskEl = ref<HTMLElement | null>(null)
+watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !!printSlug.value))
+useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
 </script>
 
 <template>
-  <div class="desk" :class="{ open, lifted, zoomfit: ZOOM }">
+  <div ref="deskEl" class="desk" :class="{ open, zoomfit: ZOOM }">
     <div id="stage" ref="stage">
       <header class="topbar">
         <span></span>
@@ -147,12 +243,30 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
       </p>
       <p class="foot">© {{ new Date().getFullYear() }} {{ site.name }}</p>
 
-      <div class="folder">
+      <!-- Tucked behind the closed cover: a postcard on top -->
+      <div class="peekers" :inert="open">
+        <button type="button" class="postcard" @click="go('about')">
+          <span class="pc-g">Greetings from</span>
+          <b>{{ site.based }}</b>
+          <span class="pc-s">{{ site.role }}, {{ site.status.toLowerCase() }}</span>
+          <span class="pc-stamp" aria-hidden="true"><LogoMark /></span>
+        </button>
+      </div>
+
+      <div ref="folder" class="folder" @pointerdown="onDown">
+        <!-- The binder itself: back cover with the spine and screw posts the pages hang on -->
+        <div class="bcover" aria-hidden="true">
+          <span class="post" style="top: 22%"></span>
+          <span class="post" style="top: 78%"></span>
+        </div>
         <div
           v-for="(pg, i) in pages"
           :key="pg.s"
           class="page"
-          :class="[pg.s, { peek: peek === i }]"
+          :class="[
+            pg.s,
+            { peek: peek === i && (i !== K || pg.s === 'cover'), held: dragI === i, turned: i < K },
+          ]"
           :style="{
             transform: ps[i]!.transform,
             transitionDelay: `${ps[i]!.delay}ms`,
@@ -168,7 +282,10 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
             <template v-if="pg.s === 'cover'">
               <div class="lback"></div>
               <div class="lstaple"></div>
-              <div class="acr"></div>
+              <div class="acr">
+                <span class="post" style="top: 22%"></span>
+                <span class="post" style="top: 78%"></span>
+              </div>
               <LogoMark class="cmark" />
               <div class="spine"></div>
               <NameSticker />
@@ -182,13 +299,20 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
                 @pick="pickFile"
                 @open="openCase"
               />
-              <CreativeCollage v-else-if="pg.s === 'creative'" @open="openPrint" />
+              <CreativeSleeves v-else-if="pg.s === 'creative'" @open="openPrint" />
               <template v-else-if="pg.s === 'about'">
                 <ResumeSheet class="sheet" />
                 <PolaroidPhoto />
               </template>
               <NoteEnvelope v-else-if="pg.s === 'contact'" :active="section === 'contact'" />
             </div>
+            <span
+              v-if="pg.next"
+              class="grip r"
+              aria-hidden="true"
+              @mouseenter="peek = i"
+              @mouseleave="peek = -1"
+            ></span>
             <button
               v-if="pg.tab"
               type="button"
@@ -204,22 +328,24 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
 
           <!-- back -->
           <div class="face back" :style="pg.tab ? { backgroundColor: pg.tab.inner } : undefined">
+            <div v-if="pg.s === 'cover'" class="acr in" aria-hidden="true"></div>
             <template v-if="pg.next">
               <div class="under"></div>
               <div class="sheet lsheet" :inert="K !== i + 1">
                 <WorkList v-if="pg.next === 'work'" :active="props.file" @pick="pickFile" />
-                <div v-else-if="pg.next === 'creative'" class="intro2">
-                  <h2 class="sh-title">Creative</h2>
-                  <p>
-                    Graphic design, posters and brand work. The side of me that cares about type and
-                    layout.
-                  </p>
-                </div>
+                <CreativeTable v-else-if="pg.next === 'creative'" />
                 <AboutText v-else-if="pg.next === 'about'" />
                 <ContactInfo v-else-if="pg.next === 'contact'" />
               </div>
               <div class="staple"></div>
             </template>
+            <span
+              v-if="pg.next"
+              class="grip l"
+              aria-hidden="true"
+              @mouseenter="peek = i"
+              @mouseleave="peek = -1"
+            ></span>
             <button
               v-if="pg.tab"
               type="button"
@@ -236,8 +362,10 @@ const lifted = computed(() => !!caseSlug.value || !!printSlug.value)
         </div>
       </div>
 
-      <CaseFile :slug="caseSlug" @close="closeCase" @next="nextFile" />
-      <PrintLightbox :slug="printSlug" @close="closePrint" @go="stepPrint" />
+      <PrintLayer />
+      <WindowLight />
     </div>
+    <!-- Outside the stage so the case file fills any screen shape; it zooms itself to match. -->
+    <CaseFile :slug="caseSlug" @close="closeCase" @next="nextFile" />
   </div>
 </template>

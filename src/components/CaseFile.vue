@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import PlaceholderText from '@/components/PlaceholderText.vue'
+import ResultFlap from '@/components/ResultFlap.vue'
+import CaseSectionBlock from '@/components/CaseSectionBlock.vue'
 import { findCase, nextCase, type CaseStudy } from '@/data/caseStudies'
 
 /**
@@ -47,7 +49,28 @@ watch(
   },
 )
 
-const cols = (n: number) => `cols-${Math.min(Math.max(n, 1), 4)}`
+// Opened straight from a link: start keyboard focus inside the file.
+onMounted(() => {
+  if (props.slug) closeBtn.value?.focus({ preventScroll: true })
+})
+
+// With a story, the preview stays on the first sheet and the deep dive sits on the next one.
+const top = computed(() => {
+  const s = shown.value
+  if (!s) return []
+  return s.story?.length ? s.sections.slice(0, 1) : s.sections
+})
+// "4 weeks" shows as a big 4 on the tear-off stub; words like "Ongoing" stay as words.
+const time = computed(() => {
+  const m = /^(\d+)\s*(.*)$/.exec(shown.value?.timeline ?? '')
+  return m ? { num: m[1], unit: m[2] } : { num: '', unit: shown.value?.timeline ?? '' }
+})
+const restEl = ref<HTMLElement>()
+const toRest = () => restEl.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+const rest = computed(() => {
+  const s = shown.value
+  return s?.story?.length ? s.sections.slice(1) : []
+})
 </script>
 
 <template>
@@ -68,81 +91,62 @@ const cols = (n: number) => `cols-${Math.min(Math.max(n, 1), 4)}`
           <span class="tape" aria-hidden="true"></span>
         </figure>
 
-        <h1 class="cf-title">{{ shown.title }}</h1>
-        <p class="lead"><PlaceholderText :text="shown.summary" /></p>
-        <dl class="metarow">
-          <div>
-            <dt class="k">Role</dt>
-            <dd><PlaceholderText :text="shown.role" /></dd>
+        <div class="cf-head">
+          <div class="cf-name">
+            <h1 class="cf-title">{{ shown.title }}</h1>
+            <p v-if="shown.story?.length" class="cf-kind">{{ shown.kind }}</p>
+            <p v-else class="lead"><PlaceholderText :text="shown.summary" /></p>
           </div>
-          <div>
-            <dt class="k">Time</dt>
-            <dd><PlaceholderText :text="shown.timeline" /></dd>
-          </div>
-          <div>
-            <dt class="k">Tools</dt>
-            <dd><PlaceholderText :text="shown.tools.join(', ')" /></dd>
-          </div>
-          <div>
-            <dt class="k">Platform</dt>
-            <dd><PlaceholderText :text="shown.platform" /></dd>
-          </div>
-        </dl>
-
-        <section v-for="sec in shown.sections" :key="sec.title" class="csec">
-          <h2>{{ sec.title }}</h2>
-
-          <div v-if="sec.text?.length" class="ctext">
-            <p v-for="p in sec.text" :key="p"><PlaceholderText :text="p" /></p>
-          </div>
-
-          <div v-if="sec.stats?.length" class="cstats" :class="cols(sec.stats.length)">
-            <div v-for="s in sec.stats" :key="s.value + s.label">
-              <b><PlaceholderText :text="s.value" /></b>
-              <span><PlaceholderText :text="s.label" /></span>
-              <small v-if="s.source"><PlaceholderText :text="s.source" /></small>
+          <ResultFlap :key="shown.slug" :outcome="shown.outcome" />
+        </div>
+        <div class="cform">
+          <dl class="cf-fields">
+            <div>
+              <dt class="k">Role</dt>
+              <dd><PlaceholderText :text="shown.role" /></dd>
             </div>
-          </div>
-
-          <div v-if="sec.cards?.length" class="ccards" :class="cols(sec.cards.length)">
-            <div v-for="c in sec.cards" :key="c.title" class="ccard">
-              <span v-if="c.label" class="k">{{ c.label }}</span>
-              <b><PlaceholderText :text="c.title" /></b>
-              <p><PlaceholderText :text="c.text" /></p>
+            <div>
+              <dt class="k">Tools</dt>
+              <dd><PlaceholderText :text="shown.tools.join(', ')" /></dd>
             </div>
+            <div>
+              <dt class="k">Platform</dt>
+              <dd><PlaceholderText :text="shown.platform" /></dd>
+            </div>
+          </dl>
+          <div class="cf-stub">
+            <span class="k">Time</span>
+            <template v-if="time.num">
+              <b>{{ time.num }}</b>
+              <span class="k">{{ time.unit }}</span>
+            </template>
+            <b v-else class="word">{{ time.unit }}</b>
           </div>
+        </div>
 
-          <ul v-if="sec.list?.length" class="clist">
-            <li v-for="item in sec.list" :key="item.title">
-              <b><PlaceholderText :text="item.title" /></b>
-              <span v-if="item.text"><PlaceholderText :text="item.text" /></span>
-            </li>
-          </ul>
+        <div v-if="shown.story?.length" class="cstory">
+          <span class="k">The story</span>
+          <p v-for="p in shown.story" :key="p"><PlaceholderText :text="p" /></p>
+        </div>
 
-          <div v-for="(row, r) in sec.images ?? []" :key="r" class="crow" :class="cols(row.length)">
-            <figure v-for="im in row" :key="im.src + (im.video ?? '')">
-              <video
-                v-if="im.video"
-                :src="im.video"
-                :poster="im.src"
-                :aria-label="im.alt"
-                autoplay
-                muted
-                loop
-                playsinline
-              ></video>
-              <img v-else :src="im.src" :alt="im.alt" loading="lazy" />
-              <figcaption v-if="im.caption">{{ im.caption }}</figcaption>
-            </figure>
-          </div>
-        </section>
+        <CaseSectionBlock v-for="sec in top" :key="sec.title" :sec="sec" />
 
-        <div class="endrow">
-          <button type="button" class="lnk" @click="emit('close')">↓ Put it back</button>
-          <button v-if="next" type="button" class="lnk red" @click="emit('next', next.slug)">
-            Next file: {{ next.title }} →
+        <div v-if="rest.length" class="cutline">
+          <span class="k">That’s the short version</span>
+          <button type="button" class="btn" @click="toRest">
+            {{ shown?.sheet?.cta ?? `Read the ${(rest[0]?.label ?? 'rest').toLowerCase()}` }}
+            ↓
           </button>
         </div>
+
+        <div v-if="rest.length" ref="restEl" class="nextsheet">
+          <span v-if="shown?.sheet || rest[0]?.label" class="ntab">{{
+            shown?.sheet?.tab ?? rest[0]?.label
+          }}</span>
+          <CaseSectionBlock v-for="sec in rest" :key="sec.title" :sec="sec" />
+          <p class="endmark">End of file</p>
+        </div>
+        <p v-else class="endmark">End of file</p>
       </article>
     </div>
 

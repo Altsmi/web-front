@@ -1,26 +1,27 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch, watchEffect } from 'vue'
 import AboutText from '@/components/AboutText.vue'
 import CaseFile from '@/components/CaseFile.vue'
 import ContactInfo from '@/components/ContactInfo.vue'
-import CreativeCollage from '@/components/CreativeCollage.vue'
+import CreativeSleeves from '@/components/CreativeSleeves.vue'
 import DocStack from '@/components/DocStack.vue'
 import LogoMark from '@/components/LogoMark.vue'
 import NameSticker from '@/components/NameSticker.vue'
 import NoteEnvelope from '@/components/NoteEnvelope.vue'
 import PolaroidPhoto from '@/components/PolaroidPhoto.vue'
-import PrintLightbox from '@/components/PrintLightbox.vue'
+import PrintLayer from '@/components/PrintLayer.vue'
 import ResumeSheet from '@/components/ResumeSheet.vue'
+import WindowLight from '@/components/WindowLight.vue'
 import WorkList from '@/components/WorkList.vue'
 import { SECTIONS, useFolder } from '@/composables/useFolder'
+import { useInertBehind } from '@/composables/useInertBehind'
 
 /**
  * Phones and small tablets: the binder is bound on the left. Pages flip left like a book,
  * and a fixed column of tabs on the right jumps to any section, forward or back.
  * Each section is one stapled sheet that scrolls.
  */
-const { section, caseSlug, printSlug, go, openCase, closeCase, openPrint, stepPrint, closePrint } =
-  useFolder()
+const { section, caseSlug, printSlug, go, openCase, closeCase, openPrint } = useFolder()
 const emit = defineEmits<{ file: [slug: string] }>()
 const props = defineProps<{ file: string }>()
 
@@ -68,13 +69,84 @@ function nextFile(slug: string) {
   openCase(slug)
 }
 
+/* ---------- swipe to flip ---------- */
+const held = ref({ i: -1, ang: 0 })
+let sx = 0
+let sy = 0
+let fwd = true
+let prog = 0
+let started = false
+let lastX = 0
+let lastT = 0
+let vel = 0
+let w = 1
+const SKIP = 'input, textarea, a, .stamp'
+
+function onDown(e: PointerEvent) {
+  if (caseSlug.value || printSlug.value) return
+  if ((e.target as HTMLElement).closest(SKIP)) return
+  sx = lastX = e.clientX
+  sy = e.clientY
+  lastT = performance.now()
+  w = (e.currentTarget as HTMLElement).clientWidth
+  started = false
+  addEventListener('pointermove', onMove)
+  addEventListener('pointerup', onUp, { once: true })
+  addEventListener('pointercancel', onUp, { once: true })
+}
+function onMove(e: PointerEvent) {
+  const dx = e.clientX - sx
+  const dy = e.clientY - sy
+  const now = performance.now()
+  vel = (e.clientX - lastX) / Math.max(1, now - lastT)
+  lastX = e.clientX
+  lastT = now
+  if (!started) {
+    if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.2) return
+    const k = K.value
+    fwd = dx < 0
+    if (fwd && k < SECTIONS.length - 1) held.value.i = k
+    else if (!fwd && k > 0) held.value.i = k - 1
+    else return
+    started = true
+    z.value[held.value.i] = 90
+  }
+  prog = Math.min(1, Math.max(0, (fwd ? -dx : dx) / (w * 0.8)))
+  held.value.ang = fwd ? -178 * prog : -178 * (1 - prog)
+}
+function onUp() {
+  removeEventListener('pointermove', onMove)
+  removeEventListener('pointerup', onUp)
+  removeEventListener('pointercancel', onUp)
+  if (!started) return
+  const eat = (ev: Event) => {
+    ev.stopPropagation()
+    ev.preventDefault()
+  }
+  addEventListener('click', eat, { capture: true, once: true })
+  setTimeout(() => removeEventListener('click', eat, { capture: true }), 0)
+  started = false
+  held.value.i = -1
+  const flick = fwd ? vel < -0.4 : vel > 0.4
+  if (prog > 0.3 || flick) go(SECTIONS[fwd ? K.value + 1 : K.value - 1]!)
+  else timers.push(window.setTimeout(setZ, 760))
+}
+const hold = (i: number) =>
+  held.value.i === i ? { transform: `rotateY(${held.value.ang}deg)`, transition: 'none' } : {}
+
 onBeforeUnmount(() => {
   timers.forEach(clearTimeout)
+  removeEventListener('pointermove', onMove)
 })
+// Set straight on the element: as a template class it would re-render the whole binder
+// each time a print or case opens.
+const deskEl = ref<HTMLElement | null>(null)
+watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !!printSlug.value))
+useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
 </script>
 
 <template>
-  <div class="mob" :class="{ open: K > 0, lifted: !!caseSlug || !!printSlug }">
+  <div ref="deskEl" class="mob" :class="{ open: K > 0 }">
     <header class="bar">
       <LogoMark />
       <button type="button" class="closex" :tabindex="K > 0 ? 0 : -1" @click="go('cover')">
@@ -82,13 +154,13 @@ onBeforeUnmount(() => {
       </button>
     </header>
 
-    <div class="fold">
+    <div class="fold" @pointerdown="onDown">
       <div
         v-for="(t, n) in TABS"
         :key="t.s"
         class="pg"
         :class="{ flip: flipped[n + 1] }"
-        :style="{ zIndex: z[n + 1] }"
+        :style="{ zIndex: z[n + 1], ...hold(n + 1) }"
       >
         <div class="face pl" :style="{ backgroundColor: t.color }">
           <div class="under"></div>
@@ -109,7 +181,7 @@ onBeforeUnmount(() => {
                   Graphic design, posters and brand work. The side of me that cares about type and
                   layout.
                 </p>
-                <CreativeCollage mobile @open="openPrint" />
+                <CreativeSleeves mobile @open="openPrint" />
               </template>
               <template v-else-if="t.s === 'about'">
                 <PolaroidPhoto />
@@ -129,7 +201,7 @@ onBeforeUnmount(() => {
       <div
         class="pg cover"
         :class="{ flip: flipped[0] }"
-        :style="{ zIndex: z[0] }"
+        :style="{ zIndex: z[0], ...hold(0) }"
         @click="K === 0 && go('work')"
       >
         <div class="face">
@@ -156,6 +228,7 @@ onBeforeUnmount(() => {
     </nav>
 
     <CaseFile :slug="caseSlug" @close="closeCase" @next="nextFile" />
-    <PrintLightbox :slug="printSlug" @close="closePrint" @go="stepPrint" />
+    <PrintLayer />
+    <WindowLight />
   </div>
 </template>

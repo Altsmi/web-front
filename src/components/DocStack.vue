@@ -48,7 +48,7 @@ const tilt = (j: number) => (j === 0 ? 0 : j % 2 ? -1 : 1)
 </script>
 
 <template>
-  <div class="stack">
+  <div class="stack" :class="{ live: animate }">
     <div
       v-for="(c, j) in caseStudies"
       :key="c.slug"
@@ -56,6 +56,8 @@ const tilt = (j: number) => (j === 0 ? 0 : j % 2 ? -1 : 1)
       :class="{ top: c.slug === top, shuf: c.slug === shuf, rise: c.slug === rise }"
       :style="{ zIndex: order.indexOf(c.slug) + 1, '--j': j, transform: `rotate(${tilt(j)}deg)` }"
     >
+      <!-- The clip holds the top sheet, so it leaves with it on a shuffle -->
+      <div class="paperclip" aria-hidden="true"></div>
       <button type="button" class="itab" tabindex="-1" @click="emit('pick', c.slug)">
         {{ c.title }}
       </button>
@@ -78,6 +80,5 @@ const tilt = (j: number) => (j === 0 ? 0 : j % 2 ? -1 : 1)
         </div>
       </div>
     </div>
-    <div class="paperclip" aria-hidden="true"></div>
   </div>
 </template>

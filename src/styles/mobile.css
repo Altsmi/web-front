@@ -272,6 +272,12 @@
   line-height: 20px;
   box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.08);
 }
+/* The tab looks 20px tall; the tap area is 26px. */
+.mob .doc .itab::after {
+  content: '';
+  position: absolute;
+  inset: -6px -2px 0;
+}
 .mob .doc h3 {
   font: 400 28px/1 var(--display);
 }
@@ -323,33 +329,25 @@
   display: none;
 }
 
-/* Creative collage */
-.mob .collage {
+/* Creative: pocket sheet */
+.mob .sleeves {
   position: relative;
-  margin: 22px -8px 0;
+  margin: 20px -6px 0;
+  padding: 12px 10px;
 }
-.mob .print {
-  padding: 6px;
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 6px 12px rgba(0, 0, 0, 0.2);
+.mob .pk-in {
+  /* No hover on touch: less room above the print. */
+  --ph: calc(100cqh - 18px);
 }
-.mob .print.pile::before {
-  transform: translate(5px, 3px) rotate(3deg);
+.mob .sleeves ul {
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 140px;
+  gap: 8px;
 }
-.mob .print.pile::after {
-  transform: translate(2px, 1px) rotate(1.5deg);
-}
-.mob .print .tp {
-  position: absolute;
-  left: 50%;
-  top: -8px;
-  width: 44px;
-  height: 14px;
-  margin-left: -22px;
-  background: rgba(233, 222, 190, 0.78);
-  rotate: -3deg;
-  z-index: 2;
+.mob .sleeves .pc i {
+  font-size: 8px;
+  line-height: 16px;
+  letter-spacing: 0;
 }
 
 /* About */
@@ -521,15 +519,30 @@
 .mob .paperdoc .lead {
   font: 700 15px/1.45 var(--sans);
 }
-.mob .metarow {
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 12px;
-  padding: 12px 0;
+.mob .cform {
   margin: 18px 0 4px;
 }
-.mob .metarow dd {
-  font-size: 13px;
+.mob .cf-fields {
+  grid-template-columns: 1fr;
+}
+.mob .cf-fields > div {
+  padding: 9px 12px 10px;
+  border-right: 0;
+  border-bottom: 1px solid var(--ink);
+}
+.mob .cf-fields > div:last-child {
+  border-bottom: 0;
+}
+.mob .cf-fields dd {
+  font-size: 14px;
   margin-top: 2px;
+}
+.mob .cf-stub {
+  min-width: 92px;
+  padding: 10px 12px;
+}
+.mob .cf-stub b {
+  font-size: 44px;
 }
 .mob .csec {
   padding-top: 30px;
@@ -590,14 +603,6 @@
 .mob .crow figcaption {
   font-size: 10px;
 }
-.mob .endrow {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 28px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(32, 29, 28, 0.6);
-}
 .mob .pocket {
   left: 0;
   right: 0;
@@ -618,25 +623,47 @@
   padding: 8px 12px;
 }
 
-/* Lightbox */
-.mob .lb .big {
+/* Lightbox: print on top sized to the image, caption card below */
+.mob .lb-row {
   position: absolute;
-  left: 24px;
-  right: 24px;
-  top: 64px;
-  height: 52dvh;
-  background-color: var(--sheet);
-  padding: 10px 10px 34px;
+  inset: 64px 24px max(24px, env(safe-area-inset-bottom));
+  /* A fixed space for the print, so the caption card doesn't move when the image changes. */
+  display: grid;
+  grid-template-rows: 56dvh minmax(0, 1fr);
+  grid-template-columns: 100%;
+  align-content: start;
+  align-items: center;
+  justify-items: center;
+  row-gap: 20px;
+  pointer-events: none;
+}
+.mob .lb-row > * {
+  pointer-events: auto;
+}
+.mob .lb .big {
+  --mw: calc(100vw - 68px);
+  --mh: calc(56dvh - 44px);
+  position: relative;
+  flex: none;
+  width: calc(min(var(--mw), var(--mh) * var(--ar)) + 20px);
+  height: calc(min(var(--mh), var(--mw) / var(--ar)) + 44px);
   box-shadow:
     0 2px 4px rgba(0, 0, 0, 0.4),
-    0 20px 40px rgba(0, 0, 0, 0.5);
+    0 14px 26px rgba(0, 0, 0, 0.45);
   transform: translateY(40px) rotate(-1.2deg);
   opacity: 0;
-  transition: all 0.5s var(--ease);
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.5s var(--ease);
+  /* Its own layer: flying and shuffling move it without repainting it. */
+  will-change: transform;
 }
 .mob .lb.on .big {
   transform: rotate(-1.2deg);
   opacity: 1;
+}
+.mob .lb .fr {
+  padding: 10px 10px 34px;
 }
 .mob .lb .big figcaption {
   left: 12px;
@@ -650,12 +677,12 @@
   transform: translate(5px, 2px) rotate(1.2deg);
 }
 .mob .lb .cap {
-  left: 24px;
-  right: 24px;
-  bottom: max(24px, env(safe-area-inset-bottom));
+  justify-self: stretch;
+  align-self: start;
+  max-height: 100%;
+  min-height: 0;
   padding: 14px 16px;
   transform: translateY(30px) rotate(0.8deg);
-  max-height: calc(48dvh - 110px);
   overflow-y: auto;
 }
 .mob .lb.on .cap {
@@ -670,7 +697,6 @@
   margin: 6px 0 0;
 }
 .mob .thumbs button {
-  width: 36px;
   height: 46px;
 }
 .mob .lbnav {
@@ -678,11 +704,10 @@
 }
 
 /* Closed: the smoked cover hides what's under it. Open overlay: hide the top bar. */
-.mob .pg:not(.cover) .sheetwrap {
-  transition: filter 0.5s;
-}
 .mob:not(.open) .pg:not(.cover) .sheetwrap {
   filter: blur(8px) saturate(0.8);
+  /* Snap the blur on once the cover is shut: an animated blur repaints every frame. */
+  transition: filter 0s 0.8s;
 }
 .mob .bar {
   transition: opacity 0.3s;
@@ -696,4 +721,74 @@
   letter-spacing: 0.1em;
   padding: 9px 12px;
   white-space: nowrap;
+}
+
+/* Result flap: on a phone it flips over in place */
+.mob .cf-kind {
+  font: 700 12px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.mob .rflap {
+  position: relative;
+  height: 160px;
+  margin-top: 18px;
+}
+.mob .rf-card {
+  transform-origin: 50% 50%;
+}
+.mob .rf-front p {
+  font-size: 16px;
+}
+
+/* Tool stamps */
+.mob .stamps ul {
+  grid-template-columns: repeat(3, 1fr);
+}
+.mob .st-in {
+  padding: 5px 5px;
+}
+.mob .st-in b {
+  font-size: 10px;
+}
+
+/* Swipe to flip */
+.mob .fold {
+  touch-action: pan-y;
+}
+html:has(.mob),
+html:has(.mob) body {
+  overscroll-behavior-x: none;
+}
+.mob .cquotes blockquote {
+  font-size: 18px;
+  padding-left: 16px;
+}
+.mob .cstory {
+  margin-top: 24px;
+}
+.mob .cstory p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+.mob .cutline {
+  margin-top: 40px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.mob .cutline h3 {
+  font-size: 22px;
+}
+.mob .nextsheet {
+  margin: 56px -12px -40px;
+  padding: 0 12px 32px;
+  border-bottom: 0;
+}
+.mob .nextsheet > .csec:first-of-type {
+  padding-top: 24px;
+}
+.mob .nextsheet .ntab {
+  left: 12px;
 }
