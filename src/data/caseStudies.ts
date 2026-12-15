@@ -244,12 +244,12 @@ export const caseStudies: CaseStudy[] = [
           [
             {
               src: '/projects/ninox/ninox-23-items-before.webp',
-              alt: 'Items step before testing: small Edit links and typed rates',
+              alt: 'Items step as tested: small [Edit] text links and typed rates',
               caption: 'Items step, before',
             },
             {
               src: '/projects/ninox/ninox-24-items-after.webp',
-              alt: 'Items step after testing: Edit buttons, an hours stepper and the total pinned above the button',
+              alt: 'Items step in the final design: Edit buttons, an hours stepper and the total pinned above the button',
               caption: 'After',
             },
           ],
