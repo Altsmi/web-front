@@ -83,6 +83,135 @@ export interface CaseStudy {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'brew',
+    title: 'Brew',
+    kind: 'Branding and app design',
+    hero: {
+      src: '/projects/brew/brew-01-banner-screens.webp',
+      alt: 'Three Brew phone screens: beans, pick a method, and the brew result',
+    },
+    card: {
+      src: '/projects/brew/brew-00-preview-card.webp',
+      alt: 'Brew landing page and app screens',
+    },
+    summary: 'Brew takes one pour-over from beans to cup, then lets you share it.',
+    problem: 'Most brewing apps run a recipe like a script.',
+    result: '6 baristas reviewed the brew flow.',
+    outcome: {
+      value: '6',
+      label: 'baristas reviewed the brew flow',
+      source: 'Mixed experience, including a V60 specialist with 10+ years',
+    },
+    story: [
+      'Most brewing apps run a recipe like a script. I’ve worked **4 years as a barista**, so I designed Brew from what I see behind the bar, not from a survey.',
+      'Brew takes one pour-over from beans to cup: pick a method, set the ratio, follow each stage, then **share the cup** with a friend.',
+      'Six baristas reviewed it, including a V60 specialist with 10+ years. Their main note: **real pours don’t follow a fixed clock**.',
+    ],
+    sheet: { tab: 'Brand', cta: 'Open the brand sheet' },
+    role: '[Your role]',
+    timeline: '2 weeks',
+    tools: ['Figma', '[other tools?]'],
+    platform: 'Android app',
+    sections: [
+      {
+        label: 'Preview',
+        title: 'Beans in, a shared cup out',
+        images: [
+          [{ src: '/projects/brew/brew-02-hero.webp', alt: 'Brew setup, home and result screens' }],
+          [
+            {
+              src: '/projects/brew/brew-07-beans.webp',
+              alt: 'Beans list, bean detail and bean picker',
+            },
+          ],
+        ],
+      },
+      {
+        label: 'What baristas said',
+        title: 'Pours don’t run on a fixed clock',
+        text: [
+          'I asked **6 baristas** to review the brew flow, from newer baristas to a V60 specialist with 10+ years.',
+          'At first each stage ran on a fixed timer: a **30-second bloom**, then the next pour started on its own. Real pours drift. Now **you start the next stage** when you pour, and the brew report shows any stage you started early.',
+        ],
+        images: [
+          [{ src: '', alt: '[Old screen: stages on a fixed timer]', caption: 'before' }],
+          [
+            {
+              src: '/projects/brew/brew-10-stages.webp',
+              alt: 'Timer with the stage list and a Finish button, next to the brew report with each stage marked on a bar',
+              caption: 'after',
+            },
+          ],
+        ],
+      },
+      {
+        label: 'Brand',
+        title: '[One line on the brand idea]',
+        images: [
+          [{ src: '/projects/brew/brew-03-mascot.webp', alt: 'The Brew cup mascot as app icons' }],
+          [
+            {
+              src: '/projects/brew/brew-04-palette.webp',
+              alt: 'Brew colors: cream, orange, green and ink',
+            },
+            {
+              src: '/projects/brew/brew-05-components.webp',
+              alt: 'Brew components: taste pills, button and navigation',
+            },
+          ],
+          [
+            {
+              src: '/projects/brew/brew-08-tagline.webp',
+              alt: 'Brew mascot with the line "Pick it. Pour it. Share it."',
+            },
+          ],
+        ],
+      },
+      {
+        label: 'Flow',
+        title: 'Pick it. Pour it. Share it.',
+        text: [
+          'Pick a method, set the ratio, follow each stage, then **share the cup** with a friend.',
+        ],
+        images: [
+          [
+            {
+              src: '/projects/brew/brew-06-flow.webp',
+              alt: 'The Brew flow: splash, home, setup, timer and result',
+            },
+          ],
+        ],
+      },
+      {
+        label: 'Beans',
+        title: 'Every bag you open, with its roast date',
+        images: [
+          [
+            {
+              src: '/projects/brew/brew-09-bean-detail.webp',
+              alt: 'Bean detail screen with roast date and flavours',
+            },
+          ],
+        ],
+      },
+      {
+        label: 'Reflection',
+        title: 'What I learned',
+        list: [
+          {
+            title: 'Experts catch what mockups hide',
+            text: 'The baristas found the **fixed timer** problem that I missed, even after 4 years behind the bar.',
+          },
+          {
+            title: 'Follow the pour',
+            text: 'A recipe is a plan. The app should **follow the pace of the pour**, not set it.',
+          },
+          { title: '[A third learning or next step]', text: '[One line]' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'ninox',
     title: 'Ninox',
     kind: 'Invoicing app',
@@ -334,257 +463,6 @@ export const caseStudies: CaseStudy[] = [
             title: 'The client’s side is next',
             text: 'Design the payment page the client sees when the text arrives.',
           },
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'brew',
-    title: 'Brew',
-    kind: 'Branding and app design',
-    hero: {
-      src: '/projects/brew/brew-01-banner-screens.webp',
-      alt: 'Three Brew phone screens: beans, pick a method, and the brew result',
-    },
-    card: {
-      src: '/projects/brew/brew-00-preview-card.webp',
-      alt: 'Brew landing page and app screens',
-    },
-    summary: 'Brew takes one pour-over from beans to cup, then lets you share it.',
-    problem: 'Most brewing apps run a recipe like a script.',
-    result: '6 baristas reviewed the brew flow.',
-    outcome: {
-      value: '6',
-      label: 'baristas reviewed the brew flow',
-      source: 'Mixed experience, including a V60 specialist with 10+ years',
-    },
-    story: [
-      'Most brewing apps run a recipe like a script. I’ve worked **4 years as a barista**, so I designed Brew from what I see behind the bar, not from a survey.',
-      'Brew takes one pour-over from beans to cup: pick a method, set the ratio, follow each stage, then **share the cup** with a friend.',
-      'Six baristas reviewed it, including a V60 specialist with 10+ years. Their main note: **real pours don’t follow a fixed clock**.',
-    ],
-    sheet: { tab: 'Brand', cta: 'Open the brand sheet' },
-    role: '[Your role]',
-    timeline: '2 weeks',
-    tools: ['Figma', '[other tools?]'],
-    platform: 'Android app',
-    sections: [
-      {
-        label: 'Preview',
-        title: 'Beans in, a shared cup out',
-        images: [
-          [{ src: '/projects/brew/brew-02-hero.webp', alt: 'Brew setup, home and result screens' }],
-          [
-            {
-              src: '/projects/brew/brew-07-beans.webp',
-              alt: 'Beans list, bean detail and bean picker',
-            },
-          ],
-        ],
-      },
-      {
-        label: 'What baristas said',
-        title: 'Pours don’t run on a fixed clock',
-        text: [
-          'I asked **6 baristas** to review the brew flow, from newer baristas to a V60 specialist with 10+ years.',
-          'At first each stage ran on a fixed timer: a **30-second bloom**, then the next pour started on its own. Real pours drift. Now **you start the next stage** when you pour, and the brew report shows any stage you started early.',
-        ],
-        images: [
-          [{ src: '', alt: '[Old screen: stages on a fixed timer]', caption: 'before' }],
-          [
-            {
-              src: '/projects/brew/brew-10-stages.webp',
-              alt: 'Timer with the stage list and a Finish button, next to the brew report with each stage marked on a bar',
-              caption: 'after',
-            },
-          ],
-        ],
-      },
-      {
-        label: 'Brand',
-        title: '[One line on the brand idea]',
-        images: [
-          [{ src: '/projects/brew/brew-03-mascot.webp', alt: 'The Brew cup mascot as app icons' }],
-          [
-            {
-              src: '/projects/brew/brew-04-palette.webp',
-              alt: 'Brew colors: cream, orange, green and ink',
-            },
-            {
-              src: '/projects/brew/brew-05-components.webp',
-              alt: 'Brew components: taste pills, button and navigation',
-            },
-          ],
-          [
-            {
-              src: '/projects/brew/brew-08-tagline.webp',
-              alt: 'Brew mascot with the line "Pick it. Pour it. Share it."',
-            },
-          ],
-        ],
-      },
-      {
-        label: 'Flow',
-        title: 'Pick it. Pour it. Share it.',
-        text: [
-          'Pick a method, set the ratio, follow each stage, then **share the cup** with a friend.',
-        ],
-        images: [
-          [
-            {
-              src: '/projects/brew/brew-06-flow.webp',
-              alt: 'The Brew flow: splash, home, setup, timer and result',
-            },
-          ],
-        ],
-      },
-      {
-        label: 'Beans',
-        title: 'Every bag you open, with its roast date',
-        images: [
-          [
-            {
-              src: '/projects/brew/brew-09-bean-detail.webp',
-              alt: 'Bean detail screen with roast date and flavours',
-            },
-          ],
-        ],
-      },
-      {
-        label: 'Reflection',
-        title: 'What I learned',
-        list: [
-          {
-            title: 'Experts catch what mockups hide',
-            text: 'The baristas found the **fixed timer** problem that I missed, even after 4 years behind the bar.',
-          },
-          {
-            title: 'Follow the pour',
-            text: 'A recipe is a plan. The app should **follow the pace of the pour**, not set it.',
-          },
-          { title: '[A third learning or next step]', text: '[One line]' },
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'ui-studies',
-    title: 'UI Studies',
-    kind: 'Interaction design',
-    hero: {
-      src: '/ui-studies/cover.webp',
-      alt: 'Assign task modal in three states: collapsed button, open modal and confirmation',
-    },
-    card: {
-      src: '/ui-studies/cover-card.webp',
-      alt: 'Assign task modal in three states: collapsed button, open modal and confirmation',
-    },
-    summary: 'Small studies of single interface pieces, from wireframe to a working interaction.',
-    problem:
-      'In team chat, a request like “can you do this?” has no owner, no deadline and no reminder.',
-    result: '[One line: what you learned from the studies]',
-    outcome: {
-      value: '[Number]',
-      label: '[Your strongest result or learning from the studies]',
-    },
-    role: 'UI Designer',
-    timeline: 'Ongoing',
-    tools: ['Figma'],
-    platform: 'Web app',
-    sections: [
-      {
-        title: 'The project',
-        list: [
-          {
-            title: 'Problem',
-            text: 'In team chat, a request like “can you do this?” has no owner, no deadline and no reminder, so it’s easy to forget.',
-          },
-          {
-            title: 'Hypothesis',
-            text: '[If every request gets an owner, a deadline and a reminder when it’s assigned, then ... Write what you believed before testing]',
-          },
-          {
-            title: 'Solution',
-            text: 'An assign task modal. A lead or senior teammate uses it to give work to someone, with a deadline, priority and reminder.',
-          },
-          { title: 'Outcome', text: '[What testing or feedback showed]' },
-        ],
-      },
-      {
-        title: 'Preview',
-        images: [
-          [
-            {
-              src: '/ui-studies/cover.webp',
-              video: '/ui-studies/assign-task/assign-task.mp4',
-              alt: 'Assigning a task: open the modal, fill it in, assign, and see the confirmation',
-            },
-          ],
-        ],
-      },
-      {
-        title: 'Research',
-        text: ['[What you looked at: e.g. how Slack, Asana and Linear handle assigning work]'],
-        list: [
-          { title: '[What other apps get wrong]', text: '[One line from your review]' },
-          { title: '[What surprised you]', text: '[The finding that shaped the hypothesis]' },
-        ],
-      },
-      {
-        title: 'Process',
-        images: [
-          [
-            {
-              src: '/ui-studies/assign-task/wireframe.webp',
-              alt: 'Wireframe of the assign task modal',
-              caption: 'Wireframe',
-            },
-            {
-              src: '/ui-studies/assign-task/typography.webp',
-              alt: 'Type styles for the modal: Anonymous Pro for titles, labels and inputs',
-              caption: 'Typography',
-            },
-          ],
-          [
-            {
-              src: '/ui-studies/assign-task/grid-spacing.webp',
-              alt: 'Grid and spacing: 28 padding, 24 section gap, 16 gutter and two columns',
-              caption: 'Grid & spacing',
-            },
-            {
-              src: '/ui-studies/assign-task/components.webp',
-              alt: 'Components used in the modal: fields, chips, buttons, date picker, dropdown and confirmation',
-              caption: 'Components',
-            },
-          ],
-        ],
-      },
-      {
-        title: 'Design decisions',
-        list: [
-          {
-            title: 'Assignee list',
-            text: 'Shows how many tasks each person already has, so a lead can see who has room before assigning.',
-          },
-          {
-            title: 'Reminder',
-            text: 'Reminders are a required choice, so a deadline is never left to memory. Opting out takes one tap.',
-          },
-          {
-            title: 'Priority',
-            text: 'Priority uses a colored dot and a word, so it’s readable without color.',
-          },
-          {
-            title: 'Confirmation',
-            text: 'The confirmation says the teammate has been notified, so the lead knows they don’t need to follow up.',
-          },
-        ],
-      },
-      {
-        title: 'What I’d do next',
-        list: [
-          { title: '[What you would test next]', text: '[One line]' },
-          { title: '[What you would add or cut]', text: '[One line]' },
         ],
       },
     ],
