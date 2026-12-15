@@ -185,7 +185,28 @@ export const caseStudies: CaseStudy[] = [
         title:
           'If sending is free and needs no account, people will finish, then choose to sign up',
         text: [
-          'I had this problem myself: every free invoice tool I tried made me **create an account first** or locked half the options. I designed for Marcus, an electrician who bills from his van, with David, an owner who checks unpaid invoices before payroll, as a second user. Both are built from the 10 people I talked with.',
+          'I had this problem myself: every free invoice tool I tried made me **create an account first** or locked half the options. I designed for Marcus, an electrician who bills from his van, with David, an owner who checks unpaid invoices before payroll, and Elena, a freelancer who bills by project, as second users. All three are built from the 10 people I talked with.',
+        ],
+        images: [
+          [
+            {
+              src: '/projects/ninox/ninox-20-persona-marcus.webp',
+              alt: 'Persona card: Marcus, electrician who bills from his van',
+              caption: 'Main user: sends the bill before he leaves the job.',
+            },
+          ],
+          [
+            {
+              src: '/projects/ninox/ninox-21-persona-david.webp',
+              alt: 'Persona card: David, business owner who checks unpaid invoices',
+              caption: 'Second user: needs to see who owes money before payroll.',
+            },
+            {
+              src: '/projects/ninox/ninox-25-persona-elena.webp',
+              alt: 'Persona card: Elena, creative consultant who bills by milestone',
+              caption: 'Freelancer: wants reminders that go out without her.',
+            },
+          ],
         ],
       },
       {
