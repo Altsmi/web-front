@@ -1197,10 +1197,20 @@ button.row:hover b,
 }
 
 /* Result flap: hinged on the paper's right edge, folded in over the header */
+/* Title, what it is and the info grid on the left; the result flap on the right */
 .desk .cf-head {
   position: relative;
-  /* room for the result flap when there is no summary line under the title */
-  min-height: 214px;
+  padding-right: 200px;
+}
+.desk .cf-head .metarow {
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+}
+.desk .cf-kind {
+  font: 700 13px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
 }
 .desk .cf-head .lead {
   max-width: 540px;
@@ -1208,7 +1218,7 @@ button.row:hover b,
 .desk .rflap {
   position: absolute;
   left: calc(100% + 72px);
-  top: 22px;
+  top: 48px;
   width: 230px;
   height: 172px;
 }

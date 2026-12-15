@@ -727,6 +727,12 @@
 }
 
 /* Result flap: on a phone it flips over in place */
+.mob .cf-kind {
+  font: 700 12px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
 .mob .rflap {
   position: relative;
   height: 160px;

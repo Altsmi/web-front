@@ -83,27 +83,28 @@ const rest = computed(() => {
 
         <div class="cf-head">
           <h1 class="cf-title">{{ shown.title }}</h1>
-          <p v-if="!shown.story?.length" class="lead"><PlaceholderText :text="shown.summary" /></p>
+          <p v-if="shown.story?.length" class="cf-kind">{{ shown.kind }}</p>
+          <p v-else class="lead"><PlaceholderText :text="shown.summary" /></p>
+          <dl class="metarow">
+            <div>
+              <dt class="k">Role</dt>
+              <dd><PlaceholderText :text="shown.role" /></dd>
+            </div>
+            <div>
+              <dt class="k">Time</dt>
+              <dd><PlaceholderText :text="shown.timeline" /></dd>
+            </div>
+            <div>
+              <dt class="k">Tools</dt>
+              <dd><PlaceholderText :text="shown.tools.join(', ')" /></dd>
+            </div>
+            <div>
+              <dt class="k">Platform</dt>
+              <dd><PlaceholderText :text="shown.platform" /></dd>
+            </div>
+          </dl>
           <ResultFlap :key="shown.slug" :outcome="shown.outcome" />
         </div>
-        <dl class="metarow">
-          <div>
-            <dt class="k">Role</dt>
-            <dd><PlaceholderText :text="shown.role" /></dd>
-          </div>
-          <div>
-            <dt class="k">Time</dt>
-            <dd><PlaceholderText :text="shown.timeline" /></dd>
-          </div>
-          <div>
-            <dt class="k">Tools</dt>
-            <dd><PlaceholderText :text="shown.tools.join(', ')" /></dd>
-          </div>
-          <div>
-            <dt class="k">Platform</dt>
-            <dd><PlaceholderText :text="shown.platform" /></dd>
-          </div>
-        </dl>
 
         <div v-if="shown.story?.length" class="cstory">
           <span class="k">The story</span>
