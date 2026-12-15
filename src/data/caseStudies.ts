@@ -123,6 +123,18 @@ export const caseStudies: CaseStudy[] = [
               caption: 'the send flow, no account needed',
             },
           ],
+          [
+            {
+              src: '/projects/ninox/ninox-03-dashboard-remind.webp',
+              alt: 'Desktop hub: dashboard with a send reminder window',
+              caption: 'the desk: who owes, remind in one click',
+            },
+            {
+              src: '/projects/ninox/ninox-15-mobile-row.webp',
+              alt: 'Mobile screens: invoices, clients, invoice detail and settings',
+              caption: 'signed in on the phone',
+            },
+          ],
         ],
       },
       {
@@ -283,16 +295,9 @@ export const caseStudies: CaseStudy[] = [
         label: 'Final design',
         title: 'Built around Marcus’s day',
         text: [
-          'Back at the office, each invoice shows its history (sent, viewed, reminded), so Marcus knows **whether to call or wait**. A reminder is one click from the dashboard.',
+          'Back at the office, each invoice shows its history (sent, viewed, reminded), so Marcus knows **whether to call or wait**. Each client page keeps their contact, a note and what they still owe.',
         ],
         images: [
-          [
-            {
-              src: '/projects/ninox/ninox-03-dashboard-remind.webp',
-              alt: 'Send reminder window over the dashboard',
-              caption: 'remind in one click',
-            },
-          ],
           [
             {
               src: '/projects/ninox/ninox-04-invoices.webp',
@@ -307,9 +312,14 @@ export const caseStudies: CaseStudy[] = [
           ],
           [
             {
-              src: '/projects/ninox/ninox-15-mobile-row.webp',
-              alt: 'Mobile screens: invoices, clients, invoice detail and settings',
-              caption: 'on the go, signed in',
+              src: '/projects/ninox/ninox-06-clients.webp',
+              alt: 'Client list with what each client owes',
+              caption: 'clients and what they owe',
+            },
+            {
+              src: '/projects/ninox/ninox-07-client-detail.webp',
+              alt: 'Highland Park client page with contact, note and invoice history',
+              caption: 'one client, full history',
             },
           ],
         ],
