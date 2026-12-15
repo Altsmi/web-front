@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import PlaceholderText from '@/components/PlaceholderText.vue'
 import ResultFlap from '@/components/ResultFlap.vue'
 import CaseSectionBlock from '@/components/CaseSectionBlock.vue'
@@ -48,6 +48,11 @@ watch(
     }
   },
 )
+
+// Opened straight from a link: start keyboard focus inside the file.
+onMounted(() => {
+  if (props.slug) closeBtn.value?.focus({ preventScroll: true })
+})
 
 // With a story, the preview stays on the first sheet and the deep dive sits on the next one.
 const top = computed(() => {

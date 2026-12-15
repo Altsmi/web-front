@@ -14,6 +14,7 @@ import ResumeSheet from '@/components/ResumeSheet.vue'
 import WindowLight from '@/components/WindowLight.vue'
 import WorkList from '@/components/WorkList.vue'
 import { SECTIONS, useFolder } from '@/composables/useFolder'
+import { useInertBehind } from '@/composables/useInertBehind'
 
 /**
  * Phones and small tablets: the binder is bound on the left. Pages flip left like a book,
@@ -141,6 +142,7 @@ onBeforeUnmount(() => {
 // each time a print or case opens.
 const deskEl = ref<HTMLElement | null>(null)
 watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !!printSlug.value))
+useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
 </script>
 
 <template>

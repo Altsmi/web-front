@@ -15,6 +15,7 @@ import ResumeSheet from '@/components/ResumeSheet.vue'
 import WindowLight from '@/components/WindowLight.vue'
 import WorkList from '@/components/WorkList.vue'
 import { SECTIONS, useFolder } from '@/composables/useFolder'
+import { useInertBehind } from '@/composables/useInertBehind'
 import { background } from '@/data/about'
 import { mailto, site } from '@/data/site'
 import type { Section } from '@/router'
@@ -220,6 +221,7 @@ const now = background[0]
 // each time a print or case opens.
 const deskEl = ref<HTMLElement | null>(null)
 watchEffect(() => deskEl.value?.classList.toggle('lifted', !!caseSlug.value || !!printSlug.value))
+useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
 </script>
 
 <template>

@@ -71,6 +71,12 @@ const key = (e: KeyboardEvent) => {
 
 <template>
   <div class="rflap" :class="{ open }">
+    <!-- The flap is a toggle, so its text isn't read out; screen readers get the result here. -->
+    <p class="sr-only">
+      Result: {{ outcome.value }} {{ outcome.label }}.<template v-if="outcome.source">
+        {{ outcome.source }}.</template
+      >
+    </p>
     <div
       ref="card"
       class="rf-card"
