@@ -1088,18 +1088,6 @@ button.row:hover b,
 .desk .lb .fr {
   padding: 24px 24px 70px;
 }
-.desk .lb .bk {
-  padding: 48px;
-}
-.desk .lb .bk b {
-  font-size: 44px;
-  line-height: 1.05;
-}
-.desk .lb .bk p {
-  font-size: 30px;
-  line-height: 1.25;
-  margin-top: 18px;
-}
 .lb .big figcaption {
   position: absolute;
   left: 28px;

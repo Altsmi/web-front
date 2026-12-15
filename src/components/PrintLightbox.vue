@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import PlaceholderText from '@/components/PlaceholderText.vue'
 import {
   designProjects,
   findDesign,
@@ -12,7 +11,7 @@ import {
 /**
  * A creative project lifted off the board: the print on the left, caption card on the right.
  * The print flies out of its spot on the collage and back into it when closed.
- * Its paper takes the shape of each image, and it can be turned over to read a note.
+ * Its paper takes the shape of each image.
  */
 const props = defineProps<{ slug: string | null }>()
 const emit = defineEmits<{ close: []; go: [slug: string] }>()
@@ -23,7 +22,6 @@ const closeBtn = ref<HTMLButtonElement>()
 const img = ref<HTMLImageElement>()
 const root = ref<HTMLDivElement>()
 const big = ref<HTMLElement>()
-const turned = ref(false)
 /** Width / height of the image on show. The paper sizes itself from it in CSS. */
 const ar = ref(0.8)
 
@@ -36,9 +34,6 @@ const images = computed(() => {
 })
 const image = computed(() => images.value[index.value])
 const multi = computed(() => images.value.length > 1)
-const note = computed(
-  () => shown.value?.note ?? '[One or two lines about the idea behind this piece]',
-)
 
 interface Leaving {
   id: number
@@ -92,7 +87,6 @@ function copyOf(b: HTMLElement, dir: number, home = false): Leaving | null {
 }
 
 const swap = (fn: () => void, dir = 1) => {
-  turned.value = false
   const b = big.value
   const copy = b && !still() ? copyOf(b, dir) : null
   if (copy) {
@@ -193,7 +187,6 @@ async function flyHome(slug: string) {
   const b = big.value
   const src = sourceOf(slug)
   leaving.value = []
-  turned.value = false
   if (!b || !src || still()) {
     index.value = 0
     return
@@ -282,7 +275,6 @@ const preload = () =>
 watch(
   () => props.slug,
   async (slug, old) => {
-    turned.value = false
     if (!slug) {
       if (old) flyHome(old)
       return
@@ -393,10 +385,6 @@ const up = (e: PointerEvent) => {
   if (swiped) peek.value = null
   else window.setTimeout(() => (peek.value = null), 320)
 }
-/** Clicking the print turns it over, unless the click ended a swipe. */
-const turn = () => {
-  if (!swiped) turned.value = !turned.value
-}
 
 function onKey(e: KeyboardEvent) {
   if (!props.slug) return
@@ -424,19 +412,13 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
     <div class="dim" @click="emit('close')"></div>
     <button ref="closeBtn" type="button" class="ovx" @click="emit('close')">Close ×</button>
     <div class="lb-row">
-      <figure
-        ref="big"
-        class="big"
-        :class="{ pile: multi, turned }"
-        :style="{ '--ar': ar }"
-        @click="turn"
-      >
+      <figure ref="big" class="big" :class="{ pile: multi }" :style="{ '--ar': ar }">
         <div v-if="peek" class="fr nextp" :style="{ '--ar': peek.ar }" aria-hidden="true">
           <img :src="peek.src" alt="" draggable="false" />
           <figcaption>{{ peek.caption }}</figcaption>
         </div>
         <div class="leaf">
-          <div class="fr" :aria-hidden="turned">
+          <div class="fr">
             <img
               v-if="image"
               :key="image.src"
@@ -449,10 +431,6 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
               @error="loaded"
             />
             <figcaption>{{ captionOf(image) }}</figcaption>
-          </div>
-          <div class="bk" :aria-hidden="!turned">
-            <b>{{ shown?.title }}</b>
-            <p><PlaceholderText :text="note" /></p>
           </div>
         </div>
       </figure>
@@ -492,9 +470,6 @@ onBeforeUnmount(() => removeEventListener('keydown', onKey))
             </button>
           </div>
         </template>
-        <button type="button" class="lnk turn" :aria-pressed="turned" @click="turned = !turned">
-          {{ turned ? 'Turn back ↻' : 'Turn over ↻' }}
-        </button>
         <div class="lbnav">
           <button type="button" class="lnk" @click="step(-1)">← Prev</button>
           <button type="button" class="lnk" @click="step(1)">Next →</button>

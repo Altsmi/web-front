@@ -222,7 +222,6 @@ textarea:focus-visible {
 .card,
 .paperdoc,
 .lb .fr,
-.lb .bk,
 .lb .cap,
 .addr,
 .lsheet,
@@ -709,27 +708,11 @@ textarea:focus-visible {
   transform-style: preserve-3d;
   transition: transform 0.7s var(--ease);
 }
-.lb .big.turned .leaf {
-  transform: rotateY(180deg);
-}
-.lb .fr,
-.lb .bk {
+.lb .fr {
   position: absolute;
   inset: 0;
   background-color: var(--sheet);
   backface-visibility: hidden;
-}
-.lb .bk {
-  transform: rotateY(180deg);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  font-family: var(--hand);
-  font-weight: 700;
-}
-.lb .cap .turn {
-  display: inline-block;
-  margin-top: 16px;
 }
 
 .lb .fr img {

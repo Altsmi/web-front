@@ -13,8 +13,6 @@ export interface DesignProject {
   cover?: string
   tools: string[]
   description?: string
-  /** One or two lines about the idea, shown on the back of the print. Leave out to show a placeholder. */
-  note?: string
   images: DesignImage[]
 }
 
@@ -25,7 +23,6 @@ export const designProjects: DesignProject[] = [
     label: 'Wild Whispers',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept series of nature magazine covers.',
-    note: 'One animal fills each cover and the type stays quiet at the edges, so the photo does the talking.',
     images: [
       { src: '/design_img/wild/wild_1.webp', alt: 'Poster Mockup' },
       { src: '/design_img/wild/wild_2.webp', alt: 'Poster' },
@@ -40,7 +37,6 @@ export const designProjects: DesignProject[] = [
     label: 'Farm Boy',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A poster for Farm Boy',
-    note: 'The shopping bag is the frame: everything you’d buy fresh spills out of it in flat, simple shapes.',
     images: [
       { src: '/design_img/farmboy/Farmboy_Main.webp', alt: 'Poster Mockup' },
       { src: '/design_img/farmboy/Farmboy_3.webp', alt: 'Posters' },
@@ -54,7 +50,6 @@ export const designProjects: DesignProject[] = [
     tools: ['Photoshop'],
     description:
       'Album cover concept combining vintage anatomy illustration, ink textures and torn-paper collage.',
-    note: 'Old anatomy engraving, ink and torn paper layered by hand, so the cover feels rough and personal, not clean.',
     images: [
       {
         src: '/design_img/heartless/heartless_1.webp',
@@ -69,7 +64,6 @@ export const designProjects: DesignProject[] = [
     tools: ['Photoshop'],
     description:
       'Three experimental posters exploring type, grid and halftone texture around fear and anger.',
-    note: 'Fear told through type: words build the body, halftone builds the crowd, and a strict grid holds the noise together.',
     images: [
       {
         src: '/design_img/poster-series/group.webp',
@@ -91,7 +85,6 @@ export const designProjects: DesignProject[] = [
     label: 'Clothing Fest',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept poster series for a fashion event.',
-    note: 'Flat colour and sharp triangles give the figure movement, like a pose caught mid-step on the runway.',
     images: [
       { src: '/design_img/clothing/clothing_1.webp', alt: 'Poster Mockup' },
       { src: '/design_img/clothing/clothing_2.webp', alt: 'Poster' },
@@ -105,7 +98,6 @@ export const designProjects: DesignProject[] = [
     cover: '/design_img/swift/swift_cover.webp',
     tools: ['Photoshop', 'Illustrator', 'Figma'],
     description: 'A brand identity for a delivery company.',
-    note: 'One idea, speed you can trust: a compact mark that still reads at app-icon size and on a billboard.',
     images: [
       {
         src: '/design_img/swift/swift_1.webp',
@@ -146,7 +138,6 @@ export const designProjects: DesignProject[] = [
     cover: '/design_img/arcane/arcane_cover.webp',
     tools: ['Photoshop', 'Illustrator', 'Figma'],
     description: 'A brand identity for an online and offline bookstore.',
-    note: 'Mystery without the clichés: characters in different hats give the store a face, kept to black, bone and one red.',
     images: [
       {
         src: '/design_img/arcane/arcane_5.webp',
@@ -196,7 +187,6 @@ export const designProjects: DesignProject[] = [
     label: 'Sacred Pulse',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept vinyl album cover with a red line-drawn heart.',
-    note: 'One continuous red line draws the heart, like a pulse you could follow with your finger.',
     images: [
       { src: '/design_img/album/album_1.webp', alt: 'Sleeve and vinyl' },
       { src: '/design_img/album/album_2.webp', alt: 'Record label' },
@@ -209,7 +199,6 @@ export const designProjects: DesignProject[] = [
     label: 'Solaris',
     tools: ['Illustrator', 'Photoshop', 'InDesign'],
     description: 'A concept poster series on space.',
-    note: 'Space as simple geometry: each poster turns one thing, a black hole, the Milky Way or the Sun, Earth and Moon, into a symbol.',
     images: [
       { src: '/design_img/solaris/solaris_1.webp', alt: 'Series overview' },
       { src: '/design_img/solaris/solaris_2.webp', alt: 'Symbols on a grid' },
@@ -226,7 +215,6 @@ export const designProjects: DesignProject[] = [
     label: 'Monochrome',
     tools: ['InDesign', 'Photoshop'],
     description: 'A concept poster for a gallery exhibition.',
-    note: 'A poster about black and white that uses only black and white: big type, a strict grid, nothing extra.',
     images: [
       { src: '/design_img/edit/editorial_1.webp', alt: 'Poster Mockup' },
       { src: '/design_img/edit/editorial_2.webp', alt: 'Poster' },
@@ -240,7 +228,6 @@ export const designProjects: DesignProject[] = [
     label: 'Essence of Growth',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept poster series with halftone flower photos.',
-    note: 'Each flower in halftone and muted colour on the same layout, so the series reads as one set.',
     images: [
       { src: '/design_img/flower/flower_1.webp', alt: 'Poster Mockup' },
       { src: '/design_img/flower/flower_2.webp', alt: 'Poster' },
@@ -257,7 +244,6 @@ export const designProjects: DesignProject[] = [
     title: 'Sketch & Drip',
     tools: ['Illustrator', 'Photoshop'],
     description: 'Brand poster and menu design for a small Toronto coffee shop.',
-    note: 'A hand-drawn kettle and a typewriter-style menu, so the shop feels like a sketchbook kept by the counter.',
     images: [
       {
         src: '/design_img/sketch/sketch_1.webp',
@@ -283,7 +269,6 @@ export const designProjects: DesignProject[] = [
     label: 'Protect our future',
     tools: ['Illustrator', 'Photoshop'],
     description: 'A poster series for climate awareness',
-    note: 'Close-up animal photos beside a calm white column of text, so the message sits next to what we could lose.',
     images: [
       { src: '/design_img/climate/climate_1.webp', alt: 'Poster Mockup' },
       { src: '/design_img/climate/climate_2.webp', alt: 'Poster' },

@@ -665,22 +665,6 @@
 .mob .lb .fr {
   padding: 10px 10px 34px;
 }
-.mob .lb .bk {
-  padding: 20px;
-}
-.mob .lb .bk b {
-  font-size: 26px;
-  line-height: 1.05;
-}
-.mob .lb .bk p {
-  font-size: 20px;
-  line-height: 1.25;
-  margin-top: 10px;
-}
-.mob .lb .cap .turn {
-  margin-top: 10px;
-  font-size: 11px;
-}
 .mob .lb .big figcaption {
   left: 12px;
   bottom: 8px;
