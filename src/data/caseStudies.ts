@@ -85,8 +85,8 @@ export const caseStudies: CaseStudy[] = [
     title: 'Ninox',
     kind: 'Invoicing app',
     hero: {
-      src: '/projects/ninox/ninox-00-banner.webp',
-      alt: 'Ninox logo next to hands holding an iPad with the Ninox app',
+      src: '/projects/ninox/ninox-00-banner-v2.webp',
+      alt: 'Ninox logo beside the desktop dashboard and two phone screens: adding items and invoice sent',
     },
     card: {
       src: '/projects/ninox/ninox-01-hero-ipad-card.webp',

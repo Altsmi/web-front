@@ -550,7 +550,6 @@ textarea:focus-visible {
 .cstory p {
   font-family: var(--sans);
   font-weight: 700;
-  max-width: 640px;
 }
 .cstory strong {
   color: var(--red);

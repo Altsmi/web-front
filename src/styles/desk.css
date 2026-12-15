@@ -1197,14 +1197,11 @@ button.row:hover b,
 }
 
 /* Result flap: hinged on the paper's right edge, folded in over the header */
-/* Title, what it is and the info grid on the left; the result flap on the right */
+/* Title and what it is on the left, the result flap level with it on the right */
 .desk .cf-head {
   position: relative;
+  min-height: 190px;
   padding-right: 200px;
-}
-.desk .cf-head .metarow {
-  grid-template-columns: 1fr 1fr;
-  gap: 14px 24px;
 }
 .desk .cf-kind {
   font: 700 13px var(--mono);
@@ -1218,9 +1215,9 @@ button.row:hover b,
 .desk .rflap {
   position: absolute;
   left: calc(100% + 72px);
-  top: 48px;
+  top: 36px;
   width: 230px;
-  height: 172px;
+  height: 154px;
 }
 .desk .rf-card {
   transform-origin: 0 50%;
