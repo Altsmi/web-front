@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import BinderDesk from '@/components/BinderDesk.vue'
 import BinderMobile from '@/components/BinderMobile.vue'
 import { useFolder } from '@/composables/useFolder'
@@ -23,6 +24,49 @@ function onKey(e: KeyboardEvent) {
 }
 onMounted(() => addEventListener('keydown', onKey))
 onBeforeUnmount(() => removeEventListener('keydown', onKey))
+
+// First visit: the cover opens itself once, so people see it's a binder and land on the work.
+// Later visits start closed. Any click, key or navigation first cancels it.
+const SEEN = 'binder-opened'
+const router = useRouter()
+const seen = () => {
+  try {
+    return localStorage.getItem(SEEN) === '1'
+  } catch {
+    return true
+  }
+}
+const remember = () => {
+  try {
+    localStorage.setItem(SEEN, '1')
+  } catch {
+    /* private mode: just open every time */
+  }
+}
+let autoT = 0
+const cancelAuto = () => {
+  window.clearTimeout(autoT)
+  removeEventListener('pointerdown', cancelAuto)
+  removeEventListener('keydown', cancelAuto)
+}
+watch(section, (s) => {
+  if (s !== 'cover') {
+    remember()
+    cancelAuto()
+  }
+})
+onMounted(async () => {
+  await router.isReady()
+  if (section.value !== 'cover') return remember()
+  if (seen()) return
+  addEventListener('pointerdown', cancelAuto)
+  addEventListener('keydown', cancelAuto)
+  autoT = window.setTimeout(() => {
+    cancelAuto()
+    if (section.value === 'cover') go('work')
+  }, 1200)
+})
+onBeforeUnmount(cancelAuto)
 </script>
 
 <template>
