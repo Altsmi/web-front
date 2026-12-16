@@ -1000,7 +1000,7 @@ textarea:focus-visible {
   padding-top: 10px;
 }
 
-/* Window light: leaf shadows drift slowly over everything, very faint */
+/* Window light: a faint warm pool, static */
 .light {
   position: absolute;
   inset: 0;
@@ -1020,38 +1020,6 @@ textarea:focus-visible {
     transparent 70%
   );
 }
-.light .leaves {
-  position: absolute;
-  inset: -10%;
-  /* Already dark with alpha: plain blending looks the same as multiply and stays on the GPU. */
-  background: url('/textures/leaves.webp') center / cover no-repeat;
-  opacity: 0.16;
-  /* 10 steps a second, not every frame: the drift is ~5px/s so it looks the same, but the
-     browser redraws the screen 10 times a second instead of 100+ on fast monitors. */
-  animation: sway 18s steps(90) infinite alternate;
-  will-change: transform;
-}
-@keyframes sway {
-  0% {
-    transform: translate(0, 0) rotate(0deg);
-  }
-  50% {
-    transform: translate(-2%, 1.2%) rotate(0.8deg);
-  }
-  100% {
-    transform: translate(1.5%, -1%) rotate(-0.6deg);
-  }
-}
-/* Hidden under an open case or print: stop it, so nothing ticks every frame. */
-.lifted .light .leaves {
-  animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  .light .leaves {
-    animation: none;
-  }
-}
-
 /* Result folded into the case file */
 .rflap {
   perspective: 1400px;
