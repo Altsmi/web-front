@@ -273,11 +273,18 @@ textarea:focus-visible {
     0 1px 1px rgba(0, 0, 0, 0.25),
     0 2px 4px rgba(0, 0, 0, 0.12);
 }
+.sticker {
+  /* The shine blends only with the sticker, and moves on the GPU: no repaint of the cover. */
+  isolation: isolate;
+  overflow: hidden;
+}
 .sticker::before {
   content: '';
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 300%;
   pointer-events: none;
   background:
     linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.55) 46%, transparent 54%),
@@ -291,15 +298,11 @@ textarea:focus-visible {
       #d2f1ff 82%,
       #ffd6e0 100%
     );
-  background-size:
-    260% 100%,
-    300% 100%;
-  background-position:
-    var(--hx, 30%) 0,
-    var(--hx, 30%) 0;
   opacity: 0.32;
   mix-blend-mode: multiply;
-  transition: background-position 0.25s ease-out;
+  transform: translateX(var(--sx, -20%));
+  transition: transform 0.25s ease-out;
+  will-change: transform;
 }
 .sticker > * {
   position: relative;
@@ -1023,7 +1026,9 @@ textarea:focus-visible {
   /* Already dark with alpha: plain blending looks the same as multiply and stays on the GPU. */
   background: url('/textures/leaves.webp') center / cover no-repeat;
   opacity: 0.16;
-  animation: sway 18s ease-in-out infinite alternate;
+  /* 10 steps a second, not every frame: the drift is ~5px/s so it looks the same, but the
+     browser redraws the screen 10 times a second instead of 100+ on fast monitors. */
+  animation: sway 18s steps(90) infinite alternate;
   will-change: transform;
 }
 @keyframes sway {
@@ -1036,6 +1041,10 @@ textarea:focus-visible {
   100% {
     transform: translate(1.5%, -1%) rotate(-0.6deg);
   }
+}
+/* Hidden under an open case or print: stop it, so nothing ticks every frame. */
+.lifted .light .leaves {
+  animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
   .light .leaves {
