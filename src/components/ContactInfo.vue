@@ -13,9 +13,5 @@ import { mailto, site } from '@/data/site'
     <span class="k">LinkedIn</span>
     <a class="kv-a" :href="site.linkedin" target="_blank" rel="noopener">Open profile →</a>
   </div>
-  <div class="kv">
-    <span class="k">Resume</span>
-    <a class="kv-a" :href="site.resume" target="_blank" rel="noopener">Download PDF →</a>
-  </div>
   <p class="note">say hi, I read everything.</p>
 </template>

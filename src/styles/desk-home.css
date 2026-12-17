@@ -544,7 +544,3 @@
 .deskitems.intro .resumesheet {
   animation: settle 0.6s var(--ease) 0.38s both;
 }
-/* On the desk the résumé lies there, so the bar drops its icon until the binder opens */
-.desk:not(.open) .iconnav a[href$='.pdf'] {
-  display: none;
-}
