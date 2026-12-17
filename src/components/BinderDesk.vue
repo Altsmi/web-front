@@ -4,6 +4,7 @@ import AboutText from '@/components/AboutText.vue'
 import CaseFile from '@/components/CaseFile.vue'
 import ContactInfo from '@/components/ContactInfo.vue'
 import CreativeSleeves from '@/components/CreativeSleeves.vue'
+import DeskItems from '@/components/DeskItems.vue'
 import DocStack from '@/components/DocStack.vue'
 import LogoMark from '@/components/LogoMark.vue'
 import NameSticker from '@/components/NameSticker.vue'
@@ -90,6 +91,8 @@ function flipTo(k: number) {
   peek.value = -1
   const prev = K.value
   K.value = k
+  // Leaving the desk: let the binder come forward to its spot before the cover turns.
+  const lead = prev === 0 ? 450 : 0
   let last = 0
   ps.forEach((p, i) => {
     const was = i < prev
@@ -97,7 +100,7 @@ function flipTo(k: number) {
     let d = 0
     if (was !== now) {
       const n = k > prev ? i - prev : prev - 1 - i
-      d = n * 150
+      d = lead + n * 150
       last = Math.max(last, d)
       const z = 60 + (k > prev ? i : 10 - i)
       timers.push(window.setTimeout(() => (p.z = z), d))
@@ -242,6 +245,8 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
         <span>Now</span><b>{{ now.title }},<br />{{ now.meta.split(' · ')[0] }}</b>
       </p>
       <p class="foot">© {{ new Date().getFullYear() }} {{ site.name }}</p>
+
+      <DeskItems :open="open" />
 
       <!-- Tucked behind the closed cover: a postcard on top -->
       <div class="peekers" :inert="open">

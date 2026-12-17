@@ -1,0 +1,377 @@
+/* Desk home (desktop): bright cutting mat, the binder as the centre piece,
+   and the stationery set around it. Everything here only shows while the binder is shut. */
+
+.desk {
+  --mat: #e6e3dc;
+  --lay:
+    0 0.5px 0 rgba(40, 32, 20, 0.28), 0 1px 2px rgba(40, 32, 20, 0.22),
+    0 4px 8px -2px rgba(40, 32, 20, 0.18), 0 16px 30px -12px rgba(40, 32, 20, 0.3);
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(rgba(40, 36, 28, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 36, 28, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(40, 36, 28, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 36, 28, 0.032) 1px, transparent 1px);
+}
+.desk::before {
+  background: repeating-linear-gradient(90deg, rgba(40, 36, 28, 0.28) 0 1px, transparent 1px 16px);
+}
+.desk::after {
+  background: radial-gradient(
+    ellipse 80% 70% at 30% 10%,
+    rgba(255, 255, 255, 0.45),
+    transparent 55%,
+    rgba(60, 50, 35, 0.14) 100%
+  );
+}
+.desk .topbar a,
+.desk .closefolder,
+.desk .now b {
+  color: var(--ink);
+}
+.desk .topbar,
+.desk .now,
+.desk .foot {
+  color: #5e5951;
+}
+.desk:not(.open) .topbar,
+.desk:not(.open) .now {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The closed binder sits a little smaller in the middle, under the name. */
+.desk:not(.open) .folder,
+.desk:not(.open) .peekers {
+  transform: translateY(44px) scale(0.74);
+}
+.desk .peekers {
+  transition:
+    transform 0.9s var(--ease),
+    opacity 0.3s,
+    visibility 0s;
+}
+
+/* ---------- the stationery set ---------- */
+.deskitems {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.deskitems > * {
+  pointer-events: auto;
+}
+.deskitems.away {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    visibility 0s 0.25s;
+}
+.deskitems .di {
+  position: absolute;
+  transition: transform 0.25s ease-out;
+}
+.paperish {
+  background-color: var(--paper);
+  background-image: var(--tex-paper);
+  background-size: 256px;
+  background-blend-mode: multiply;
+}
+
+/* Name cut from paper pieces, one straight line */
+.papername {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.papername .gap {
+  width: 26px;
+}
+.papername .np {
+  display: inline-grid;
+  place-items: center;
+  min-width: 70px;
+  height: 98px;
+  padding: 0 7px;
+  font: 400 88px/1 var(--display);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: var(--tex-paper);
+  background-size: 256px;
+  background-blend-mode: multiply;
+  box-shadow: var(--lay);
+  clip-path: polygon(1% 2%, 99% 0, 100% 97%, 0 100%);
+}
+.papername .np:nth-child(odd) {
+  clip-path: polygon(0 0, 100% 2%, 99% 100%, 1% 97%);
+}
+.papername .np.w {
+  background-color: #fbfaf6;
+}
+.papername .np.k {
+  background-color: #d7c29b;
+}
+.papername .np.r {
+  background-color: var(--red);
+  color: var(--cream);
+}
+.papername .np.n {
+  background-color: #1e1c1b;
+  color: var(--cream);
+}
+
+/* Creative: clear blue picture sleeve */
+.sleevefolder {
+  left: 128px;
+  top: 300px;
+  width: 276px;
+  height: 290px;
+  transform: rotate(-3deg);
+}
+.sleevefolder:hover,
+.sleevefolder:focus-visible {
+  transform: translateY(-6px) rotate(-3deg);
+}
+.sleevefolder .sp {
+  position: absolute;
+  background: #fff;
+  padding: 6px;
+  box-shadow: 0 1px 2px rgba(40, 32, 20, 0.3);
+  transition: transform 0.25s ease-out;
+}
+.sleevefolder .sp img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.sleevefolder .p1 {
+  left: 10%;
+  top: -16%;
+  width: 42%;
+  transform: rotate(-7deg);
+}
+.sleevefolder .p2 {
+  left: 46%;
+  top: -12%;
+  width: 44%;
+  transform: rotate(6deg);
+}
+.sleevefolder .p3 {
+  left: 24%;
+  top: 14%;
+  width: 50%;
+  transform: rotate(-1deg);
+}
+.sleevefolder:hover .p1 {
+  transform: translateY(-12px) rotate(-9deg);
+}
+.sleevefolder:hover .p2 {
+  transform: translateY(-9px) rotate(8deg);
+}
+.sleevefolder .sl {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.38),
+      rgba(255, 255, 255, 0) 30%,
+      rgba(255, 255, 255, 0) 64%,
+      rgba(255, 255, 255, 0.16) 80%,
+      rgba(255, 255, 255, 0)
+    ),
+    rgba(36, 62, 190, 0.62);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.35),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5),
+    var(--lay);
+}
+.sleevefolder .lbl {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 10px 14px 9px;
+  background: linear-gradient(120deg, #fbf9f3, #eef2f0 40%, #f7f1ea);
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.3);
+  border-radius: 2px;
+  text-align: left;
+}
+.sleevefolder .lbl b {
+  display: block;
+  font: 400 26px/1 var(--display);
+  margin-top: 3px;
+}
+
+/* About: passport */
+.passport {
+  left: 1092px;
+  top: 236px;
+  width: 182px;
+  height: 252px;
+  padding: 22px 18px;
+  border-radius: 6px 12px 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: rgba(76, 32, 40, 0.72);
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.12) 0 10px,
+      rgba(255, 255, 255, 0.12) 10px 11px,
+      transparent 11px
+    ),
+    linear-gradient(130deg, rgba(255, 255, 255, 0.22), transparent 45%, rgba(0, 0, 0, 0.08)),
+    var(--about);
+  box-shadow:
+    inset 0 0 0 1px rgba(80, 30, 40, 0.12),
+    var(--lay);
+  transform: rotate(5deg);
+}
+.passport:hover,
+.passport:focus-visible {
+  transform: translateY(-6px) rotate(5deg);
+}
+.passport .pp-top {
+  font: 700 11px var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.passport .pp-mark {
+  width: 96px;
+  margin: 34px 0 30px;
+  opacity: 0.55;
+}
+.passport .pp-name {
+  font: 400 15px/1.1 var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.passport .pp-chip {
+  margin-top: auto;
+  width: 30px;
+  height: 20px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  opacity: 0.6;
+}
+
+/* Contact: business bcard on a face-down bcard */
+.cards {
+  position: absolute;
+  left: 1062px;
+  top: 566px;
+  width: 300px;
+  height: 172px;
+}
+.cards .cardback {
+  position: absolute;
+  inset: 0;
+  transform: translate(14px, 12px) rotate(7deg);
+  background: var(--red);
+  box-shadow: var(--lay);
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+}
+.cards .cardback svg {
+  width: 74px;
+  color: var(--cream);
+  opacity: 0.85;
+}
+.bcard {
+  inset: 0;
+  padding: 22px 24px 18px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--contact);
+  background-image: var(--tex-paper);
+  background-size: 256px;
+  background-blend-mode: multiply;
+  box-shadow: var(--lay);
+  border-radius: 2px;
+  transform: rotate(-2deg);
+}
+.bcard:hover,
+.bcard:focus-visible {
+  transform: translateY(-6px) rotate(-2deg);
+}
+.bcard .c-name {
+  font: 400 21px/1 var(--display);
+}
+.bcard .c-role {
+  font: 700 11px var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-top: 6px;
+}
+.bcard .c-rows {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  font: 400 12.5px/1.6 var(--mono);
+}
+.bcard .c-mark {
+  position: absolute;
+  right: 22px;
+  top: 22px;
+  width: 54px;
+}
+
+/* Bottom strip: role and the graphic design start */
+.strip {
+  position: absolute;
+  left: 112px;
+  top: 676px;
+  width: 340px;
+  padding: 18px 22px 16px;
+  background-color: #fbf9f3;
+  background-image: var(--tex-paper);
+  background-size: 256px;
+  background-blend-mode: multiply;
+  box-shadow: var(--lay);
+  transform: rotate(1.5deg);
+}
+.strip b {
+  display: block;
+  font: 400 30px/1 var(--display);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.strip span {
+  font: 400 14px/1.5 var(--mono);
+  color: #3a3631;
+}
+
+/* Closing: the pages turn back first, then the binder goes back to its spot on the desk
+   and the desk pieces return. */
+.desk:not(.open) .folder,
+.desk:not(.open) .peekers {
+  transition-delay: 0.6s;
+}
+.deskitems:not(.away) {
+  transition: opacity 0.35s 0.9s;
+}
+.bcard .c-mark,
+.passport .pp-mark {
+  fill: currentColor;
+  color: var(--ink);
+}
+.passport .pp-mark {
+  color: rgba(76, 32, 40, 0.6);
+}
+.cards .cardback svg {
+  fill: var(--cream);
+}

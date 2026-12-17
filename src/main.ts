@@ -5,6 +5,7 @@ import '@fontsource/courier-prime/latin-700.css'
 import '@fontsource/caveat/latin-700.css'
 import './styles/base.css'
 import './styles/desk.css'
+import './styles/desk-home.css'
 import './styles/mobile.css'
 
 import { createApp } from 'vue'
