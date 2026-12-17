@@ -41,11 +41,11 @@ const router = createRouter({
 })
 
 const TITLES: Record<string, string> = {
-  cover: 'Illya Shpylka · UX/UI designer',
-  work: 'Work · Illya Shpylka',
-  creative: 'Creative · Illya Shpylka',
-  about: 'About · Illya Shpylka',
-  contact: 'Contact · Illya Shpylka',
+  cover: 'Illya Shpylka, UX/UI designer',
+  work: 'Work / Illya Shpylka',
+  creative: 'Creative / Illya Shpylka',
+  about: 'About / Illya Shpylka',
+  contact: 'Contact / Illya Shpylka',
 }
 
 router.afterEach((to) => {
@@ -56,7 +56,7 @@ router.afterEach((to) => {
         ? findDesign(String(to.params.slug))?.title
         : undefined
   const section = String(to.meta.section ?? 'cover')
-  document.title = item ? `${item} · Illya Shpylka` : (TITLES[section] ?? TITLES.cover!)
+  document.title = item ? `${item} / Illya Shpylka` : (TITLES[section] ?? TITLES.cover!)
 })
 
 export default router

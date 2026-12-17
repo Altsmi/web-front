@@ -15,7 +15,7 @@ export const background: BackgroundRow[] = [
   {
     label: 'Now',
     title: 'Contract graphic designer',
-    meta: 'MediaCorp Canada · since Sept 2024',
+    meta: 'MediaCorp Canada / since Sept 2024',
   },
   { label: 'Freelance', title: 'Brand identity', meta: 'Logos, posters and album artwork' },
   { label: 'Diploma', title: 'Interactive Media Design', meta: 'Algonquin College' },
@@ -23,7 +23,7 @@ export const background: BackgroundRow[] = [
   {
     label: 'Certificate',
     title: 'Digital Product Management',
-    meta: 'Modern Fundamentals · University of Virginia',
+    meta: 'Modern Fundamentals / University of Virginia',
   },
   { label: 'Also', title: 'Barista + technical mentor', meta: 'Specialty coffee' },
 ]
