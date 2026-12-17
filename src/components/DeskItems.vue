@@ -59,7 +59,9 @@ onMounted(() => {
     <div class="rolenote">
       <div class="strip">
         <b>{{ site.role }}</b>
-        <span>Started in graphic design. Now I test how things work with real people.</span>
+        <span
+          >Brand designer moving into product. I make the logo, then the app it lives&nbsp;in.</span
+        >
       </div>
       <span class="tape" aria-hidden="true"></span>
     </div>
