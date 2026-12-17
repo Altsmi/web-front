@@ -7,7 +7,6 @@ import CreativeSleeves from '@/components/CreativeSleeves.vue'
 import DeskItems from '@/components/DeskItems.vue'
 import DocStack from '@/components/DocStack.vue'
 import LogoMark from '@/components/LogoMark.vue'
-import NameSticker from '@/components/NameSticker.vue'
 import NoteEnvelope from '@/components/NoteEnvelope.vue'
 import PolaroidPhoto from '@/components/PolaroidPhoto.vue'
 import PrintLayer from '@/components/PrintLayer.vue'
@@ -339,7 +338,6 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
               </div>
               <LogoMark class="cmark" />
               <div class="spine"></div>
-              <NameSticker />
               <button type="button" class="sr-only" @click="go('work')">Open the folder</button>
             </template>
             <div v-else class="content" :inert="K !== i">

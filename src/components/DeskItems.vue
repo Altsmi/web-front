@@ -1,15 +1,14 @@
 <script setup lang="ts">
-import LogoMark from '@/components/LogoMark.vue'
-import { useFolder } from '@/composables/useFolder'
+import PolaroidPhoto from '@/components/PolaroidPhoto.vue'
 import { site } from '@/data/site'
 
 /**
- * The desk around the shut binder: the name cut from paper, a picture sleeve for Creative,
- * a passport for About and a business card for Contact. Each piece opens the binder there.
+ * The desk around the shut binder: the name cut from paper, a torn note with the role,
+ * a polaroid of me,
+ * and a hand-drawn hint pointing at the divider tabs.
  * Hidden (and inert) while the binder is open.
  */
 defineProps<{ open: boolean }>()
-const { go } = useFolder()
 
 // Paper pieces for the name: white, cream, kraft, one red, one black.
 const letters: [string, string][] = [
@@ -27,11 +26,6 @@ const letters: [string, string][] = [
   ['K', 'k'],
   ['A', 'c'],
 ]
-const prints = [
-  '/design_img/wild/wild_2-sm.webp',
-  '/design_img/arcane/arcane_cover-sm.webp',
-  '/design_img/heartless/heartless_1-sm.webp',
-]
 </script>
 
 <template>
@@ -43,38 +37,23 @@ const prints = [
       </template>
     </p>
 
-    <button type="button" class="di sleevefolder" @click="go('creative')">
-      <span v-for="(p, i) in prints" :key="p" class="sp" :class="`p${i + 1}`">
-        <img :src="p" alt="" />
-      </span>
-      <span class="sl"></span>
-      <span class="lbl"><span class="k">Prints</span><b>Creative</b></span>
-      <span class="sr-only">Open Creative</span>
-    </button>
+    <div class="deskphoto">
+      <span class="tape" aria-hidden="true"></span>
+      <PolaroidPhoto />
+    </div>
 
-    <button type="button" class="di passport" @click="go('about')">
-      <span class="pp-top">Designer passport</span>
-      <LogoMark class="pp-mark" />
-      <span class="pp-name">{{ site.name }}</span>
-      <span class="pp-chip" aria-hidden="true"></span>
-      <span class="sr-only">Open About</span>
-    </button>
-
-    <div class="cards">
-      <span class="cardback" aria-hidden="true"><LogoMark /></span>
-      <button type="button" class="di bcard" @click="go('contact')">
-        <span class="c-name">{{ site.name }}</span>
-        <span class="c-role">{{ site.role }}</span>
-        <span class="c-rows">
-          <span>{{ site.email }}</span>
-          <span>{{ site.based }}</span>
-        </span>
-        <LogoMark class="c-mark" />
-        <span class="sr-only">Open Contact</span>
-      </button>
+    <div class="hint" aria-hidden="true">
+      <span class="h-note">pull a tab,<br />it opens like a book</span>
+      <svg class="h-arrows" viewBox="0 0 300 360" fill="none">
+        <path d="M150 112 C 112 70, 72 52, 28 56" />
+        <path d="M46 42 L 26 56 L 46 70" />
+        <path d="M150 196 C 110 250, 74 290, 30 302" />
+        <path d="M40 284 L 28 303 L 51 310" />
+      </svg>
     </div>
 
     <div class="strip">
+      <span class="tape" aria-hidden="true"></span>
       <b>{{ site.role }}</b>
       <span>Started in graphic design. Now I test how things work with real people.</span>
     </div>
