@@ -223,7 +223,7 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
         :aria-current="K === n + 1 ? 'page' : undefined"
         @click="go(t.s)"
       >
-        <span>{{ t.s }}</span>
+        <span>{{ t.s === 'work' ? 'UX/UI' : t.s }}</span>
       </button>
     </nav>
 

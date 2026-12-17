@@ -45,6 +45,14 @@ const TAB: Record<
   contact: { top: 564, color: 'var(--contact)', inner: 'var(--contact-in)', text: 'var(--ink)' },
 }
 const NAV = ['work', 'creative', 'about', 'contact'] as const
+// What the tabs and the top bar call each section.
+const LABEL: Record<Exclude<Section, 'cover'>, string> = {
+  work: 'UX/UI',
+  creative: 'Creative',
+  about: 'About',
+  contact: 'Contact',
+}
+const label = (s: Section) => (s === 'cover' ? '' : LABEL[s])
 const pages = SECTIONS.map((s, i) => ({
   s,
   next: SECTIONS[i + 1],
@@ -240,7 +248,7 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
             :aria-current="section === t ? 'page' : undefined"
             @click="go(t)"
           >
-            {{ t }}
+            {{ LABEL[t] }}
           </button>
         </nav>
         <nav class="iconnav" aria-label="Contact links">
@@ -365,7 +373,7 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
               @mouseenter="peek = i"
               @mouseleave="peek = -1"
             >
-              <span>{{ pg.s }}</span>
+              <span>{{ label(pg.s) }}</span>
             </button>
           </div>
 
@@ -399,7 +407,7 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
               @mouseenter="peek = i"
               @mouseleave="peek = -1"
             >
-              <span>{{ pg.s }}</span>
+              <span>{{ label(pg.s) }}</span>
             </button>
           </div>
         </div>

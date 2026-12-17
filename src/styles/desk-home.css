@@ -442,3 +442,13 @@
 .desk:not(.open) .peekers {
   transform: translateY(70px) scale(0.72);
 }
+
+/* Bigger divider tabs, easier to read and hit */
+.desk .tab {
+  width: 64px;
+  height: 162px;
+}
+.desk .tab span {
+  font-size: 16px;
+  letter-spacing: 0.12em;
+}
