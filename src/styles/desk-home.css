@@ -259,14 +259,30 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  position: relative;
   color: var(--ink);
   text-decoration: none;
-  transition: background 0.2s;
+  transition: color 0.2s;
+}
+/* Same red underline as the section nav, instead of a round highlight */
+.desk .topbar .iconnav a::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 1px;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transition: transform 0.2s;
 }
 .desk .topbar .iconnav a:hover {
-  background: rgba(32, 29, 28, 0.08);
+  color: var(--red);
   text-decoration: none;
+}
+.desk .topbar .iconnav a:hover::after,
+.desk .topbar .iconnav a:focus-visible::after {
+  transform: scaleX(1);
 }
 .desk .iconnav svg {
   width: 20px;
@@ -353,7 +369,15 @@
   left: 64px;
 }
 .desk .topbar .brand {
-  transition: opacity 0.3s;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 7px;
+  transition:
+    opacity 0.3s,
+    text-decoration-color 0.2s;
+}
+.desk .topbar .brand:hover,
+.desk .topbar .brand:focus-visible {
+  text-decoration-color: var(--red);
 }
 .desk.open .topbar .brand {
   opacity: 0;
