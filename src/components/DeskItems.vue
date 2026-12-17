@@ -13,7 +13,7 @@ defineProps<{ open: boolean }>()
 <template>
   <div class="deskitems" :class="{ away: open }" :inert="open">
     <div class="deskphoto">
-      <PolaroidPhoto />
+      <PolaroidPhoto caption="hi, that's me" />
       <span class="tape" aria-hidden="true"></span>
     </div>
 
@@ -28,7 +28,7 @@ defineProps<{ open: boolean }>()
       <span class="h-note">start with a tab</span>
     </div>
 
-    <p class="sticky">Open to<br />junior roles.<br />{{ site.based }}</p>
+    <p class="sticky">Open to<br />junior roles.</p>
 
     <div class="rolenote">
       <div class="strip">

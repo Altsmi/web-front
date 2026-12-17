@@ -187,8 +187,8 @@
   left: 1150px;
   top: 560px;
   width: 212px;
-  height: 190px;
-  padding: 26px 22px;
+  height: 150px;
+  padding: 30px 22px;
   font: 700 28px/1.15 var(--hand);
   color: #3a2a2c;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.05), transparent 18%), #f3d9df;
@@ -285,13 +285,14 @@
 /* Polaroid of me, taped down left of the binder */
 .deskphoto {
   position: absolute;
-  left: 190px;
-  top: 230px;
-  width: 210px;
+  left: 140px;
+  top: 190px;
+  width: 270px;
   transform: rotate(-5deg);
 }
 .deskphoto .polaroid {
   position: relative;
+  width: auto;
   left: 0;
   top: 0;
   rotate: none;
@@ -301,8 +302,8 @@
   box-shadow: var(--lay);
 }
 .deskphoto .polaroid figcaption {
-  margin: 10px 2px 12px;
-  font-size: 24px;
+  margin: 12px 4px 16px;
+  font-size: 30px;
 }
 .deskphoto .tape {
   position: absolute;
@@ -334,8 +335,20 @@
   transition-duration: 0.6s;
 }
 
-/* Close sits in the bar, right after the name */
+/* The name holds the left of the bar; once the binder is open, Close takes its place */
 .desk .closefolder {
   top: 40px;
-  left: 290px;
+  left: 64px;
+}
+.desk .topbar .brand {
+  transition: opacity 0.3s;
+}
+.desk.open .topbar .brand {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The postcard peeking from the binder repeats what the desk already says: not on the desk */
+.desk .peekers {
+  display: none;
 }
