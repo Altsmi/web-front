@@ -60,7 +60,8 @@ onMounted(() => {
       <div class="strip">
         <b>{{ site.role }}</b>
         <span
-          >Brand designer moving into product. I make the logo, then the app it lives&nbsp;in.</span
+          >Brand designer moving into product. I&nbsp;make the logo, then the app it
+          lives&nbsp;in.</span
         >
       </div>
       <span class="tape" aria-hidden="true"></span>

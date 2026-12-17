@@ -299,7 +299,7 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
         ← Close folder
       </button>
       <p v-if="now" class="now">
-        <span>Now</span><b>{{ now.title }},<br />{{ now.meta.split(' · ')[0] }}</b>
+        <span>Now</span><b>{{ now.title }},<br />{{ now.meta.split(' / ')[0] }}</b>
       </p>
       <p class="foot">© {{ new Date().getFullYear() }} {{ site.name }}</p>
 

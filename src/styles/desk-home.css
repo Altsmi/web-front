@@ -90,14 +90,14 @@
 /* Bottom strip: role and the graphic design start, on a torn note sheet taped down */
 .rolenote {
   position: absolute;
-  left: 44px;
+  left: 30px;
   top: 600px;
-  width: 384px;
+  width: 408px;
   transform: rotate(-1.5deg);
 }
 .strip {
   position: relative;
-  padding: 30px 26px 30px 44px;
+  padding: 30px 16px 30px 44px;
   background-color: #fbf9f3;
   background-image:
     linear-gradient(90deg, transparent 29px, rgba(172, 43, 36, 0.45) 29px 30px, transparent 30px),
@@ -156,8 +156,11 @@
   margin-bottom: 10px;
 }
 .strip span {
-  font: 400 14px/26px var(--mono);
+  display: block;
+  font: 400 13px/26px var(--mono);
   color: #3a3631;
+  /* two full lines, never a single word left on the last one */
+  text-wrap: pretty;
 }
 
 /* Right side: a dotted loop to the first tab, and a sticky note */
