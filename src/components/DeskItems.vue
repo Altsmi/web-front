@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import PolaroidPhoto from '@/components/PolaroidPhoto.vue'
+import { useFolder } from '@/composables/useFolder'
 import { site } from '@/data/site'
 
 /**
@@ -8,13 +10,23 @@ import { site } from '@/data/site'
  * Hidden (and inert) while the binder is open.
  */
 defineProps<{ open: boolean }>()
+const { go } = useFolder()
+
+/** First visit to the desk: the pieces settle onto it one by one and the arrow draws itself. */
+const intro = ref(false)
+onMounted(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  intro.value = true
+  window.setTimeout(() => (intro.value = false), 2600)
+})
 </script>
 
 <template>
-  <div class="deskitems" :class="{ away: open }" :inert="open">
+  <div class="deskitems" :class="{ away: open, intro }" :inert="open">
     <div class="deskphoto">
       <PolaroidPhoto caption="hi, that's me" />
       <span class="tape" aria-hidden="true"></span>
+      <button type="button" class="hit" aria-label="About me" @click="go('about')"></button>
     </div>
 
     <div class="hint" aria-hidden="true">
@@ -28,7 +40,9 @@ defineProps<{ open: boolean }>()
       <span class="h-note">start with a tab</span>
     </div>
 
-    <p class="sticky">Open to<br />junior roles.</p>
+    <button type="button" class="sticky" @click="go('contact')">
+      <span class="st-t">Open to<br />junior roles.</span><span class="sr-only"> Contact me</span>
+    </button>
 
     <div class="rolenote">
       <div class="strip">
