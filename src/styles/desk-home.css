@@ -333,7 +333,7 @@
 /* Opening from the shut binder is a little quicker; closing keeps its pace */
 .desk.open .folder,
 .desk.open .peekers {
-  transition-duration: 0.6s;
+  transition-duration: 0.75s;
 }
 
 /* The name holds the left of the bar; once the binder is open, Close takes its place */
