@@ -7,6 +7,7 @@ import './styles/base.css'
 import './styles/desk.css'
 import './styles/desk-home.css'
 import './styles/mobile.css'
+import './styles/mobile-home.css'
 
 import { createApp } from 'vue'
 import App from './App.vue'
