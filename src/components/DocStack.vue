@@ -63,6 +63,7 @@ const tilt = (j: number) => (j === 0 ? 0 : j % 2 ? -1 : 1)
       </button>
       <div class="doc-body" :inert="c.slug !== top">
         <h3>{{ c.title }}</h3>
+        <p class="meta">{{ c.kind }} / {{ c.timeline }}</p>
         <img
           class="pic"
           decoding="async"
