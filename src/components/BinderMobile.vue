@@ -6,7 +6,6 @@ import ContactInfo from '@/components/ContactInfo.vue'
 import CreativeSleeves from '@/components/CreativeSleeves.vue'
 import DocStack from '@/components/DocStack.vue'
 import LogoMark from '@/components/LogoMark.vue'
-import NameSticker from '@/components/NameSticker.vue'
 import NoteEnvelope from '@/components/NoteEnvelope.vue'
 import PolaroidPhoto from '@/components/PolaroidPhoto.vue'
 import PrintLayer from '@/components/PrintLayer.vue'
@@ -15,6 +14,7 @@ import WindowLight from '@/components/WindowLight.vue'
 import WorkList from '@/components/WorkList.vue'
 import { SECTIONS, useFolder } from '@/composables/useFolder'
 import { useInertBehind } from '@/composables/useInertBehind'
+import { site } from '@/data/site'
 
 /**
  * Phones and small tablets: the binder is bound on the left. Pages flip left like a book,
@@ -148,11 +148,30 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
 <template>
   <div ref="deskEl" class="mob" :class="{ open: K > 0 }">
     <header class="bar">
+      <div class="bar-l">
+        <span class="mname">{{ site.name }}</span>
+        <button type="button" class="closex" :tabindex="K > 0 ? 0 : -1" @click="go('cover')">
+          Close ×
+        </button>
+      </div>
       <LogoMark />
-      <button type="button" class="closex" :tabindex="K > 0 ? 0 : -1" @click="go('cover')">
-        Close ×
-      </button>
     </header>
+
+    <!-- The desk around the shut binder: my photo and the role note. Gone once it opens. -->
+    <div class="mdesk" :inert="K > 0">
+      <div class="m-photo">
+        <PolaroidPhoto caption="hi, that's me" />
+        <span class="m-tape" aria-hidden="true"></span>
+        <button type="button" class="m-hit" aria-label="About me" @click="go('about')"></button>
+      </div>
+      <div class="m-note">
+        <div class="m-strip">
+          <b>{{ site.role }}</b>
+          <span>Started in graphic design. Now I test how things work with real people.</span>
+        </div>
+        <span class="m-tape" aria-hidden="true"></span>
+      </div>
+    </div>
 
     <div class="fold" @pointerdown="onDown">
       <div
@@ -206,7 +225,6 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
       >
         <div class="face">
           <LogoMark class="cmark" />
-          <NameSticker />
           <button type="button" class="sr-only" @click.stop="go('work')">Open the folder</button>
         </div>
       </div>
@@ -223,7 +241,7 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
         :aria-current="K === n + 1 ? 'page' : undefined"
         @click="go(t.s)"
       >
-        <span>{{ t.s }}</span>
+        <span>{{ t.s === 'work' ? 'UX/UI' : t.s }}</span>
       </button>
     </nav>
 

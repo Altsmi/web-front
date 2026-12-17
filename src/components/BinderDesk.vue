@@ -4,9 +4,9 @@ import AboutText from '@/components/AboutText.vue'
 import CaseFile from '@/components/CaseFile.vue'
 import ContactInfo from '@/components/ContactInfo.vue'
 import CreativeSleeves from '@/components/CreativeSleeves.vue'
+import DeskItems from '@/components/DeskItems.vue'
 import DocStack from '@/components/DocStack.vue'
 import LogoMark from '@/components/LogoMark.vue'
-import NameSticker from '@/components/NameSticker.vue'
 import NoteEnvelope from '@/components/NoteEnvelope.vue'
 import PolaroidPhoto from '@/components/PolaroidPhoto.vue'
 import PrintLayer from '@/components/PrintLayer.vue'
@@ -43,6 +43,15 @@ const TAB: Record<
   about: { top: 386, color: 'var(--about)', inner: 'var(--about-in)', text: 'var(--ink)' },
   contact: { top: 564, color: 'var(--contact)', inner: 'var(--contact-in)', text: 'var(--ink)' },
 }
+const NAV = ['work', 'creative', 'about', 'contact'] as const
+// What the tabs and the top bar call each section.
+const LABEL: Record<Exclude<Section, 'cover'>, string> = {
+  work: 'UX/UI',
+  creative: 'Creative',
+  about: 'About',
+  contact: 'Contact',
+}
+const label = (s: Section) => (s === 'cover' ? '' : LABEL[s])
 const pages = SECTIONS.map((s, i) => ({
   s,
   next: SECTIONS[i + 1],
@@ -69,7 +78,7 @@ function fit() {
 
 /* ---------- page flips ---------- */
 const K = ref(SECTIONS.indexOf(section.value))
-const ps = reactive(pages.map(() => ({ transform: '', delay: 0, z: 0 })))
+const ps = reactive(pages.map(() => ({ transform: '', delay: 0, dur: 850, z: 0 })))
 const peek = ref(-1)
 const timers: number[] = []
 
@@ -79,6 +88,16 @@ function place(i: number, k: number) {
   // so the pile doesn't creep down as more pages turn.
   const n = i === 0 ? 0 : flip ? i - 1 : i - k
   return `translate(${flip ? -n * 3 : n * 4}px, ${flip ? n * 2 : n * 5}px) rotateY(${flip ? -180 : 0}deg)`
+}
+const closing = ref(false)
+let closingT = 0
+
+/** Shut binder under the pointer: the cover starts to open (with the lift in CSS). */
+function hoverShut() {
+  if (!open.value && peek.value < 0) peek.value = 0
+}
+function leaveShut() {
+  if (!open.value) peek.value = -1
 }
 function setZ() {
   ps.forEach((p, i) => (p.z = i < K.value ? 10 + i : 30 - i))
@@ -90,6 +109,18 @@ function flipTo(k: number) {
   peek.value = -1
   const prev = K.value
   K.value = k
+  // Leaving the desk: let the binder come forward to its spot before the cover turns.
+  // From the shut binder everything runs a little quicker; flips inside the open binder don't.
+  const fromShut = prev === 0
+  // Closing: the binder waits for the pages to turn back before it moves (see desk-home.css).
+  if (k === 0 && prev > 0) {
+    closing.value = true
+    window.clearTimeout(closingT)
+    closingT = window.setTimeout(() => (closing.value = false), 1600)
+  }
+  const lead = fromShut ? 380 : 0
+  const step = fromShut ? 130 : 150
+  const dur = fromShut ? 780 : 850
   let last = 0
   ps.forEach((p, i) => {
     const was = i < prev
@@ -97,15 +128,16 @@ function flipTo(k: number) {
     let d = 0
     if (was !== now) {
       const n = k > prev ? i - prev : prev - 1 - i
-      d = n * 150
+      d = lead + n * step
       last = Math.max(last, d)
       const z = 60 + (k > prev ? i : 10 - i)
       timers.push(window.setTimeout(() => (p.z = z), d))
     }
     p.delay = d
+    p.dur = dur
     p.transform = place(i, k)
   })
-  timers.push(window.setTimeout(setZ, last + 700))
+  timers.push(window.setTimeout(setZ, last + dur - 150))
 }
 ps.forEach((p, i) => (p.transform = place(i, K.value)))
 setZ()
@@ -225,14 +257,54 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
 </script>
 
 <template>
-  <div ref="deskEl" class="desk" :class="{ open, zoomfit: ZOOM }">
+  <div ref="deskEl" class="desk" :class="{ open, closing, zoomfit: ZOOM }">
     <div id="stage" ref="stage">
       <header class="topbar">
-        <span></span>
-        <nav aria-label="Contact links">
-          <a :href="mailto()">Email →</a>
-          <a :href="site.linkedin" target="_blank" rel="noopener">LinkedIn →</a>
-          <a :href="site.resume" target="_blank" rel="noopener">Resume →</a>
+        <button type="button" class="brand" :tabindex="open ? -1 : 0" @click="go('cover')">
+          {{ site.name }}
+        </button>
+        <nav class="secnav" aria-label="Sections">
+          <button
+            v-for="t in NAV"
+            :key="t"
+            type="button"
+            :aria-current="section === t ? 'page' : undefined"
+            @click="go(t)"
+          >
+            {{ LABEL[t] }}
+          </button>
+        </nav>
+        <nav class="iconnav" aria-label="Contact links">
+          <a :href="mailto()" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+          </a>
+          <a
+            :href="site.linkedin"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />
+            </svg>
+          </a>
+          <a
+            :href="site.resume"
+            target="_blank"
+            rel="noopener"
+            aria-label="Resume (PDF)"
+            title="Resume (PDF)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+              <path d="M14 3v5h5M12 11v6M9 14l3 3 3-3" />
+            </svg>
+          </a>
         </nav>
       </header>
       <button type="button" class="closefolder" :tabindex="open ? 0 : -1" @click="go('cover')">
@@ -242,6 +314,8 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
         <span>Now</span><b>{{ now.title }},<br />{{ now.meta.split(' · ')[0] }}</b>
       </p>
       <p class="foot">© {{ new Date().getFullYear() }} {{ site.name }}</p>
+
+      <DeskItems :open="open" />
 
       <!-- Tucked behind the closed cover: a postcard on top -->
       <div class="peekers" :inert="open">
@@ -253,7 +327,13 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
         </button>
       </div>
 
-      <div ref="folder" class="folder" @pointerdown="onDown">
+      <div
+        ref="folder"
+        class="folder"
+        @pointerdown="onDown"
+        @mouseover="hoverShut"
+        @mouseleave="leaveShut"
+      >
         <!-- The binder itself: back cover with the spine and screw posts the pages hang on -->
         <div class="bcover" aria-hidden="true">
           <span class="post" style="top: 22%"></span>
@@ -270,6 +350,7 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
           :style="{
             transform: ps[i]!.transform,
             transitionDelay: `${ps[i]!.delay}ms`,
+            transitionDuration: `${ps[i]!.dur}ms`,
             zIndex: ps[i]!.z,
           }"
         >
@@ -288,7 +369,6 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
               </div>
               <LogoMark class="cmark" />
               <div class="spine"></div>
-              <NameSticker />
               <button type="button" class="sr-only" @click="go('work')">Open the folder</button>
             </template>
             <div v-else class="content" :inert="K !== i">
@@ -322,7 +402,7 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
               @mouseenter="peek = i"
               @mouseleave="peek = -1"
             >
-              <span>{{ pg.s }}</span>
+              <span>{{ label(pg.s) }}</span>
             </button>
           </div>
 
@@ -356,7 +436,7 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
               @mouseenter="peek = i"
               @mouseleave="peek = -1"
             >
-              <span>{{ pg.s }}</span>
+              <span>{{ label(pg.s) }}</span>
             </button>
           </div>
         </div>

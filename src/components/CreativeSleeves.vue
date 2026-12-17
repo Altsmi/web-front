@@ -45,11 +45,17 @@ const measure = (slug: string, e: Event) => {
 
 /**
  * Opening: the print is pulled up out of its sleeve first, then lifted out (see PrintLightbox).
- * Closing is the reverse: it lands above its sleeve and slides back down into it.
+ * Closing: it flies straight back into its sleeve and hands over to the small print there.
  */
-const { printSlug } = useFolder()
-/** Thumbs wait until the first screen is done, unless the visitor opened Creative directly. */
+const { printSlug, section } = useFolder()
+/**
+ * Thumbs wait until the first screen is done, unless the visitor opened Creative directly,
+ * and load at once when Creative is opened before that.
+ */
 const ready = useAfterFirstPaint(location.pathname.startsWith('/creative'))
+watch(section, (s) => {
+  if (s === 'creative') ready.value = true
+})
 const out = ref(printSlug.value)
 const pulled = ref(printSlug.value)
 let timers: number[] = []
@@ -84,11 +90,9 @@ watch(printSlug, (slug) => {
     out.value = pulled.value = slug
     return
   }
-  // Wait for the print to fly home above its sleeve, then slide it back in.
-  timers.push(
-    window.setTimeout(() => (out.value = null), 490),
-    window.setTimeout(() => (pulled.value = null), 530),
-  )
+  // The print flies straight into its sleeve; the small one fades in under it as it lands.
+  pulled.value = null
+  timers.push(window.setTimeout(() => (out.value = null), 340))
 })
 </script>
 
