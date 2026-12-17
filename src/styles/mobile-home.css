@@ -176,6 +176,8 @@
   margin-bottom: 6px;
 }
 .mob .m-strip span {
+  display: block;
+  text-wrap: balance;
   font: 400 11.5px/20px var(--mono);
   color: #3a3631;
 }

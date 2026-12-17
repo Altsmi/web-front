@@ -168,7 +168,7 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
         <div class="m-strip">
           <b>{{ site.role }}</b>
           <span
-            >Brand designer moving into product. I make the logo, then the app it
+            >Brand designer moving into product. I&nbsp;make the logo, then the app it
             lives&nbsp;in.</span
           >
         </div>

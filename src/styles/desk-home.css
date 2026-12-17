@@ -156,8 +156,11 @@
   margin-bottom: 10px;
 }
 .strip span {
+  display: block;
   font: 400 14px/26px var(--mono);
   color: #3a3631;
+  /* even lines: no single word left on the last line */
+  text-wrap: balance;
 }
 
 /* Right side: a dotted loop to the first tab, and a sticky note */
