@@ -293,18 +293,6 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
               <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />
             </svg>
           </a>
-          <a
-            :href="site.resume"
-            target="_blank"
-            rel="noopener"
-            aria-label="Resume (PDF)"
-            title="Resume (PDF)"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-              <path d="M14 3v5h5M12 11v6M9 14l3 3 3-3" />
-            </svg>
-          </a>
         </nav>
       </header>
       <button type="button" class="closefolder" :tabindex="open ? 0 : -1" @click="go('cover')">
