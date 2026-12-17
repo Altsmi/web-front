@@ -184,12 +184,13 @@
 }
 .sticky {
   position: absolute;
-  left: 1150px;
-  top: 560px;
-  width: 212px;
-  height: 150px;
+  z-index: 1;
+  left: 1196px;
+  top: 500px;
+  width: 190px;
+  height: 140px;
   padding: 30px 22px;
-  font: 700 28px/1.15 var(--hand);
+  font: 700 27px/1.15 var(--hand);
   color: #3a2a2c;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.05), transparent 18%), #f3d9df;
   box-shadow:
@@ -462,4 +463,40 @@
 }
 .deskitems.intro .h-loop {
   animation: draw 0.9s cubic-bezier(0.5, 0, 0.3, 1) 1s both;
+}
+
+/* Résumé: page one of the real PDF, lying under the sticky note. Click downloads it. */
+.resumesheet {
+  position: absolute;
+  left: 1086px;
+  top: 548px;
+  width: 226px;
+  transform: rotate(-5deg);
+  transition: transform 0.3s var(--ease);
+}
+.resumesheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  box-shadow: var(--lay);
+}
+.resumesheet .rs-lbl {
+  position: absolute;
+  left: 6px;
+  bottom: -40px;
+  white-space: nowrap;
+  font: 700 24px/1 var(--hand);
+  color: var(--red);
+}
+.resumesheet:hover,
+.resumesheet:focus-visible {
+  transform: translateY(-8px) rotate(-3deg);
+}
+.deskitems.intro .resumesheet {
+  animation: settle 0.6s var(--ease) 0.38s both;
+}
+/* On the desk the résumé lies there, so the bar drops its icon until the binder opens */
+.desk:not(.open) .iconnav a[href$='.pdf'] {
+  display: none;
 }

@@ -6,7 +6,7 @@ import { site } from '@/data/site'
 
 /**
  * The desk around the shut binder: a polaroid of me and a torn note with the role on the left,
- * a dotted hint to the divider tabs and a sticky note on the right.
+ * a dotted hint to the divider tabs, and my résumé with a sticky note on it on the right.
  * Hidden (and inert) while the binder is open.
  */
 defineProps<{ open: boolean }>()
@@ -39,6 +39,12 @@ onMounted(() => {
       </svg>
       <span class="h-note">start with a tab</span>
     </div>
+
+    <a class="resumesheet" :href="site.resume" target="_blank" rel="noopener">
+      <img src="/resume-page-sm.webp" alt="" width="442" height="572" decoding="async" />
+      <span class="rs-lbl">my résumé, PDF ↓</span>
+      <span class="sr-only">Résumé (PDF)</span>
+    </a>
 
     <button type="button" class="sticky" @click="go('contact')">
       <span class="st-t">Open to<br />junior roles.</span><span class="sr-only"> Contact me</span>

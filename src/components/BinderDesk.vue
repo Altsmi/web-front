@@ -89,6 +89,13 @@ function place(i: number, k: number) {
   const n = i === 0 ? 0 : flip ? i - 1 : i - k
   return `translate(${flip ? -n * 3 : n * 4}px, ${flip ? n * 2 : n * 5}px) rotateY(${flip ? -180 : 0}deg)`
 }
+/** Shut binder under the pointer: the cover starts to open (with the lift in CSS). */
+function hoverShut() {
+  if (!open.value && peek.value < 0) peek.value = 0
+}
+function leaveShut() {
+  if (!open.value) peek.value = -1
+}
 function setZ() {
   ps.forEach((p, i) => (p.z = i < K.value ? 10 + i : 30 - i))
 }
@@ -102,9 +109,9 @@ function flipTo(k: number) {
   // Leaving the desk: let the binder come forward to its spot before the cover turns.
   // From the shut binder everything runs a little quicker; flips inside the open binder don't.
   const fromShut = prev === 0
-  const lead = fromShut ? 260 : 0
-  const step = fromShut ? 100 : 150
-  const dur = fromShut ? 640 : 850
+  const lead = fromShut ? 380 : 0
+  const step = fromShut ? 130 : 150
+  const dur = fromShut ? 780 : 850
   let last = 0
   ps.forEach((p, i) => {
     const was = i < prev
@@ -311,7 +318,13 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
         </button>
       </div>
 
-      <div ref="folder" class="folder" @pointerdown="onDown">
+      <div
+        ref="folder"
+        class="folder"
+        @pointerdown="onDown"
+        @mouseover="hoverShut"
+        @mouseleave="leaveShut"
+      >
         <!-- The binder itself: back cover with the spine and screw posts the pages hang on -->
         <div class="bcover" aria-hidden="true">
           <span class="post" style="top: 22%"></span>
