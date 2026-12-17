@@ -45,7 +45,7 @@ const measure = (slug: string, e: Event) => {
 
 /**
  * Opening: the print is pulled up out of its sleeve first, then lifted out (see PrintLightbox).
- * Closing: it flies straight back into its sleeve and hands over to the small print there.
+ * Closing is the reverse: it lands above its sleeve, then slides back down into it.
  */
 const { printSlug, section } = useFolder()
 /**
@@ -58,6 +58,8 @@ watch(section, (s) => {
 })
 const out = ref(printSlug.value)
 const pulled = ref(printSlug.value)
+/** The print sliding back down into its sleeve after it was put back. */
+const homing = ref<string | null>(null)
 let timers: number[] = []
 const clear = () => {
   timers.forEach(clearTimeout)
@@ -90,9 +92,20 @@ watch(printSlug, (slug) => {
     out.value = pulled.value = slug
     return
   }
-  // The print flies straight into its sleeve; the small one fades in under it as it lands.
-  pulled.value = null
-  timers.push(window.setTimeout(() => (out.value = null), 340))
+  // The print lands above its sleeve, the small one takes over there, then slides back in.
+  if (still()) {
+    out.value = pulled.value = null
+    return
+  }
+  const back = pulled.value
+  timers.push(
+    window.setTimeout(() => (out.value = null), 390),
+    window.setTimeout(() => {
+      pulled.value = null
+      homing.value = back
+    }, 400),
+    window.setTimeout(() => (homing.value = null), 850),
+  )
 })
 </script>
 
@@ -127,7 +140,7 @@ watch(printSlug, (slug) => {
           <button
             type="button"
             class="pc print"
-            :class="{ gone: out === p.slug, pull: pulled === p.slug }"
+            :class="{ gone: out === p.slug, pull: pulled === p.slug, home: homing === p.slug }"
             :data-slug="p.slug"
             :aria-label="`Open ${p.title}`"
             @click="open(p.slug)"
