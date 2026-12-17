@@ -934,6 +934,14 @@ textarea:focus-visible {
 .slot:has(.pull) {
   z-index: 6;
 }
+/* Put back: it slides down into the sleeve in one smooth move, no pause at the top */
+.sleeves .pc.print.home {
+  z-index: 4;
+  transition: transform 0.4s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.slot:has(.home) {
+  z-index: 6;
+}
 .sleeves .pc.print.gone {
   opacity: 0;
   pointer-events: none;
