@@ -205,11 +205,15 @@ async function flyHome(slug: string) {
   b.style.transform = 'rotate(-1.2deg)'
   b.style.opacity = '1'
   b.style.zIndex = '3'
+  // Measure the sleeve's print where it rests, not part way down from being pulled up.
+  src.style.transition = 'none'
+  void src.offsetWidth
   const to = overSource(src)
+  src.style.transition = ''
 
   if (index.value === 0) {
     void b.offsetWidth
-    b.style.transition = 'transform 0.48s var(--ease), opacity 0.06s 0.44s linear'
+    b.style.transition = 'transform 0.48s var(--ease), opacity 0.18s 0.32s linear'
     b.style.transform = to
     b.style.opacity = '0'
     window.setTimeout(reset, 520)

@@ -239,6 +239,7 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
   <div ref="deskEl" class="desk" :class="{ open, zoomfit: ZOOM }">
     <div id="stage" ref="stage">
       <header class="topbar">
+        <button type="button" class="brand" @click="go('cover')">{{ site.name }}</button>
         <nav class="secnav" aria-label="Sections">
           <button
             v-for="t in NAV"

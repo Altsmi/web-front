@@ -81,59 +81,16 @@
   background-blend-mode: multiply;
 }
 
-/* Name cut from paper pieces, one straight line */
-.papername {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 40px;
-  display: flex;
-  justify-content: center;
-  gap: 5px;
-}
-.papername .gap {
-  width: 26px;
-}
-.papername .np {
-  display: inline-grid;
-  place-items: center;
-  min-width: 70px;
-  height: 98px;
-  padding: 0 7px;
-  font: 400 88px/1 var(--display);
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  background-color: var(--paper);
-  background-image: var(--tex-paper);
-  background-size: 256px;
-  background-blend-mode: multiply;
-  box-shadow: var(--lay);
-  clip-path: polygon(1% 2%, 99% 0, 100% 97%, 0 100%);
-}
-.papername .np:nth-child(odd) {
-  clip-path: polygon(0 0, 100% 2%, 99% 100%, 1% 97%);
-}
-.papername .np.w {
-  background-color: #fbfaf6;
-}
-.papername .np.k {
-  background-color: #d7c29b;
-}
-.papername .np.r {
-  background-color: var(--red);
-  color: var(--cream);
-}
-.papername .np.n {
-  background-color: #1e1c1b;
-  color: var(--cream);
-}
-
 /* Bottom strip: role and the graphic design start, on a torn note sheet taped down */
-.strip {
+.rolenote {
   position: absolute;
-  left: 64px;
-  top: 650px;
+  left: 44px;
+  top: 600px;
   width: 384px;
+  transform: rotate(-1.5deg);
+}
+.strip {
+  position: relative;
   padding: 30px 26px 30px 44px;
   background-color: #fbf9f3;
   background-image:
@@ -175,9 +132,8 @@
     6% 94%,
     0 97%
   );
-  transform: rotate(-1.5deg);
 }
-.strip .tape {
+.rolenote .tape {
   position: absolute;
   left: 50%;
   top: -2px;
@@ -193,38 +149,53 @@
   text-transform: uppercase;
   margin-bottom: 10px;
 }
-.strip span:not(.tape) {
+.strip span {
   font: 400 14px/26px var(--mono);
   color: #3a3631;
 }
 
-/* Hint on the right: a hand note with arrows to the divider tabs */
+/* Right side: a dotted loop to the first tab, and a sticky note */
 .hint {
   position: absolute;
-  left: 966px;
-  top: 300px;
-  width: 300px;
-  height: 360px;
-  pointer-events: none;
+  left: 968px;
+  top: 214px;
+  width: 320px;
+  height: 260px;
 }
-.hint .h-note {
-  position: absolute;
-  left: 156px;
-  top: 122px;
-  width: 170px;
-  font: 700 26px/1.05 var(--hand);
-  color: var(--red);
-  transform: rotate(-4deg);
-}
-.hint .h-arrows {
-  position: absolute;
-  inset: 0;
+.hint .h-loop {
   width: 100%;
   height: 100%;
   stroke: var(--red);
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.hint .h-loop .dots {
+  stroke-dasharray: 2 9;
+}
+.hint .h-note {
+  position: absolute;
+  left: 176px;
+  top: 222px;
+  white-space: nowrap;
+  font: 700 26px/1 var(--hand);
+  color: var(--red);
+  transform: rotate(-4deg);
+}
+.sticky {
+  position: absolute;
+  left: 1150px;
+  top: 560px;
+  width: 212px;
+  height: 190px;
+  padding: 26px 22px;
+  font: 700 28px/1.15 var(--hand);
+  color: #3a2a2c;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05), transparent 18%), #f3d9df;
+  box-shadow:
+    0 1px 1px rgba(40, 32, 20, 0.25),
+    0 14px 20px -10px rgba(40, 32, 20, 0.35);
+  transform: rotate(4deg);
 }
 
 /* Closing: the pages turn back first, then the binder goes back to its spot on the desk
@@ -295,13 +266,10 @@
   stroke-linejoin: round;
 }
 
-/* Make room for the bar: name and binder sit a little lower */
-.papername {
-  top: 92px;
-}
+/* The shut binder sits a little smaller, just under the bar */
 .desk:not(.open) .folder,
 .desk:not(.open) .peekers {
-  transform: translateY(70px) scale(0.72);
+  transform: translateY(14px) scale(0.78);
 }
 
 /* Bigger divider tabs, easier to read and hit */
@@ -317,12 +285,17 @@
 /* Polaroid of me, taped down left of the binder */
 .deskphoto {
   position: absolute;
-  left: 170px;
-  top: 300px;
+  left: 190px;
+  top: 230px;
   width: 210px;
   transform: rotate(-5deg);
 }
 .deskphoto .polaroid {
+  position: relative;
+  left: 0;
+  top: 0;
+  rotate: none;
+  margin: 0;
   padding: 12px 12px 0;
   background-color: #fbfaf6;
   box-shadow: var(--lay);
@@ -333,12 +306,24 @@
 }
 .deskphoto .tape {
   position: absolute;
-  z-index: 1;
+  z-index: 4;
   left: 50%;
-  top: -12px;
+  top: -13px;
   width: 96px;
   height: 26px;
   transform: translateX(-50%) rotate(-4deg);
   background: rgba(226, 212, 176, 0.82);
   clip-path: polygon(2% 0, 98% 6%, 100% 100%, 0 94%);
+}
+
+/* Name in the top bar, left */
+.desk .topbar,
+.desk:not(.open) .topbar {
+  justify-content: space-between;
+}
+.desk .topbar .brand {
+  font: 400 20px/1 var(--display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--ink);
 }

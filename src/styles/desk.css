@@ -536,7 +536,10 @@ button.row:hover b,
   max-width: 360px;
 }
 
-/* Work: stack of case sheets */
+/* Work: stack of case sheets. While one is shuffled it leaves the folder, not clipped by it. */
+.desk .content:has(.doc.shuf) {
+  overflow: visible;
+}
 .desk .stack {
   position: absolute;
   left: 22px;
@@ -616,8 +619,8 @@ button.row:hover b,
   }
   42%,
   56% {
-    translate: 340px -14px;
-    rotate: 7deg;
+    translate: 420px -30px;
+    rotate: 8deg;
   }
   100% {
     translate: 0 0;
