@@ -78,7 +78,7 @@ function fit() {
 
 /* ---------- page flips ---------- */
 const K = ref(SECTIONS.indexOf(section.value))
-const ps = reactive(pages.map(() => ({ transform: '', delay: 0, z: 0 })))
+const ps = reactive(pages.map(() => ({ transform: '', delay: 0, dur: 850, z: 0 })))
 const peek = ref(-1)
 const timers: number[] = []
 
@@ -100,7 +100,11 @@ function flipTo(k: number) {
   const prev = K.value
   K.value = k
   // Leaving the desk: let the binder come forward to its spot before the cover turns.
-  const lead = prev === 0 ? 450 : 0
+  // From the shut binder everything runs a little quicker; flips inside the open binder don't.
+  const fromShut = prev === 0
+  const lead = fromShut ? 260 : 0
+  const step = fromShut ? 100 : 150
+  const dur = fromShut ? 640 : 850
   let last = 0
   ps.forEach((p, i) => {
     const was = i < prev
@@ -108,15 +112,16 @@ function flipTo(k: number) {
     let d = 0
     if (was !== now) {
       const n = k > prev ? i - prev : prev - 1 - i
-      d = lead + n * 150
+      d = lead + n * step
       last = Math.max(last, d)
       const z = 60 + (k > prev ? i : 10 - i)
       timers.push(window.setTimeout(() => (p.z = z), d))
     }
     p.delay = d
+    p.dur = dur
     p.transform = place(i, k)
   })
-  timers.push(window.setTimeout(setZ, last + 700))
+  timers.push(window.setTimeout(setZ, last + dur - 150))
 }
 ps.forEach((p, i) => (p.transform = place(i, K.value)))
 setZ()
@@ -321,6 +326,7 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
           :style="{
             transform: ps[i]!.transform,
             transitionDelay: `${ps[i]!.delay}ms`,
+            transitionDuration: `${ps[i]!.dur}ms`,
             zIndex: ps[i]!.z,
           }"
         >

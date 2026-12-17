@@ -867,6 +867,10 @@ textarea:focus-visible {
     transform 0.35s var(--ease),
     opacity 0.3s ease-out;
 }
+/* Until a thumb has a source it stays blank paper, never a broken image icon */
+.sleeves .pc img:not([src]) {
+  visibility: hidden;
+}
 .sleeves .pc img {
   display: block;
   width: 100%;
