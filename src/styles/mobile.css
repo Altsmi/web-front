@@ -281,6 +281,13 @@
 .mob .doc h3 {
   font: 400 28px/1 var(--display);
 }
+.mob .doc .meta {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--mute);
+  text-transform: uppercase;
+  margin: 6px 0 12px;
+}
 .mob .doc .pic {
   height: 150px;
 }
