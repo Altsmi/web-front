@@ -18,15 +18,9 @@
     20px 20px,
     20px 20px;
 }
-/* Ruler ticks along the top edge, on the same lines as the grid: short every 20px, long every 100px */
+/* No ruler strip on the desk: it sat above the light and never matched the grid */
 .desk::before {
-  height: 24px;
-  background:
-    linear-gradient(90deg, rgba(40, 36, 28, 0.34) 1px, transparent 1px) center top / 100px 20px
-      repeat-x,
-    linear-gradient(90deg, rgba(40, 36, 28, 0.22) 1px, transparent 1px) center top / 20px 9px
-      repeat-x;
-  mask: none;
+  content: none;
 }
 .desk::after {
   background: radial-gradient(
