@@ -375,3 +375,70 @@
 .cards .cardback svg {
   fill: var(--cream);
 }
+
+/* Top bar: section names in the middle, contact links as icons on the right.
+   Always there, on the desk too. */
+.desk .topbar,
+.desk:not(.open) .topbar {
+  opacity: 1;
+  pointer-events: auto;
+  justify-content: flex-end;
+  align-items: center;
+}
+.desk .secnav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 36px;
+}
+.desk .secnav button {
+  font: 700 13px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 6px 0;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s;
+}
+.desk .secnav button:hover,
+.desk .secnav button[aria-current='page'] {
+  text-decoration-color: var(--red);
+}
+.desk .topbar .iconnav {
+  display: flex;
+  gap: 6px;
+}
+.desk .topbar .iconnav a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.desk .topbar .iconnav a:hover {
+  background: rgba(32, 29, 28, 0.08);
+  text-decoration: none;
+}
+.desk .iconnav svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Make room for the bar: name and binder sit a little lower */
+.papername {
+  top: 92px;
+}
+.desk:not(.open) .folder,
+.desk:not(.open) .peekers {
+  transform: translateY(70px) scale(0.72);
+}

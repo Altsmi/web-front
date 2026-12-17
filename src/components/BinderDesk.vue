@@ -44,6 +44,7 @@ const TAB: Record<
   about: { top: 386, color: 'var(--about)', inner: 'var(--about-in)', text: 'var(--ink)' },
   contact: { top: 564, color: 'var(--contact)', inner: 'var(--contact-in)', text: 'var(--ink)' },
 }
+const NAV = ['work', 'creative', 'about', 'contact'] as const
 const pages = SECTIONS.map((s, i) => ({
   s,
   next: SECTIONS[i + 1],
@@ -231,11 +232,48 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
   <div ref="deskEl" class="desk" :class="{ open, zoomfit: ZOOM }">
     <div id="stage" ref="stage">
       <header class="topbar">
-        <span></span>
-        <nav aria-label="Contact links">
-          <a :href="mailto()">Email →</a>
-          <a :href="site.linkedin" target="_blank" rel="noopener">LinkedIn →</a>
-          <a :href="site.resume" target="_blank" rel="noopener">Resume →</a>
+        <nav class="secnav" aria-label="Sections">
+          <button
+            v-for="t in NAV"
+            :key="t"
+            type="button"
+            :aria-current="section === t ? 'page' : undefined"
+            @click="go(t)"
+          >
+            {{ t }}
+          </button>
+        </nav>
+        <nav class="iconnav" aria-label="Contact links">
+          <a :href="mailto()" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+          </a>
+          <a
+            :href="site.linkedin"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />
+            </svg>
+          </a>
+          <a
+            :href="site.resume"
+            target="_blank"
+            rel="noopener"
+            aria-label="Resume (PDF)"
+            title="Resume (PDF)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+              <path d="M14 3v5h5M12 11v6M9 14l3 3 3-3" />
+            </svg>
+          </a>
         </nav>
       </header>
       <button type="button" class="closefolder" :tabindex="open ? 0 : -1" @click="go('cover')">
