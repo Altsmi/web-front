@@ -89,6 +89,9 @@ function place(i: number, k: number) {
   const n = i === 0 ? 0 : flip ? i - 1 : i - k
   return `translate(${flip ? -n * 3 : n * 4}px, ${flip ? n * 2 : n * 5}px) rotateY(${flip ? -180 : 0}deg)`
 }
+const closing = ref(false)
+let closingT = 0
+
 /** Shut binder under the pointer: the cover starts to open (with the lift in CSS). */
 function hoverShut() {
   if (!open.value && peek.value < 0) peek.value = 0
@@ -109,6 +112,12 @@ function flipTo(k: number) {
   // Leaving the desk: let the binder come forward to its spot before the cover turns.
   // From the shut binder everything runs a little quicker; flips inside the open binder don't.
   const fromShut = prev === 0
+  // Closing: the binder waits for the pages to turn back before it moves (see desk-home.css).
+  if (k === 0 && prev > 0) {
+    closing.value = true
+    window.clearTimeout(closingT)
+    closingT = window.setTimeout(() => (closing.value = false), 1600)
+  }
   const lead = fromShut ? 380 : 0
   const step = fromShut ? 130 : 150
   const dur = fromShut ? 780 : 850
@@ -248,7 +257,7 @@ useInertBehind(deskEl, () => !!caseSlug.value || !!printSlug.value)
 </script>
 
 <template>
-  <div ref="deskEl" class="desk" :class="{ open, zoomfit: ZOOM }">
+  <div ref="deskEl" class="desk" :class="{ open, closing, zoomfit: ZOOM }">
     <div id="stage" ref="stage">
       <header class="topbar">
         <button type="button" class="brand" :tabindex="open ? -1 : 0" @click="go('cover')">

@@ -201,8 +201,8 @@
 
 /* Closing: the pages turn back first, then the binder goes back to its spot on the desk
    and the desk pieces return. */
-.desk:not(.open) .folder,
-.desk:not(.open) .peekers {
+.desk.closing .folder,
+.desk.closing .peekers {
   transition-delay: 0.6s;
 }
 .deskitems:not(.away) {
@@ -418,9 +418,12 @@
 }
 
 /* The shut binder lifts a little under the pointer */
+/* Same timing as the cover's peek, so the lift and the opening start together */
+.desk:not(.open):not(.closing) .folder {
+  transition: transform 0.3s var(--ease);
+}
 .desk:not(.open) .folder:hover {
   transform: translateY(6px) scale(0.785);
-  transition-duration: 0.35s;
 }
 
 /* First visit: pieces settle onto the desk, then the arrow draws toward the tabs */
