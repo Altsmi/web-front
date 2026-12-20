@@ -1,0 +1,564 @@
+/* Swiss paste-up: paper strips on a printed drafting grid. Dark only. */
+:root {
+  color-scheme: dark;
+  --bg: #161614;
+  --ink: #efede6;
+  --soft: #a8a69b;
+  --mount: #3a3933;
+  --inset: #2c2c27;
+  --glass: rgba(43, 43, 38, 0.7);
+  --sh: rgba(0, 0, 0, 0.55);
+  --line: rgba(202, 204, 194, 0.12);
+  --sub: rgba(202, 204, 194, 0.04);
+  --btn: #efede6;
+  --btn-ink: #161614;
+  --acc: #ec5d3d;
+  --z: 1;
+  --sw: 1440px;
+  --mg: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  background: var(--bg);
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  font:
+    400 16px/24.8px 'Hanken Grotesk',
+    system-ui,
+    sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img {
+  display: block;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+a {
+  color: inherit;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.stage {
+  position: relative;
+  width: var(--sw);
+  zoom: var(--z);
+  margin: 0 auto;
+  clip-path: inset(0 var(--mg));
+}
+.view {
+  animation: fade 0.45s both;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.grid {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* paper strips */
+.g {
+  position: absolute;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  box-shadow: 1px 2px 5px 1px var(--sh);
+  overflow: hidden;
+  transition: background 0.25s;
+  text-decoration: none;
+}
+.g .in {
+  display: block;
+}
+/* the whole strip slides in from its nearest side */
+.g.l,
+.g.r {
+  transition:
+    transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.9s ease-out,
+    background 0.25s;
+  transform: translate3d(var(--dx, 0), 0, 0);
+  opacity: var(--o0, 1);
+  will-change: transform;
+}
+.g.l.seen,
+.g.r.seen {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.act {
+  cursor: pointer;
+}
+.g.act:hover,
+.g.act:focus-visible {
+  background: color-mix(in srgb, var(--acc) 16%, var(--glass));
+}
+.act:focus-visible,
+.btn:focus-visible,
+.tile:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 5px 8px;
+  font: 700 35px/37px 'Hanken Grotesk';
+  letter-spacing: -1.2px;
+}
+.head.lt {
+  justify-content: flex-start;
+}
+.md .head.lt {
+  font-size: 32px;
+}
+.lab {
+  display: flex;
+  align-items: center;
+  padding: 2px 8px;
+  font: 500 14px/16px 'Hanken Grotesk';
+  letter-spacing: 0.13px;
+}
+.lab.s {
+  color: var(--soft);
+}
+.lab.wrap {
+  line-height: 18px;
+}
+.lab.nav {
+  font-size: 16px;
+}
+.lnk {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 8px 0 6px;
+  font: 500 13px/16px 'Hanken Grotesk';
+  letter-spacing: 0.13px;
+}
+.lnk .in {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.lnk svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.card {
+  padding: 0 8px;
+}
+.disp {
+  font: 800 60px/49.6px 'Hanken Grotesk';
+  letter-spacing: -2.75px;
+}
+.disp.name {
+  margin-top: 12.4px;
+}
+.disp.title {
+  margin-top: 24.8px;
+}
+.disp.six {
+  color: var(--acc);
+  font-size: 120px;
+  line-height: 99.2px;
+}
+.disp.six.mid {
+  font-size: 80px;
+}
+.disp.six.small {
+  font-size: 49.6px;
+}
+.disp.stat {
+  margin-top: 12.4px;
+  color: var(--acc);
+}
+.sec {
+  display: block;
+  font: 700 35px/37px 'Hanken Grotesk';
+  letter-spacing: -1.2px;
+  text-wrap: balance;
+}
+.ct {
+  font: 500 22px/24.8px 'Hanken Grotesk';
+}
+.ct.gap {
+  margin-top: 24.8px;
+}
+.cap {
+  font: 500 13px/24.8px 'Hanken Grotesk';
+  color: var(--soft);
+}
+.cap.ink {
+  color: var(--ink);
+}
+.lb {
+  font: 500 14px/16px 'Hanken Grotesk';
+}
+.card .lb.soft {
+  color: var(--soft);
+  line-height: 24.8px;
+}
+.lb.strong {
+  font: 700 15px/24.8px 'Hanken Grotesk';
+}
+.intro {
+  font: 400 15px/24.8px 'Hanken Grotesk';
+  margin-top: 24.8px;
+}
+.soft {
+  color: var(--soft);
+}
+p.gap,
+.tx p + p {
+  margin-top: 24.8px;
+}
+.tx p:has(> b:first-child) + p:has(> b:first-child) {
+  margin-top: 0;
+}
+b {
+  font-weight: 700;
+}
+.ph {
+  color: var(--acc);
+}
+.tx {
+  position: absolute;
+  text-wrap: pretty;
+}
+.meta {
+  display: grid;
+  gap: 0 12px;
+  font: 500 13px/24.8px 'Hanken Grotesk';
+}
+.bg {
+  display: grid;
+  font-size: 16px;
+}
+.bg > * {
+  height: 49.6px;
+  padding-top: 4px;
+}
+.bg > .lb {
+  padding-top: 7px;
+  font: 500 14px/18px 'Hanken Grotesk';
+}
+.bgrow {
+  padding: 4px 0 8px;
+}
+.bgrow .small {
+  font-size: 14px;
+  line-height: 20px;
+}
+.head.two {
+  text-align: right;
+  line-height: 31px;
+}
+
+.btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 0 8px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  font: 500 14px/18px 'Hanken Grotesk';
+  letter-spacing: 0.13px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.btn svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s;
+}
+.btn:hover svg {
+  transform: translateX(4px);
+}
+.btn:hover {
+  background: color-mix(in srgb, var(--acc) 22%, var(--btn));
+}
+
+/* image mounts: never cropped, the gap takes the image's own edge colour */
+.m {
+  position: absolute;
+  display: block;
+  background: var(--mount);
+  overflow: hidden;
+}
+.m img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s;
+}
+.m.cover img {
+  object-fit: cover;
+}
+.m.act::after,
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--acc);
+  opacity: 0;
+  mix-blend-mode: multiply;
+  transition: opacity 0.25s;
+}
+.m.act:hover::after,
+.tile:hover::after {
+  opacity: 0.22;
+}
+.m.act:hover img {
+  transform: scale(1.02);
+}
+
+/* mosaic of all work */
+.mos {
+  position: absolute;
+  overflow: hidden;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  box-shadow: 1px 2px 5px 1px var(--sh);
+}
+.mcol {
+  position: absolute;
+  top: 0;
+  will-change: transform;
+}
+.tile {
+  position: absolute;
+  left: 0;
+  display: block;
+  background: var(--mount);
+  overflow: hidden;
+}
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.tile .tag {
+  left: 8px;
+  bottom: 8px;
+  z-index: 1;
+  height: 24.8px;
+  background: rgba(251, 249, 242, 0.85);
+  color: #22221f;
+  transform: translateX(-120%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tile:hover .tag,
+.tile:focus-visible .tag {
+  transform: none;
+}
+.flt[aria-pressed='true'] {
+  color: var(--acc);
+}
+.flt[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 3px;
+  height: 2px;
+  background: var(--acc);
+}
+
+/* overlays: full case panel and image viewer */
+.ov {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  visibility: hidden;
+  transition: visibility 0s linear 0.75s;
+}
+.ov.on {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.dim {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+.ov.on .dim {
+  opacity: 0.45;
+}
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: calc(100vh / var(--pz, 1));
+  zoom: var(--pz, 1);
+  background: var(--bg);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(100%);
+  transition: transform 0.6s cubic-bezier(0.6, 0, 0.8, 0.3);
+  box-shadow: -8px 0 24px rgba(20, 18, 15, 0.25);
+}
+.ov.on .panel {
+  transform: none;
+  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pin {
+  position: relative;
+  clip-path: inset(0 var(--mg));
+}
+.lb-ov {
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.lb-ov.on {
+  opacity: 1;
+}
+.lb-ov.out {
+  transition:
+    opacity 0.35s 0.25s,
+    visibility 0s linear 0.7s;
+}
+.lb-ov.out .g.l,
+.lb-ov.out .g.r {
+  transition:
+    transform 0.5s cubic-bezier(0.4, 0, 0.7, 0.4),
+    opacity 0.4s ease-in,
+    background 0.25s;
+}
+.lbs {
+  position: relative;
+  zoom: var(--lz, 1);
+  clip-path: inset(0 var(--mg));
+}
+.lbimg {
+  position: absolute;
+  transition:
+    opacity 0.35s,
+    transform 0.45s cubic-bezier(0.6, 0, 0.8, 0.3);
+}
+.lb-ov.out .lbimg {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.lbimg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: opacity 0.25s;
+}
+.md .lbimg img {
+  object-position: left top;
+}
+.th {
+  position: absolute;
+  background: var(--inset);
+  overflow: hidden;
+  outline-offset: -2px;
+}
+.th img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.th[aria-current='true'] {
+  outline: 3px solid var(--acc);
+}
+.th:hover {
+  outline: 2px solid var(--acc);
+}
+
+/* tablet (3 columns) and phone (2 columns) type */
+.mt .disp {
+  font-size: 44px;
+  letter-spacing: -1.6px;
+}
+.mt .head,
+.mt .sec {
+  font-size: 30px;
+  line-height: 34px;
+  letter-spacing: -0.8px;
+}
+.mt .ct {
+  font-size: 20px;
+}
+.mp .disp {
+  font-size: 38px;
+  letter-spacing: -1.3px;
+}
+.mp .head,
+.mp .sec {
+  font-size: 26px;
+  line-height: 30px;
+  letter-spacing: -0.6px;
+}
+.mp .ct {
+  font-size: 18px;
+}
+.mp .head.two {
+  line-height: 31px;
+}
+.mt .disp.six.big,
+.mp .disp.six.big {
+  font-size: 120px;
+  line-height: 99.2px;
+}
+.mt .disp.six:not(.big),
+.mp .disp.six:not(.big) {
+  font-size: 44px;
+  line-height: 49.6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  .g.l,
+  .g.r {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+.head.lt.two {
+  text-align: left;
+}

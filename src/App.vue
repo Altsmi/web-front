@@ -1,78 +1,337 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
-import BinderDesk from '@/components/BinderDesk.vue'
-import BinderMobile from '@/components/BinderMobile.vue'
-import { useFolder } from '@/composables/useFolder'
-import { useMedia } from '@/composables/useMedia'
-import { caseStudies } from '@/data/caseStudies'
+import { computed, nextTick, ref, watch, watchEffect } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { caseStudies, findCase, nextCase, type CaseStudy } from '@/data/caseStudies'
+import { findDesign, thumbOf } from '@/data/designProjects'
+import { site } from '@/data/site'
+import { CFG, md, type Act } from '@/swiss/layout'
+import { MOS, aboutPage, casePanel, homePage, lightboxPage, projectPage } from '@/swiss/pages'
+import { mode, vh, vw } from '@/swiss/viewport'
+import { unreveal } from '@/swiss/dom'
+import PageStage from '@/swiss/components/PageStage.vue'
+import WorkMosaic from '@/swiss/components/WorkMosaic.vue'
 
-const mobile = useMedia('(max-width: 899px)')
-const { section, caseSlug, printSlug, go, closeCase, closePrint } = useFolder()
+const route = useRoute()
+const router = useRouter()
+const slug = computed(() => String(route.params.slug ?? ''))
+const view = computed(() =>
+  route.name === 'project' || route.name === 'case'
+    ? 'project'
+    : route.name === 'about'
+      ? 'about'
+      : 'home',
+)
+const C = computed(() => CFG[mode.value])
 
-// Which case sheet is on top of the Work stack.
-const file = ref(caseSlug.value ?? caseStudies[0]!.slug)
-watch(caseSlug, (s) => {
-  if (s) file.value = s
+/** Close an overlay page: step back if we came from the page under it, so Back doesn't reopen it. */
+function leaveTo(path: string) {
+  if (history.state?.back === path) router.back()
+  else router.push(path)
+}
+
+/* ---- page under everything ---- */
+const filter = ref('all')
+const current = computed(() => findCase(slug.value) ?? caseStudies[0]!)
+
+/** Every image of a case, in reading order, for the image viewer. */
+function caseImages(c: CaseStudy) {
+  const seen = new Set<string>()
+  const out: { m: string; t: string; alt: string }[] = []
+  const add = (src: string, alt: string) => {
+    if (seen.has(src)) return
+    seen.add(src)
+    out.push({ m: src, t: src, alt })
+  }
+  add((c.banner ?? c.hero).src, (c.banner ?? c.hero).alt)
+  for (const s of c.sections)
+    for (const row of s.images ?? []) for (const im of row) add(im.src, im.caption ?? im.alt)
+  return out
+}
+const idxIn = (c: CaseStudy) => (src: string) =>
+  Math.max(
+    0,
+    caseImages(c).findIndex((x) => x.m === src),
+  )
+
+const page = computed(() => {
+  const m = mode.value
+  if (view.value === 'project')
+    return projectPage(m, current.value, nextCase(current.value.slug), idxIn(current.value))
+  if (view.value === 'about') return aboutPage(m)
+  return homePage(m, filter.value)
 })
+const viewKey = computed(
+  () => `${view.value}-${view.value === 'project' ? current.value.slug : ''}-${mode.value}`,
+)
+
+/* ---- full case panel ---- */
+const panelOpen = computed(() => route.name === 'case')
+const panelCase = ref<CaseStudy>(current.value)
+watch(
+  () => route.name === 'case' && current.value,
+  (c) => {
+    if (c) panelCase.value = c
+  },
+  { immediate: true },
+)
+const panel = computed(() =>
+  casePanel(mode.value, panelCase.value, idxIn(panelCase.value), nextCase(panelCase.value.slug)),
+)
+const panelW = computed(() => ({ d: 874, t: 834, p: 390 })[mode.value])
+const panelEl = ref<HTMLElement>()
+const panelKey = ref(0)
+watch(panelOpen, async (on) => {
+  if (!on) return
+  await nextTick()
+  panelEl.value?.scrollTo(0, 0)
+  setTimeout(() => panelKey.value++, 250)
+  panelEl.value?.querySelector<HTMLElement>('.act')?.focus({ preventScroll: true })
+})
+
+/* ---- image viewer ---- */
+interface Shot {
+  m: string
+  t: string
+  alt: string
+}
+const lb = ref<{ items: Shot[]; title: string; desc?: string; fromRoute: boolean } | null>(null)
+const at = ref(0)
+const lbOn = ref(false)
+const lbOut = ref(false)
+const lbKey = ref(0)
+const lbStage = ref<InstanceType<typeof PageStage>>()
+let outT = 0
+function openViewer(
+  items: Shot[],
+  i: number,
+  title: string,
+  desc: string | undefined,
+  fromRoute: boolean,
+) {
+  clearTimeout(outT)
+  lb.value = { items, title, desc, fromRoute }
+  at.value = i
+  lbOut.value = false
+  lbOn.value = true
+  lbKey.value++
+  nextTick(() =>
+    lbStage.value?.el?.querySelector<HTMLElement>('.act')?.focus({ preventScroll: true }),
+  )
+}
+function closeViewer() {
+  if (!lbOn.value) return
+  const el = lbStage.value?.el
+  if (el) unreveal(el)
+  lbOut.value = true
+  lbOn.value = false
+  outT = window.setTimeout(() => (lbOut.value = false), 800)
+  if (lb.value?.fromRoute && route.name === 'creative') leaveTo('/')
+}
+const shot = computed(() => lb.value?.items[at.value])
+const lbPage = computed(() => {
+  const L = lightboxPage(
+    mode.value,
+    lb.value?.title ?? '',
+    lb.value?.desc,
+    (lb.value?.items ?? []).map((s) => s.t),
+    at.value,
+  )
+  for (const it of L.items)
+    if (it.cls?.includes('alt')) it.html = (it.html ?? '') + md(shot.value?.alt ?? '')
+  return L
+})
+const lbBox = computed(() => lbPage.value.items.find((i) => i.kind === 'lbimg'))
+/** The big image fades out, loads, then fades in. */
+const shown = ref<Shot>()
+const imgOn = ref(true)
+watch(shot, (s) => {
+  if (!s) return
+  imgOn.value = false
+  const n = new Image()
+  n.onload = n.onerror = () => {
+    shown.value = s
+    imgOn.value = true
+  }
+  n.src = s.m
+})
+const step = (d: number) => {
+  const n = lb.value?.items.length ?? 1
+  at.value = (at.value + d + n) % n
+}
+
+// a print's address opens it over the home page
+watch(
+  () => route.name === 'creative' && slug.value,
+  (s) => {
+    if (!s) {
+      if (lb.value?.fromRoute && lbOn.value) closeViewer()
+      return
+    }
+    const p = findDesign(s)
+    if (!p) return
+    openViewer(
+      p.images.map((im) => ({ m: im.src, t: thumbOf(im.src), alt: im.caption ?? im.alt })),
+      0,
+      p.label ?? p.title,
+      p.description,
+      true,
+    )
+  },
+  { immediate: true },
+)
+
+/* ---- actions from strips ---- */
+function onAct(a: Act) {
+  if ('a' in a) {
+    switch (a.a) {
+      case 'case':
+        router.push(`/work/${current.value.slug}/case`)
+        break
+      case 'close':
+        if (lbOn.value) closeViewer()
+        else if (panelOpen.value) leaveTo(`/work/${panelCase.value.slug}`)
+        break
+      case 'img': {
+        const c = panelOpen.value ? panelCase.value : current.value
+        openViewer(caseImages(c), a.i, `${c.title} images`, undefined, false)
+        break
+      }
+      case 'thumb':
+        at.value = a.i
+        break
+      case 'prev':
+        step(-1)
+        break
+      case 'next':
+        step(1)
+        break
+      case 'mail':
+        location.href = `mailto:${site.email}`
+        break
+      case 'filter':
+        filter.value = a.f
+        break
+    }
+  }
+}
 
 function onKey(e: KeyboardEvent) {
-  if (e.key !== 'Escape') return
-  if (printSlug.value) closePrint()
-  else if (caseSlug.value) closeCase()
-  else if (section.value !== 'cover') go('cover')
+  if (e.key === 'Escape') {
+    if (lbOn.value) closeViewer()
+    else if (panelOpen.value) leaveTo(`/work/${panelCase.value.slug}`)
+  }
+  if (lbOn.value && e.key === 'ArrowRight') step(1)
+  if (lbOn.value && e.key === 'ArrowLeft') step(-1)
 }
-onMounted(() => addEventListener('keydown', onKey))
-onBeforeUnmount(() => removeEventListener('keydown', onKey))
+addEventListener('keydown', onKey)
+let sx: number | null = null
+addEventListener('touchstart', (e) => (sx = lbOn.value ? (e.touches[0]?.clientX ?? null) : null), {
+  passive: true,
+})
+addEventListener(
+  'touchend',
+  (e) => {
+    if (sx == null) return
+    const d = (e.changedTouches[0]?.clientX ?? sx) - sx
+    sx = null
+    if (Math.abs(d) > 50 && lbOn.value) step(d < 0 ? 1 : -1)
+  },
+  { passive: true },
+)
 
-// First visit: the cover opens itself once, so people see it's a binder and land on the work.
-// Later visits start closed. Any click, key or navigation first cancels it.
-const SEEN = 'binder-opened'
-const router = useRouter()
-const seen = () => {
-  try {
-    return localStorage.getItem(SEEN) === '1'
-  } catch {
-    return true
-  }
-}
-const remember = () => {
-  try {
-    localStorage.setItem(SEEN, '1')
-  } catch {
-    /* private mode: just open every time */
-  }
-}
-let autoT = 0
-const cancelAuto = () => {
-  window.clearTimeout(autoT)
-  removeEventListener('pointerdown', cancelAuto)
-  removeEventListener('keydown', cancelAuto)
-}
-watch(section, (s) => {
-  if (s !== 'cover') {
-    remember()
-    cancelAuto()
-  }
+/* ---- sizing: the page is drawn at its grid width and zoomed to the window ---- */
+const covered = computed(() => panelOpen.value || lbOn.value)
+watchEffect(() => {
+  const m = mode.value
+  const c = C.value
+  const R = document.documentElement.style
+  const zw = vw.value / c.SW
+  R.setProperty('--sw', c.SW + 'px')
+  R.setProperty('--mg', c.MG + 'px')
+  R.setProperty(
+    '--z',
+    String(m === 'd' && view.value === 'home' ? Math.min(vw.value / 1440, vh.value / 912) : zw),
+  )
+  R.setProperty('--pz', String(zw))
+  R.setProperty('--lz', String(Math.min(zw, vh.value / c.SH)))
+  document.body.classList.remove('md', 'mt', 'mp')
+  document.body.classList.add('m' + m)
+  document.body.style.overflow =
+    covered.value || (m === 'd' && view.value === 'home') ? 'hidden' : ''
 })
-onMounted(async () => {
-  await router.isReady()
-  if (section.value !== 'cover') return remember()
-  if (seen()) return
-  addEventListener('pointerdown', cancelAuto)
-  addEventListener('keydown', cancelAuto)
-  autoT = window.setTimeout(() => {
-    cancelAuto()
-    if (section.value === 'cover') go('work')
-  }, 1200)
-})
-onBeforeUnmount(cancelAuto)
 </script>
 
 <template>
-  <main>
-    <h1 class="sr-only">Illya Shpylka, UX/UI designer</h1>
-    <BinderMobile v-if="mobile" :file="file" @file="file = $event" />
-    <BinderDesk v-else :file="file" @file="file = $event" />
+  <main :inert="covered || undefined">
+    <h1 class="sr-only">{{ site.name }}, {{ site.role }}</h1>
+    <div :key="viewKey" class="stage view">
+      <PageStage :page="page" :mode="mode" :reveal-key="viewKey" @act="onAct">
+        <WorkMosaic
+          v-if="view === 'home'"
+          :box="MOS[mode]"
+          :filter="filter"
+          :wheel="mode === 'd'"
+          :running="!covered"
+        />
+      </PageStage>
+    </div>
   </main>
+
+  <div
+    class="ov"
+    :class="{ on: panelOpen }"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="`${panelCase.title} full case`"
+    :inert="!panelOpen || lbOn || undefined"
+  >
+    <div class="dim" @click="leaveTo(`/work/${panelCase.slug}`)" />
+    <div ref="panelEl" class="panel" :style="{ width: panelW + 'px' }">
+      <div class="pin" :style="{ width: panelW + 'px' }">
+        <PageStage
+          :key="`${panelCase.slug}-${mode}`"
+          :page="panel"
+          :mode="mode"
+          :reveal-key="`${panelKey}`"
+          :grid-offset="mode === 'd' ? -566 : 0"
+          :width="panelW"
+          @act="onAct"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div
+    class="ov lb-ov"
+    :class="{ on: lbOn, out: lbOut }"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image viewer"
+    :inert="!lbOn || undefined"
+  >
+    <div class="lbs" :style="{ width: C.SW + 'px', height: C.SH + 'px' }">
+      <PageStage
+        v-if="lb"
+        ref="lbStage"
+        :key="mode"
+        :page="lbPage"
+        :mode="mode"
+        :reveal-key="`${lbKey}`"
+        @act="onAct"
+      >
+        <div
+          v-if="lbBox"
+          class="lbimg"
+          :style="{
+            left: lbBox.x + 'px',
+            top: lbBox.y + 'px',
+            width: lbBox.w + 'px',
+            height: lbBox.h + 'px',
+          }"
+        >
+          <img v-if="shown" :src="shown.m" :alt="shown.alt" :style="{ opacity: imgOn ? 1 : 0 }" />
+        </div>
+      </PageStage>
+    </div>
+  </div>
 </template>

@@ -3,60 +3,65 @@ import { findCase } from '@/data/caseStudies'
 import { findDesign } from '@/data/designProjects'
 
 /**
- * The whole site is one binder on one screen. The URL only says which section is open,
- * plus an open case file or print, so links and the back button still work.
- * Every route renders nothing: the binder in App.vue reads the route.
+ * Pages: home (all work), a project page with its full case sliding in on top, and About.
+ * Graphic design pieces open in the image viewer over the home page. Every route renders
+ * nothing itself: App.vue reads the route and draws the page on the grid.
  */
 const Empty = { render: () => null }
-
-export type Section = 'cover' | 'work' | 'creative' | 'about' | 'contact'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    { path: '/', name: 'cover', component: Empty, meta: { section: 'cover' } },
-    { path: '/work', name: 'work', component: Empty, meta: { section: 'work' } },
+    { path: '/', name: 'home', component: Empty },
     {
       path: '/work/:slug',
+      name: 'project',
+      component: Empty,
+      beforeEnter: (to) => !!findCase(String(to.params.slug)) || { name: 'home' },
+    },
+    {
+      path: '/work/:slug/case',
       name: 'case',
       component: Empty,
-      meta: { section: 'work' },
-      beforeEnter: (to) => !!findCase(String(to.params.slug)) || { name: 'work' },
+      beforeEnter: (to) => !!findCase(String(to.params.slug)) || { name: 'home' },
     },
-    { path: '/creative', name: 'creative', component: Empty, meta: { section: 'creative' } },
     {
       path: '/creative/:slug',
-      name: 'print',
+      name: 'creative',
       component: Empty,
-      meta: { section: 'creative' },
-      beforeEnter: (to) => !!findDesign(String(to.params.slug)) || { name: 'creative' },
+      beforeEnter: (to) => !!findDesign(String(to.params.slug)) || { name: 'home' },
     },
-    { path: '/about', name: 'about', component: Empty, meta: { section: 'about' } },
-    { path: '/contact', name: 'contact', component: Empty, meta: { section: 'contact' } },
-    // Old addresses from the previous site.
+    { path: '/about', name: 'about', component: Empty },
+    // Addresses from earlier versions of the site.
+    { path: '/work', redirect: '/' },
+    { path: '/creative', redirect: '/' },
+    { path: '/contact', redirect: '/about' },
     { path: '/work/ux-ui/:slug', redirect: (to) => `/work/${String(to.params.slug)}` },
-    { path: '/work/design', redirect: '/creative' },
+    { path: '/work/design', redirect: '/' },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
+  scrollBehavior: (to, from) => {
+    // opening or closing the full case or a print keeps the page where it was
+    const base = (n: unknown) => (n === 'case' ? 'project' : n === 'creative' ? 'home' : n)
+    if (base(to.name) === base(from.name) && to.params.slug === from.params.slug) return false
+    if (to.name === 'creative' && from.name === 'home') return false
+    if (to.name === 'home' && from.name === 'creative') return false
+    return { top: 0 }
+  },
 })
 
-const TITLES: Record<string, string> = {
-  cover: 'Illya Shpylka, UX/UI designer',
-  work: 'Work / Illya Shpylka',
-  creative: 'Creative / Illya Shpylka',
-  about: 'About / Illya Shpylka',
-  contact: 'Contact / Illya Shpylka',
-}
-
+const NAME = 'Illya Shpylka'
 router.afterEach((to) => {
-  const item =
-    to.name === 'case'
-      ? findCase(String(to.params.slug))?.title
-      : to.name === 'print'
-        ? findDesign(String(to.params.slug))?.title
-        : undefined
-  const section = String(to.meta.section ?? 'cover')
-  document.title = item ? `${item} / Illya Shpylka` : (TITLES[section] ?? TITLES.cover!)
+  const slug = String(to.params.slug ?? '')
+  const t =
+    to.name === 'project' || to.name === 'case'
+      ? findCase(slug)?.title
+      : to.name === 'creative'
+        ? (findDesign(slug)?.label ?? findDesign(slug)?.title)
+        : to.name === 'about'
+          ? 'About'
+          : undefined
+  document.title = t ? `${t} / ${NAME}` : `${NAME}, UX/UI designer`
 })
 
 export default router
