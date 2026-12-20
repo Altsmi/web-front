@@ -26,6 +26,10 @@
 }
 html {
   background: var(--bg);
+  /* strips wait off to the side before they slide in: never let them widen the page,
+     or phone browsers zoom the whole page out */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 body {
   background: var(--bg);
@@ -36,6 +40,7 @@ body {
     system-ui,
     sans-serif;
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 img {
@@ -68,6 +73,7 @@ a {
   zoom: var(--z);
   margin: 0 auto;
   clip-path: inset(0 var(--mg));
+  overflow-x: clip;
 }
 .view {
   animation: fade 0.45s both;
@@ -437,6 +443,7 @@ b {
 }
 .pin {
   position: relative;
+  overflow-x: clip;
   clip-path: inset(0 var(--mg));
 }
 .lb-ov {
@@ -464,6 +471,7 @@ b {
 }
 .lbs {
   position: relative;
+  overflow: clip;
   zoom: var(--lz, 1);
   clip-path: inset(0 var(--mg));
 }
