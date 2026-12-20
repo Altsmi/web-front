@@ -14,8 +14,11 @@ export function gridSvg(mode: Mode, h: number, ox = 0) {
   C.CX.forEach((cx) => cols.push(cx - C.MG, cx - C.MG + C.CW))
   for (let y = 0; y < H - 40; y += 148) rows.push(y, y + 124)
   let L = ''
-  const v = (x: number, c: string) =>
-    (L += `<line x1="${x + 0.5}" y1="0" x2="${x + 0.5}" y2="${H}" stroke="var(${c})"/>`)
+  // the last column's right edge falls on the svg's edge: pull it in a pixel so it shows
+  const v = (x0: number, c: string) => {
+    const x = Math.min(x0, IW - 1)
+    L += `<line x1="${x + 0.5}" y1="0" x2="${x + 0.5}" y2="${H}" stroke="var(${c})"/>`
+  }
   const hz = (y: number, c: string) =>
     (L += `<line x1="0" y1="${y + 0.5}" x2="${IW}" y2="${y + 0.5}" stroke="var(${c})"/>`)
   for (let c = 0; c < cols.length / 2; c++) {
