@@ -38,6 +38,12 @@ export interface CaseSection {
   list?: { title: string; text?: string }[]
   /** Image rows: 1 image is full width, 2 to 4 sit side by side. */
   images?: CaseImage[][]
+  /** Process steps, shown as small cards in a row. */
+  steps?: { label: string; title: string; text?: string }[]
+  /** Bold lead-ins, e.g. Initial assumption / Insight / Decision / Impact. */
+  lead?: { title: string; text: string }[]
+  /** One closing line after the cards, tying them to the design. */
+  outro?: string
 }
 
 /** The one strongest result of the case, shown big on the fold-out flap. */
@@ -57,6 +63,8 @@ export interface CaseStudy {
   kind: string
   /** Top image of the case file. */
   hero: CaseImage
+  /** Wide banner on the project page. Falls back to `hero`. */
+  banner?: CaseImage
   /** Image on the sheet in the Work stack (keep it about 960px wide). Falls back to `hero`. */
   card?: CaseImage
   /** One or two lines under the title. */
@@ -90,11 +98,16 @@ export const caseStudies: CaseStudy[] = [
       src: '/projects/brew/brew-01-banner-screens.webp',
       alt: 'Three Brew phone screens: beans, pick a method, and the brew result',
     },
+    banner: {
+      src: '/projects/brew/brew-00-preview.webp',
+      alt: 'Brew landing page and app screens',
+    },
     card: {
       src: '/projects/brew/brew-00-preview-card.webp',
       alt: 'Brew landing page and app screens',
     },
-    summary: 'Brew takes one pour-over from beans to cup, then lets you share it.',
+    summary:
+      'Brew takes one pour-over from beans to cup, then lets you share it with your friends.',
     problem: 'Most brewing apps run a recipe like a script.',
     result: '6 baristas reviewed the brew flow.',
     outcome: {
@@ -107,7 +120,6 @@ export const caseStudies: CaseStudy[] = [
       'Brew takes one pour-over from beans to cup: pick a method, set the ratio, follow each stage, then **share the cup** with a friend.',
       'Six baristas reviewed it, including a V60 specialist with 10+ years. Their main note: **real pours don’t follow a fixed clock**.',
     ],
-    sheet: { tab: 'Brand', cta: 'Open the brand sheet' },
     role: 'Solo designer: brand, website and app',
     timeline: '2 weeks',
     tools: ['Figma', 'Illustrator'],
@@ -124,28 +136,81 @@ export const caseStudies: CaseStudy[] = [
               alt: 'Beans list, bean detail and bean picker',
             },
           ],
+          [{ src: '/projects/brew/brew-03-mascot.webp', alt: 'The Brew cup mascot as app icons' }],
         ],
       },
       {
-        label: 'What baristas said',
-        title: 'Pours don’t run on a fixed clock',
+        label: 'Problem',
+        title: 'Real pours don’t follow a fixed clock',
         text: [
-          'I asked **6 baristas** to review the brew flow, from newer baristas to a V60 specialist with 10+ years.',
-          'At first each stage ran on a fixed timer: a **30-second bloom**, then the next pour started on its own. Real pours drift. Now **you start the next stage** when you pour, and the brew report shows any stage you started early.',
+          'Most brewing apps run a recipe like a script: a **30-second bloom**, then the next pour starts on its own.',
+          'Real pours drift. I’ve worked **4 years as a barista**, so I designed Brew from what I see behind the bar.',
+        ],
+        images: [
+          [
+            {
+              src: '/projects/brew/brew-01-banner-screens.webp',
+              alt: 'Three Brew phone screens: beans, pick a method, and the brew result',
+            },
+          ],
+        ],
+      },
+      {
+        label: 'Research',
+        title: 'Designing from behind the bar',
+        text: [
+          'I designed Brew from **4 years of brewing** for guests, not from a survey.',
+          'Then I asked **6 baristas** to review the brew flow, from newer baristas to a V60 specialist with 10+ years. No formal study: they judged it from their own work.',
+        ],
+        steps: [
+          {
+            label: 'Step 1',
+            title: '4 years behind the bar',
+            text: 'What I see guests and baristas do',
+          },
+          { label: 'Step 2', title: 'First flow in Figma', text: 'Stages ran on a fixed clock' },
+          {
+            label: 'Step 3',
+            title: '6 baristas reviewed it',
+            text: 'Mixed experience, V60 specialist 10+ years',
+          },
+        ],
+        cards: [
+          { label: 'Insight 1', title: 'Real pours don’t follow a fixed clock.', text: '' },
+          { label: 'Insight 2', title: 'Baristas want to start each stage themselves.', text: '' },
+          { label: 'Insight 3', title: 'The report should show where a brew drifted.', text: '' },
+        ],
+        outro:
+          'These notes shaped the two biggest changes: the **stage timer** and the **brew report**.',
+      },
+      {
+        label: 'Key decision',
+        title: 'Follow the pour, not the clock',
+        lead: [
+          {
+            title: 'Initial assumption',
+            text: 'each stage runs on a fixed timer, then the next one starts by itself.',
+          },
+          {
+            title: 'Insight from review',
+            text: 'real pours drift, and baristas wanted to set the pace.',
+          },
+          { title: 'Decision', text: 'you start the next stage when you pour.' },
+          { title: 'Impact', text: 'the brew report shows any stage you started early.' },
         ],
         images: [
           [
             {
               src: '/projects/brew/brew-11-stages-before.webp',
               alt: 'Lo-fi wireframe of the first version: stages run on a fixed clock and the next one starts by itself',
-              caption: 'before (lo-fi wireframe, recreated)',
+              caption: 'Old: fixed clock (lo-fi, recreated)',
             },
           ],
           [
             {
               src: '/projects/brew/brew-10-stages.webp',
               alt: 'Timer with the stage list and a Finish button, next to the brew report with each stage marked on a bar',
-              caption: 'after',
+              caption: 'New: you start each stage',
             },
           ],
         ],
@@ -164,23 +229,25 @@ export const caseStudies: CaseStudy[] = [
               alt: 'Brew colors: cream, orange, green and ink',
             },
             {
-              src: '/projects/brew/brew-05-components.webp',
-              alt: 'Brew components: taste pills, button and navigation',
+              src: '/projects/brew/brew-08-tagline.webp',
+              alt: 'Brew mascot with the line "Pick it. Pour it. Share it."',
             },
           ],
           [
             {
-              src: '/projects/brew/brew-08-tagline.webp',
-              alt: 'Brew mascot with the line "Pick it. Pour it. Share it."',
+              src: '/projects/brew/brew-05-components.webp',
+              alt: 'Brew components: taste pills, button and navigation',
             },
           ],
         ],
       },
       {
-        label: 'Flow',
+        label: 'Solution',
         title: 'Pick it. Pour it. Share it.',
-        text: [
-          'Pick a method, set the ratio, follow each stage, then **share the cup** with a friend.',
+        list: [
+          { title: 'Pick', text: 'a method and your beans, then set the ratio.' },
+          { title: 'Pour', text: 'follow each stage at your own pace.' },
+          { title: 'Share', text: 'send the cup to a friend, so they can brew the same bean.' },
         ],
         images: [
           [
@@ -189,18 +256,26 @@ export const caseStudies: CaseStudy[] = [
               alt: 'The Brew flow: splash, home, setup, timer and result',
             },
           ],
-        ],
-      },
-      {
-        label: 'Beans',
-        title: 'Every bag you open, with its roast date',
-        images: [
           [
+            {
+              src: '/projects/brew/brew-07-beans.webp',
+              alt: 'Beans list, bean detail and bean picker',
+            },
             {
               src: '/projects/brew/brew-09-bean-detail.webp',
               alt: 'Bean detail screen with roast date and flavours',
+              caption: 'Every bag you open, with its roast date',
             },
           ],
+        ],
+      },
+      {
+        label: 'Outcome',
+        title: 'Checked by the people who brew every day',
+        stats: [
+          { value: '6', label: 'baristas reviewed the brew flow' },
+          { value: '2 weeks', label: 'timeline, brand to app' },
+          { value: 'Solo', label: 'brand, website and app' },
         ],
       },
       {
@@ -275,6 +350,14 @@ export const caseStudies: CaseStudy[] = [
               alt: 'Mobile screens: invoices, clients, invoice detail and settings',
             },
           ],
+        ],
+      },
+      {
+        label: 'Problem',
+        title: 'Contractors bill on site, apps want a sign-up first',
+        text: [
+          'Contractors want to **bill right after a job**, standing on site with a phone. But most invoice apps make them sign up, verify an email and set up a business first.',
+          'So Ninox lets you **send first and sign up later**: a 3-step invoice with no account, then an offer to save it, and a desktop hub that shows who has paid.',
         ],
       },
       {
@@ -480,9 +563,6 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
 ]
-
-/** Shown greyed out at the end of the Work list. Remove a line when its case file is ready. */
-export const comingSoon = [{ title: 'Arcane Bookstore', note: 'In progress' }]
 
 export const findCase = (slug?: string) => caseStudies.find((c) => c.slug === slug)
 
