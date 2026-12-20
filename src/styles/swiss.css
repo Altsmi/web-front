@@ -559,3 +559,6 @@ b {
     opacity: 1 !important;
   }
 }
+.head.lt.two {
+  text-align: left;
+}

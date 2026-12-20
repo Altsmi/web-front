@@ -590,6 +590,39 @@ export function aboutPage(mode: Mode) {
 }
 
 /* ---------- IMAGE VIEWER ---------- */
+/** Thumbnails fill a box: as many columns as it takes for every image to fit. */
+function thumbGrid(
+  L: Page,
+  thumbs: string[],
+  at: number,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+) {
+  const g = 8
+  let cols = 4
+  let s = (w - (cols - 1) * g) / cols
+  while (cols < 12) {
+    const rows = Math.ceil(thumbs.length / cols)
+    if (rows * s + (rows - 1) * g <= h) break
+    cols++
+    s = (w - (cols - 1) * g) / cols
+  }
+  thumbs.forEach((t, k) =>
+    L.items.push({
+      kind: 'th',
+      x: x + (s + g) * (k % cols),
+      y: y + (s + g) * Math.floor(k / cols),
+      w: s,
+      h: s,
+      src: t,
+      act: { a: 'thumb', i: k },
+      current: k === at,
+    }),
+  )
+}
+
 export function lightboxPage(
   mode: Mode,
   title: string,
@@ -604,49 +637,40 @@ export function lightboxPage(
   L.items.push({ kind: 'lbimg', x: IM[0]!, y: IM[1]!, w: IM[2]!, h: IM[3]! })
   const nav = (t: string, x: number, y: number, w: number, a: 'prev' | 'next') =>
     L.add('lab', x, y, w, 49.6, { html: t, act: { a }, cls: 'nav' })
+  // a title too long for one line gets a strip two lines tall, and the text under it moves down
+  const W = L.P(259, 246, 171)
+  const font = `700 ${L.P(32, 30, 26)}px "Hanken Grotesk"`
+  const tall = lines(title, W - 16, font) > 1
+  const th = tall ? 74.4 : 49.6
+  const head = (x: number, y: number) =>
+    L.add('head', x, y, W, th, { html: md(title), cls: tall ? 'lt two' : 'lt' })
+  const d = tall ? 24.8 : 0
   if (mode === 'd') {
-    L.add('head', 873, 173, 259, 49, { html: md(title), cls: 'lt' })
-    if (desc) L.tx(md(desc), 873, 247, 259)
-    L.add('text', 873, desc ? 320 : 247, 259, undefined, { cls: 'cap alt' })
-    thumbs
-      .slice(0, 8)
-      .forEach((t, k) =>
-        L.items.push({
-          kind: 'th',
-          x: 872 + 70 * (k % 4),
-          y: k < 4 ? 542 : 616,
-          w: 48,
-          h: 48,
-          src: t,
-          act: { a: 'thumb', i: k },
-          current: k === at,
-        }),
-      )
+    head(873, 172)
+    if (desc) L.tx(md(desc), 873, 247 + d, 259)
+    const altY = (desc ? 320 : 247) + d
+    L.add('text', 873, altY, 259, undefined, { cls: 'cap alt' })
+    // alt text gets two lines, thumbnails fill the rest down to the arrows
+    const ty = altY + 74.4
+    if (thumbs.length > 1) thumbGrid(L, thumbs, at, 873, ty, 259, 716 - 24.8 - ty)
     L.lab('← Prev', 871, 716, 118, { act: { a: 'prev' } }).lab('Next →', 1012, 716, 118, {
       act: { a: 'next' },
     })
   } else if (mode === 't') {
-    L.add('head', 24, 912, 246, 49, { html: md(title), cls: 'lt' })
-    L.add('text', 24, 961.6, 246, undefined, { cls: 'cap alt', html: desc ? md(desc) + ' ' : '' })
-    thumbs
-      .slice(0, 8)
-      .forEach((t, k) =>
-        L.items.push({
-          kind: 'th',
-          x: 564 + 63.5 * (k % 4),
-          y: k < 4 ? 912 : 986.4,
-          w: 55.5,
-          h: 49.6,
-          src: t,
-          act: { a: 'thumb', i: k },
-          current: k === at,
-        }),
-      )
+    head(24, 912)
+    L.add('text', 24, 961.6 + d, 246, undefined, {
+      cls: 'cap alt',
+      html: desc ? md(desc) + ' ' : '',
+    })
+    if (thumbs.length > 1) thumbGrid(L, thumbs, at, 564, 912, 246, L.c.SH - 912 - 24)
     nav('← Prev', 294, 912, 111, 'prev')
     nav('Next →', 429, 912, 111, 'next')
   } else {
-    L.add('head', 16, 616, 171, 49, { html: md(title), cls: 'lt' })
-    L.add('text', 16, 665.6, 358, undefined, { cls: 'cap alt', html: desc ? md(desc) + ' ' : '' })
+    head(16, 616)
+    L.add('text', 16, 665.6 + d, 358, undefined, {
+      cls: 'cap alt',
+      html: desc ? md(desc) + ' ' : '',
+    })
     nav('← Prev', 16, 764, 171, 'prev')
     nav('Next →', 203, 764, 171, 'next')
   }

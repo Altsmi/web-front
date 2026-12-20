@@ -24,11 +24,11 @@ export const designProjects: DesignProject[] = [
     tools: ['Illustrator', 'Photoshop'],
     description: 'A concept series of nature magazine covers.',
     images: [
-      { src: '/design_img/wild/wild_1.webp', alt: 'Poster Mockup' },
-      { src: '/design_img/wild/wild_2.webp', alt: 'Poster' },
-      { src: '/design_img/wild/wild_3.webp', alt: 'Poster' },
-      { src: '/design_img/wild/wild_4.webp', alt: 'Poster' },
-      { src: '/design_img/wild/wild_5.webp', alt: 'Poster' },
+      { src: '/design_img/wild/wild_1.webp', alt: 'All four magazine covers together' },
+      { src: '/design_img/wild/wild_2.webp', alt: 'Issue 001 cover: a lion in orange' },
+      { src: '/design_img/wild/wild_3.webp', alt: 'Issue 002 cover: an otter in teal' },
+      { src: '/design_img/wild/wild_4.webp', alt: 'Issue 003 cover: a stag in blue' },
+      { src: '/design_img/wild/wild_5.webp', alt: 'Issue 004 cover: a sparrow in pink' },
     ],
   },
   {
