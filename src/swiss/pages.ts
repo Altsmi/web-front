@@ -197,7 +197,6 @@ export function projectPage(
       })
       .links(717, [1356, 1405.6, 1455.2], site)
   } else {
-    L.height = 2392
     L.lab('← All work', 16, 24, 118, { act: { to: '/' } }).card(
       `<div class="disp title">${md(c.title)}</div>`,
       16,
@@ -209,40 +208,69 @@ export function projectPage(
     L.mount(banner.src, 16, 172, 358, 272, {
       alt: banner.alt,
     })
-      .card(`<p>${md(c.summary)}</p>`, 16, 468, 358, 124)
-      .card(metaHTML(c, 80), 16, 616, 358, 124)
-      .btn('Read the full case', 16, 764, 171, { a: 'case' })
-      .add('lab', 16, 838.4, 171, 49.6, { html: md(caseLine(c)), cls: 's wrap' })
-      .lab('Impact', 203, 764, 118, { cls: 's' })
+    // the rest flows: each part follows the one above with an even gap
+    let y = 468
+    const sumN = txN(c.summary, 342, P_BODY)
+    L.card(`<p>${md(c.summary)}</p>`, 16, y, 358, at(y + sumN * SUB) - y)
+    y = step(at(y + sumN * SUB))
+    const metaN = [c.role, c.timeline, c.tools.join(', '), c.platform].reduce(
+      (n, t) => n + txN(t, 358 - 16 - 80, P_BODY),
+      0,
+    )
+    L.card(metaHTML(c, 80), 16, y, 358, step(y, metaN) - y)
+    y = step(y, metaN + 1)
+    L.btn('Read the full case', 16, y, 171, { a: 'case' })
+      .add('lab', 16, step(y, 3), 171, 49.6, { html: md(caseLine(c)), cls: 's wrap' })
+      .lab('Impact', 203, y, 118, { cls: 's' })
     if (v.length <= 2)
-      L.add('text', 203, 788.8, 64, 99, { html: vh }).tx(
+      L.add('text', 203, step(y), 64, 99, { html: vh }).tx(
         `<span class="cap ink">${md(c.outcome.label)}</span>`,
         271,
-        813.6,
+        step(y, 2),
         103,
       )
     else
-      L.add('text', 203, 788.8, 171, 49.6, { html: vh }).tx(
+      L.add('text', 203, step(y), 171, 49.6, { html: vh }).tx(
         `<span class="cap ink">${md(c.outcome.label)}</span>`,
         203,
-        838.4,
+        step(y, 3),
         171,
       )
-    L.head('Overview', 16, 912, 171)
-    story.slice(0, 3).forEach((p, i) => L.tx(md(p), 16, [961.6, 1060, 1208][i]!, 358))
-    L.head('Preview', 16, 1356, 171)
-    img(prev[0], 16, 1504, 358, 272)
-    img(prev[1], 16, 1800, 171, 124)
-    img(prev[2], 203, 1800, 171, 124)
-    L.head('Next project', 16, 1948, 171)
-      .add('text', 203, 1950, 171, undefined, { html: `<div class="disp">${md(next.title)}</div>` })
-      .tx(md(next.summary), 16, 2096, 171)
-      .btn(`Open ${next.title}`, 16, 2170.4, 171, { to: `/work/${next.slug}` })
-      .mount(nextImg.src, 203, 2096, 171, 124, {
-        alt: nextImg.alt,
-        act: { to: `/work/${next.slug}` },
-      })
-      .links(281, [2244, 2293.6, 2343.2], site)
+    y = step(y, 6)
+    let headY = y
+    const head = (t: string) => {
+      y = step(y)
+      if (Math.abs(((y - 24) % 148) - 124) < 0.5) y = step(y)
+      headY = y
+      L.head(t, 16, y, 171)
+      y = step(y, 3)
+    }
+    head('Overview')
+    for (const p of story.slice(0, 3)) {
+      L.tx(md(p), 16, y, 358)
+      y = step(y, txN(p, 358, P_BODY) + 1)
+    }
+    head('Preview')
+    img(prev[0], 16, y, 358, 272)
+    y = step(at(y + 272))
+    img(prev[1], 16, y, 171, 124)
+    img(prev[2], 203, y, 171, 124)
+    if (prev[1] || prev[2]) y = step(at(y + 124))
+    head('Next project')
+    // the next project's name sits beside the heading, its text and picture under both
+    L.add('text', 203, headY, 171, undefined, {
+      html: `<div class="disp">${md(next.title)}</div>`,
+    })
+    y = step(headY, 3)
+    L.tx(md(next.summary), 16, y, 171).mount(nextImg.src, 203, y, 171, 124, {
+      alt: nextImg.alt,
+      act: { to: `/work/${next.slug}` },
+    })
+    const ns = step(y, txN(next.summary, 171, P_BODY))
+    L.btn(`Open ${next.title}`, 16, ns, 171, { to: `/work/${next.slug}` })
+    y = step(Math.max(step(ns, 2), at(y + 124)), 2)
+    L.links(281, [y, step(y, 2), step(y, 4)], site)
+    L.height = Math.ceil(step(y, 4) + 49.6 + 48)
   }
   return L
 }
@@ -466,6 +494,32 @@ const bgStack = () =>
     .join('')
 const nl = (s: string) => md(s).replace(/\\n|\n/g, '<br>')
 
+/* ---------- PHONE FLOW ---------- */
+/** The first sub-row line at or below y (a row's bottom edge counts as a line). */
+function at(y: number) {
+  const r = Math.max(0, Math.floor((y - 24 + 0.01) / 148))
+  const k = Math.ceil((y - RY(r)) / SUB - 0.02)
+  return k > 5 ? RY(r + 1) : +(RY(r) + k * SUB).toFixed(1)
+}
+/** n lines down from y: the gutter between rows counts as one line, like a sub-row. */
+function step(y: number, n = 1) {
+  for (let i = 0; i < n; i++) {
+    const r = Math.max(0, Math.floor((y - 24 + 0.01) / 148))
+    const k = Math.round((y - RY(r)) / SUB)
+    y = k >= 5 ? RY(r + 1) : +(RY(r) + (k + 1) * SUB).toFixed(1)
+  }
+  return y
+}
+/** The top of the next row, or y itself when it already is one. */
+function rowTop(y: number) {
+  const r = (y - 24) / 148
+  return Math.abs(r - Math.round(r)) < 0.01 ? y : RY(Math.floor(r) + 1)
+}
+/** Height of plain text at a width, in whole lines. */
+const txN = (t: string, w: number, font?: string) => lines(t.replace(/\*\*/g, ''), w - 2, font)
+const P_BODY = '400 16px "Hanken Grotesk"'
+const P_CAP = '500 13px "Hanken Grotesk"'
+
 export function aboutPage(mode: Mode) {
   const L = new Page(mode)
   const ph = about.offClock.photos
@@ -554,46 +608,68 @@ export function aboutPage(mode: Mode) {
       .tx(`Email me. It’s the fastest way to reach me: ${md(site.email)}`, 294, 2836, 516)
       .links(717, [2836, 2885.6, 2935.2], site)
   } else {
-    L.height = 4020
     L.lab('← All work', 16, 24, 118, { act: { to: '/' } }).head('About me', 16, 73.6, 171)
     about.labels.forEach((t, i) => L.lab(t, 203, [24, 73.6, 123.2][i]!, 118))
     L.mount(site.photo, 16, 172, 358, 272, { alt: site.name, cover: true })
       .tx(stmt, 16, 468, 358)
       .tx(intro, 16, 616, 358)
-      .lab('Now', 16, 912, 118, { cls: 's' })
-      .tx(md(about.now), 16, 936.8, 171)
-      .lab('Open to', 203, 912, 118, { cls: 's' })
-      .tx(md(about.openTo), 203, 936.8, 171)
-      .btn('Get in touch', 203, 986.4, 171, { a: 'mail' })
-      .head('Background', 16, 1060, 171)
-      .card(bgStack(), 16, 1208, 358, 420)
-      .head('Tools', 16, 1652, 171)
-    about.tools.forEach((t, k) =>
-      L.lab(t, 16 + 125 * (k % 3), 1800 + 49.6 * Math.floor(k / 3), 108),
+    // from here the phone page flows: each section starts on a row, its parts follow tightly,
+    // text gets the full width and only small pieces sit side by side
+    const W = 358
+    const introN = about.aboutIntro.reduce((n, t) => n + txN(t, W, P_BODY) + 1, -1)
+    let y = rowTop(step(616, introN + 1))
+    const text = (html: string, plain: string, font = P_BODY, w = W, x = 16) => {
+      L.tx(html, x, y, w)
+      y = step(y, txN(plain, w, font) + 1)
+    }
+    // sections keep an even two-line gap; a heading never starts in a gutter
+    const head = (t: string) => {
+      y = step(y)
+      if (Math.abs(((y - 24) % 148) - 124) < 0.5) y = step(y)
+      L.head(t, 16, y, 171)
+      y = step(y, 3)
+    }
+    L.lab('Now', 16, y, 118, { cls: 's' })
+    y = step(y)
+    text(md(about.now), about.now)
+    L.lab('Open to', 16, y, 118, { cls: 's' })
+    y = step(y)
+    text(md(about.openTo), about.openTo)
+    L.btn('Get in touch', 16, y, 171, { a: 'mail' })
+    y = step(y, 3)
+    head('Background')
+    L.card(bgStack(), 16, y, W, 420)
+    y = step(at(y + 420))
+    head('Tools')
+    about.tools.forEach((t, k) => L.lab(t, 16 + 125 * (k % 3), step(y, 2 * Math.floor(k / 3)), 108))
+    y = step(y, 2 * Math.ceil(about.tools.length / 3))
+    const notes = about.toolNotes.join(' ')
+    text(`<span class="cap">${md(notes)}</span>`, notes, P_CAP)
+    head('How I work')
+    about.howIWork.forEach((t) => text(md(t), t))
+    head('A note to you')
+    about.note.forEach((t) => text(nl(t), t))
+    head('Off the clock')
+    text(`<span class="cap">${md(about.offClock.text)}</span>`, about.offClock.text, P_CAP)
+    // photos in pairs, each with its label underneath
+    for (let i = 0; i < ph.length; i += 2) {
+      const ly = at(y + 272)
+      for (const j of [i, i + 1]) {
+        if (!ph[j]) continue
+        const x = j === i ? 16 : 203
+        photo(j, x, y, 171, 272)
+        L.lab(ph[j]!.short, x, ly, 171, { cls: 's' })
+      }
+      y = step(ly, 2)
+    }
+    head('Let’s talk')
+    text(
+      `Email me. It’s the fastest way to reach me: ${md(site.email)}`,
+      `Email me. It’s the fastest way to reach me: ${site.email}`,
     )
-    L.tx(`<span class="cap">${md(about.toolNotes.join(' '))}</span>`, 16, 1948, 358)
-      .head('How I work', 16, 2096, 171)
-      .tx(md(about.howIWork[0]!), 16, 2145.6, 358)
-      .tx(md(about.howIWork[1]!), 16, 2244, 358)
-      .head('A note to you', 16, 2392, 171)
-      .tx(nl(about.note[0]!), 16, 2540, 358)
-      .tx(nl(about.note[1]!), 16, 2688, 358)
-      .head('Off the clock', 16, 2836, 171)
-    photo(0, 203, 2836, 171, 272)
-    L.lab(ph[0]!.short, 203, 3108, 171, { cls: 's' }).tx(
-      `<span class="cap">${md(about.offClock.text)}</span>`,
-      16,
-      2984,
-      171,
-    )
-    photo(1, 16, 3132, 171, 272)
-    photo(2, 203, 3132, 171, 272)
-    L.lab(ph[1]!.short, 16, 3404, 171, { cls: 's' }).lab(ph[2]!.short, 203, 3404, 171, { cls: 's' })
-    photo(3, 16, 3428, 171, 272)
-    L.lab(ph[3]!.short, 16, 3700, 171, { cls: 's' })
-      .head('Let’s talk', 16, 3724, 171)
-      .tx(`Email me. It’s the fastest way to reach me: ${md(site.email)}`, 16, 3773.6, 358)
-      .links(281, [3872, 3921.6, 3971.2], site)
+    L.links(281, [y, step(y, 2), step(y, 4)], site)
+    y = step(y, 4)
+    L.height = Math.ceil(y + 49.6 + 48)
   }
   return L
 }
@@ -611,7 +687,17 @@ function upY(y: number) {
  * edge to edge across the column. The first row starts on a grid line. Rows get shorter until
  * every picture fits above the bottom.
  */
-function bento(L: Page, thumbs: string[], at: number, x: number, top: number, bottom: number) {
+function bento(
+  L: Page,
+  thumbs: string[],
+  at: number,
+  x: number,
+  top: number,
+  bottom: number,
+  W = L.c.CW,
+  /** Sit on the bottom edge instead of the top one. */
+  toEnd = false,
+) {
   const g = 8
   const y0 = upY(top)
   const pack = (h0: number) => {
@@ -620,7 +706,7 @@ function bento(L: Page, thumbs: string[], at: number, x: number, top: number, bo
     let row: number[] = []
     const flush = (last: boolean) => {
       const sum = row.reduce((s, k) => s + ratio(thumbs[k]!), 0)
-      let rh = (L.c.CW - g * (row.length - 1)) / sum
+      let rh = (W - g * (row.length - 1)) / sum
       if (last && rh > h0) rh = h0
       let cx = x
       for (const k of row) {
@@ -643,15 +729,18 @@ function bento(L: Page, thumbs: string[], at: number, x: number, top: number, bo
     thumbs.forEach((t, k) => {
       row.push(k)
       const sum = row.reduce((s, j) => s + ratio(thumbs[j]!), 0)
-      if (sum * h0 + g * (row.length - 1) >= L.c.CW) flush(false)
+      if (sum * h0 + g * (row.length - 1) >= W) flush(false)
     })
     if (row.length) flush(true)
     return { out, end: y - g }
   }
-  let h0 = L.c.CW / 3
+  let h0 = W / 3
   let got = pack(h0)
   while (got.end > bottom && h0 > 16) got = pack((h0 *= 0.9))
+  const dy = toEnd ? bottom - got.end : 0
+  for (const it of got.out) it.y = +(it.y + dy).toFixed(1)
   L.items.push(...got.out)
+  return got.out.length ? Math.min(...got.out.map((i) => i.y)) : bottom
 }
 
 /** The big picture fills its box at its own shape. */
@@ -706,12 +795,12 @@ export function lightboxPage(
     nav('← Prev', 294, 912, 111, 'prev')
     nav('Next →', 429, 912, 111, 'next')
   } else {
-    stage(L, [16, 73.6, 358, 518.4])
-    head(16, 616)
-    L.add('text', 16, 665.6 + d, 358, undefined, {
-      cls: 'cap alt',
-      html: desc ? md(desc) + ' ' : '',
-    })
+    // phone: title up top, arrows at the bottom with the thumbnails sitting on them, and the
+    // picture centred in the space between (its caption sits on it). Nothing moves between pictures.
+    head(16, 24)
+    const tTop =
+      thumbs.length > 1 ? bento(L, thumbs, at, 16, 764 - SUB - 223.2, 764 - SUB, 358, true) : 764
+    stage(L, [16, 73.6 + d, 358, tTop - SUB - 73.6 - d])
     nav('← Prev', 16, 764, 171, 'prev')
     nav('Next →', 203, 764, 171, 'next')
   }
