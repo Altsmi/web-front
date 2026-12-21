@@ -48,8 +48,6 @@ export const imageMeta: Record<string, [number, number, string]> = {
   '/design_img/edit/editorial_1.webp': [1920, 1681, '#101008'],
   '/design_img/edit/editorial_3-sm.webp': [480, 600, '#f0f0f0'],
   '/design_img/edit/editorial_3.webp': [1920, 2400, '#f0f0f0'],
-  '/design_img/edit/editorial_4-sm.webp': [480, 360, '#e8d8c0'],
-  '/design_img/edit/editorial_4.webp': [2400, 1800, '#b8b8b8'],
   '/design_img/farmboy/Farmboy_1-sm.webp': [480, 621, '#900820'],
   '/design_img/farmboy/Farmboy_1.webp': [1854, 2400, '#900820'],
   '/design_img/farmboy/Farmboy_2-sm.webp': [480, 621, '#106838'],

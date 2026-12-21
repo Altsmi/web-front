@@ -185,7 +185,7 @@ watch(
     const p = findDesign(s)
     if (!p) return
     openViewer(
-      p.images.map((im) => ({ m: im.src, t: thumbOf(im.src), alt: im.caption ?? im.alt })),
+      p.images.map((im) => ({ m: im.src, t: thumbOf(im.src), alt: im.alt, cap: im.caption })),
       0,
       p.label ?? p.title,
       undefined,
