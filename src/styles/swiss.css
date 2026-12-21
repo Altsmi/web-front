@@ -427,12 +427,47 @@ b {
   );
   mask-image: linear-gradient(transparent, #000 160px, #000 calc(100% - 160px), transparent);
 }
+.fx-fold .tile {
+  transform-origin: 50% calc(50% - var(--s, 1) * 50%);
+  transform: perspective(900px) rotateX(calc(var(--s, 1) * var(--e, 0) * 38deg));
+}
+.fx-fold .tile::before,
+.fx-tint .tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.fx-fold .tile::before {
+  background: #000;
+  opacity: calc(var(--e, 0) * 0.55);
+}
+.fx-tint .tile::before {
+  background: var(--acc);
+  mix-blend-mode: multiply;
+  opacity: var(--e, 0);
+}
+.fx-tint .tile img {
+  filter: grayscale(var(--e, 0)) contrast(calc(1 + var(--e, 0) * 0.3));
+}
+.fx-focus .tile img {
+  filter: blur(calc(var(--e, 0) * 7px)) brightness(calc(1 - var(--e, 0) * 0.2));
+}
+.fx-light .tile img {
+  filter: brightness(calc(1 + var(--e, 0) * 1.4)) contrast(calc(1 - var(--e, 0) * 0.35))
+    saturate(calc(1 - var(--e, 0) * 0.6));
+}
 .fxpick {
   position: fixed;
   left: 50%;
   bottom: 16px;
   z-index: 50;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100vw - 32px);
   gap: 4px;
   padding: 4px;
   background: #22221f;

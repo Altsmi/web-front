@@ -19,10 +19,21 @@ const props = defineProps<{
 }>()
 const router = useRouter()
 /** How pictures enter and leave at the box edges (preview: ?fx=ink|lay|dot|soft). */
-const FX = ['ink', 'lay', 'dot', 'soft'] as const
+const FX = ['ink', 'lay', 'dot', 'soft', 'fold', 'tint', 'focus', 'light'] as const
 type Fx = (typeof FX)[number] | 'none'
 const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('fx') : null
 const preview = !!q
+const names: Record<string, string> = {
+  none: 'Now',
+  ink: 'Ink up',
+  lay: 'Lay down',
+  dot: 'Halftone in',
+  soft: 'Soft edge',
+  fold: 'Fold over',
+  tint: 'Orange print',
+  focus: 'Focus',
+  light: 'Overexpose',
+}
 const fx = ref<Fx>((FX as readonly string[]).includes(q ?? '') ? (q as Fx) : 'none')
 /** Distance from the box edge over which the effect fades out. */
 const ZONE = 220
@@ -143,6 +154,7 @@ function edges(e: HTMLElement, sh: number) {
     const d = Math.min(c, H - c)
     const v = Math.max(0, Math.min(1, 1 - d / ZONE))
     t.style.setProperty('--e', (v * v).toFixed(3))
+    t.style.setProperty('--s', c < H / 2 ? '1' : '-1')
   }
 }
 function move(d: number) {
@@ -157,7 +169,10 @@ function reset() {
   cq = layout.value.cols.map(() => 0)
   colEls.value.forEach((e) => {
     e.style.transform = ''
-    for (const t of e.children as HTMLCollectionOf<HTMLElement>) t.style.removeProperty('--e')
+    for (const t of e.children as HTMLCollectionOf<HTMLElement>) {
+      t.style.removeProperty('--e')
+      t.style.removeProperty('--s')
+    }
   })
   requestAnimationFrame(() => layout.value.moving && colEls.value.forEach((_, k) => place(k)))
 }
@@ -296,9 +311,7 @@ function open(t: WorkTile) {
       :aria-pressed="fx === f"
       @click="fx = f as Fx"
     >
-      {{
-        { none: 'Now', ink: 'Ink up', lay: 'Lay down', dot: 'Halftone in', soft: 'Soft edge' }[f]
-      }}
+      {{ names[f] }}
     </button>
   </div>
 </template>
