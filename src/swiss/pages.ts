@@ -6,7 +6,19 @@
 import { site } from '@/data/site'
 import * as about from '@/data/about'
 import type { CaseImage, CaseSection, CaseStudy } from '@/data/caseStudies'
-import { Page, RY, fitH, lines, md, rowsFor, rowsOf, type Mode } from './layout'
+import {
+  Page,
+  RY,
+  SUB,
+  fitH,
+  lines,
+  md,
+  ratio,
+  rowsFor,
+  rowsOf,
+  type Item,
+  type Mode,
+} from './layout'
 
 const nameHTML = `<div class="disp name">Illya<br>Shpylka</div>`
 const introHTML = `<p class="lb strong">${md(site.role.replace('UX/UI designer', 'UX/UI designer'))}</p><p class="intro">Brand designer moving into product. I make the logo, then the app it lives&nbsp;in.</p>`
@@ -113,7 +125,6 @@ export function projectPage(
       .lab(caseLine(c), 24, 567, 259, { cls: 's' })
       .mount(banner.src, 307, 74, 1108, 666, {
         alt: banner.alt,
-        act: { a: 'img', i: previewIdx(banner.src) },
       })
       .head('Overview', 24, 764)
     story.slice(0, 3).forEach((p, i) => L.tx(md(p), [307, 590, 873][i]!, 764, 259))
@@ -145,7 +156,6 @@ export function projectPage(
     L.card(`<div class="disp title">${md(c.title)}</div>`, 24, 74.4, 246, 74.4)
       .mount(banner.src, 294, 74.4, 516, 369.6, {
         alt: banner.alt,
-        act: { a: 'img', i: previewIdx(banner.src) },
       })
       .card(`<p>${md(c.summary)}</p>`, 24, 172, 246, 124)
       .card(metaHTML(c, 56), 24, 320, 246, 124)
@@ -198,7 +208,6 @@ export function projectPage(
     tags.forEach((t, i) => L.lab(t, 203, [24, 73.6, 123.2][i]!, 118))
     L.mount(banner.src, 16, 172, 358, 272, {
       alt: banner.alt,
-      act: { a: 'img', i: previewIdx(banner.src) },
     })
       .card(`<p>${md(c.summary)}</p>`, 16, 468, 358, 124)
       .card(metaHTML(c, 80), 16, 616, 358, 124)
@@ -590,37 +599,65 @@ export function aboutPage(mode: Mode) {
 }
 
 /* ---------- IMAGE VIEWER ---------- */
-/** Thumbnails fill a box: as many columns as it takes for every image to fit. */
-function thumbGrid(
-  L: Page,
-  thumbs: string[],
-  at: number,
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-) {
+/** The first sub-row line at or below y. */
+function upY(y: number) {
+  const r = Math.max(0, Math.floor((y - 24) / 148))
+  const i = Math.ceil((y - RY(r)) / SUB - 0.02)
+  return i > 5 ? RY(r + 1) : +(RY(r) + i * SUB).toFixed(1)
+}
+
+/**
+ * Bento thumbnails: justified rows, every picture at its own shape (nothing cropped), rows run
+ * edge to edge across the column. The first row starts on a grid line. Rows get shorter until
+ * every picture fits above the bottom.
+ */
+function bento(L: Page, thumbs: string[], at: number, x: number, top: number, bottom: number) {
   const g = 8
-  let cols = 4
-  let s = (w - (cols - 1) * g) / cols
-  while (cols < 12) {
-    const rows = Math.ceil(thumbs.length / cols)
-    if (rows * s + (rows - 1) * g <= h) break
-    cols++
-    s = (w - (cols - 1) * g) / cols
+  const y0 = upY(top)
+  const pack = (h0: number) => {
+    const out: Item[] = []
+    let y = y0
+    let row: number[] = []
+    const flush = (last: boolean) => {
+      const sum = row.reduce((s, k) => s + ratio(thumbs[k]!), 0)
+      let rh = (L.c.CW - g * (row.length - 1)) / sum
+      if (last && rh > h0) rh = h0
+      let cx = x
+      for (const k of row) {
+        const tw = ratio(thumbs[k]!) * rh
+        out.push({
+          kind: 'th',
+          x: +cx.toFixed(1),
+          y: +y.toFixed(1),
+          w: +tw.toFixed(1),
+          h: +rh.toFixed(1),
+          src: thumbs[k]!,
+          act: { a: 'thumb', i: k },
+          current: k === at,
+        })
+        cx += tw + g
+      }
+      y += rh + g
+      row = []
+    }
+    thumbs.forEach((t, k) => {
+      row.push(k)
+      const sum = row.reduce((s, j) => s + ratio(thumbs[j]!), 0)
+      if (sum * h0 + g * (row.length - 1) >= L.c.CW) flush(false)
+    })
+    if (row.length) flush(true)
+    return { out, end: y - g }
   }
-  thumbs.forEach((t, k) =>
-    L.items.push({
-      kind: 'th',
-      x: x + (s + g) * (k % cols),
-      y: y + (s + g) * Math.floor(k / cols),
-      w: s,
-      h: s,
-      src: t,
-      act: { a: 'thumb', i: k },
-      current: k === at,
-    }),
-  )
+  let h0 = L.c.CW / 3
+  let got = pack(h0)
+  while (got.end > bottom && h0 > 16) got = pack((h0 *= 0.9))
+  L.items.push(...got.out)
+}
+
+/** The big picture fills its box at its own shape. */
+function stage(L: Page, box: number[]) {
+  const [x, y, w, h] = box as [number, number, number, number]
+  L.items.push({ kind: 'lbimg', x, y, w, h })
 }
 
 export function lightboxPage(
@@ -629,12 +666,11 @@ export function lightboxPage(
   desc: string | undefined,
   thumbs: string[],
   at: number,
+  cur?: { src: string; alt: string },
 ) {
   const L = new Page(mode)
   L.height = L.c.SH
   L.lab('Close  ×', L.P(1321, 716, 280), 25, 94, { act: { a: 'close' } })
-  const IM = L.P([307, 172, 542, 568], [24, 73.6, 786, 814.4], [16, 73.6, 358, 518.4])
-  L.items.push({ kind: 'lbimg', x: IM[0]!, y: IM[1]!, w: IM[2]!, h: IM[3]! })
   const nav = (t: string, x: number, y: number, w: number, a: 'prev' | 'next') =>
     L.add('lab', x, y, w, 49.6, { html: t, act: { a }, cls: 'nav' })
   // a title too long for one line gets a strip two lines tall, and the text under it moves down
@@ -646,26 +682,31 @@ export function lightboxPage(
     L.add('head', x, y, W, th, { html: md(title), cls: tall ? 'lt two' : 'lt' })
   const d = tall ? 24.8 : 0
   if (mode === 'd') {
-    head(873, 172)
-    if (desc) L.tx(md(desc), 873, 247 + d, 259)
-    const altY = (desc ? 320 : 247) + d
-    L.add('text', 873, altY, 259, undefined, { cls: 'cap alt' })
-    // alt text gets two lines, thumbnails fill the rest down to the arrows
-    const ty = altY + 74.4
-    if (thumbs.length > 1) thumbGrid(L, thumbs, at, 873, ty, 259, 716 - 24.8 - ty)
-    L.lab('← Prev', 871, 716, 118, { act: { a: 'prev' } }).lab('Next →', 1012, 716, 118, {
-      act: { a: 'next' },
-    })
+    // wide stage: the picture gets four columns and the full height, the fifth holds the rest
+    stage(L, [24, 73.6, 1108, 814.4])
+    head(1156, 73.6)
+    // the project text sits one block down and never changes, so the thumbnails stay put;
+    // each picture's own caption shows on the picture itself
+    let y = RY(1)
+    if (desc) {
+      L.tx(md(desc), 1156, y, 259)
+      y += (lines(desc, 259) + 1) * SUB
+    }
+    if (thumbs.length > 1) bento(L, thumbs, at, 1156, y, 838.4 - SUB)
+    nav('← Prev', 1156, 838.4, 118, 'prev')
+    nav('Next →', 1297, 838.4, 118, 'next')
   } else if (mode === 't') {
+    stage(L, [24, 73.6, 786, 814.4])
     head(24, 912)
     L.add('text', 24, 961.6 + d, 246, undefined, {
       cls: 'cap alt',
       html: desc ? md(desc) + ' ' : '',
     })
-    if (thumbs.length > 1) thumbGrid(L, thumbs, at, 564, 912, 246, L.c.SH - 912 - 24)
+    if (thumbs.length > 1) bento(L, thumbs, at, 564, 912, L.c.SH - 24)
     nav('← Prev', 294, 912, 111, 'prev')
     nav('Next →', 429, 912, 111, 'next')
   } else {
+    stage(L, [16, 73.6, 358, 518.4])
     head(16, 616)
     L.add('text', 16, 665.6 + d, 358, undefined, {
       cls: 'cap alt',
