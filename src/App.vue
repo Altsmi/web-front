@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { caseStudies, findCase, nextCase, type CaseStudy } from '@/data/caseStudies'
 import { findDesign, thumbOf } from '@/data/designProjects'
 import { site } from '@/data/site'
-import { CFG, md, type Act } from '@/swiss/layout'
+import { CFG, md, ratio, type Act } from '@/swiss/layout'
 import { MOS, aboutPage, casePanel, homePage, lightboxPage, projectPage } from '@/swiss/pages'
 import { mode, vh, vw } from '@/swiss/viewport'
 import { unreveal } from '@/swiss/dom'
@@ -143,6 +143,15 @@ const lbPage = computed(() => {
   return L
 })
 const lbBox = computed(() => lbPage.value.items.find((i) => i.kind === 'lbimg'))
+/** Where the picture really sits in its box (it keeps its shape, top on the grid line). */
+const capBox = computed(() => {
+  const b = lbBox.value
+  const s = shown.value
+  if (!b || !s || mode.value !== 'd' || !s.alt) return undefined
+  const a = ratio(s.m)
+  const w = Math.min(b.w, (b.h ?? 0) * a)
+  return { left: (b.w - w) / 2 + 'px', top: w / a + 'px', width: w + 'px' }
+})
 /** The big image fades out, loads, then fades in. */
 const shown = ref<Shot>()
 const imgOn = ref(true)
@@ -332,6 +341,9 @@ watchEffect(() => {
           }"
         >
           <img v-if="shown" :src="shown.m" :alt="shown.alt" :style="{ opacity: imgOn ? 1 : 0 }" />
+          <div v-if="capBox" class="lbcap" :style="capBox" aria-hidden="true">
+            <span>{{ shown?.alt }}</span>
+          </div>
         </div>
       </PageStage>
     </div>

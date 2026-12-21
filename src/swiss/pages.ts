@@ -685,13 +685,13 @@ export function lightboxPage(
     // wide stage: the picture gets four columns and the full height, the fifth holds the rest
     stage(L, [24, 73.6, 1108, 814.4])
     head(1156, 73.6)
-    let y = 73.6 + th + 24.8
+    // the project text sits one block down and never changes, so the thumbnails stay put;
+    // each picture's own caption shows on the picture itself
+    let y = RY(1)
     if (desc) {
       L.tx(md(desc), 1156, y, 259)
       y += (lines(desc, 259) + 1) * SUB
     }
-    L.add('text', 1156, y, 259, undefined, { cls: 'cap alt' })
-    y += (lines(cur?.alt ?? '', 259) + 1) * SUB
     if (thumbs.length > 1) bento(L, thumbs, at, 1156, y, 838.4 - SUB)
     nav('← Prev', 1156, 838.4, 118, 'prev')
     nav('Next →', 1297, 838.4, 118, 'next')
