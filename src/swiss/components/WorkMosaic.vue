@@ -19,7 +19,18 @@ const props = defineProps<{
 }>()
 const router = useRouter()
 /** How pictures enter and leave at the box edges (preview: ?fx=ink|lay|dot|soft). */
-const FX = ['ink', 'lay', 'dot', 'soft', 'fold', 'tint', 'focus', 'light'] as const
+const FX = [
+  'ink',
+  'lay',
+  'dot',
+  'soft',
+  'fold',
+  'tint',
+  'focus',
+  'light',
+  'clear',
+  'frost',
+] as const
 type Fx = (typeof FX)[number] | 'none'
 const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('fx') : null
 const preview = !!q
@@ -33,6 +44,8 @@ const names: Record<string, string> = {
   tint: 'Orange print',
   focus: 'Focus',
   light: 'Overexpose',
+  clear: 'Clear plastic',
+  frost: 'Frosted plastic',
 }
 const fx = ref<Fx>((FX as readonly string[]).includes(q ?? '') ? (q as Fx) : 'none')
 /** Distance from the box edge over which the effect fades out. */

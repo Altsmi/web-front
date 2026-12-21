@@ -458,6 +458,48 @@ b {
   filter: brightness(calc(1 + var(--e, 0) * 1.4)) contrast(calc(1 - var(--e, 0) * 0.35))
     saturate(calc(1 - var(--e, 0) * 0.6));
 }
+.fx-clear::before,
+.fx-clear::after,
+.fx-frost::before,
+.fx-frost::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 148px;
+  pointer-events: none;
+}
+.fx-clear::before,
+.fx-frost::before {
+  top: 0;
+}
+.fx-clear::after,
+.fx-frost::after {
+  bottom: 0;
+  transform: scaleY(-1);
+}
+/* a clear plastic sheet: slight blur, a sheen across it and a bright cut edge */
+.fx-clear::before,
+.fx-clear::after {
+  background:
+    linear-gradient(transparent calc(100% - 2px), rgba(255, 255, 255, 0.35) calc(100% - 2px)),
+    linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.1) 32%, transparent 40%),
+    linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  -webkit-backdrop-filter: blur(3px) saturate(0.85) brightness(1.08);
+  backdrop-filter: blur(3px) saturate(0.85) brightness(1.08);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+/* frosted plastic: milky, the work shows only as colour until it slides out */
+.fx-frost::before,
+.fx-frost::after {
+  background:
+    linear-gradient(transparent calc(100% - 1px), rgba(255, 255, 255, 0.4) calc(100% - 1px)),
+    linear-gradient(rgba(230, 228, 220, 0.16), rgba(230, 228, 220, 0.1));
+  -webkit-backdrop-filter: blur(14px) saturate(0.7);
+  backdrop-filter: blur(14px) saturate(0.7);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
 .fxpick {
   position: fixed;
   left: 50%;
