@@ -87,6 +87,25 @@ export const ratio = (src: string) => {
 }
 export const edgeOf = (src: string) => imageMeta[src]?.[2]
 
+/**
+ * Pictures extended to a slot's shape live next to the original as name@1.29.webp (the ratio).
+ * A mount uses the one within 1.5% of its own shape, so the picture fills the slot edge to edge.
+ */
+const fitted = new Map<string, [string, number][]>()
+for (const [k, [w, h]] of Object.entries(imageMeta)) {
+  const m = k.match(/^(.*)@\d+\.\d+\.webp$/)
+  if (!m) continue
+  const base = `${m[1]}.webp`
+  fitted.set(base, [...(fitted.get(base) ?? []), [k, w / h]])
+}
+export const fitTo = (src: string, w: number, h: number) => {
+  const r = w / h
+  const own = imageMeta[src]
+  if (own && Math.abs(own[0] / own[1] / r - 1) < 0.015) return src
+  const v = fitted.get(src)?.find(([, vr]) => Math.abs(vr / r - 1) < 0.015)
+  return v ? v[0] : src
+}
+
 /** Mount heights that sit on the grid: 1 row, 2 rows, 3 rows... */
 export const fitH = (w: number, src: string, max = 4) => {
   const want = w / ratio(src)
@@ -180,7 +199,8 @@ export class Page {
     return this.add('btn', x, y, w, 49, { html: md(t), act })
   }
   mount(src: string, x: number, y: number, w: number, h: number, o: Partial<Item> = {}) {
-    return this.add('mount', x, y, w, h, { src, edge: src ? edgeOf(src) : undefined, ...o })
+    const f = src ? fitTo(src, w, h) : src
+    return this.add('mount', x, y, w, h, { src: f, edge: f ? edgeOf(f) : undefined, ...o })
   }
   /** Email / Resume / LinkedIn strips. */
   links(x: number, ys: number[], site: { email: string; resume: string; linkedin: string }) {
