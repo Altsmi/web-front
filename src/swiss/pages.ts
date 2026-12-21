@@ -772,8 +772,8 @@ export function lightboxPage(
   const d = tall ? 24.8 : 0
   if (mode === 'd') {
     // wide stage: the picture gets four columns and the full height, the fifth holds the rest
-    stage(L, [24, 73.6, 1108, 814.4])
-    head(1156, 73.6)
+    stage(L, [24, 98.4, 1108, 789.6])
+    head(1156, 98.4)
     // the project text sits one block down and never changes, so the thumbnails stay put;
     // each picture's own caption shows on the picture itself
     let y = RY(1)
