@@ -113,7 +113,6 @@ export function projectPage(
       .lab(caseLine(c), 24, 567, 259, { cls: 's' })
       .mount(banner.src, 307, 74, 1108, 666, {
         alt: banner.alt,
-        act: { a: 'img', i: previewIdx(banner.src) },
       })
       .head('Overview', 24, 764)
     story.slice(0, 3).forEach((p, i) => L.tx(md(p), [307, 590, 873][i]!, 764, 259))
@@ -145,7 +144,6 @@ export function projectPage(
     L.card(`<div class="disp title">${md(c.title)}</div>`, 24, 74.4, 246, 74.4)
       .mount(banner.src, 294, 74.4, 516, 369.6, {
         alt: banner.alt,
-        act: { a: 'img', i: previewIdx(banner.src) },
       })
       .card(`<p>${md(c.summary)}</p>`, 24, 172, 246, 124)
       .card(metaHTML(c, 56), 24, 320, 246, 124)
@@ -198,7 +196,6 @@ export function projectPage(
     tags.forEach((t, i) => L.lab(t, 203, [24, 73.6, 123.2][i]!, 118))
     L.mount(banner.src, 16, 172, 358, 272, {
       alt: banner.alt,
-      act: { a: 'img', i: previewIdx(banner.src) },
     })
       .card(`<p>${md(c.summary)}</p>`, 16, 468, 358, 124)
       .card(metaHTML(c, 80), 16, 616, 358, 124)

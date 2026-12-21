@@ -42,7 +42,8 @@ function caseImages(c: CaseStudy) {
     seen.add(src)
     out.push({ m: src, t: src, alt })
   }
-  add((c.banner ?? c.hero).src, (c.banner ?? c.hero).alt)
+  // the banner is the page's cover, not one of the pictures
+  seen.add((c.banner ?? c.hero).src)
   for (const s of c.sections)
     for (const row of s.images ?? []) for (const im of row) add(im.src, im.caption ?? im.alt)
   return out
