@@ -36,11 +36,11 @@ const current = computed(() => findCase(slug.value) ?? caseStudies[0]!)
 /** Every image of a case, in reading order, for the image viewer. */
 function caseImages(c: CaseStudy) {
   const seen = new Set<string>()
-  const out: { m: string; t: string; alt: string }[] = []
+  const out: { m: string; t: string; alt: string; cap?: string }[] = []
   const add = (src: string, alt: string) => {
     if (seen.has(src)) return
     seen.add(src)
-    out.push({ m: src, t: src, alt })
+    out.push({ m: src, t: src, alt, cap: alt })
   }
   // the banner is the page's cover, not one of the pictures
   seen.add((c.banner ?? c.hero).src)
@@ -94,6 +94,8 @@ interface Shot {
   m: string
   t: string
   alt: string
+  /** Text shown on the picture. Creative work shows none. */
+  cap?: string
 }
 const lb = ref<{ items: Shot[]; title: string; desc?: string; fromRoute: boolean } | null>(null)
 const at = ref(0)
@@ -139,7 +141,7 @@ const lbPage = computed(() => {
     shot.value ? { src: shot.value.m, alt: shot.value.alt } : undefined,
   )
   for (const it of L.items)
-    if (it.cls?.includes('alt')) it.html = (it.html ?? '') + md(shot.value?.alt ?? '')
+    if (it.cls?.includes('alt')) it.html = (it.html ?? '') + md(shot.value?.cap ?? '')
   return L
 })
 const lbBox = computed(() => lbPage.value.items.find((i) => i.kind === 'lbimg'))
@@ -147,7 +149,7 @@ const lbBox = computed(() => lbPage.value.items.find((i) => i.kind === 'lbimg'))
 const capBox = computed(() => {
   const b = lbBox.value
   const s = shown.value
-  if (!b || !s || mode.value === 't' || !s.alt) return undefined
+  if (!b || !s || mode.value === 't' || !s.cap) return undefined
   const a = ratio(s.m)
   const w = Math.min(b.w, (b.h ?? 0) * a)
   // phone centres the picture in its box, desktop sets it on the top line
@@ -183,7 +185,7 @@ watch(
     const p = findDesign(s)
     if (!p) return
     openViewer(
-      p.images.map((im) => ({ m: im.src, t: thumbOf(im.src), alt: im.caption ?? im.alt })),
+      p.images.map((im) => ({ m: im.src, t: thumbOf(im.src), alt: im.alt, cap: im.caption })),
       0,
       p.label ?? p.title,
       undefined,
@@ -362,7 +364,7 @@ watchEffect(() => {
             :style="capBox"
             aria-hidden="true"
           >
-            <span>{{ shown?.alt }}</span>
+            <span>{{ shown?.cap }}</span>
           </div>
         </div>
       </PageStage>
