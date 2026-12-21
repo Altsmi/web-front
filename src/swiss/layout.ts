@@ -20,8 +20,8 @@ export interface Cfg {
 }
 export const CFG: Record<Mode, Cfg> = {
   d: { SW: 1440, MG: 24, CW: 259, CX: [24, 307, 590, 873, 1156], SH: 912 },
-  t: { SW: 834, MG: 24, CW: 246, CX: [24, 294, 564], SH: 1112 },
-  p: { SW: 390, MG: 16, CW: 171, CX: [16, 203], SH: 844 },
+  t: { SW: 834, MG: 24, CW: 246, CX: [24, 294, 564], SH: 1108.8 },
+  p: { SW: 390, MG: 16, CW: 171, CX: [16, 203], SH: 837.6 },
 }
 export const modeFor = (w: number): Mode => (w < 600 ? 'p' : w < 1100 ? 't' : 'd')
 

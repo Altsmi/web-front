@@ -237,17 +237,29 @@ function onKey(e: KeyboardEvent) {
   if (lbOn.value && e.key === 'ArrowLeft') step(-1)
 }
 addEventListener('keydown', onKey)
+// swipes: left/right steps through the viewer; a swipe right closes the full case panel
 let sx: number | null = null
-addEventListener('touchstart', (e) => (sx = lbOn.value ? (e.touches[0]?.clientX ?? null) : null), {
-  passive: true,
-})
+let sy = 0
+addEventListener(
+  'touchstart',
+  (e) => {
+    const t = e.touches[0]
+    sx = (lbOn.value || panelOpen.value) && t ? t.clientX : null
+    sy = t?.clientY ?? 0
+  },
+  { passive: true },
+)
 addEventListener(
   'touchend',
   (e) => {
     if (sx == null) return
-    const d = (e.changedTouches[0]?.clientX ?? sx) - sx
+    const t = e.changedTouches[0]
+    const d = (t?.clientX ?? sx) - sx
+    const dy = (t?.clientY ?? sy) - sy
     sx = null
-    if (Math.abs(d) > 50 && lbOn.value) step(d < 0 ? 1 : -1)
+    if (Math.abs(d) < 50 || Math.abs(dy) > Math.abs(d) * 0.6) return
+    if (lbOn.value) step(d < 0 ? 1 : -1)
+    else if (panelOpen.value && d > 80) leaveTo(`/work/${panelCase.value.slug}`)
   },
   { passive: true },
 )
