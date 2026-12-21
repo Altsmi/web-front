@@ -489,7 +489,8 @@ b {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: center;
+  /* the picture's top sits on the grid line */
+  object-position: center top;
   transition: opacity 0.25s;
 }
 .th {

@@ -10,7 +10,6 @@ import {
   Page,
   RY,
   SUB,
-  edgeOf,
   fitH,
   lines,
   md,
@@ -600,101 +599,65 @@ export function aboutPage(mode: Mode) {
 }
 
 /* ---------- IMAGE VIEWER ---------- */
-/** Every sub-column line of the grid: each column split into 10. */
-const subCols = (L: Page) =>
-  L.c.CX.flatMap((c) => [...Array(11)].map((_, i) => c + (L.c.CW * i) / 10))
-/** The first sub-column line at or right of x. */
-const upX = (L: Page, x: number) => subCols(L).find((v) => v >= x - 0.5) ?? x
 /** The first sub-row line at or below y. */
 function upY(y: number) {
   const r = Math.max(0, Math.floor((y - 24) / 148))
   const i = Math.ceil((y - RY(r)) / SUB - 0.02)
   return i > 5 ? RY(r + 1) : +(RY(r) + i * SUB).toFixed(1)
 }
-const rowEnd = (y: number) => RY(Math.floor((y - 24 + 0.5) / 148)) + 124
 
 /**
- * Bento thumbnails: bands that sit on sub-rows, tiles that take whole sub-columns, every picture
- * at its own shape (nothing cropped). Tall bands first; smaller bands when they would not all fit.
+ * Bento thumbnails: justified rows, every picture at its own shape (nothing cropped), rows run
+ * edge to edge across the column. The first row starts on a grid line. Rows get shorter until
+ * every picture fits above the bottom.
  */
 function bento(L: Page, thumbs: string[], at: number, x: number, top: number, bottom: number) {
-  const u = L.c.CW / 10
-  const pack = (hb: number) => {
+  const g = 8
+  const y0 = upY(top)
+  const pack = (h0: number) => {
     const out: Item[] = []
-    let y = upY(top)
-    let k = 0
-    while (k < thumbs.length) {
-      let left = Math.min(Math.round((rowEnd(y) - y) / SUB), Math.floor((bottom - y) / SUB + 0.02))
-      if (left < Math.min(hb, 2)) {
-        y = RY(Math.floor((y - 24) / 148) + 1)
-        left = Math.min(5, Math.floor((bottom - y) / SUB + 0.02))
-        if (left < Math.min(hb, 2)) return null
-      }
-      // take pictures until, set side by side across the column, they are no taller than the band
-      const band: { k: number; a: number; want: number; n: number }[] = []
-      let sumA = 0
-      while (k < thumbs.length) {
-        const a = ratio(thumbs[k]!)
-        band.push({ k, a, want: 0, n: 0 })
-        sumA += a
-        k++
-        if ((10 * u) / sumA <= hb * SUB) break
-      }
-      const subs = Math.max(1, Math.min(left, hb, Math.round((10 * u) / sumA / SUB)))
-      const bh = subs * SUB
-      let used = 0
-      for (const t of band) {
-        t.want = (t.a * (bh - 6) + 6) / u
-        t.n = Math.max(1, Math.round(t.want))
-        used += t.n
-      }
-      while (used > 10) {
-        const t = band
-          .filter((b) => b.n > 1)
-          .reduce((m, b) => (b.want / b.n < m.want / m.n ? b : m))
-        t.n--
-        used--
-      }
-      // spare columns go to the tiles that want them most, so the band runs edge to edge
-      while (used < 10 && (k < thumbs.length || 10 - used <= band.length)) {
-        const t = band.reduce((m, b) => (b.want / b.n > m.want / m.n ? b : m))
-        t.n++
-        used++
-      }
-      let c = 0
-      for (const b of band) {
-        const src = thumbs[b.k]!
+    let y = y0
+    let row: number[] = []
+    const flush = (last: boolean) => {
+      const sum = row.reduce((s, k) => s + ratio(thumbs[k]!), 0)
+      let rh = (L.c.CW - g * (row.length - 1)) / sum
+      if (last && rh > h0) rh = h0
+      let cx = x
+      for (const k of row) {
+        const tw = ratio(thumbs[k]!) * rh
         out.push({
           kind: 'th',
-          x: +(x + c * u + 3).toFixed(1),
-          y: +(y + 3).toFixed(1),
-          w: +(b.n * u - 6).toFixed(1),
-          h: +(bh - 6).toFixed(1),
-          src,
-          style: edgeOf(src) ? `background:${edgeOf(src)}` : undefined,
-          act: { a: 'thumb', i: b.k },
-          current: b.k === at,
+          x: +cx.toFixed(1),
+          y: +y.toFixed(1),
+          w: +tw.toFixed(1),
+          h: +rh.toFixed(1),
+          src: thumbs[k]!,
+          act: { a: 'thumb', i: k },
+          current: k === at,
         })
-        c += b.n
+        cx += tw + g
       }
-      y = +(y + bh).toFixed(1)
+      y += rh + g
+      row = []
     }
-    return out
+    thumbs.forEach((t, k) => {
+      row.push(k)
+      const sum = row.reduce((s, j) => s + ratio(thumbs[j]!), 0)
+      if (sum * h0 + g * (row.length - 1) >= L.c.CW) flush(false)
+    })
+    if (row.length) flush(true)
+    return { out, end: y - g }
   }
-  for (const hb of [5, 4, 3, 2, 1]) {
-    const got = pack(hb)
-    if (got) return void L.items.push(...got)
-  }
+  let h0 = L.c.CW / 3
+  let got = pack(h0)
+  while (got.end > bottom && h0 > 16) got = pack((h0 *= 0.9))
+  L.items.push(...got.out)
 }
 
-/** The big picture: as large as its box allows, mounted on a box that ends on grid lines. */
-function stage(L: Page, box: number[], src: string | undefined) {
-  const [bx, by, bw, bh] = box as [number, number, number, number]
-  const a = src ? ratio(src) : 4 / 3
-  const iw = Math.min(bw, bh * a)
-  const w = Math.min(bw, upX(L, bx + iw) - bx)
-  const h = Math.min(bh, upY(by + iw / a) - by)
-  L.items.push({ kind: 'lbimg', x: bx, y: by, w, h, edge: src ? edgeOf(src) : undefined })
+/** The big picture fills its box at its own shape. */
+function stage(L: Page, box: number[]) {
+  const [x, y, w, h] = box as [number, number, number, number]
+  L.items.push({ kind: 'lbimg', x, y, w, h })
 }
 
 export function lightboxPage(
@@ -720,7 +683,7 @@ export function lightboxPage(
   const d = tall ? 24.8 : 0
   if (mode === 'd') {
     // wide stage: the picture gets four columns and the full height, the fifth holds the rest
-    stage(L, [24, 73.6, 1108, 814.4], cur?.src)
+    stage(L, [24, 73.6, 1108, 814.4])
     head(1156, 73.6)
     let y = 73.6 + th + 24.8
     if (desc) {
@@ -733,7 +696,7 @@ export function lightboxPage(
     nav('← Prev', 1156, 838.4, 118, 'prev')
     nav('Next →', 1297, 838.4, 118, 'next')
   } else if (mode === 't') {
-    stage(L, [24, 73.6, 786, 814.4], cur?.src)
+    stage(L, [24, 73.6, 786, 814.4])
     head(24, 912)
     L.add('text', 24, 961.6 + d, 246, undefined, {
       cls: 'cap alt',
@@ -743,7 +706,7 @@ export function lightboxPage(
     nav('← Prev', 294, 912, 111, 'prev')
     nav('Next →', 429, 912, 111, 'next')
   } else {
-    stage(L, [16, 73.6, 358, 518.4], cur?.src)
+    stage(L, [16, 73.6, 358, 518.4])
     head(16, 616)
     L.add('text', 16, 665.6 + d, 358, undefined, {
       cls: 'cap alt',

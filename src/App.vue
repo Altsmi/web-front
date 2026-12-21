@@ -329,7 +329,6 @@ watchEffect(() => {
             top: lbBox.y + 'px',
             width: lbBox.w + 'px',
             height: lbBox.h + 'px',
-            background: lbBox.edge,
           }"
         >
           <img v-if="shown" :src="shown.m" :alt="shown.alt" :style="{ opacity: imgOn ? 1 : 0 }" />
