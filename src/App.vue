@@ -136,6 +136,7 @@ const lbPage = computed(() => {
     lb.value?.desc,
     (lb.value?.items ?? []).map((s) => s.t),
     at.value,
+    shot.value ? { src: shot.value.m, alt: shot.value.alt } : undefined,
   )
   for (const it of L.items)
     if (it.cls?.includes('alt')) it.html = (it.html ?? '') + md(shot.value?.alt ?? '')
@@ -328,6 +329,7 @@ watchEffect(() => {
             top: lbBox.y + 'px',
             width: lbBox.w + 'px',
             height: lbBox.h + 'px',
+            background: lbBox.edge,
           }"
         >
           <img v-if="shown" :src="shown.m" :alt="shown.alt" :style="{ opacity: imgOn ? 1 : 0 }" />

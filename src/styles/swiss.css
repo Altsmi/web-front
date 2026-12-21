@@ -492,9 +492,6 @@ b {
   object-position: center;
   transition: opacity 0.25s;
 }
-.md .lbimg img {
-  object-position: left top;
-}
 .th {
   position: absolute;
   background: var(--inset);
