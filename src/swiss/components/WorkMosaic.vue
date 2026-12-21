@@ -18,38 +18,6 @@ const props = defineProps<{
   running: boolean
 }>()
 const router = useRouter()
-/** How pictures enter and leave at the box edges (preview: ?fx=ink|lay|dot|soft). */
-const FX = [
-  'ink',
-  'lay',
-  'dot',
-  'soft',
-  'fold',
-  'tint',
-  'focus',
-  'light',
-  'clear',
-  'frost',
-] as const
-type Fx = (typeof FX)[number] | 'none'
-const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('fx') : null
-const preview = !!q
-const names: Record<string, string> = {
-  none: 'Now',
-  ink: 'Ink up',
-  lay: 'Lay down',
-  dot: 'Halftone in',
-  soft: 'Soft edge',
-  fold: 'Fold over',
-  tint: 'Orange print',
-  focus: 'Focus',
-  light: 'Overexpose',
-  clear: 'Clear plastic',
-  frost: 'Frosted plastic',
-}
-const fx = ref<Fx>((FX as readonly string[]).includes(q ?? '') ? (q as Fx) : 'none')
-/** Distance from the box edge over which the effect fades out. */
-const ZONE = 220
 const GAP = 24
 const BASE = 30
 
@@ -153,22 +121,7 @@ function place(k: number) {
   const e = colEls.value[k]
   const p = layout.value.cols[k]?.period
   if (!e || !p) return
-  const sh = ((offs[k]! % p) + p) % p
-  e.style.transform = `translateY(${-sh}px)`
-  if (fx.value !== 'none') edges(e, sh)
-}
-/** Each tile gets --e: 0 well inside the box, 1 where it crosses the top or bottom edge. */
-function edges(e: HTMLElement, sh: number) {
-  const H = props.box.h
-  for (const t of e.children as HTMLCollectionOf<HTMLElement>) {
-    const y = t.offsetTop - sh
-    const c = y + t.offsetHeight / 2
-    if (y + t.offsetHeight < -40 || y > H + 40) continue
-    const d = Math.min(c, H - c)
-    const v = Math.max(0, Math.min(1, 1 - d / ZONE))
-    t.style.setProperty('--e', (v * v).toFixed(3))
-    t.style.setProperty('--s', c < H / 2 ? '1' : '-1')
-  }
+  e.style.transform = `translateY(${-(((offs[k]! % p) + p) % p)}px)`
 }
 function move(d: number) {
   if (!layout.value.moving) return
@@ -180,16 +133,8 @@ function move(d: number) {
 function reset() {
   offs = layout.value.cols.map(() => 0)
   cq = layout.value.cols.map(() => 0)
-  colEls.value.forEach((e) => {
-    e.style.transform = ''
-    for (const t of e.children as HTMLCollectionOf<HTMLElement>) {
-      t.style.removeProperty('--e')
-      t.style.removeProperty('--s')
-    }
-  })
-  requestAnimationFrame(() => layout.value.moving && colEls.value.forEach((_, k) => place(k)))
+  colEls.value.forEach((e) => (e.style.transform = ''))
 }
-watch(fx, reset)
 watch(layout, reset)
 
 let v = BASE
@@ -283,7 +228,6 @@ function open(t: WorkTile) {
 <template>
   <div
     class="mos"
-    :class="layout.moving && fx !== 'none' ? `fx-${fx}` : undefined"
     :style="{ left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px' }"
     role="region"
     aria-label="All work"
@@ -315,16 +259,5 @@ function open(t: WorkTile) {
         >
       </a>
     </div>
-  </div>
-  <div v-if="preview" class="fxpick" role="group" aria-label="Edge effect preview">
-    <button
-      v-for="f in ['none', ...FX]"
-      :key="f"
-      type="button"
-      :aria-pressed="fx === f"
-      @click="fx = f as Fx"
-    >
-      {{ names[f] }}
-    </button>
   </div>
 </template>
