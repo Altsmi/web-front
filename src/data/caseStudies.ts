@@ -109,11 +109,11 @@ export const caseStudies: CaseStudy[] = [
     summary:
       'Brew takes one pour-over from beans to cup, then lets you share it with your friends.',
     problem: 'Most brewing apps run a recipe like a script.',
-    result: '6 baristas reviewed the brew flow.',
+    result: 'You start each stage when you pour, not a clock.',
     outcome: {
-      value: '6',
-      label: 'baristas reviewed the brew flow',
-      source: 'Mixed experience, including a V60 specialist with 10+ years',
+      value: 'By hand',
+      label: 'you start each stage when you pour, not a fixed clock',
+      source: 'The main change after 6 baristas reviewed the flow',
     },
     story: [
       'Most brewing apps run a recipe like a script. I’ve worked **4 years as a barista**, so I designed Brew from what I see behind the bar, not from a survey.',
@@ -273,7 +273,7 @@ export const caseStudies: CaseStudy[] = [
         label: 'Outcome',
         title: 'Checked by the people who brew every day',
         stats: [
-          { value: '6', label: 'baristas reviewed the brew flow' },
+          { value: 'By hand', label: 'you start each stage when you pour' },
           { value: '2 weeks', label: 'timeline, brand to app' },
           { value: 'Solo', label: 'brand, website and app' },
         ],
