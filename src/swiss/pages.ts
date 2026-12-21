@@ -133,7 +133,7 @@ export function projectPage(
       .tx(
         `${md(c.outcome.label)}.${c.outcome.source ? `<br><span class="soft">${md(c.outcome.source)}.</span>` : ''}`,
         1156,
-        v.length <= 2 ? 912 : 864,
+        v.length <= 2 ? 912 : v.length <= 4 ? 888.8 : 864,
         259,
       )
       .head('Preview', 24, 1060)
