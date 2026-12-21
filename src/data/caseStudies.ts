@@ -109,16 +109,16 @@ export const caseStudies: CaseStudy[] = [
     summary:
       'Brew takes one pour-over from beans to cup, then lets you share it with your friends.',
     problem: 'Most brewing apps run a recipe like a script.',
-    result: '6 baristas reviewed the brew flow.',
+    result: '6 of 6 baristas said they’d download it.',
     outcome: {
-      value: '6',
-      label: 'baristas reviewed the brew flow',
-      source: 'Mixed experience, including a V60 specialist with 10+ years',
+      value: '6/6',
+      label: 'baristas said they’d download Brew for their own brews',
+      source: 'Including a V60 specialist with 10+ years behind the bar',
     },
     story: [
       'Most brewing apps run a recipe like a script. I’ve worked **4 years as a barista**, so I designed Brew from what I see behind the bar, not from a survey.',
       'Brew takes one pour-over from beans to cup: pick a method, set the ratio, follow each stage, then **share the cup** with a friend.',
-      'Six baristas reviewed it, including a V60 specialist with 10+ years. Their main note: **real pours don’t follow a fixed clock**.',
+      'Most baristas wanted **more flexibility in timing each pour**, so now you start every stage yourself and the report marks any stage you started early.',
     ],
     role: 'Solo designer: brand, website and app',
     timeline: '2 weeks',
@@ -171,8 +171,8 @@ export const caseStudies: CaseStudy[] = [
           { label: 'Step 2', title: 'First flow in Figma', text: 'Stages ran on a fixed clock' },
           {
             label: 'Step 3',
-            title: '6 baristas reviewed it',
-            text: 'Mixed experience, V60 specialist 10+ years',
+            title: '6 baristas tried the flow',
+            text: 'From newer baristas to a V60 specialist with 10+ years',
           },
         ],
         cards: [
@@ -271,11 +271,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         label: 'Outcome',
-        title: 'Checked by the people who brew every day',
+        title: 'Baristas would brew with it',
         stats: [
-          { value: '6', label: 'baristas reviewed the brew flow' },
-          { value: '2 weeks', label: 'timeline, brand to app' },
-          { value: 'Solo', label: 'brand, website and app' },
+          { value: '6/6', label: 'baristas said they’d download it' },
+          { value: '2 weeks', label: 'brand, website and Android app' },
+          { value: 'Solo', label: 'every part, from logo to app' },
         ],
       },
       {
@@ -283,8 +283,8 @@ export const caseStudies: CaseStudy[] = [
         title: 'What I learned, and what’s next',
         list: [
           {
-            title: 'Experts catch what mockups hide',
-            text: 'The baristas found the **fixed timer** problem that I missed, even after 4 years behind the bar.',
+            title: 'Every barista has their own pace',
+            text: 'My own routine is one way to pour. The flow needed **room for other baristas’ timing**.',
           },
           {
             title: 'Follow the pour',
