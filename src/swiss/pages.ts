@@ -687,7 +687,17 @@ function upY(y: number) {
  * edge to edge across the column. The first row starts on a grid line. Rows get shorter until
  * every picture fits above the bottom.
  */
-function bento(L: Page, thumbs: string[], at: number, x: number, top: number, bottom: number) {
+function bento(
+  L: Page,
+  thumbs: string[],
+  at: number,
+  x: number,
+  top: number,
+  bottom: number,
+  W = L.c.CW,
+  /** Sit on the bottom edge instead of the top one. */
+  toEnd = false,
+) {
   const g = 8
   const y0 = upY(top)
   const pack = (h0: number) => {
@@ -696,7 +706,7 @@ function bento(L: Page, thumbs: string[], at: number, x: number, top: number, bo
     let row: number[] = []
     const flush = (last: boolean) => {
       const sum = row.reduce((s, k) => s + ratio(thumbs[k]!), 0)
-      let rh = (L.c.CW - g * (row.length - 1)) / sum
+      let rh = (W - g * (row.length - 1)) / sum
       if (last && rh > h0) rh = h0
       let cx = x
       for (const k of row) {
@@ -719,15 +729,18 @@ function bento(L: Page, thumbs: string[], at: number, x: number, top: number, bo
     thumbs.forEach((t, k) => {
       row.push(k)
       const sum = row.reduce((s, j) => s + ratio(thumbs[j]!), 0)
-      if (sum * h0 + g * (row.length - 1) >= L.c.CW) flush(false)
+      if (sum * h0 + g * (row.length - 1) >= W) flush(false)
     })
     if (row.length) flush(true)
     return { out, end: y - g }
   }
-  let h0 = L.c.CW / 3
+  let h0 = W / 3
   let got = pack(h0)
   while (got.end > bottom && h0 > 16) got = pack((h0 *= 0.9))
+  const dy = toEnd ? bottom - got.end : 0
+  for (const it of got.out) it.y = +(it.y + dy).toFixed(1)
   L.items.push(...got.out)
+  return got.out.length ? Math.min(...got.out.map((i) => i.y)) : bottom
 }
 
 /** The big picture fills its box at its own shape. */
@@ -782,12 +795,12 @@ export function lightboxPage(
     nav('← Prev', 294, 912, 111, 'prev')
     nav('Next →', 429, 912, 111, 'next')
   } else {
-    stage(L, [16, 73.6, 358, 518.4])
-    head(16, 616)
-    L.add('text', 16, 665.6 + d, 358, undefined, {
-      cls: 'cap alt',
-      html: desc ? md(desc) + ' ' : '',
-    })
+    // phone: title up top, arrows at the bottom with the thumbnails sitting on them, and the
+    // picture centred in the space between (its caption sits on it). Nothing moves between pictures.
+    head(16, 24)
+    const tTop =
+      thumbs.length > 1 ? bento(L, thumbs, at, 16, 764 - SUB - 223.2, 764 - SUB, 358, true) : 764
+    stage(L, [16, 73.6 + d, 358, tTop - SUB - 73.6 - d])
     nav('← Prev', 16, 764, 171, 'prev')
     nav('Next →', 203, 764, 171, 'next')
   }

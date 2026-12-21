@@ -147,10 +147,12 @@ const lbBox = computed(() => lbPage.value.items.find((i) => i.kind === 'lbimg'))
 const capBox = computed(() => {
   const b = lbBox.value
   const s = shown.value
-  if (!b || !s || mode.value !== 'd' || !s.alt) return undefined
+  if (!b || !s || mode.value === 't' || !s.alt) return undefined
   const a = ratio(s.m)
   const w = Math.min(b.w, (b.h ?? 0) * a)
-  return { left: (b.w - w) / 2 + 'px', top: w / a + 'px', width: w + 'px' }
+  // phone centres the picture in its box, desktop sets it on the top line
+  const top = mode.value === 'p' ? ((b.h ?? 0) + w / a) / 2 : w / a
+  return { left: (b.w - w) / 2 + 'px', top: top + 'px', width: w + 'px' }
 })
 /** The big image fades out, loads, then fades in. */
 const shown = ref<Shot>()
@@ -341,7 +343,13 @@ watchEffect(() => {
           }"
         >
           <img v-if="shown" :src="shown.m" :alt="shown.alt" :style="{ opacity: imgOn ? 1 : 0 }" />
-          <div v-if="capBox" class="lbcap" :style="capBox" aria-hidden="true">
+          <div
+            v-if="capBox"
+            class="lbcap"
+            :class="{ on: mode === 'p' }"
+            :style="capBox"
+            aria-hidden="true"
+          >
             <span>{{ shown?.alt }}</span>
           </div>
         </div>

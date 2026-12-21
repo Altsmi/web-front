@@ -493,6 +493,9 @@ b {
   object-position: center top;
   transition: opacity 0.25s;
 }
+.mp .lbimg img {
+  object-position: center;
+}
 .lbcap {
   position: absolute;
   height: 0;
@@ -515,6 +518,7 @@ b {
     opacity 0.25s,
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.lbcap.on span,
 .lbimg:hover .lbcap span {
   opacity: 1;
   transform: none;
