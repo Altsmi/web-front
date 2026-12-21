@@ -25,10 +25,10 @@ export const designProjects: DesignProject[] = [
     description: 'A concept series of nature magazine covers.',
     images: [
       { src: '/design_img/wild/wild_2.webp', alt: 'Issue 001 cover: a lion in orange' },
-      { src: '/design_img/wild/wild_1.webp', alt: 'All four magazine covers together' },
       { src: '/design_img/wild/wild_3.webp', alt: 'Issue 002 cover: an otter in teal' },
       { src: '/design_img/wild/wild_4.webp', alt: 'Issue 003 cover: a stag in blue' },
       { src: '/design_img/wild/wild_5.webp', alt: 'Issue 004 cover: a sparrow in pink' },
+      { src: '/design_img/wild/wild_6.webp', alt: 'Three issues stacked on a concrete bench' },
     ],
   },
   {
@@ -39,9 +39,8 @@ export const designProjects: DesignProject[] = [
     description: 'A poster for Farm Boy',
     images: [
       { src: '/design_img/farmboy/Farmboy_1.webp', alt: 'Poster' },
-      { src: '/design_img/farmboy/Farmboy_Main.webp', alt: 'Poster Mockup' },
-      { src: '/design_img/farmboy/Farmboy_3.webp', alt: 'Posters' },
       { src: '/design_img/farmboy/Farmboy_2.webp', alt: 'Poster' },
+      { src: '/design_img/farmboy/Farmboy_Main.webp', alt: 'Poster Mockup' },
     ],
   },
   {
@@ -52,8 +51,20 @@ export const designProjects: DesignProject[] = [
       'Album cover concept combining vintage anatomy illustration, ink textures and torn-paper collage.',
     images: [
       {
-        src: '/design_img/heartless/heartless_1.webp',
+        src: '/design_img/heartless/heartless_2.webp',
         alt: 'Heartless album cover with an engraved anatomical heart over black brush strokes and red paper',
+      },
+    ],
+  },
+  {
+    slug: 'wrath-poster',
+    title: 'Wrath poster',
+    label: 'Wrath',
+    tools: ['Photoshop'],
+    images: [
+      {
+        src: '/design_img/wrath/wrath_1.webp',
+        alt: 'Wrath poster inspired by the film Seven: black halftone figure with a gun over an orange grid corridor',
       },
     ],
   },
@@ -70,10 +81,6 @@ export const designProjects: DesignProject[] = [
         alt: 'Social Phobia poster with a figure built from words and a crowd in halftone',
       },
       {
-        src: '/design_img/poster-series/group.webp',
-        alt: 'The Death and Social Phobia posters side by side',
-      },
-      {
         src: '/design_img/poster-series/void.webp',
         alt: 'Void poster with vertical red type and a halftone portrait',
       },
@@ -87,7 +94,6 @@ export const designProjects: DesignProject[] = [
     description: 'A concept poster series for a fashion event.',
     images: [
       { src: '/design_img/clothing/clothing_4.webp', alt: 'Poster' },
-      { src: '/design_img/clothing/clothing_1.webp', alt: 'Poster Mockup' },
       { src: '/design_img/clothing/clothing_2.webp', alt: 'Poster' },
       { src: '/design_img/clothing/clothing_3.webp', alt: 'Poster' },
     ],
@@ -201,11 +207,9 @@ export const designProjects: DesignProject[] = [
     description: 'A concept poster series on space.',
     images: [
       { src: '/design_img/solaris/solaris_4.webp', alt: 'Milky Way' },
-      { src: '/design_img/solaris/solaris_1.webp', alt: 'Series overview' },
-      { src: '/design_img/solaris/solaris_2.webp', alt: 'Symbols on a grid' },
-      { src: '/design_img/solaris/solaris_3.webp', alt: 'Black hole' },
       { src: '/design_img/solaris/solaris_5.webp', alt: 'Sun, Earth and Moon' },
       { src: '/design_img/solaris/solaris_6.webp', alt: 'Street display' },
+      { src: '/design_img/solaris/solaris_1.webp', alt: 'Series overview' },
       { src: '/design_img/solaris/solaris_7.webp', alt: 'Bus shelter' },
     ],
   },
@@ -218,7 +222,6 @@ export const designProjects: DesignProject[] = [
     images: [
       { src: '/design_img/edit/editorial_3.webp', alt: 'Poster' },
       { src: '/design_img/edit/editorial_1.webp', alt: 'Poster Mockup' },
-      { src: '/design_img/edit/editorial_2.webp', alt: 'Poster' },
       { src: '/design_img/edit/editorial_4.webp', alt: 'Poster Mockup' },
     ],
   },
@@ -230,13 +233,12 @@ export const designProjects: DesignProject[] = [
     description: 'A concept poster series with halftone flower photos.',
     images: [
       { src: '/design_img/flower/flower_4.webp', alt: 'Poster' },
-      { src: '/design_img/flower/flower_1.webp', alt: 'Poster Mockup' },
-      { src: '/design_img/flower/flower_2.webp', alt: 'Poster' },
       { src: '/design_img/flower/flower_3.webp', alt: 'Poster' },
       { src: '/design_img/flower/flower_5.webp', alt: 'Poster' },
       { src: '/design_img/flower/flower_6.webp', alt: 'Poster' },
       { src: '/design_img/flower/flower_7.webp', alt: 'Poster' },
       { src: '/design_img/flower/flower_8.webp', alt: 'Posters' },
+      { src: '/design_img/flower/flower_1.webp', alt: 'Poster Mockup' },
     ],
   },
   {
@@ -250,12 +252,12 @@ export const designProjects: DesignProject[] = [
         alt: 'Sketch & Drip menu with coffee, tea, bakery and breakfast sections',
       },
       {
-        src: '/design_img/sketch/sketch_1.webp',
-        alt: 'Sketch & Drip poster with a hand-drawn pour-over kettle and coffee cup',
-      },
-      {
         src: '/design_img/sketch/sketch_3.webp',
         alt: 'Full Sketch & Drip menu with prices for coffee, tea, bakery and breakfast',
+      },
+      {
+        src: '/design_img/sketch/sketch_1.webp',
+        alt: 'Sketch & Drip poster with a hand-drawn pour-over kettle and coffee cup',
       },
       {
         src: '/design_img/sketch/sketch_4.webp',
@@ -270,11 +272,10 @@ export const designProjects: DesignProject[] = [
     tools: ['Illustrator', 'Photoshop'],
     description: 'A poster series for climate awareness',
     images: [
+      { src: '/design_img/climate/climate_4.webp', alt: 'Poster' },
+      { src: '/design_img/climate/climate_2.webp', alt: 'Poster' },
       { src: '/design_img/climate/climate_3.webp', alt: 'Poster' },
       { src: '/design_img/climate/climate_1.webp', alt: 'Poster Mockup' },
-      { src: '/design_img/climate/climate_2.webp', alt: 'Poster' },
-      { src: '/design_img/climate/climate_4.webp', alt: 'Poster' },
-      { src: '/design_img/climate/climate_5.webp', alt: 'Poster' },
     ],
   },
 ]
