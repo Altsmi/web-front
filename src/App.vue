@@ -8,6 +8,8 @@ import { CFG, md, ratio, type Act } from '@/swiss/layout'
 import { MOS, aboutPage, casePanel, homePage, lightboxPage, projectPage } from '@/swiss/pages'
 import { mode, vh, vw } from '@/swiss/viewport'
 import { unreveal } from '@/swiss/dom'
+import { playing } from '@/swiss/playback'
+import LoopVideo from '@/swiss/components/LoopVideo.vue'
 import PageStage from '@/swiss/components/PageStage.vue'
 import WorkMosaic from '@/swiss/components/WorkMosaic.vue'
 
@@ -36,16 +38,17 @@ const current = computed(() => findCase(slug.value) ?? caseStudies[0]!)
 /** Every image of a case, in reading order, for the image viewer. */
 function caseImages(c: CaseStudy) {
   const seen = new Set<string>()
-  const out: { m: string; t: string; alt: string; cap?: string }[] = []
-  const add = (src: string, alt: string) => {
+  const out: Shot[] = []
+  const add = (src: string, alt: string, v?: string) => {
     if (seen.has(src)) return
     seen.add(src)
-    out.push({ m: src, t: src, alt, cap: alt })
+    out.push({ m: src, t: src, alt, cap: alt, v })
   }
   // the banner is the page's cover, not one of the pictures
   seen.add((c.banner ?? c.hero).src)
   for (const s of c.sections)
-    for (const row of s.images ?? []) for (const im of row) add(im.src, im.caption ?? im.alt)
+    for (const row of s.images ?? [])
+      for (const im of row) add(im.src, im.caption ?? im.alt, im.video)
   return out
 }
 const idxIn = (c: CaseStudy) => (src: string) =>
@@ -96,6 +99,8 @@ interface Shot {
   alt: string
   /** Text shown on the picture. Creative work shows none. */
   cap?: string
+  /** Looping video, with `m` as its poster. */
+  v?: string
 }
 const lb = ref<{ items: Shot[]; title: string; desc?: string; fromRoute: boolean } | null>(null)
 const at = ref(0)
@@ -146,15 +151,31 @@ const lbPage = computed(() => {
 })
 const lbBox = computed(() => lbPage.value.items.find((i) => i.kind === 'lbimg'))
 /** Where the picture really sits in its box (it keeps its shape, top on the grid line). */
-const capBox = computed(() => {
+const picBox = computed(() => {
   const b = lbBox.value
   const s = shown.value
-  if (!b || !s || mode.value === 't' || !s.cap) return undefined
+  if (!b || !s) return undefined
   const a = ratio(s.m)
   const w = Math.min(b.w, (b.h ?? 0) * a)
-  // phone centres the picture in its box, desktop sets it on the top line
-  const top = mode.value === 'p' ? ((b.h ?? 0) + w / a) / 2 : w / a
-  return { left: (b.w - w) / 2 + 'px', top: top + 'px', width: w + 'px' }
+  // phone centres the picture in its box, desktop and tablet set it on the top line
+  const top = mode.value === 'p' ? ((b.h ?? 0) - w / a) / 2 : 0
+  return { left: (b.w - w) / 2, top, width: w, height: w / a }
+})
+const capBox = computed(() => {
+  const p = picBox.value
+  if (!p || mode.value === 't' || !shown.value?.cap) return undefined
+  return { left: p.left + 'px', top: p.top + p.height + 'px', width: p.width + 'px' }
+})
+const playBox = computed(() => {
+  const p = picBox.value
+  return (
+    p && {
+      left: p.left + 'px',
+      top: p.top + 'px',
+      width: p.width + 'px',
+      height: p.height + 'px',
+    }
+  )
 })
 /** The big image fades out, loads, then fades in. */
 const shown = ref<Shot>()
@@ -222,6 +243,9 @@ function onAct(a: Act) {
         break
       case 'mail':
         location.href = `mailto:${site.email}`
+        break
+      case 'play':
+        playing.value = !playing.value
         break
       case 'filter':
         filter.value = a.f
@@ -292,7 +316,7 @@ watchEffect(() => {
   <main :inert="covered || undefined">
     <h1 class="sr-only">{{ site.name }}, {{ site.role }}</h1>
     <div :key="viewKey" class="stage view">
-      <PageStage :page="page" :mode="mode" :reveal-key="viewKey" @act="onAct">
+      <PageStage :page="page" :mode="mode" :covered="covered" :reveal-key="viewKey" @act="onAct">
         <WorkMosaic
           v-if="view === 'home'"
           :box="MOS[mode]"
@@ -318,6 +342,7 @@ watchEffect(() => {
         <PageStage
           :key="`${panelCase.slug}-${mode}`"
           :page="panel"
+          :covered="!panelOpen || lbOn"
           :mode="mode"
           :reveal-key="`${panelKey}`"
           :grid-offset="mode === 'd' ? -566 : 0"
@@ -356,7 +381,34 @@ watchEffect(() => {
             height: lbBox.h + 'px',
           }"
         >
-          <img v-if="shown" :src="shown.m" :alt="shown.alt" :style="{ opacity: imgOn ? 1 : 0 }" />
+          <LoopVideo
+            v-if="shown?.v"
+            :key="shown.v"
+            :active="lbOn"
+            :src="shown.v"
+            :poster="shown.m"
+            :alt="shown.alt"
+            :style="{ opacity: imgOn ? 1 : 0 }"
+          />
+          <img
+            v-else-if="shown"
+            :src="shown.m"
+            :alt="shown.alt"
+            :style="{ opacity: imgOn ? 1 : 0 }"
+          />
+          <button
+            v-if="shown?.v"
+            type="button"
+            class="lbplay"
+            :style="playBox"
+            :aria-label="playing ? 'Pause video' : 'Play video'"
+            @click="playing = !playing"
+          >
+            <span
+              ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path :d="playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 4.5v15l12-7.5z'" /></svg
+            ></span>
+          </button>
           <div
             v-if="capBox"
             class="lbcap"
