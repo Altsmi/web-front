@@ -5,6 +5,7 @@
  */
 import { site } from '@/data/site'
 import * as about from '@/data/about'
+import { playing } from './playback'
 import type { CaseImage, CaseSection, CaseStudy } from '@/data/caseStudies'
 import {
   Page,
@@ -98,6 +99,9 @@ const tagsOf = (c: CaseStudy) =>
 
 const bigValue = (v: string) => (v.length <= 2 ? 'big' : v.length <= 4 ? 'mid' : 'small')
 
+/** Ground colour of the flow videos, exact so their edges don't show in a wider slot. */
+const FLOW_GROUND = '#e1e9da'
+
 export function projectPage(
   mode: Mode,
   c: CaseStudy,
@@ -106,7 +110,21 @@ export function projectPage(
 ) {
   const L = new Page(mode)
   const banner = c.banner ?? c.hero
-  const prev = c.sections[0]?.images?.flat() ?? []
+  const shots = c.sections[0]?.images?.flat() ?? []
+  const prev = shots.filter((s) => !s.video)
+  // looping flows: the first one big, the rest small, each with its name on the line under it
+  const flows = shots.filter((s) => s.video)
+  const flow = (im: CaseImage | undefined, x: number, y: number, w: number, h: number) =>
+    im &&
+    L.mount(im.src, x, y, w, h, {
+      video: im.video,
+      edge: FLOW_GROUND,
+      alt: im.alt,
+      act: { a: 'img', i: previewIdx(im.src) },
+    }).lab(im.caption ?? '', x, y + h, w)
+  const playLab = (x: number, y: number) =>
+    flows.length &&
+    L.lab(playing.value ? 'Pause videos' : 'Play videos', x, y, 118, { act: { a: 'play' } })
   const img = (im: CaseImage | undefined, x: number, y: number, w: number, h: number) =>
     im && L.mount(im.src, x, y, w, h, { alt: im.alt, act: { a: 'img', i: previewIdx(im.src) } })
   const story = c.story ?? [c.summary]
@@ -115,7 +133,9 @@ export function projectPage(
   const v = c.outcome.value
   const vh = `<div class="disp six ${bigValue(v)}">${md(v)}</div>`
   if (mode === 'd') {
-    L.height = 1800
+    // the flows push everything below them down by five rows
+    const dy = flows.length ? 740 : 0
+    L.height = 1800 + dy
     L.lab('← All work', 25, 25, 118, { act: { to: '/' } })
     tags.forEach((t, i) => L.lab(t, [1015, 1156, 1297][i]!, 25))
     L.card(`<div class="disp title">${md(c.title)}</div>`, 24, 74, 259, 74)
@@ -137,20 +157,26 @@ export function projectPage(
         259,
       )
       .head('Preview', 24, 1060)
-    img(prev[0], 307, 1060, 542, 420)
-    img(prev[1], 873, 1060, 542, prev[2] ? 272 : 420)
-    img(prev[2], 873, 1356, 542, 124)
-    L.head('Next project', 24, 1504)
-      .add('text', 307, 1506, 259, undefined, { html: `<div class="disp">${md(next.title)}</div>` })
-      .tx(md(next.summary), 307, 1578, 259)
-      .btn(`Open ${next.title}`, 307, 1727, 259, { to: `/work/${next.slug}` })
-      .mount(nextImg.src, 590, 1504, 542, 272, {
+    playLab(24, 1134.4)
+    flow(flows[0], 307, 1060, 825, 616.8)
+    flows.slice(1, 4).forEach((f, i) => flow(f, 1156, 1060 + 222.4 * i, 259, 172.8))
+    img(prev[0], 307, 1060 + dy, 542, 420)
+    img(prev[1], 873, 1060 + dy, 542, prev[2] ? 272 : 420)
+    img(prev[2], 873, 1356 + dy, 542, 124)
+    L.head('Next project', 24, 1504 + dy)
+      .add('text', 307, 1506 + dy, 259, undefined, {
+        html: `<div class="disp">${md(next.title)}</div>`,
+      })
+      .tx(md(next.summary), 307, 1578 + dy, 259)
+      .btn(`Open ${next.title}`, 307, 1727 + dy, 259, { to: `/work/${next.slug}` })
+      .mount(nextImg.src, 590, 1504 + dy, 542, 272, {
         alt: nextImg.alt,
         act: { to: `/work/${next.slug}` },
       })
-      .links(1322, [1652, 1702, 1751], site)
+      .links(1322, [1652 + dy, 1702 + dy, 1751 + dy], site)
   } else if (mode === 't') {
-    L.height = 1504
+    const dy = flows.length ? 740 : 0
+    L.height = 1504 + dy
     L.lab('← All work', 24, 24, 118, { act: { to: '/' } })
     tags.forEach((t, i) => L.lab(t, [294, 429, 564][i]!, 24, 111))
     L.card(`<div class="disp title">${md(c.title)}</div>`, 24, 74.4, 246, 74.4)
@@ -184,18 +210,23 @@ export function projectPage(
         246,
       )
     L.head('Preview', 24, 764, 246)
-    img(prev[0], 294, 764, 516, 420)
-    img(prev[1], 24, 912, 246, 124)
-    img(prev[2], 24, 1060, 246, 124)
-    L.head('Next project', 24, 1208, 246)
-      .add('text', 294, 1210, 246, undefined, { html: `<div class="disp">${md(next.title)}</div>` })
-      .tx(md(next.summary), 294, 1282.4, 246)
-      .btn(`Open ${next.title}`, 294, 1356, 246, { to: `/work/${next.slug}` })
-      .mount(nextImg.src, 564, 1208, 246, 124, {
+    playLab(24, 838.4)
+    flow(flows[0], 294, 764, 516, 395.2)
+    flows.slice(1, 4).forEach((f, i) => flow(f, [24, 294, 564][i]!, 1208, 246, 172.8))
+    img(prev[0], 294, 764 + dy, 516, 420)
+    img(prev[1], 24, 912 + dy, 246, 124)
+    img(prev[2], 24, 1060 + dy, 246, 124)
+    L.head('Next project', 24, 1208 + dy, 246)
+      .add('text', 294, 1210 + dy, 246, undefined, {
+        html: `<div class="disp">${md(next.title)}</div>`,
+      })
+      .tx(md(next.summary), 294, 1282.4 + dy, 246)
+      .btn(`Open ${next.title}`, 294, 1356 + dy, 246, { to: `/work/${next.slug}` })
+      .mount(nextImg.src, 564, 1208 + dy, 246, 124, {
         alt: nextImg.alt,
         act: { to: `/work/${next.slug}` },
       })
-      .links(717, [1356, 1405.6, 1455.2], site)
+      .links(717, [1356 + dy, 1405.6 + dy, 1455.2 + dy], site)
   } else {
     L.lab('← All work', 16, 24, 118, { act: { to: '/' } }).card(
       `<div class="disp title">${md(c.title)}</div>`,
@@ -251,6 +282,12 @@ export function projectPage(
       y = step(y, txN(p, 358, P_BODY) + 1)
     }
     head('Preview')
+    playLab(203, headY)
+    for (const f of flows) {
+      const ly = at(y + 247.2)
+      flow(f, 16, y, 358, ly - y)
+      y = step(ly, 2)
+    }
     img(prev[0], 16, y, 358, 272)
     y = step(at(y + 272))
     img(prev[1], 16, y, 171, 124)
