@@ -7,8 +7,8 @@ export interface WorkTile {
   title: string
   kind: 'ux' | 'graphic'
   thumb: string
-  /** Drawn live by BrewTile instead of the still thumb. */
-  live?: boolean
+  /** Drawn live by BrewTile or NinoxTile instead of the still thumb. */
+  live?: 'brew' | 'ninox'
   /** Still in progress: drawn by SoonTile, square, and not a link. */
   soon?: 'arcane' | 'swift'
   /** Left out when there is no page to open yet. */
@@ -20,7 +20,7 @@ const ux: WorkTile[] = caseStudies.map((c) => ({
   title: c.title,
   kind: 'ux',
   thumb: (c.card ?? c.hero).src,
-  live: c.slug === 'brew',
+  live: c.slug === 'brew' || c.slug === 'ninox' ? c.slug : undefined,
   to: `/work/${c.slug}`,
 }))
 const soon: WorkTile[] = [

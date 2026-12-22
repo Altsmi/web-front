@@ -320,12 +320,12 @@ export const caseStudies: CaseStudy[] = [
     title: 'Ninox',
     kind: 'Invoicing app',
     hero: {
-      src: '/projects/ninox/ninox-00-banner-v3.webp',
-      alt: 'Ninox desktop dashboard beside two phone screens: adding items and invoice sent',
+      src: '/projects/ninox/ninox-01-hero-ipad.webp',
+      alt: 'Hands holding an iPad with the Ninox website, its dashboard and a phone invoice',
     },
     card: {
-      src: '/projects/ninox/ninox-01-hero-ipad-card.webp',
-      alt: 'Hands holding an iPad with the Ninox app',
+      src: '/projects/ninox/ninox-tile.webp',
+      alt: 'A Ninox card: Highland Park owes $1,850.00, with a Send reminder button',
     },
     summary:
       'Send an invoice from your phone with **no account**, then **track who has paid** from one desktop hub.',

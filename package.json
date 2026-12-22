@@ -15,6 +15,7 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@fontsource/hanken-grotesk": "^5.3.1",
     "vue": "^3.5.38",
     "vue-router": "^5.1.0"
