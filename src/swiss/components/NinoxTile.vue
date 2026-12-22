@@ -1,7 +1,9 @@
 <script setup lang="ts">
 /**
- * Ninox's tile in the home mosaic: only the app icon, until a notification lands. One click opens the
- * balance due, one click sends the reminder, a second later it is paid and folds back to the icon.
+ * Ninox's tile in the home mosaic: the app icon with one notification, still until it is hovered.
+ * Then one click opens the balance due, one click sends the reminder, a second later it is paid and
+ * folds back to the icon. It repeats under the pointer, and always plays to the end before it rests.
+ * Touch screens have no hover, so there it plays once each time the tile comes into view.
  * Everything is placed in a 544 unit square in the middle of the tile, so any tile shape works.
  * The still version is public/projects/ninox/ninox-tile.webp.
  */
@@ -32,14 +34,16 @@ const badge = useTemplateRef<HTMLElement>('badge')
 const pointer = useTemplateRef<SVGElement>('pointer')
 
 /* ---- the story, in seconds ---- */
-const TOUCH = 0.84
-const OPEN = 1
-const SEND = 2.2
-const PAID = 3.25
-const CLOSE = 4.7
-const LOOP = 5.7
+/** The notification has landed and the pointer is not here yet: where the tile rests. */
+const REST = 0.55
+const TOUCH = 1.14
+const OPEN = 1.3
+const SEND = 2.5
+const PAID = 3.55
+const CLOSE = 5
+const LOOP = 6
 /** Shown when the visitor asks for less motion: the card open, before the reminder goes out. */
-const STILL = 2
+const STILL = 2.3
 
 /* ---- sizes: card margin, icon in the card, icon on its own, card, height of the paid bar ---- */
 const PAD = 30
@@ -131,46 +135,82 @@ function draw(t: number) {
   )
 
   // the pointer: in to the icon, down to the button, and away
-  const a = glide(0.25, 10)
-  const b = glide(1.45, 9)
+  const a = glide(REST, 10)
+  const b = glide(1.75, 9)
   const c = glide(SEND + 0.25, 8)
   const px = 200 - 166 * a + 62 * b + 60 * c
   const py = 200 - 170 * a + 104 * b + 90 * c
   pointer.value.style.transform = `translate(${px}px, ${py}px) scale(${1 - 0.1 * (press(TOUCH) + press(SEND))})`
-  pointer.value.style.opacity = String(fade(0.25, 0.2) * (1 - fade(SEND + 0.28, 0.28)))
+  pointer.value.style.opacity = String(fade(REST, 0.2) * (1 - fade(SEND + 0.28, 0.28)))
 }
 
-/* ---- one clock per tile, stopped while the tile is out of sight or covered ---- */
+/* ---- playing ---- */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-let seen = false
+const touch = matchMedia('(hover: none)')
+let wanted = false
 let raf = 0
 let last = 0
-let time = 0
+let time = REST
 function tick(now: number) {
-  if (reduce.matches) draw(STILL)
-  else if (seen && props.running) {
-    time = (time + (last ? Math.min(0.05, (now - last) / 1000) : 0)) % LOOP
+  raf = 0
+  if (props.running) {
+    const before = time
+    time += last ? Math.min(0.05, (now - last) / 1000) : 0
+    if (time >= LOOP) time -= LOOP
+    // back at rest with nobody asking for more: stop here
+    if (!wanted && before < REST && time >= REST) {
+      time = REST
+      draw(time)
+      return
+    }
     draw(time)
   }
   last = now
-  raf = reduce.matches ? 0 : requestAnimationFrame(tick)
+  raf = requestAnimationFrame(tick)
 }
-const sight = new IntersectionObserver((es) => (seen = es.at(-1)!.isIntersecting))
-function restart() {
-  cancelAnimationFrame(raf)
+function play() {
+  if (raf || reduce.matches) return
   last = 0
   raf = requestAnimationFrame(tick)
 }
+function start() {
+  wanted = true
+  play()
+}
+function stop() {
+  wanted = false
+}
+function rest() {
+  cancelAnimationFrame(raf)
+  raf = 0
+  time = REST
+  draw(reduce.matches ? STILL : REST)
+}
+const sight = new IntersectionObserver(
+  (es) => {
+    if (touch.matches && es.at(-1)!.isIntersecting) play()
+  },
+  { threshold: 0.7 },
+)
+let tile: HTMLElement | null = null
 onMounted(() => {
-  draw(reduce.matches ? STILL : 0)
-  if (root.value) sight.observe(root.value)
-  reduce.addEventListener('change', restart)
-  restart()
+  rest()
+  tile = root.value!.closest<HTMLElement>('.tile')
+  tile?.addEventListener('mouseenter', start)
+  tile?.addEventListener('mouseleave', stop)
+  tile?.addEventListener('focus', start)
+  tile?.addEventListener('blur', stop)
+  sight.observe(root.value!)
+  reduce.addEventListener('change', rest)
 })
 onBeforeUnmount(() => {
   cancelAnimationFrame(raf)
+  tile?.removeEventListener('mouseenter', start)
+  tile?.removeEventListener('mouseleave', stop)
+  tile?.removeEventListener('focus', start)
+  tile?.removeEventListener('blur', stop)
   sight.disconnect()
-  reduce.removeEventListener('change', restart)
+  reduce.removeEventListener('change', rest)
 })
 </script>
 
