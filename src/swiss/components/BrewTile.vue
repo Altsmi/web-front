@@ -4,19 +4,19 @@
  * It stays calm next to the drifting work (steam, one blink and one wink every 8 seconds) and only
  * reacts for real under the pointer. Cup and headline are the Figma vectors, centred on the cup's
  * body rather than its handle. The still version is public/projects/brew/brew-tile.webp.
+ * In a tile taller than square the background fills the rest and the phone runs on to the bottom.
  */
 </script>
 
 <template>
   <svg class="brew" viewBox="0 0 400 400" aria-hidden="true">
-    <rect width="400" height="400" fill="#E3EADB" />
     <g class="sparks" fill="none" stroke="#EC5D3D" stroke-width="7" stroke-linecap="round">
       <path d="M47 58L31 47M59 40L51 22M44 80L25 80" />
       <path d="M353 58L369 47M341 40L349 22M356 80L375 80" />
     </g>
     <g class="phone">
-      <rect x="66" y="40" width="268" height="440" rx="44" fill="#16130F" />
-      <rect x="75" y="49" width="250" height="431" rx="35" fill="#EC5D3D" />
+      <rect x="66" y="40" width="268" height="700" rx="44" fill="#16130F" />
+      <rect x="75" y="49" width="250" height="691" rx="35" fill="#EC5D3D" />
       <circle cx="200" cy="65" r="6" fill="#16130F" />
       <path
         transform="translate(59.9 130.1) scale(0.73)"
@@ -80,6 +80,8 @@
   display: block;
   width: 100%;
   height: 100%;
+  overflow: visible;
+  background: #e3eadb;
 }
 .cup,
 .eye,

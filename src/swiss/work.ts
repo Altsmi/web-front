@@ -9,7 +9,10 @@ export interface WorkTile {
   thumb: string
   /** Drawn live by BrewTile instead of the still thumb. */
   live?: boolean
-  to: string
+  /** Still in progress: drawn by SoonTile, square, and not a link. */
+  soon?: 'arcane' | 'swift'
+  /** Left out when there is no page to open yet. */
+  to?: string
 }
 
 const ux: WorkTile[] = caseStudies.map((c) => ({
@@ -20,6 +23,10 @@ const ux: WorkTile[] = caseStudies.map((c) => ({
   live: c.slug === 'brew',
   to: `/work/${c.slug}`,
 }))
+const soon: WorkTile[] = [
+  { slug: 'swift-app', title: 'Swift Venture', kind: 'ux', thumb: '', soon: 'swift' },
+  { slug: 'arcane-app', title: 'Arcane Bookstore', kind: 'ux', thumb: '', soon: 'arcane' },
+]
 const graphic: WorkTile[] = designProjects.map((p) => ({
   slug: p.slug,
   title: p.label ?? p.title,
@@ -31,9 +38,14 @@ const graphic: WorkTile[] = designProjects.map((p) => ({
 /** UX cases are mixed in near the top so they are seen early, next to the strongest prints. */
 const first = ['solaris-poster', 'arcane-branding']
 const lead = first.map((s) => graphic.find((g) => g.slug === s)).filter((g): g is WorkTile => !!g)
+const rest = graphic.filter((g) => !first.includes(g.slug))
+/** Coming soon tiles sit apart from each other and from the same brand's graphic design piece. */
 export const allWork: WorkTile[] = [
   ux[0]!,
   ...lead,
   ...ux.slice(1),
-  ...graphic.filter((g) => !first.includes(g.slug)),
+  soon[0]!,
+  ...rest.slice(0, 4),
+  soon[1]!,
+  ...rest.slice(4),
 ]

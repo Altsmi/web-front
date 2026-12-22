@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { ratio } from '../layout'
+import { fitTo, ratio } from '../layout'
 import { allWork, type WorkTile } from '../work'
 import BrewTile from './BrewTile.vue'
+import SoonTile from './SoonTile.vue'
 
 /**
  * All work as an endless masonry that drifts upward. Images are never cropped: each tile takes its
@@ -45,7 +46,7 @@ const list = computed(() =>
 
 const layout = computed(() => {
   const { cols: COLX, tw: TW, h: BOX, w: MW } = props.box
-  const items = list.value.map((it) => ({ it, h: Math.round(TW / ratio(it.thumb)) }))
+  const items = list.value.map((it) => ({ it, h: it.soon ? TW : Math.round(TW / ratio(it.thumb)) }))
   const c: (typeof items)[] = COLX.map(() => [])
   const hh = COLX.map(() => 0)
   items.forEach((o) => {
@@ -55,7 +56,31 @@ const layout = computed(() => {
   })
   const moving = Math.max(...hh) - GAP > BOX
   const cols: Col[] = []
-  if (moving) {
+  const ready = items.filter((o) => !o.it.soon)
+  const soon = items.filter((o) => o.it.soon)
+  if (!moving && ready.length === 2 && soon.length === 2) {
+    // two finished cases and two coming soon, all on the page's rows (124 + a 24 gutter). The box
+    // ends on a row line on every screen, so rows are counted up from its bottom edge.
+    const [a, b] = ready as [(typeof items)[0], (typeof items)[0]]
+    const [s, r] = soon as [(typeof items)[0], (typeof items)[0]]
+    const put = (it: WorkTile, col: number, span: number, row: number, rows: number) => {
+      const left = COLX[col]!
+      const w = COLX[col + span - 1]! + TW - left
+      const y = BOX + GAP - (4 - row) * 148
+      cols.push({ left, w, period: 0, tiles: [{ it, x: 0, y, w, h: rows * 148 - GAP }] })
+    }
+    if (COLX.length > 2) {
+      put(a.it, 0, 1, 0, 2)
+      put(b.it, 1, 2, 0, 2)
+      put(r.it, 1, 1, 2, 2)
+      put(s.it, 2, 1, 2, 2)
+    } else {
+      put(b.it, 0, 2, 0, 2)
+      put(a.it, 0, 1, 2, 2)
+      put(r.it, 1, 1, 2, 1)
+      put(s.it, 1, 1, 3, 1)
+    }
+  } else if (moving) {
     c.forEach((col, k) => {
       const per = hh[k]!
       const tiles: Tile[] = []
@@ -233,7 +258,7 @@ function setHov(on: boolean) {
   hov = on
 }
 function open(t: WorkTile) {
-  router.push(t.to)
+  if (t.to) router.push(t.to)
 }
 </script>
 
@@ -255,24 +280,27 @@ function open(t: WorkTile) {
       class="mcol"
       :style="{ left: col.left + 'px', width: col.w + 'px' }"
     >
-      <a
+      <component
+        :is="t.it.to ? 'a' : 'div'"
         v-for="(t, i) in col.tiles"
         :key="i"
         class="tile"
-        :class="{ live: t.it.live }"
+        :class="{ live: t.it.live, soon: t.it.soon }"
+        :role="t.it.soon ? 'img' : undefined"
         :href="t.it.to"
         :style="{ top: t.y + 'px', width: t.w + 'px', height: t.h + 'px' }"
         :tabindex="col.period && t.y >= col.period ? -1 : undefined"
         :aria-hidden="col.period && t.y >= col.period ? 'true' : undefined"
-        :aria-label="`Open ${t.it.title}`"
+        :aria-label="t.it.soon ? `${t.it.title}, coming soon` : `Open ${t.it.title}`"
         @click.prevent="open(t.it)"
       >
         <BrewTile v-if="t.it.live" />
-        <img v-else :src="t.it.thumb" alt="" loading="lazy" decoding="async" />
+        <SoonTile v-else-if="t.it.soon" :mark="t.it.soon" :wide="t.w > t.h * 1.2" />
+        <img v-else :src="fitTo(t.it.thumb, t.w, t.h)" alt="" loading="lazy" decoding="async" />
         <span class="g lab tag"
           ><span class="in">{{ t.it.title }}</span></span
         >
-      </a>
+      </component>
     </div>
   </div>
 </template>
