@@ -104,7 +104,7 @@ export const caseStudies: CaseStudy[] = [
     },
     card: {
       src: '/projects/brew/brew-tile.webp',
-      alt: 'The Brew cup on a phone screen, above a Start brew button',
+      alt: 'The Brew cup on an orange phone screen, above the words Brew something good',
     },
     summary:
       'Brew takes one pour-over from beans to cup, then lets you share it with your friends.',
