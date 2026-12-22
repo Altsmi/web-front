@@ -32,7 +32,7 @@ export const RY = (r: number) => 24 + 148 * r
 export type Act =
   | { to: string }
   | { href: string; ext?: boolean }
-  | { a: 'case' | 'close' | 'prev' | 'next' | 'mail' }
+  | { a: 'case' | 'close' | 'prev' | 'next' | 'mail' | 'play' }
   | { a: 'img' | 'thumb'; i: number }
   | { a: 'filter'; f: string }
 
@@ -59,6 +59,8 @@ export interface Item {
   cls?: string
   style?: string
   src?: string
+  /** Looping video shown in place of `src`, which becomes its poster. */
+  video?: string
   alt?: string
   cover?: boolean
   edge?: string

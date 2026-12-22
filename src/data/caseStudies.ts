@@ -17,7 +17,8 @@ export interface CaseImage {
   src: string
   alt: string
   caption?: string
-  /** Plays a muted looping video instead of the image. `src` is used as the poster. */
+  /** Plays a muted looping video instead of the image, with `src` as its poster. Add #t=2 to
+   * start at 2 seconds, so the poster and the first frame match. */
   video?: string
 }
 
@@ -129,6 +130,14 @@ export const caseStudies: CaseStudy[] = [
         label: 'Preview',
         title: 'Beans in, a shared cup out',
         images: [
+          [
+            {
+              src: '/projects/brew/brew-flow.webp',
+              video: '/projects/brew/brew-flow.mp4',
+              alt: 'Add a bag of beans, brew a cup with it, then share it',
+              caption: 'Add, brew, share',
+            },
+          ],
           [{ src: '/projects/brew/brew-02-hero.webp', alt: 'Brew setup, home and result screens' }],
           [
             {
@@ -254,6 +263,14 @@ export const caseStudies: CaseStudy[] = [
             {
               src: '/projects/brew/brew-06-flow.webp',
               alt: 'The Brew flow: splash, home, setup, timer and result',
+            },
+          ],
+          [
+            {
+              src: '/projects/brew/brew-share.webp',
+              video: '/projects/brew/brew-share.mp4#t=2',
+              alt: 'Open History and share a past brew with one tap',
+              caption: 'Share a past brew',
             },
           ],
           [

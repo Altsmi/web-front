@@ -144,6 +144,8 @@ export const imageMeta: Record<string, [number, number, string]> = {
   '/projects/brew/brew-10-stages@1.29.webp': [1800, 1395, '#f8f8e8'],
   '/projects/brew/brew-11-stages-before.webp': [1800, 1150, '#e8e8e8'],
   '/projects/brew/brew-11-stages-before@1.29.webp': [1800, 1395, '#e8e8e8'],
+  '/projects/brew/brew-flow.webp': [1600, 1200, '#e0e8d8'],
+  '/projects/brew/brew-share.webp': [1600, 1200, '#e0e8d8'],
   '/projects/brew/brew-tile.webp': [1080, 1080, '#e0e8d8'],
   '/projects/ninox/ninox-00-banner-v3.webp': [1800, 620, '#e0e8f0'],
   '/projects/ninox/ninox-00-banner-v3@1.66.webp': [1800, 1082, '#e0e8f0'],

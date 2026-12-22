@@ -12,6 +12,8 @@ const props = defineProps<{
   /** Shift of the grid, so a panel lines up with the page under it. */
   gridOffset?: number
   width?: number
+  /** Something sits over this page, or it is closed: its videos rest. */
+  covered?: boolean
 }>()
 defineEmits<{ act: [act: Act] }>()
 const el = ref<HTMLElement>()
@@ -38,7 +40,13 @@ defineExpose({ el, replay: run })
     }"
   >
     <div v-html="grid" style="display: contents" />
-    <SwissItem v-for="(it, i) in items" :key="i" :item="it" @act="$emit('act', $event)" />
+    <SwissItem
+      v-for="(it, i) in items"
+      :key="i"
+      :item="it"
+      :covered="covered"
+      @act="$emit('act', $event)"
+    />
     <slot />
   </div>
 </template>

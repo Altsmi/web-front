@@ -2,12 +2,13 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import type { Act, Item } from '../layout'
+import LoopVideo from './LoopVideo.vue'
 
 /**
  * One strip, text block, button or image mount on the grid. Its markup comes from the site's
  * own data (escaped in layout.md), so v-html is safe here.
  */
-const props = defineProps<{ item: Item }>()
+const props = defineProps<{ item: Item; covered?: boolean }>()
 const emit = defineEmits<{ act: [act: Act] }>()
 const router = useRouter()
 
@@ -122,10 +123,17 @@ const cls = computed(() => [it.value.cls, act.value ? 'act' : ''])
     v-bind="attrs"
     :class="['m', cls, { cover: it.cover }]"
     :style="style"
-    :aria-label="act ? `Open ${it.alt || 'image'}` : undefined"
+    :aria-label="act ? `Open ${it.alt || (it.video ? 'video' : 'image')}` : undefined"
     @click="onClick"
   >
-    <img :src="it.src" :alt="act ? '' : (it.alt ?? '')" loading="lazy" decoding="async" />
+    <LoopVideo
+      v-if="it.video"
+      :active="!covered"
+      :src="it.video"
+      :poster="it.src ?? ''"
+      :alt="act ? '' : it.alt"
+    />
+    <img v-else :src="it.src" :alt="act ? '' : (it.alt ?? '')" loading="lazy" decoding="async" />
   </component>
   <button
     v-else-if="it.kind === 'th'"

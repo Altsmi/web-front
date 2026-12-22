@@ -328,6 +328,17 @@ b {
   object-fit: contain;
   transition: transform 0.5s;
 }
+/* loops: the frame's full height always shows; its plain ground carries on to the slot's sides */
+.m video {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 4 / 3;
+  max-width: none;
+  transform: translateX(-50%);
+}
 .m.cover img {
   object-fit: cover;
 }
@@ -493,7 +504,9 @@ b {
   opacity: 0;
   transform: scale(0.97);
 }
-.lbimg img {
+.lbimg img,
+.lbimg video {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -501,6 +514,32 @@ b {
   object-position: center top;
   transition: opacity 0.25s;
 }
+.lbplay {
+  position: absolute;
+  outline-offset: -3px;
+}
+.lbplay span {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 49.6px;
+  height: 49.6px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.lbplay svg {
+  width: 24px;
+}
+.lbplay:hover span,
+.lbplay:focus-visible span,
+.lbplay[aria-label='Play video'] span {
+  opacity: 1;
+}
+.mp .lbimg video,
 .mp .lbimg img {
   object-position: center;
 }
