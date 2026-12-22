@@ -187,4 +187,5 @@ export const imageMeta: Record<string, [number, number, string]> = {
   '/projects/ninox/ninox-24-items-after.webp': [1000, 1120, '#e0e8f0'],
   '/projects/ninox/ninox-24-items-after@0.95.webp': [1800, 1891, '#e0e8f0'],
   '/projects/ninox/ninox-25-persona-elena.webp': [1600, 800, '#f8f8f8'],
+  '/projects/ninox/ninox-tile.webp': [1080, 1080, '#4888a8'],
 }

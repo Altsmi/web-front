@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { fitTo, ratio } from '../layout'
 import { allWork, type WorkTile } from '../work'
 import BrewTile from './BrewTile.vue'
+import NinoxTile from './NinoxTile.vue'
 import SoonTile from './SoonTile.vue'
 
 /**
@@ -294,7 +295,12 @@ function open(t: WorkTile) {
         :aria-label="t.it.soon ? `${t.it.title}, coming soon` : `Open ${t.it.title}`"
         @click.prevent="open(t.it)"
       >
-        <BrewTile v-if="t.it.live" />
+        <BrewTile v-if="t.it.live === 'brew'" />
+        <NinoxTile
+          v-else-if="t.it.live === 'ninox'"
+          :side="Math.min(t.w, t.h)"
+          :running="running"
+        />
         <SoonTile v-else-if="t.it.soon" :mark="t.it.soon" :wide="t.w > t.h * 1.2" />
         <img v-else :src="fitTo(t.it.thumb, t.w, t.h)" alt="" loading="lazy" decoding="async" />
         <span class="g lab tag"
