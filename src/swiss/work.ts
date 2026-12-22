@@ -7,6 +7,8 @@ export interface WorkTile {
   title: string
   kind: 'ux' | 'graphic'
   thumb: string
+  /** Drawn live by BrewTile instead of the still thumb. */
+  live?: boolean
   to: string
 }
 
@@ -15,6 +17,7 @@ const ux: WorkTile[] = caseStudies.map((c) => ({
   title: c.title,
   kind: 'ux',
   thumb: (c.card ?? c.hero).src,
+  live: c.slug === 'brew',
   to: `/work/${c.slug}`,
 }))
 const graphic: WorkTile[] = designProjects.map((p) => ({
