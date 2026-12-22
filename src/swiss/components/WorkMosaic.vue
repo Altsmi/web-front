@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { ratio } from '../layout'
+import { fitTo, ratio } from '../layout'
 import { allWork, type WorkTile } from '../work'
 import BrewTile from './BrewTile.vue'
 import SoonTile from './SoonTile.vue'
@@ -59,33 +59,26 @@ const layout = computed(() => {
   const ready = items.filter((o) => !o.it.soon)
   const soon = items.filter((o) => o.it.soon)
   if (!moving && ready.length === 2 && soon.length === 2) {
-    // two finished cases and two coming soon: the finished ones lead, the others take what is left
+    // two finished cases and two coming soon, all on the page's rows (124 + a 24 gutter). The box
+    // ends on a row line on every screen, so rows are counted up from its bottom edge.
     const [a, b] = ready as [(typeof items)[0], (typeof items)[0]]
     const [s, r] = soon as [(typeof items)[0], (typeof items)[0]]
-    const w2 = 2 * TW + GAP
-    const h2 = Math.round((w2 * b.h) / TW)
-    const top = h2 + GAP
-    const left = BOX - top
+    const put = (it: WorkTile, col: number, span: number, row: number, rows: number) => {
+      const left = COLX[col]!
+      const w = COLX[col + span - 1]! + TW - left
+      const y = BOX + GAP - (4 - row) * 148
+      cols.push({ left, w, period: 0, tiles: [{ it, x: 0, y, w, h: rows * 148 - GAP }] })
+    }
     if (COLX.length > 2) {
-      const one = (it: WorkTile, x: number, y: number, w: number, h: number) =>
-        cols.push({ left: x, w, period: 0, tiles: [{ it, x: 0, y, w, h }] })
-      one(a.it, 0, 0, TW, a.h)
-      one(b.it, COLX[1]!, 0, w2, h2)
-      one(r.it, COLX[1]!, top, TW, left)
-      one(s.it, COLX[2]!, top, TW, left)
+      put(a.it, 0, 1, 0, 2)
+      put(b.it, 1, 2, 0, 2)
+      put(r.it, 1, 1, 2, 2)
+      put(s.it, 2, 1, 2, 2)
     } else {
-      const h = (left - GAP) / 2
-      cols.push({ left: 0, w: w2, period: 0, tiles: [{ it: b.it, x: 0, y: 0, w: w2, h: h2 }] })
-      cols.push({ left: 0, w: TW, period: 0, tiles: [{ it: a.it, x: 0, y: top, w: TW, h: a.h }] })
-      cols.push({
-        left: COLX[1]!,
-        w: TW,
-        period: 0,
-        tiles: [
-          { it: r.it, x: 0, y: top, w: TW, h },
-          { it: s.it, x: 0, y: top + h + GAP, w: TW, h },
-        ],
-      })
+      put(b.it, 0, 2, 0, 2)
+      put(a.it, 0, 1, 2, 2)
+      put(r.it, 1, 1, 2, 1)
+      put(s.it, 1, 1, 3, 1)
     }
   } else if (moving) {
     c.forEach((col, k) => {
@@ -302,8 +295,8 @@ function open(t: WorkTile) {
         @click.prevent="open(t.it)"
       >
         <BrewTile v-if="t.it.live" />
-        <SoonTile v-else-if="t.it.soon" :mark="t.it.soon" />
-        <img v-else :src="t.it.thumb" alt="" loading="lazy" decoding="async" />
+        <SoonTile v-else-if="t.it.soon" :mark="t.it.soon" :wide="t.w > t.h * 1.2" />
+        <img v-else :src="fitTo(t.it.thumb, t.w, t.h)" alt="" loading="lazy" decoding="async" />
         <span class="g lab tag"
           ><span class="in">{{ t.it.title }}</span></span
         >

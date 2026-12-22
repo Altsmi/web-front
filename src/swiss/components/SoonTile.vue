@@ -5,11 +5,20 @@
  * Every 8 seconds the mark moves once, as quietly as the Brew tile. The Arcane mascot is the Figma
  * vector ("sticker 1"); the Swift Venture mark is drawn on its own construction circle.
  */
-defineProps<{ mark: 'arcane' | 'swift' }>()
+defineProps<{
+  mark: 'arcane' | 'swift'
+  /** One row tall: less space around the drawing, so the text stays readable. */
+  wide?: boolean
+}>()
 </script>
 
 <template>
-  <svg class="soon" :class="mark" viewBox="0 0 400 400" aria-hidden="true">
+  <svg
+    class="soon"
+    :class="mark"
+    :viewBox="wide ? '0 20 400 352' : '0 0 400 400'"
+    aria-hidden="true"
+  >
     <g v-if="mark === 'arcane'" transform="translate(110.2 46) scale(0.22)">
       <path
         fill="#fff"
