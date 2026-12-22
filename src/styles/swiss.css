@@ -360,8 +360,9 @@ b {
   transform: scale(1.02);
 }
 
-/* the live tile answers the pointer itself, so it keeps its own colours */
-.tile.live:hover::after {
+/* the live tile answers the pointer itself, and a coming soon tile is not a link: no tint on either */
+.tile.live:hover::after,
+.tile.soon:hover::after {
   opacity: 0;
 }
 
@@ -407,6 +408,15 @@ b {
 .tile:hover .tag,
 .tile:focus-visible .tag {
   transform: none;
+}
+/* the name goes to the top corner, clear of "Coming soon" */
+.tile.soon {
+  cursor: default;
+  user-select: none;
+}
+.tile.soon .tag {
+  top: 8px;
+  bottom: auto;
 }
 .flt[aria-pressed='true'] {
   color: var(--acc);
