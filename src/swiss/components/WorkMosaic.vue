@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ratio } from '../layout'
 import { allWork, type WorkTile } from '../work'
+import BrewTile from './BrewTile.vue'
 
 /**
  * All work as an endless masonry that drifts upward. Images are never cropped: each tile takes its
@@ -69,7 +70,7 @@ const layout = computed(() => {
       cols.push({ left: COLX[k]!, w: TW, tiles, period: per })
     })
   } else if (items.length <= 2) {
-    // one piece: centred. two: the first big at top left (2/3 wide), the other at bottom right
+    // one piece: centred. two: the first at top left, the other at bottom right
     const [a, b] = items
     if (a) {
       const W1 = MW > 600 ? 542 : Math.round(MW * 0.66)
@@ -81,7 +82,18 @@ const layout = computed(() => {
           period: 0,
           tiles: [{ it: a.it, x: 0, y: Math.round((BOX - h1) / 2), w: W1, h: h1 }],
         })
-      else {
+      else if (COLX.length > 2 && h1 + GAP + b.h > BOX) {
+        // no room under a big first piece: it takes one column, the other the two next to it
+        const w2 = 2 * TW + GAP
+        const h2 = Math.round((w2 * b.h) / TW)
+        cols.push({ left: 0, w: TW, period: 0, tiles: [{ it: a.it, x: 0, y: 0, w: TW, h: a.h }] })
+        cols.push({
+          left: COLX[1]!,
+          w: w2,
+          period: 0,
+          tiles: [{ it: b.it, x: 0, y: BOX - h2, w: w2, h: h2 }],
+        })
+      } else {
         const r2 = b.h / TW
         const h2 = Math.min(Math.round(W1 * r2), BOX - h1 - GAP)
         const w2 = Math.round(h2 / r2)
@@ -228,6 +240,7 @@ function open(t: WorkTile) {
 <template>
   <div
     class="mos"
+    :class="{ still: !running }"
     :style="{ left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px' }"
     role="region"
     aria-label="All work"
@@ -246,6 +259,7 @@ function open(t: WorkTile) {
         v-for="(t, i) in col.tiles"
         :key="i"
         class="tile"
+        :class="{ live: t.it.live }"
         :href="t.it.to"
         :style="{ top: t.y + 'px', width: t.w + 'px', height: t.h + 'px' }"
         :tabindex="col.period && t.y >= col.period ? -1 : undefined"
@@ -253,7 +267,8 @@ function open(t: WorkTile) {
         :aria-label="`Open ${t.it.title}`"
         @click.prevent="open(t.it)"
       >
-        <img :src="t.it.thumb" alt="" loading="lazy" decoding="async" />
+        <BrewTile v-if="t.it.live" />
+        <img v-else :src="t.it.thumb" alt="" loading="lazy" decoding="async" />
         <span class="g lab tag"
           ><span class="in">{{ t.it.title }}</span></span
         >

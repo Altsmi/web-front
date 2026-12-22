@@ -360,6 +360,11 @@ b {
   transform: scale(1.02);
 }
 
+/* the live tile answers the pointer itself, so it keeps its own colours */
+.tile.live:hover::after {
+  opacity: 0;
+}
+
 /* mosaic of all work */
 .mos {
   position: absolute;
@@ -368,6 +373,9 @@ b {
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
   box-shadow: 1px 2px 5px 1px var(--sh);
+}
+.mos.still .tile * {
+  animation-play-state: paused !important;
 }
 .mcol {
   position: absolute;
@@ -393,7 +401,7 @@ b {
   height: 24.8px;
   background: rgba(251, 249, 242, 0.85);
   color: #22221f;
-  transform: translateX(-120%);
+  transform: translateX(calc(-100% - 20px));
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .tile:hover .tag,

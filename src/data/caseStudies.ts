@@ -104,8 +104,8 @@ export const caseStudies: CaseStudy[] = [
       alt: 'Brew landing page and app screens',
     },
     card: {
-      src: '/projects/brew/brew-00-preview-card.webp',
-      alt: 'Brew landing page and app screens',
+      src: '/projects/brew/brew-tile.webp',
+      alt: 'The Brew cup on an orange phone screen, above the words Brew something good',
     },
     summary:
       'Brew takes one pour-over from beans to cup, then lets you share it with your friends.',
