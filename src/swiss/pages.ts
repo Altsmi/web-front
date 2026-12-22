@@ -99,9 +99,6 @@ const tagsOf = (c: CaseStudy) =>
 
 const bigValue = (v: string) => (v.length <= 2 ? 'big' : v.length <= 4 ? 'mid' : 'small')
 
-/** Ground colour of the flow videos, exact so their edges don't show in a wider slot. */
-const FLOW_GROUND = '#e1e9da'
-
 export function projectPage(
   mode: Mode,
   c: CaseStudy,
@@ -112,29 +109,25 @@ export function projectPage(
   const banner = c.banner ?? c.hero
   const shots = c.sections[0]?.images?.flat() ?? []
   const prev = shots.filter((s) => !s.video)
-  // looping flows: the first one big, the rest small, each with its name on the line under it
-  const flows = shots.filter((s) => s.video)
-  const flow = (im: CaseImage | undefined, x: number, y: number, w: number, h: number) =>
+  // one looping video can lead the preview, in a tall slot, with the pictures around it
+  const clip = shots.find((s) => s.video)
+  const img = (im: CaseImage | undefined, x: number, y: number, w: number, h: number) =>
     im &&
     L.mount(im.src, x, y, w, h, {
-      video: im.video,
-      edge: FLOW_GROUND,
       alt: im.alt,
       act: { a: 'img', i: previewIdx(im.src) },
-    }).lab(im.caption ?? '', x, y + h, w)
+      video: im.video,
+    })
   const playLab = (x: number, y: number) =>
-    flows.length &&
-    L.lab(playing.value ? 'Pause videos' : 'Play videos', x, y, 118, { act: { a: 'play' } })
-  const img = (im: CaseImage | undefined, x: number, y: number, w: number, h: number) =>
-    im && L.mount(im.src, x, y, w, h, { alt: im.alt, act: { a: 'img', i: previewIdx(im.src) } })
+    L.lab(playing.value ? 'Pause video' : 'Play video', x, y, 118, { act: { a: 'play' } })
   const story = c.story ?? [c.summary]
   const tags = tagsOf(c)
   const nextImg = next.banner ?? next.hero
   const v = c.outcome.value
   const vh = `<div class="disp six ${bigValue(v)}">${md(v)}</div>`
   if (mode === 'd') {
-    // the flows push everything below them down by five rows
-    const dy = flows.length ? 740 : 0
+    // the taller video slot pushes everything below it down by two rows
+    const dy = clip ? 296 : 0
     L.height = 1800 + dy
     L.lab('← All work', 25, 25, 118, { act: { to: '/' } })
     tags.forEach((t, i) => L.lab(t, [1015, 1156, 1297][i]!, 25))
@@ -157,12 +150,17 @@ export function projectPage(
         259,
       )
       .head('Preview', 24, 1060)
-    playLab(24, 1134.4)
-    flow(flows[0], 307, 1060, 825, 616.8)
-    flows.slice(1, 4).forEach((f, i) => flow(f, 1156, 1060 + 222.4 * i, 259, 172.8))
-    img(prev[0], 307, 1060 + dy, 542, 420)
-    img(prev[1], 873, 1060 + dy, 542, prev[2] ? 272 : 420)
-    img(prev[2], 873, 1356 + dy, 542, 124)
+    if (clip) {
+      playLab(24, 1134.4)
+      img(clip, 307, 1060, 542, 568)
+      img(prev[2], 307, 1652, 542, 124)
+      img(prev[0], 873, 1060, 542, 420)
+      img(prev[1], 873, 1504, 542, 272)
+    } else {
+      img(prev[0], 307, 1060, 542, 420)
+      img(prev[1], 873, 1060, 542, prev[2] ? 272 : 420)
+      img(prev[2], 873, 1356, 542, 124)
+    }
     L.head('Next project', 24, 1504 + dy)
       .add('text', 307, 1506 + dy, 259, undefined, {
         html: `<div class="disp">${md(next.title)}</div>`,
@@ -175,7 +173,7 @@ export function projectPage(
       })
       .links(1322, [1652 + dy, 1702 + dy, 1751 + dy], site)
   } else if (mode === 't') {
-    const dy = flows.length ? 740 : 0
+    const dy = clip ? 592 : 0
     L.height = 1504 + dy
     L.lab('← All work', 24, 24, 118, { act: { to: '/' } })
     tags.forEach((t, i) => L.lab(t, [294, 429, 564][i]!, 24, 111))
@@ -210,9 +208,10 @@ export function projectPage(
         246,
       )
     L.head('Preview', 24, 764, 246)
-    playLab(24, 838.4)
-    flow(flows[0], 294, 764, 516, 395.2)
-    flows.slice(1, 4).forEach((f, i) => flow(f, [24, 294, 564][i]!, 1208, 246, 172.8))
+    if (clip) {
+      playLab(24, 838.4)
+      img(clip, 294, 764, 516, 568)
+    }
     img(prev[0], 294, 764 + dy, 516, 420)
     img(prev[1], 24, 912 + dy, 246, 124)
     img(prev[2], 24, 1060 + dy, 246, 124)
@@ -282,11 +281,10 @@ export function projectPage(
       y = step(y, txN(p, 358, P_BODY) + 1)
     }
     head('Preview')
-    playLab(203, headY)
-    for (const f of flows) {
-      const ly = at(y + 247.2)
-      flow(f, 16, y, 358, ly - y)
-      y = step(ly, 2)
+    if (clip) {
+      playLab(203, headY)
+      img(clip, 16, y, 358, at(y + 568) - y)
+      y = step(at(y + 568))
     }
     img(prev[0], 16, y, 358, 272)
     y = step(at(y + 272))
