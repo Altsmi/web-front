@@ -4,5 +4,3 @@ import { ref } from 'vue'
 export const playing = ref(
   typeof matchMedia === 'undefined' || !matchMedia('(prefers-reduced-motion: reduce)').matches,
 )
-/** True while the case panel or the viewer sits over the page, so the page's videos rest. */
-export const pageCovered = ref(false)

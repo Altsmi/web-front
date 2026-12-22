@@ -2,14 +2,13 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import type { Act, Item } from '../layout'
-import { pageCovered } from '../playback'
 import LoopVideo from './LoopVideo.vue'
 
 /**
  * One strip, text block, button or image mount on the grid. Its markup comes from the site's
  * own data (escaped in layout.md), so v-html is safe here.
  */
-const props = defineProps<{ item: Item }>()
+const props = defineProps<{ item: Item; covered?: boolean }>()
 const emit = defineEmits<{ act: [act: Act] }>()
 const router = useRouter()
 
@@ -129,7 +128,7 @@ const cls = computed(() => [it.value.cls, act.value ? 'act' : ''])
   >
     <LoopVideo
       v-if="it.video"
-      :active="!pageCovered"
+      :active="!covered"
       :src="it.video"
       :poster="it.src ?? ''"
       :alt="act ? '' : it.alt"

@@ -8,7 +8,7 @@ import { CFG, md, ratio, type Act } from '@/swiss/layout'
 import { MOS, aboutPage, casePanel, homePage, lightboxPage, projectPage } from '@/swiss/pages'
 import { mode, vh, vw } from '@/swiss/viewport'
 import { unreveal } from '@/swiss/dom'
-import { pageCovered, playing } from '@/swiss/playback'
+import { playing } from '@/swiss/playback'
 import LoopVideo from '@/swiss/components/LoopVideo.vue'
 import PageStage from '@/swiss/components/PageStage.vue'
 import WorkMosaic from '@/swiss/components/WorkMosaic.vue'
@@ -292,7 +292,6 @@ addEventListener(
 
 /* ---- sizing: the page is drawn at its grid width and zoomed to the window ---- */
 const covered = computed(() => panelOpen.value || lbOn.value)
-watchEffect(() => (pageCovered.value = covered.value))
 watchEffect(() => {
   const m = mode.value
   const c = C.value
@@ -317,7 +316,7 @@ watchEffect(() => {
   <main :inert="covered || undefined">
     <h1 class="sr-only">{{ site.name }}, {{ site.role }}</h1>
     <div :key="viewKey" class="stage view">
-      <PageStage :page="page" :mode="mode" :reveal-key="viewKey" @act="onAct">
+      <PageStage :page="page" :mode="mode" :covered="covered" :reveal-key="viewKey" @act="onAct">
         <WorkMosaic
           v-if="view === 'home'"
           :box="MOS[mode]"
@@ -343,6 +342,7 @@ watchEffect(() => {
         <PageStage
           :key="`${panelCase.slug}-${mode}`"
           :page="panel"
+          :covered="!panelOpen || lbOn"
           :mode="mode"
           :reveal-key="`${panelKey}`"
           :grid-offset="mode === 'd' ? -566 : 0"

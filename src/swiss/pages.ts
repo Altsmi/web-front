@@ -99,6 +99,10 @@ const tagsOf = (c: CaseStudy) =>
 
 const bigValue = (v: string) => (v.length <= 2 ? 'big' : v.length <= 4 ? 'mid' : 'small')
 
+/** Stops or starts the looping videos. */
+const playLab = (L: Page, x: number, y: number) =>
+  L.lab(playing.value ? 'Pause video' : 'Play video', x, y, 118, { act: { a: 'play' } })
+
 export function projectPage(
   mode: Mode,
   c: CaseStudy,
@@ -118,8 +122,6 @@ export function projectPage(
       act: { a: 'img', i: previewIdx(im.src) },
       video: im.video,
     })
-  const playLab = (x: number, y: number) =>
-    L.lab(playing.value ? 'Pause video' : 'Play video', x, y, 118, { act: { a: 'play' } })
   const story = c.story ?? [c.summary]
   const tags = tagsOf(c)
   const nextImg = next.banner ?? next.hero
@@ -151,7 +153,7 @@ export function projectPage(
       )
       .head('Preview', 24, 1060)
     if (clip) {
-      playLab(24, 1134.4)
+      playLab(L, 24, 1134.4)
       img(clip, 307, 1060, 542, 568)
       img(prev[2], 307, 1652, 542, 124)
       img(prev[0], 873, 1060, 542, 420)
@@ -209,7 +211,7 @@ export function projectPage(
       )
     L.head('Preview', 24, 764, 246)
     if (clip) {
-      playLab(24, 838.4)
+      playLab(L, 24, 838.4)
       img(clip, 294, 764, 516, 568)
     }
     img(prev[0], 294, 764 + dy, 516, 420)
@@ -282,7 +284,7 @@ export function projectPage(
     }
     head('Preview')
     if (clip) {
-      playLab(203, headY)
+      playLab(L, 203, headY)
       img(clip, 16, y, 358, at(y + 568) - y)
       y = step(at(y + 568))
     }
@@ -338,6 +340,7 @@ export function casePanel(
     mode === 't' ? (({ 259: 246, 542: 516, 825: 786 } as Record<number, number>)[w] ?? w) : w
   const rowsText = (html: string, w: number) => rowsFor(lines(html, tw(w)))
   let r = 1
+  imgSide = 0
   L.lab('Close  ×', two ? 16 : 25, 25, 94, { act: { a: 'close' } })
   for (const s of c.sections.slice(1)) section(s)
   L.btn(`Next project: ${next.title}`, two ? 16 : X[2]!, RY(r), two ? FULL : W, {
@@ -470,7 +473,29 @@ export function casePanel(
       L.add('lab', x, y, w, 49.6, { html: md(t), cls: 's wrap' })
     else L.lab(t, x, y, w, { cls: 's' })
   }
+  /** A looping video of a phone: a tall slot, its name and the pause strip in the free column. */
+  function clip(im: CaseImage) {
+    const left = !two && imgSide++ % 2 === 0
+    const x = two ? 16 : left ? 24 : 307
+    L.mount(im.src, x, RY(r), TWO, 568, {
+      video: im.video,
+      alt: im.alt,
+      act: { a: 'img', i: imgIdx(im.src) },
+    })
+    r += rowsOf(568)
+    if (two) {
+      L.lab(im.caption ?? '', 16, RY(r), W, { cls: 's' })
+      playLab(L, 203, RY(r))
+      r++
+    } else {
+      const cx = left ? 590 : 24
+      const y = RY(r - rowsOf(568))
+      L.lab(im.caption ?? '', cx, y, W, { cls: 's' })
+      playLab(L, cx, y + 2 * SUB)
+    }
+  }
   function images(row: CaseImage[]) {
+    if (row.length === 1 && row[0]!.video) return clip(row[0]!)
     if (two) {
       row.forEach((im) => {
         const h = fitH(FULL, im.src, 2)
