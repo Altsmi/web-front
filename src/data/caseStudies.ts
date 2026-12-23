@@ -598,7 +598,7 @@ export const caseStudies: CaseStudy[] = [
       'The Not Telling website on a laptop, its clue blocked by three heads, next to the app on a phone saying Shhh, you got it',
     ),
     liveBanner:
-      'A cinema seen from the back row. The clue on the screen, Set on one boat, is blocked by big heads that duck one at a time',
+      'A cinema seen from the back row. The name Not Telling fills the screen, blocked by big heads that duck one at a time until the logo is left',
     card: nt('tile', 'The clue Set on one boat, blocked by the heads of the people in front'),
     summary: 'A secret film club. You get clues, never the title. Guess it and your seat is free.',
     problem: 'Would you pay for a film you can’t name?',
