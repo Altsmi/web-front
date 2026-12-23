@@ -363,10 +363,10 @@ export const caseStudies: CaseStudy[] = [
           [
             {
               ...nx(
-                'flow',
+                'flow-loop',
                 'The send flow on a phone: name the client, add an hour of labor, review, text it, invoice sent',
               ),
-              video: '/projects/ninox/ninox-flow.mp4',
+              video: '/projects/ninox/ninox-flow-loop.mp4',
               caption: 'Three steps, no account',
             },
           ],
