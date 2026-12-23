@@ -66,7 +66,7 @@ const BREW =
       </g>
     </g>
 
-    <g transform="translate(737 182) scale(2.2)">
+    <g transform="translate(746.5 192) scale(1.9)">
       <g class="cup" stroke-width="3">
         <g class="line" stroke-width="2.6">
           <path
