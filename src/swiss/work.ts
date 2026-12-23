@@ -2,13 +2,16 @@
 import { caseStudies } from '@/data/caseStudies'
 import { designProjects, thumbOf } from '@/data/designProjects'
 
+/** Cases with their own moving tile. */
+const LIVE = ['brew', 'ninox', 'not-telling'] as const
+
 export interface WorkTile {
   slug: string
   title: string
   kind: 'ux' | 'graphic'
   thumb: string
-  /** Drawn live by BrewTile or NinoxTile instead of the still thumb. */
-  live?: 'brew' | 'ninox'
+  /** Drawn live by BrewTile, NinoxTile or NotTellingTile instead of the still thumb. */
+  live?: (typeof LIVE)[number]
   /** Still in progress: drawn by SoonTile, square, and not a link. */
   soon?: 'arcane' | 'swift'
   /** Left out when there is no page to open yet. */
@@ -20,7 +23,7 @@ const ux: WorkTile[] = caseStudies.map((c) => ({
   title: c.title,
   kind: 'ux',
   thumb: (c.card ?? c.hero).src,
-  live: c.slug === 'brew' || c.slug === 'ninox' ? c.slug : undefined,
+  live: LIVE.find((l) => l === c.slug),
   to: `/work/${c.slug}`,
 }))
 const soon: WorkTile[] = [

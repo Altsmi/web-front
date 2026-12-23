@@ -49,6 +49,8 @@ export interface CaseSection {
 
 /** The one strongest result of the case, shown big on the fold-out flap. */
 export interface CaseOutcome {
+  /** Label above it, "Impact" by default. Change it while a case has no tested result yet. */
+  heading?: string
   /** The number or short fact, e.g. "62%" or "1m 42s". */
   value: string
   /** What it means, in one line. */
@@ -89,6 +91,12 @@ export interface CaseStudy {
   platform: string
   sections: CaseSection[]
 }
+
+/** A Not Telling picture. */
+const nt = (name: string, alt: string): CaseImage => ({
+  src: `/projects/not-telling/nt-${name}.webp`,
+  alt,
+})
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -576,6 +584,122 @@ export const caseStudies: CaseStudy[] = [
             text: 'Design the payment page the client sees when the text arrives.',
           },
         ],
+      },
+    ],
+  },
+  {
+    slug: 'not-telling',
+    title: 'Not Telling',
+    kind: 'Branding and app design',
+    hero: nt(
+      'banner',
+      'The Not Telling website on a laptop, its clue blocked by three heads, next to the app on a phone saying Shhh, you got it',
+    ),
+    card: nt('tile', 'The clue Set on one boat, blocked by the heads of the people in front'),
+    summary: 'A secret film club. You get clues, never the title. Guess it and your seat is free.',
+    problem: 'Would you pay for a film you can’t name?',
+    result: 'A brand, an iPhone app and a website for a secret film club.',
+    outcome: {
+      heading: 'The promise',
+      value: '30 min',
+      label: 'to leave a film you don’t like and get credit for another',
+    },
+    story: [
+      'Would you pay for a film you **can’t name**? Three worries stand in the way: hating it, having seen it, and jump scares.',
+      'So the secret became a game. **The fewer clues you need, the more you win**: a free seat, half off, or popcorn.',
+      'And the clue has **somebody’s head in the way**, like in a real cinema. Say “Excuse me” and they duck.',
+    ],
+    role: 'Creative direction, designed with AI',
+    timeline: '2 days',
+    tools: ['Figma', 'Claude'],
+    platform: 'iPhone app + website',
+    sections: [
+      {
+        label: 'Preview',
+        title: 'Clues, never the title',
+        images: [
+          [
+            nt(
+              'duck',
+              'Three phones: heads block the clue, they duck, and other people whisper wrong guesses',
+            ),
+          ],
+          [nt('booking', 'Two laptops: the clue page and the seat map')],
+          [nt('heads', 'A row of heads, each with its own hair')],
+        ],
+      },
+      {
+        label: 'Problem',
+        title: 'Would you pay for a film you can’t name?',
+        text: [
+          'Three worries, and what the app does about each. The worries are **our assumptions**.',
+        ],
+        cards: [
+          { label: 'Worry', title: 'What if I hate it?', text: 'Leave in 30 minutes, get credit.' },
+          { label: 'Worry', title: 'What if I’ve seen it?', text: 'The app warns you first.' },
+          { label: 'Worry', title: 'Any jump scares?', text: 'Check it before you book.' },
+        ],
+        images: [
+          [
+            nt(
+              'answers',
+              'Three phones: the leave early promise, the already seen warning and the list of things to avoid',
+            ),
+          ],
+        ],
+      },
+      {
+        label: 'The game',
+        title: 'Know less, win more',
+        images: [
+          [
+            nt(
+              'game',
+              'One hint wins a free seat, two actors win half off, a blurred still wins popcorn or a drink',
+            ),
+          ],
+        ],
+      },
+      {
+        label: 'Key decision',
+        title: 'It worked. It was boring. So we hid the clue.',
+        images: [
+          [
+            {
+              ...nt(
+                'before-after',
+                'The same screen three times: grey sketch, first design, and the final one with heads over the clue',
+              ),
+              caption: 'Sketch, first design, final',
+            },
+          ],
+        ],
+      },
+      {
+        label: 'Brand',
+        title: 'The logo is somebody in your way',
+        images: [
+          [nt('logo', 'A screen plus a head makes the Not Telling logo, above eight heads')],
+          [nt('color', 'Four colors: Beam, House, Screen and Exit')],
+        ],
+      },
+      {
+        label: 'App',
+        title: 'Excuse me. Whisper. Win.',
+        images: [
+          [
+            nt(
+              'app',
+              'Five phones: the clue is blocked, they duck, hear wrong guesses, whisper yours, win a seat',
+            ),
+          ],
+          [nt('dark', 'Four phones in dark mode: seats, clue, ticket and the avoid list')],
+        ],
+      },
+      {
+        label: 'Website',
+        title: 'Same joke, bigger screen',
+        images: [[nt('booked', 'A laptop with the booked page and a phone with the ticket')]],
       },
     ],
   },

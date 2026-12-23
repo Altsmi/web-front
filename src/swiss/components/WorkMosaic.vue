@@ -5,6 +5,7 @@ import { fitTo, ratio } from '../layout'
 import { allWork, type WorkTile } from '../work'
 import BrewTile from './BrewTile.vue'
 import NinoxTile from './NinoxTile.vue'
+import NotTellingTile from './NotTellingTile.vue'
 import SoonTile from './SoonTile.vue'
 
 /**
@@ -59,10 +60,10 @@ const layout = computed(() => {
   const cols: Col[] = []
   const ready = items.filter((o) => !o.it.soon)
   const soon = items.filter((o) => o.it.soon)
-  if (!moving && ready.length === 2 && soon.length === 2) {
-    // two finished cases and two coming soon, all on the page's rows (124 + a 24 gutter). The box
+  if (!moving && ready.length === 3 && soon.length === 2) {
+    // three finished cases and two coming soon, all on the page's rows (124 + a 24 gutter). The box
     // ends on a row line on every screen, so rows are counted up from its bottom edge.
-    const [a, b] = ready as [(typeof items)[0], (typeof items)[0]]
+    const [a, b, n] = ready as [(typeof items)[0], (typeof items)[0], (typeof items)[0]]
     const [s, r] = soon as [(typeof items)[0], (typeof items)[0]]
     const put = (it: WorkTile, col: number, span: number, row: number, rows: number) => {
       const left = COLX[col]!
@@ -72,12 +73,14 @@ const layout = computed(() => {
     }
     if (COLX.length > 2) {
       put(a.it, 0, 1, 0, 2)
-      put(b.it, 1, 2, 0, 2)
+      put(n.it, 1, 2, 0, 2)
+      put(b.it, 0, 1, 2, 2)
       put(r.it, 1, 1, 2, 2)
       put(s.it, 2, 1, 2, 2)
     } else {
-      put(b.it, 0, 2, 0, 2)
-      put(a.it, 0, 1, 2, 2)
+      put(a.it, 0, 1, 0, 2)
+      put(n.it, 1, 1, 0, 2)
+      put(b.it, 0, 1, 2, 2)
       put(r.it, 1, 1, 2, 1)
       put(s.it, 1, 1, 3, 1)
     }
@@ -301,6 +304,7 @@ function open(t: WorkTile) {
           :side="Math.min(t.w, t.h)"
           :running="running"
         />
+        <NotTellingTile v-else-if="t.it.live === 'not-telling'" :wide="t.w > t.h * 1.2" />
         <SoonTile v-else-if="t.it.soon" :mark="t.it.soon" :wide="t.w > t.h * 1.2" />
         <img v-else :src="fitTo(t.it.thumb, t.w, t.h)" alt="" loading="lazy" decoding="async" />
         <span class="g lab tag"
