@@ -129,9 +129,11 @@ const BREW =
   stroke: #16130f;
   stroke-width: 11;
   stroke-dasharray: 1 1;
+  stroke-dashoffset: -1;
 }
 
-/* One loop is 14 seconds and starts at 9, on the finished logo. */
+/* One loop is 14 seconds and starts at 9, on the finished logo. Written out in full: the build
+   turns an `animation` shorthand without a name into `none`. */
 .level,
 .stream,
 .kettle,
@@ -139,9 +141,12 @@ const BREW =
 .cup,
 .wink,
 .eye {
-  animation: 14s -9s infinite;
+  animation-duration: 14s;
+  animation-delay: -9s;
+  animation-iteration-count: infinite;
 }
 .level {
+  transform: translateY(-20px);
   animation-name: level;
 }
 .stream {
@@ -149,6 +154,7 @@ const BREW =
   animation-timing-function: linear;
 }
 .kettle {
+  transform: translate(308px, -420px) scale(2.1);
   animation-name: kettle;
   animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
