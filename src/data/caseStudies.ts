@@ -609,15 +609,25 @@ export const caseStudies: CaseStudy[] = [
       'So the secret became a game. **The fewer clues you need, the more you win**: a free seat, half off, or popcorn.',
       'And the clue has **somebody’s head in the way**, like in a real cinema. Say “Excuse me” and they duck.',
     ],
-    role: 'Creative direction, designed with AI',
-    timeline: '2 days',
-    tools: ['Figma', 'Claude'],
+    role: 'Designer',
+    timeline: '1 week',
+    tools: ['Figma'],
     platform: 'iPhone app + website',
     sections: [
       {
         label: 'Preview',
         title: 'Clues, never the title',
         images: [
+          [
+            {
+              ...nt(
+                'flow',
+                'The app on a phone: heads duck, a guess wins a free seat, a seat is picked and the ticket appears',
+              ),
+              video: '/projects/not-telling/nt-flow.mp4',
+              caption: 'Guess, win, sit down',
+            },
+          ],
           [
             nt(
               'duck',
@@ -626,6 +636,46 @@ export const caseStudies: CaseStudy[] = [
           ],
           [nt('booking', 'Two laptops: the clue page and the seat map')],
           [nt('heads', 'A row of heads, each with its own hair')],
+        ],
+      },
+      {
+        label: 'Research',
+        title: 'People love the secret, until it’s the wrong film',
+        text: [
+          'Read from **six cinemas’ public pages** and the Las Vegas Review-Journal. No interviews yet, so the three people below are **assumptions**.',
+        ],
+        cards: [
+          {
+            label: 'The regular',
+            title: 'Comes for the mystery',
+            text: 'Needs clues to argue about, and a good seat.',
+          },
+          {
+            label: 'The bargain hunter',
+            title: 'Comes for the price',
+            text: 'Needs price, length and time at a glance.',
+          },
+          {
+            label: 'The careful one',
+            title: 'Wants to check first',
+            text: 'What is in it, not what it is.',
+          },
+        ],
+        stats: [
+          {
+            value: '75',
+            label: 'tickets for one $5 secret film. F1 had 24',
+          },
+          { value: '2 of 6', label: 'cinemas give any clue before you pay' },
+          { value: '0 of 6', label: 'say what happens if you walk out' },
+        ],
+        images: [
+          [
+            nt(
+              'wf-audit',
+              'A table of six secret screenings: price, what you are told, clues and refunds',
+            ),
+          ],
         ],
       },
       {
@@ -646,6 +696,40 @@ export const caseStudies: CaseStudy[] = [
               'Three phones: the leave early promise, the already seen warning and the list of things to avoid',
             ),
           ],
+        ],
+      },
+      {
+        label: 'User flow',
+        title: 'From first clue to lights down',
+        images: [
+          [
+            nt(
+              'wf-flow',
+              'The user flow: clues, check my list, pick a seat, pay and ticket, then the night itself, with a way out if you leave early',
+            ),
+          ],
+        ],
+      },
+      {
+        label: 'Wireframes',
+        title: 'Grey first, so only the idea counts',
+        text: [
+          '**Guess and win** comes first, then the moments that can go wrong, then the website. Prices and prizes changed later.',
+        ],
+        images: [
+          [
+            nt(
+              'wf-win',
+              'Five app wireframes: this week, the screening, guess the film, you got it, pick a seat',
+            ),
+          ],
+          [
+            nt(
+              'wf-care',
+              'Four app wireframes: things I avoid, a warning before booking, a wrong guess, all prizes gone',
+            ),
+          ],
+          [nt('wf-web', 'Three website wireframes: home, the screening page and picking a seat')],
         ],
       },
       {
