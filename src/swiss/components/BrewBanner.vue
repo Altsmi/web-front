@@ -44,7 +44,7 @@ const BREW =
     </g>
     <path class="line" transform="translate(47.9 590) scale(0.3068)" :d="BREW" />
 
-    <path class="stream" d="M620 200V404" pathLength="1" />
+    <path class="stream" d="M589.3 199.7C602 204.3 616 212 616 236V580" pathLength="1" />
     <g class="kettle">
       <g class="tilt" stroke-width="4.1">
         <path
@@ -127,7 +127,7 @@ const BREW =
 .stream {
   fill: none;
   stroke: #16130f;
-  stroke-width: 11;
+  stroke-width: 8.6;
   stroke-dasharray: 1 1;
   stroke-dashoffset: -1;
 }
@@ -154,7 +154,7 @@ const BREW =
   animation-timing-function: linear;
 }
 .kettle {
-  transform: translate(308px, -420px) scale(2.1);
+  transform: translate(286px, -420px) scale(2.1);
   animation-name: kettle;
   animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -202,11 +202,11 @@ const BREW =
   0%,
   54%,
   100% {
-    transform: translate(308px, -420px) scale(2.1);
+    transform: translate(286px, -420px) scale(2.1);
   }
   8%,
   46% {
-    transform: translate(308px, 110px) scale(2.1);
+    transform: translate(286px, 110px) scale(2.1);
   }
 }
 @keyframes tilt {
@@ -221,24 +221,24 @@ const BREW =
     transform: rotate(16deg);
   }
 }
-/* falls from the spout, then the last of it lands */
+/* leaves the tilted spout as one line, falls inside the e, then the last of it lands */
 @keyframes stream {
   0%,
-  12% {
+  13% {
     stroke-dashoffset: 1;
   }
-  14%,
+  15.5%,
   40% {
     stroke-dashoffset: 0;
   }
-  42%,
+  42.5%,
   100% {
     stroke-dashoffset: -1;
   }
 }
 @keyframes level {
   0%,
-  14% {
+  15% {
     transform: translateY(262px);
     animation-timing-function: linear;
   }
