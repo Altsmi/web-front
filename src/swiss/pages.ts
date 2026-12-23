@@ -18,8 +18,12 @@ import {
   rowsFor,
   rowsOf,
   type Item,
+  type LiveBanner,
   type Mode,
 } from './layout'
+
+/** Which live banner a case has, if any. */
+const liveBanner = (c: CaseStudy) => (c.liveBanner ? (c.slug as LiveBanner) : undefined)
 
 const nameHTML = `<div class="disp name">Illya<br>Shpylka</div>`
 const introHTML = `<p class="lb strong">${md(site.role.replace('UX/UI designer', 'UX/UI designer'))}</p><p class="intro">Brand designer moving into product. I make the logo, then the app it lives&nbsp;in.</p>`
@@ -145,7 +149,7 @@ export function projectPage(
       .lab(caseLine(c), 24, 567, 259, { cls: 's' })
       .mount(banner.src, 307, 74, 1108, 666, {
         alt: c.liveBanner ?? banner.alt,
-        live: !!c.liveBanner,
+        live: liveBanner(c),
       })
       .head('Overview', 24, 764)
     story.slice(0, 3).forEach((p, i) => L.tx(md(p), [307, 590, 873][i]!, 764, 259))
@@ -188,7 +192,7 @@ export function projectPage(
     L.card(titleHTML(c), 24, 74.4, 246, 74.4)
       .mount(banner.src, 294, 74.4, 516, 369.6, {
         alt: c.liveBanner ?? banner.alt,
-        live: !!c.liveBanner,
+        live: liveBanner(c),
       })
       .card(`<p>${md(c.summary)}</p>`, 24, 172, 246, 124)
       .card(metaHTML(c, 56), 24, 320, 246, 124)
@@ -240,7 +244,7 @@ export function projectPage(
     tags.forEach((t, i) => L.lab(t, 203, [24, 73.6, 123.2][i]!, 118))
     L.mount(banner.src, 16, 172, 358, 272, {
       alt: c.liveBanner ?? banner.alt,
-      live: !!c.liveBanner,
+      live: liveBanner(c),
     })
     // the rest flows: each part follows the one above with an even gap
     let y = 468

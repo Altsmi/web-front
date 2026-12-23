@@ -68,7 +68,7 @@ export interface CaseStudy {
   hero: CaseImage
   /** Wide banner on the project page. Falls back to `hero`. */
   banner?: CaseImage
-  /** The banner is drawn live (NotTellingBanner). `hero` stays the picture on other pages. */
+  /** The banner is drawn live (see BANNERS in SwissItem.vue). `hero` stays the picture on other pages. */
   liveBanner?: CaseImage['alt']
   /** Image on the sheet in the Work stack (keep it about 960px wide). Falls back to `hero`. */
   card?: CaseImage
@@ -339,6 +339,8 @@ export const caseStudies: CaseStudy[] = [
       'banner',
       'Bill them before you start the van. A paper invoice for $1,850.00 slides out of a phone that says Invoice sent',
     ),
+    liveBanner:
+      'Bill them before you start the van. A tap sends the invoice from a phone, the paper invoice slides out, and the name Ninox stays',
     card: nx('tile', 'A Ninox card: Highland Park owes $1,850.00, with a Send reminder button'),
     summary:
       'Send an invoice from your phone with **no account**, then **track who has paid** at your desk.',
@@ -386,7 +388,12 @@ export const caseStudies: CaseStudy[] = [
               'Four phones: who are you billing, add items, review and send, invoice sent',
             ),
           ],
-          [nx('rows', 'Dashboard rows close up: a late invoice in red with a Remind button')],
+          [
+            nx(
+              'rows',
+              'The invoice list with the late one lifted out: Highland Park, $1,850.00, 14 days late, with a Remind button',
+            ),
+          ],
         ],
       },
       {
