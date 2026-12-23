@@ -68,6 +68,8 @@ export interface CaseStudy {
   hero: CaseImage
   /** Wide banner on the project page. Falls back to `hero`. */
   banner?: CaseImage
+  /** The banner is drawn live (NotTellingBanner). `hero` stays the picture on other pages. */
+  liveBanner?: CaseImage['alt']
   /** Image on the sheet in the Work stack (keep it about 960px wide). Falls back to `hero`. */
   card?: CaseImage
   /** One or two lines under the title. */
@@ -595,6 +597,8 @@ export const caseStudies: CaseStudy[] = [
       'banner',
       'The Not Telling website on a laptop, its clue blocked by three heads, next to the app on a phone saying Shhh, you got it',
     ),
+    liveBanner:
+      'A cinema seen from the back row. The clue on the screen, Set on one boat, is blocked by big heads that duck one at a time',
     card: nt('tile', 'The clue Set on one boat, blocked by the heads of the people in front'),
     summary: 'A secret film club. You get clues, never the title. Guess it and your seat is free.',
     problem: 'Would you pay for a film you can’t name?',
@@ -634,7 +638,12 @@ export const caseStudies: CaseStudy[] = [
               'Three phones: heads block the clue, they duck, and other people whisper wrong guesses',
             ),
           ],
-          [nt('booking', 'Two laptops: the clue page and the seat map')],
+          [
+            nt(
+              'banner',
+              'The website on a laptop next to the app on a phone saying Shhh, you got it',
+            ),
+          ],
           [nt('heads', 'A row of heads, each with its own hair')],
         ],
       },
@@ -783,7 +792,10 @@ export const caseStudies: CaseStudy[] = [
       {
         label: 'Website',
         title: 'Same joke, bigger screen',
-        images: [[nt('booked', 'A laptop with the booked page and a phone with the ticket')]],
+        images: [
+          [nt('booking', 'Two laptops: the clue page and the seat map')],
+          [nt('booked', 'A laptop with the booked page and a phone with the ticket')],
+        ],
       },
     ],
   },

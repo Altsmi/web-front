@@ -104,8 +104,8 @@ const tagsOf = (c: CaseStudy) =>
 const bigValue = (v: string) => (v.length <= 2 ? 'big' : v.length <= 4 ? 'mid' : 'small')
 
 /** Stops or starts the looping videos. */
-const playLab = (L: Page, x: number, y: number) =>
-  L.lab(playing.value ? 'Pause video' : 'Play video', x, y, 118, { act: { a: 'play' } })
+const playLab = (L: Page, x: number, y: number, what = 'video') =>
+  L.lab(`${playing.value ? 'Pause' : 'Play'} ${what}`, x, y, 118, { act: { a: 'play' } })
 
 export function projectPage(
   mode: Mode,
@@ -143,7 +143,8 @@ export function projectPage(
       .btn('Read the full case', 24, 468, 259, { a: 'case' })
       .lab(caseLine(c), 24, 567, 259, { cls: 's' })
       .mount(banner.src, 307, 74, 1108, 666, {
-        alt: banner.alt,
+        alt: c.liveBanner ?? banner.alt,
+        live: !!c.liveBanner,
       })
       .head('Overview', 24, 764)
     story.slice(0, 3).forEach((p, i) => L.tx(md(p), [307, 590, 873][i]!, 764, 259))
@@ -157,7 +158,7 @@ export function projectPage(
       )
       .head('Preview', 24, 1060)
     if (clip) {
-      playLab(L, 24, 1134.4)
+      playLab(L, 24, 1134.4, c.liveBanner && 'motion')
       img(clip, 307, 1060, 542, 568)
       img(prev[2], 307, 1652, 542, 124)
       img(prev[0], 873, 1060, 542, 420)
@@ -185,7 +186,8 @@ export function projectPage(
     tags.forEach((t, i) => L.lab(t, [294, 429, 564][i]!, 24, 111))
     L.card(titleHTML(c), 24, 74.4, 246, 74.4)
       .mount(banner.src, 294, 74.4, 516, 369.6, {
-        alt: banner.alt,
+        alt: c.liveBanner ?? banner.alt,
+        live: !!c.liveBanner,
       })
       .card(`<p>${md(c.summary)}</p>`, 24, 172, 246, 124)
       .card(metaHTML(c, 56), 24, 320, 246, 124)
@@ -215,7 +217,7 @@ export function projectPage(
       )
     L.head('Preview', 24, 764, 246)
     if (clip) {
-      playLab(L, 24, 838.4)
+      playLab(L, 24, 838.4, c.liveBanner && 'motion')
       img(clip, 294, 764, 516, 568)
     }
     img(prev[0], 294, 764 + dy, 516, 420)
@@ -236,7 +238,8 @@ export function projectPage(
     L.lab('← All work', 16, 24, 118, { act: { to: '/' } }).card(titleHTML(c), 16, 73.6, 171, 74.4)
     tags.forEach((t, i) => L.lab(t, 203, [24, 73.6, 123.2][i]!, 118))
     L.mount(banner.src, 16, 172, 358, 272, {
-      alt: banner.alt,
+      alt: c.liveBanner ?? banner.alt,
+      live: !!c.liveBanner,
     })
     // the rest flows: each part follows the one above with an even gap
     let y = 468
@@ -282,7 +285,7 @@ export function projectPage(
     }
     head('Preview')
     if (clip) {
-      playLab(L, 203, headY)
+      playLab(L, 203, headY, c.liveBanner && 'motion')
       img(clip, 16, y, 358, at(y + 568) - y)
       y = step(at(y + 568))
     }

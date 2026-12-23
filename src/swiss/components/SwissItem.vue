@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import type { Act, Item } from '../layout'
 import LoopVideo from './LoopVideo.vue'
+import NotTellingBanner from './NotTellingBanner.vue'
 
 /**
  * One strip, text block, button or image mount on the grid. Its markup comes from the site's
@@ -126,8 +127,9 @@ const cls = computed(() => [it.value.cls, act.value ? 'act' : ''])
     :aria-label="act ? `Open ${it.alt || (it.video ? 'video' : 'image')}` : undefined"
     @click="onClick"
   >
+    <NotTellingBanner v-if="it.live" :w="it.w" :h="it.h ?? it.w" :alt="it.alt" :active="!covered" />
     <LoopVideo
-      v-if="it.video"
+      v-else-if="it.video"
       :active="!covered"
       :src="it.video"
       :poster="it.src ?? ''"
