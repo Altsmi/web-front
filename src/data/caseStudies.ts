@@ -49,6 +49,8 @@ export interface CaseSection {
 
 /** The one strongest result of the case, shown big on the fold-out flap. */
 export interface CaseOutcome {
+  /** Label above it, "Impact" by default. Change it while a case has no tested result yet. */
+  heading?: string
   /** The number or short fact, e.g. "62%" or "1m 42s". */
   value: string
   /** What it means, in one line. */
@@ -66,6 +68,8 @@ export interface CaseStudy {
   hero: CaseImage
   /** Wide banner on the project page. Falls back to `hero`. */
   banner?: CaseImage
+  /** The banner is drawn live (NotTellingBanner). `hero` stays the picture on other pages. */
+  liveBanner?: CaseImage['alt']
   /** Image on the sheet in the Work stack (keep it about 960px wide). Falls back to `hero`. */
   card?: CaseImage
   /** One or two lines under the title. */
@@ -89,6 +93,12 @@ export interface CaseStudy {
   platform: string
   sections: CaseSection[]
 }
+
+/** A Not Telling picture. */
+const nt = (name: string, alt: string): CaseImage => ({
+  src: `/projects/not-telling/nt-${name}.webp`,
+  alt,
+})
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -575,6 +585,216 @@ export const caseStudies: CaseStudy[] = [
             title: 'The client’s side is next',
             text: 'Design the payment page the client sees when the text arrives.',
           },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'not-telling',
+    title: 'Not Telling',
+    kind: 'Branding and app design',
+    hero: nt(
+      'banner',
+      'The Not Telling website on a laptop, its clue blocked by three heads, next to the app on a phone saying Shhh, you got it',
+    ),
+    liveBanner:
+      'A cinema seen from the back row. The name Not Telling fills the screen, blocked by big heads that duck one at a time until the logo is left',
+    card: nt('tile', 'The clue Set on one boat, blocked by the heads of the people in front'),
+    summary: 'A secret film club. You get clues, never the title. Guess it and your seat is free.',
+    problem: 'Would you pay for a film you can’t name?',
+    result: 'A brand, an iPhone app and a website for a secret film club.',
+    outcome: {
+      heading: 'The promise',
+      value: '30 min',
+      label: 'to leave a film you don’t like and get credit for another',
+    },
+    story: [
+      'Would you pay for a film you **can’t name**? Three worries stand in the way: hating it, having seen it, and jump scares.',
+      'So the secret became a game. **The fewer clues you need, the more you win**: a free seat, half off, or popcorn.',
+      'And the clue has **somebody’s head in the way**, like in a real cinema. Say “Excuse me” and they duck.',
+    ],
+    role: 'Designer',
+    timeline: '1 week',
+    tools: ['Figma'],
+    platform: 'iPhone app + website',
+    sections: [
+      {
+        label: 'Preview',
+        title: 'Clues, never the title',
+        images: [
+          [
+            {
+              ...nt(
+                'flow',
+                'The app on a phone: heads duck, a guess wins a free seat, a seat is picked and the ticket appears',
+              ),
+              video: '/projects/not-telling/nt-flow.mp4',
+              caption: 'Guess, win, sit down',
+            },
+          ],
+          [
+            nt(
+              'duck',
+              'Three phones: heads block the clue, they duck, and other people whisper wrong guesses',
+            ),
+          ],
+          [
+            nt(
+              'banner',
+              'The website on a laptop next to the app on a phone saying Shhh, you got it',
+            ),
+          ],
+          [nt('heads', 'A row of heads, each with its own hair')],
+        ],
+      },
+      {
+        label: 'Research',
+        title: 'People love the secret, until it’s the wrong film',
+        text: [
+          'Read from **six cinemas’ public pages** and the Las Vegas Review-Journal. No interviews yet, so the three people below are **assumptions**.',
+        ],
+        cards: [
+          {
+            label: 'The regular',
+            title: 'Comes for the mystery',
+            text: 'Needs clues to argue about, and a good seat.',
+          },
+          {
+            label: 'The bargain hunter',
+            title: 'Comes for the price',
+            text: 'Needs price, length and time at a glance.',
+          },
+          {
+            label: 'The careful one',
+            title: 'Wants to check first',
+            text: 'What is in it, not what it is.',
+          },
+        ],
+        stats: [
+          {
+            value: '75',
+            label: 'tickets for one $5 secret film. F1 had 24',
+          },
+          { value: '2 of 6', label: 'cinemas give any clue before you pay' },
+          { value: '0 of 6', label: 'say what happens if you walk out' },
+        ],
+        images: [
+          [
+            nt(
+              'wf-audit',
+              'A table of six secret screenings: price, what you are told, clues and refunds',
+            ),
+          ],
+        ],
+      },
+      {
+        label: 'Problem',
+        title: 'Would you pay for a film you can’t name?',
+        text: [
+          'Three worries, and what the app does about each. The worries are **our assumptions**.',
+        ],
+        cards: [
+          { label: 'Worry', title: 'What if I hate it?', text: 'Leave in 30 minutes, get credit.' },
+          { label: 'Worry', title: 'What if I’ve seen it?', text: 'The app warns you first.' },
+          { label: 'Worry', title: 'Any jump scares?', text: 'Check it before you book.' },
+        ],
+        images: [
+          [
+            nt(
+              'answers',
+              'Three phones: the leave early promise, the already seen warning and the list of things to avoid',
+            ),
+          ],
+        ],
+      },
+      {
+        label: 'User flow',
+        title: 'From first clue to lights down',
+        images: [
+          [
+            nt(
+              'wf-flow',
+              'The user flow: clues, check my list, pick a seat, pay and ticket, then the night itself, with a way out if you leave early',
+            ),
+          ],
+        ],
+      },
+      {
+        label: 'Wireframes',
+        title: 'Grey first, so only the idea counts',
+        text: [
+          '**Guess and win** comes first, then the moments that can go wrong, then the website. Prices and prizes changed later.',
+        ],
+        images: [
+          [
+            nt(
+              'wf-win',
+              'Five app wireframes: this week, the screening, guess the film, you got it, pick a seat',
+            ),
+          ],
+          [
+            nt(
+              'wf-care',
+              'Four app wireframes: things I avoid, a warning before booking, a wrong guess, all prizes gone',
+            ),
+          ],
+          [nt('wf-web', 'Three website wireframes: home, the screening page and picking a seat')],
+        ],
+      },
+      {
+        label: 'The game',
+        title: 'Know less, win more',
+        images: [
+          [
+            nt(
+              'game',
+              'One hint wins a free seat, two actors win half off, a blurred still wins popcorn or a drink',
+            ),
+          ],
+        ],
+      },
+      {
+        label: 'Key decision',
+        title: 'It worked. It was boring. So we hid the clue.',
+        images: [
+          [
+            {
+              ...nt(
+                'before-after',
+                'The same screen three times: grey sketch, first design, and the final one with heads over the clue',
+              ),
+              caption: 'Sketch, first design, final',
+            },
+          ],
+        ],
+      },
+      {
+        label: 'Brand',
+        title: 'The logo is somebody in your way',
+        images: [
+          [nt('logo', 'A screen plus a head makes the Not Telling logo, above eight heads')],
+          [nt('color', 'Four colors: Beam, House, Screen and Exit')],
+        ],
+      },
+      {
+        label: 'App',
+        title: 'Excuse me. Whisper. Win.',
+        images: [
+          [
+            nt(
+              'app',
+              'Five phones: the clue is blocked, they duck, hear wrong guesses, whisper yours, win a seat',
+            ),
+          ],
+          [nt('dark', 'Four phones in dark mode: seats, clue, ticket and the avoid list')],
+        ],
+      },
+      {
+        label: 'Website',
+        title: 'Same joke, bigger screen',
+        images: [
+          [nt('booking', 'Two laptops: the clue page and the seat map')],
+          [nt('booked', 'A laptop with the booked page and a phone with the ticket')],
         ],
       },
     ],

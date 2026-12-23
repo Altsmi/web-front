@@ -193,6 +193,11 @@ a {
 .disp.title {
   margin-top: 24.8px;
 }
+.disp.title.long {
+  font-size: 45px;
+  letter-spacing: -1.9px;
+  white-space: nowrap;
+}
 .disp.six {
   color: var(--acc);
   font-size: 120px;
@@ -599,7 +604,8 @@ b {
 }
 
 /* tablet (3 columns) and phone (2 columns) type */
-.mt .disp {
+.mt .disp,
+.mt .disp.title.long {
   font-size: 44px;
   letter-spacing: -1.6px;
 }
@@ -615,6 +621,10 @@ b {
 .mp .disp {
   font-size: 38px;
   letter-spacing: -1.3px;
+}
+.mp .disp.title.long {
+  font-size: 29px;
+  letter-spacing: -1px;
 }
 .mp .head,
 .mp .sec {

@@ -82,6 +82,10 @@ const metaHTML = (c: CaseStudy, k: number) =>
     .map(([a, b]) => `<span class="soft">${md(a!)}</span><span>${md(b!)}</span>`)
     .join('')}</div>`
 
+/** A name too long for the title strip is set smaller, so it stays on one line. */
+const titleHTML = (c: CaseStudy) =>
+  `<div class="disp title${c.title.length > 7 ? ' long' : ''}">${md(c.title)}</div>`
+
 /** Labels of the full case, for the line under its button. */
 const caseLine = (c: CaseStudy) => {
   const ls = c.sections.slice(1).map((s) => (s.label ?? '').toLowerCase())
@@ -94,14 +98,14 @@ const caseLine = (c: CaseStudy) => {
 /** Kind of project as tag strips, e.g. Branding / App design / Android. */
 const tagsOf = (c: CaseStudy) =>
   [...c.kind.split(/ and |, /), ...c.platform.replace(/ app$/, '').split(/ \+ | and /)]
-    .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+    .map((s) => (s.startsWith('iP') ? s : s.charAt(0).toUpperCase() + s.slice(1)))
     .slice(0, 3)
 
 const bigValue = (v: string) => (v.length <= 2 ? 'big' : v.length <= 4 ? 'mid' : 'small')
 
 /** Stops or starts the looping videos. */
-const playLab = (L: Page, x: number, y: number) =>
-  L.lab(playing.value ? 'Pause video' : 'Play video', x, y, 118, { act: { a: 'play' } })
+const playLab = (L: Page, x: number, y: number, what = 'video') =>
+  L.lab(`${playing.value ? 'Pause' : 'Play'} ${what}`, x, y, 118, { act: { a: 'play' } })
 
 export function projectPage(
   mode: Mode,
@@ -133,17 +137,18 @@ export function projectPage(
     L.height = 1800 + dy
     L.lab('← All work', 25, 25, 118, { act: { to: '/' } })
     tags.forEach((t, i) => L.lab(t, [1015, 1156, 1297][i]!, 25))
-    L.card(`<div class="disp title">${md(c.title)}</div>`, 24, 74, 259, 74)
+    L.card(titleHTML(c), 24, 74, 259, 74)
       .card(`<p>${md(c.summary)}</p>`, 24, 172, 259, 124)
       .card(metaHTML(c, 56), 24, 321, 259, 124)
       .btn('Read the full case', 24, 468, 259, { a: 'case' })
       .lab(caseLine(c), 24, 567, 259, { cls: 's' })
       .mount(banner.src, 307, 74, 1108, 666, {
-        alt: banner.alt,
+        alt: c.liveBanner ?? banner.alt,
+        live: !!c.liveBanner,
       })
       .head('Overview', 24, 764)
     story.slice(0, 3).forEach((p, i) => L.tx(md(p), [307, 590, 873][i]!, 764, 259))
-    L.lab('Impact', 1156, 764, 118, { cls: 's' })
+    L.lab(c.outcome.heading ?? 'Impact', 1156, 764, 118, { cls: 's' })
       .add('text', 1156, 789, 259, 99, { html: vh })
       .tx(
         `${md(c.outcome.label)}.${c.outcome.source ? `<br><span class="soft">${md(c.outcome.source)}.</span>` : ''}`,
@@ -153,7 +158,7 @@ export function projectPage(
       )
       .head('Preview', 24, 1060)
     if (clip) {
-      playLab(L, 24, 1134.4)
+      playLab(L, 24, 1134.4, c.liveBanner && 'motion')
       img(clip, 307, 1060, 542, 568)
       img(prev[2], 307, 1652, 542, 124)
       img(prev[0], 873, 1060, 542, 420)
@@ -179,9 +184,10 @@ export function projectPage(
     L.height = 1504 + dy
     L.lab('← All work', 24, 24, 118, { act: { to: '/' } })
     tags.forEach((t, i) => L.lab(t, [294, 429, 564][i]!, 24, 111))
-    L.card(`<div class="disp title">${md(c.title)}</div>`, 24, 74.4, 246, 74.4)
+    L.card(titleHTML(c), 24, 74.4, 246, 74.4)
       .mount(banner.src, 294, 74.4, 516, 369.6, {
-        alt: banner.alt,
+        alt: c.liveBanner ?? banner.alt,
+        live: !!c.liveBanner,
       })
       .card(`<p>${md(c.summary)}</p>`, 24, 172, 246, 124)
       .card(metaHTML(c, 56), 24, 320, 246, 124)
@@ -194,7 +200,7 @@ export function projectPage(
       [564, 616],
     ]
     story.slice(0, 3).forEach((p, i) => L.tx(md(p), sp[i]![0]!, sp[i]![1]!, 246))
-    L.lab('Impact', 24, 616, 118, { cls: 's' })
+    L.lab(c.outcome.heading ?? 'Impact', 24, 616, 118, { cls: 's' })
     if (v.length <= 2)
       L.add('text', 24, 640.8, 90, 99, { html: vh }).tx(
         `<span class="cap ink">${md(c.outcome.label)}</span>`,
@@ -211,7 +217,7 @@ export function projectPage(
       )
     L.head('Preview', 24, 764, 246)
     if (clip) {
-      playLab(L, 24, 838.4)
+      playLab(L, 24, 838.4, c.liveBanner && 'motion')
       img(clip, 294, 764, 516, 568)
     }
     img(prev[0], 294, 764 + dy, 516, 420)
@@ -229,16 +235,11 @@ export function projectPage(
       })
       .links(717, [1356 + dy, 1405.6 + dy, 1455.2 + dy], site)
   } else {
-    L.lab('← All work', 16, 24, 118, { act: { to: '/' } }).card(
-      `<div class="disp title">${md(c.title)}</div>`,
-      16,
-      73.6,
-      171,
-      74.4,
-    )
+    L.lab('← All work', 16, 24, 118, { act: { to: '/' } }).card(titleHTML(c), 16, 73.6, 171, 74.4)
     tags.forEach((t, i) => L.lab(t, 203, [24, 73.6, 123.2][i]!, 118))
     L.mount(banner.src, 16, 172, 358, 272, {
-      alt: banner.alt,
+      alt: c.liveBanner ?? banner.alt,
+      live: !!c.liveBanner,
     })
     // the rest flows: each part follows the one above with an even gap
     let y = 468
@@ -253,7 +254,7 @@ export function projectPage(
     y = step(y, metaN + 1)
     L.btn('Read the full case', 16, y, 171, { a: 'case' })
       .add('lab', 16, step(y, 3), 171, 49.6, { html: md(caseLine(c)), cls: 's wrap' })
-      .lab('Impact', 203, y, 118, { cls: 's' })
+      .lab(c.outcome.heading ?? 'Impact', 203, y, 118, { cls: 's' })
     if (v.length <= 2)
       L.add('text', 203, step(y), 64, 99, { html: vh }).tx(
         `<span class="cap ink">${md(c.outcome.label)}</span>`,
@@ -284,7 +285,7 @@ export function projectPage(
     }
     head('Preview')
     if (clip) {
-      playLab(L, 203, headY)
+      playLab(L, 203, headY, c.liveBanner && 'motion')
       img(clip, 16, y, 358, at(y + 568) - y)
       y = step(at(y + 568))
     }

@@ -61,6 +61,8 @@ export interface Item {
   src?: string
   /** Looping video shown in place of `src`, which becomes its poster. */
   video?: string
+  /** Draws the Not Telling banner in place of the picture. */
+  live?: boolean
   alt?: string
   cover?: boolean
   edge?: string
