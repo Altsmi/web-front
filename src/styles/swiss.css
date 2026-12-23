@@ -193,7 +193,7 @@ a {
 .disp.title {
   margin-top: 24.8px;
 }
-.disp.title.long {
+.disp.long {
   font-size: 45px;
   letter-spacing: -1.9px;
   white-space: nowrap;
@@ -605,7 +605,7 @@ b {
 
 /* tablet (3 columns) and phone (2 columns) type */
 .mt .disp,
-.mt .disp.title.long {
+.mt .disp.long {
   font-size: 44px;
   letter-spacing: -1.6px;
 }
@@ -622,7 +622,7 @@ b {
   font-size: 38px;
   letter-spacing: -1.3px;
 }
-.mp .disp.title.long {
+.mp .disp.long {
   font-size: 29px;
   letter-spacing: -1px;
 }

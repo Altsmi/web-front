@@ -82,9 +82,10 @@ const metaHTML = (c: CaseStudy, k: number) =>
     .map(([a, b]) => `<span class="soft">${md(a!)}</span><span>${md(b!)}</span>`)
     .join('')}</div>`
 
-/** A name too long for the title strip is set smaller, so it stays on one line. */
-const titleHTML = (c: CaseStudy) =>
-  `<div class="disp title${c.title.length > 7 ? ' long' : ''}">${md(c.title)}</div>`
+/** A project name too long for its strip is set smaller, so it stays on one line. */
+const nameOf = (c: CaseStudy, cls = '') =>
+  `<div class="disp ${cls}${c.title.length > 7 ? ' long' : ''}">${md(c.title)}</div>`
+const titleHTML = (c: CaseStudy) => nameOf(c, 'title')
 
 /** Labels of the full case, for the line under its button. */
 const caseLine = (c: CaseStudy) => {
@@ -170,7 +171,7 @@ export function projectPage(
     }
     L.head('Next project', 24, 1504 + dy)
       .add('text', 307, 1506 + dy, 259, undefined, {
-        html: `<div class="disp">${md(next.title)}</div>`,
+        html: nameOf(next),
       })
       .tx(md(next.summary), 307, 1578 + dy, 259)
       .btn(`Open ${next.title}`, 307, 1727 + dy, 259, { to: `/work/${next.slug}` })
@@ -225,10 +226,10 @@ export function projectPage(
     img(prev[2], 24, 1060 + dy, 246, 124)
     L.head('Next project', 24, 1208 + dy, 246)
       .add('text', 294, 1210 + dy, 246, undefined, {
-        html: `<div class="disp">${md(next.title)}</div>`,
+        html: nameOf(next),
       })
       .tx(md(next.summary), 294, 1282.4 + dy, 246)
-      .btn(`Open ${next.title}`, 294, 1356 + dy, 246, { to: `/work/${next.slug}` })
+      .btn(`Open ${next.title}`, 294, 1380.8 + dy, 246, { to: `/work/${next.slug}` })
       .mount(nextImg.src, 564, 1208 + dy, 246, 124, {
         alt: nextImg.alt,
         act: { to: `/work/${next.slug}` },
@@ -297,14 +298,14 @@ export function projectPage(
     head('Next project')
     // the next project's name sits beside the heading, its text and picture under both
     L.add('text', 203, headY, 171, undefined, {
-      html: `<div class="disp">${md(next.title)}</div>`,
+      html: nameOf(next),
     })
     y = step(headY, 3)
     L.tx(md(next.summary), 16, y, 171).mount(nextImg.src, 203, y, 171, 124, {
       alt: nextImg.alt,
       act: { to: `/work/${next.slug}` },
     })
-    const ns = step(y, txN(next.summary, 171, P_BODY))
+    const ns = step(y, txN(next.summary, 171, P_BODY) + 1)
     L.btn(`Open ${next.title}`, 16, ns, 171, { to: `/work/${next.slug}` })
     y = step(Math.max(step(ns, 2), at(y + 124)), 2)
     L.links(281, [y, step(y, 2), step(y, 4)], site)
