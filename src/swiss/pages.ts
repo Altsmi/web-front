@@ -544,11 +544,19 @@ export function casePanel(
 let imgSide = 0
 
 /* ---------- ABOUT ---------- */
-const bgTable = (cols: string) =>
-  `<div class="bg" style="grid-template-columns:${cols}">${about.background
+const bgTable = () =>
+  `<div class="bg" style="grid-template-columns:275px 283px 1fr">${about.background
     .map(
       (b) =>
         `<span class="soft lb">${md(b.label)}</span><b>${md(b.title)}</b><span>${md(b.meta)}</span>`,
+    )
+    .join('')}</div>`
+/** Tablet: the label on its own half column, title over details beside it. */
+const bgPairs = () =>
+  `<div class="bg pairs">${about.background
+    .map(
+      (b) =>
+        `<span class="soft lb">${md(b.label)}</span><div><b>${md(b.title)}</b><div class="small">${md(b.meta)}</div></div>`,
     )
     .join('')}</div>`
 const bgStack = () =>
@@ -576,166 +584,156 @@ function step(y: number, n = 1) {
   }
   return y
 }
-/** The top of the next row, or y itself when it already is one. */
-function rowTop(y: number) {
-  const r = (y - 24) / 148
-  return Math.abs(r - Math.round(r)) < 0.01 ? y : RY(Math.floor(r) + 1)
-}
 /** Height of plain text at a width, in whole lines. */
 const txN = (t: string, w: number, font?: string) => lines(t.replace(/\*\*/g, ''), w - 2, font)
 const P_BODY = '400 16px "Hanken Grotesk"'
-const P_CAP = '500 13px "Hanken Grotesk"'
 
 export function aboutPage(mode: Mode) {
   const L = new Page(mode)
+  const { CX, CW } = L.c
   const ph = about.offClock.photos
-  const stmt = `<span class="sec">${md(about.aboutStatement)}</span>`
-  const intro = about.aboutIntro.map((p, i) => `<p${i ? ' class="gap"' : ''}>${md(p)}</p>`).join('')
-  const photo = (i: number, x: number, y: number, w: number, h: number) =>
-    L.mount(ph[i]!.src, x, y, w, h, { alt: ph[i]!.alt, cover: true })
+  // breaks after the place names where the column is narrow enough to need three lines
+  const line = md(about.aboutStatement)
+  const say = `<p class="say">${mode === 't' ? line : line.replace(', ', ',<br>')}</p>`
+  const [intro1, intro2] = about.aboutIntro as [string, string]
+  const [work1, work2] = about.howIWork as [string, string]
+  const [note1, note2] = about.note as [string, string]
+  const title = (x: number, y: number, w = CW) =>
+    L.head('About me', x, y, w, { level: 2, cls: 'lt' })
+  const head = (t: string, x: number, y: number, w = CW) => L.head(t, x, y, w, { level: 2 })
+  const photo = (i: number, x: number, y: number, h: number) => {
+    L.mount(ph[i]!.src, x, y, CW, h, { alt: ph[i]!.alt, cover: true })
+    L.lab(mode === 'p' ? ph[i]!.short : ph[i]!.caption, x, y + h, CW, { cls: 's' })
+  }
+  /** What a set of tools is for, then its strips two to a column. */
+  const toolset = (i: number, x: number, y: number, w: number, dx: number) => {
+    const g = about.toolGroups[i]!
+    L.tx(`<span class="cap">${md(g.use)}</span>`, x, y, CW)
+    g.tools.forEach((t, k) => L.lab(t, x + dx * (k % 2), step(y, k < 2 ? 1 : 3), w))
+  }
+  /** Email first and strongest, then the resume and LinkedIn at the same size. */
+  const contact = (mail: [number, number, number], cv: [number, number], li: [number, number]) => {
+    L.btn(`Email ${site.email}`, ...mail, { a: 'mail' })
+    const o = { icon: 'ext' as const, cls: 'wide' }
+    L.add('link', ...cv, CW, 49, { ...o, html: 'Resume', act: { href: site.resume, ext: true } })
+    L.add('link', ...li, CW, 49, {
+      ...o,
+      html: 'LinkedIn',
+      act: { href: site.linkedin, ext: true },
+    })
+  }
   if (mode === 'd') {
     L.height = 1948
     L.lab('← All work', 25, 25, 118, { act: { to: '/' } })
     about.labels.forEach((t, i) => L.lab(t, [1015, 1156, 1297][i]!, 25))
-    L.head('About me', 25, 98, 258)
-      .mount(site.photo, 24, 172, 542, 421, { alt: site.name, cover: true })
-      .tx(stmt, 590, 172, 825)
-      .tx(intro, 591, 320, 259)
-      .lab('Now', 873, 320, 118, { cls: 's' })
-      .tx(md(about.now), 874, 370, 259)
-      .lab('Open to', 1156, 320, 118, { cls: 's' })
-      .tx(md(about.openTo), 1158, 370, 259)
+    title(24, 98)
+    L.mount(site.photo, 24, 172, 542, 421, { alt: site.name, cover: true })
+      .tx(say, 590, 172, 826)
+      .tx(md(intro1), 590, 468, 259)
+      .tx(md(intro2), 873, 468, 259)
+      .lab('Open to', 1156, 468, 118, { cls: 's' })
+      .tx(md(about.openTo), 1156, 493, 259)
       .btn('Get in touch', 1156, 543, 259, { a: 'mail' })
-      .head('Background', 24, 616)
-      .card(bgTable('275px 283px 1fr'), 307, 616, 1109, 247)
-      .head('Tools', 24, 912)
-    about.tools.forEach((t, i) => L.lab(t, [307, 448, 590, 731, 873, 1014, 1156, 1297][i]!, 912))
-    about.toolNotes.forEach((t, i) =>
-      L.tx(`<span class="cap">${md(t)}</span>`, [307, 590, 873, 1156][i]!, 966, 259),
-    )
-    L.head('How I work', 24, 1060)
-      .tx(md(about.howIWork[0]!), 307, 1060, 259)
-      .tx(md(about.howIWork[1]!), 590, 1060, 259)
-      .head('A note to you', 873, 1060)
-      .tx(nl(about.note[0]!), 1156, 1060, 259)
-      .tx(nl(about.note[1]!), 1156, 1208, 259)
-      .head('Off the clock', 24, 1356)
-      .tx(`<span class="cap">${md(about.offClock.text)}</span>`, 24, 1431, 259)
-    ph.forEach((p, i) => {
-      photo(i, [307, 590, 873, 1156][i]!, 1356, 259, 420)
-      L.lab(p.caption, [307, 590, 873, 1156][i]!, 1776, 259, { cls: 's' })
-    })
-    L.head('Let’s talk', 24, 1800)
-      .tx(`Email me. It’s the fastest way to reach me: ${md(site.email)}`, 307, 1824, 542)
-      .links(1322, [1800, 1849.6, 1899.2], site)
+    head('Background', 24, 616)
+    L.card(bgTable(), 307, 616, 1109, 247)
+    // every section from here keeps its heading in the first column
+    head('Tools', 24, 912)
+    about.toolGroups.forEach((_, i) => toolset(i, CX[i + 1]!, 912, 118, 141))
+    head('How I work', 24, 1060)
+    L.tx(md(work1), 307, 1060, 542).tx(md(work2), 873, 1060, 542)
+    head('A note to you', 24, 1208)
+    L.tx(nl(note1), 307, 1208, 542).tx(nl(note2), 873, 1208, 542)
+    head('Off the clock', 24, 1356)
+    ph.forEach((_, i) => photo(i, CX[i + 1]!, 1356, 420))
+    head('Let’s talk', 24, 1850)
+    contact([307, 1850, 542], [873, 1850], [1156, 1850])
   } else if (mode === 't') {
-    L.height = 2984
     L.lab('← All work', 24, 24, 118, { act: { to: '/' } })
     about.labels.forEach((t, i) => L.lab(t, [294, 429, 564][i]!, 24, 111))
-    L.head('About me', 24, 73.6, 246)
-      .mount(site.photo, 24, 172, 516, 272, { alt: site.name, cover: true })
-      .lab('Now', 564, 172, 118, { cls: 's' })
-      .tx(md(about.now), 564, 221.6, 246)
-      .lab('Open to', 564, 320, 118, { cls: 's' })
+    title(24, 73.6)
+    L.mount(site.photo, 24, 172, 516, 272, {
+      alt: site.name,
+      cover: true,
+      style: '--focus:center 15%',
+    })
+      .lab('Open to', 564, 320, 111, { cls: 's' })
       .tx(md(about.openTo), 564, 344.8, 246)
       .btn('Get in touch', 564, 394.4, 246, { a: 'mail' })
-      .tx(stmt, 24, 468, 786)
-      .tx(intro, 24, 616, 516)
-      .head('Background', 24, 912, 246)
-      .card(bgTable('76px 206px 1fr'), 294, 912, 516, 272)
-      .head('Tools', 24, 1208, 246)
-    about.tools.forEach((t, k) => L.lab(t, 294 + 135 * (k % 4), k < 4 ? 1208 : 1257.6, 111))
-    const notes = [
-      about.toolNotes[0] + ' ' + about.toolNotes[3]!.split('. ')[1],
-      about.toolNotes[1]!,
-      about.toolNotes[2]!.replace('Vue:', 'Vue and TypeScript:'),
-    ]
-    notes.forEach((t, i) =>
-      L.tx(`<span class="cap">${md(t!)}</span>`, [24, 294, 564][i]!, 1356, 246),
-    )
-    L.head('How I work', 24, 1504, 246)
-      .tx(md(about.howIWork[0]!), 294, 1504, 246)
-      .tx(md(about.howIWork[1]!), 564, 1504, 246)
-      .head('A note to you', 24, 1652, 246)
-      .tx(nl(about.note[0]!), 294, 1652, 516)
-      .tx(nl(about.note[1]!), 294, 1800, 516)
-      .head('Off the clock', 24, 1948, 246)
-      .tx(`<span class="cap">${md(about.offClock.text)}</span>`, 24, 2022.4, 246)
-    ;[
-      [294, 1948],
-      [564, 1948],
-      [294, 2392],
-      [564, 2392],
-    ].forEach(([x, y], i) => {
-      photo(i, x!, y!, 246, 420)
-      L.lab(ph[i]!.caption, x!, y! + 420, 246, { cls: 's' })
-    })
-    L.head('Let’s talk', 24, 2836, 246)
-      .tx(`Email me. It’s the fastest way to reach me: ${md(site.email)}`, 294, 2836, 516)
-      .links(717, [2836, 2885.6, 2935.2], site)
+      .tx(say, 24, 468, 786)
+      .tx(md(intro1), 294, 616, 246)
+      .tx(md(intro2), 564, 616, 246)
+    head('Background', 24, 813.6)
+    L.card(bgPairs(), 294, 813.6, 516, 271.2)
+    head('Tools', 24, 1134.4)
+    toolset(0, 294, 1134.4, 111, 135)
+    toolset(3, 564, 1134.4, 111, 135)
+    toolset(1, 294, 1208, 111, 135)
+    toolset(2, 564, 1208, 111, 135)
+    head('How I work', 24, 1356)
+    L.tx(md(work1), 294, 1356, 246).tx(md(work2), 564, 1356, 246)
+    head('A note to you', 24, 1504)
+    L.tx(nl(note1), 294, 1504, 246).tx(nl(note2), 564, 1504, 246)
+    // heading, photos and contact share one block: three cells over three
+    head('Off the clock', 24, 1701.6)
+    photo(0, 294, 1701.6, 419.2)
+    photo(1, 564, 1701.6, 419.2)
+    photo(2, 24, 2170.4, 419.2)
+    photo(3, 294, 2170.4, 419.2)
+    head('Let’s talk', 564, 2170.4)
+    contact([564, 2244, 246], [564, 2318.4], [564, 2392])
+    L.height = 2688
   } else {
-    L.lab('← All work', 16, 24, 118, { act: { to: '/' } }).head('About me', 16, 73.6, 171)
+    L.lab('← All work', 16, 24, 118, { act: { to: '/' } })
+    title(16, 73.6)
     about.labels.forEach((t, i) => L.lab(t, 203, [24, 73.6, 123.2][i]!, 118))
-    L.mount(site.photo, 16, 172, 358, 272, { alt: site.name, cover: true })
-      .tx(stmt, 16, 468, 358)
-      .tx(intro, 16, 616, 358)
-    // from here the phone page flows: each section starts on a row, its parts follow tightly,
-    // text gets the full width and only small pieces sit side by side
+    L.mount(site.photo, 16, 172, 358, 272, { alt: site.name, cover: true }).tx(say, 16, 468, 358)
+    // from here the phone page flows: its parts follow tightly, text gets the full width and
+    // only small pieces sit side by side
     const W = 358
-    const introN = about.aboutIntro.reduce((n, t) => n + txN(t, W, P_BODY) + 1, -1)
-    let y = rowTop(step(616, introN + 1))
-    const text = (html: string, plain: string, font = P_BODY, w = W, x = 16) => {
-      L.tx(html, x, y, w)
-      y = step(y, txN(plain, w, font) + 1)
+    let y = 616
+    const text = (html: string, plain: string) => {
+      L.tx(html, 16, y, W)
+      y = step(y, txN(plain, W, P_BODY) + 1)
     }
     // sections keep an even two-line gap; a heading never starts in a gutter
-    const head = (t: string) => {
+    const section = (t: string) => {
       y = step(y)
       if (Math.abs(((y - 24) % 148) - 124) < 0.5) y = step(y)
-      L.head(t, 16, y, 171)
+      L.head(t, 16, y, 171, { level: 2, cls: 'lt' })
       y = step(y, 3)
     }
-    L.lab('Now', 16, y, 118, { cls: 's' })
-    y = step(y)
-    text(md(about.now), about.now)
+    text(md(intro1), intro1)
+    text(md(intro2), intro2)
     L.lab('Open to', 16, y, 118, { cls: 's' })
     y = step(y)
     text(md(about.openTo), about.openTo)
-    L.btn('Get in touch', 16, y, 171, { a: 'mail' })
+    L.btn('Get in touch', 16, y, W, { a: 'mail' })
     y = step(y, 3)
-    head('Background')
+    section('Background')
     L.card(bgStack(), 16, y, W, 420)
     y = step(at(y + 420))
-    head('Tools')
-    about.tools.forEach((t, k) => L.lab(t, 16 + 125 * (k % 3), step(y, 2 * Math.floor(k / 3)), 108))
-    y = step(y, 2 * Math.ceil(about.tools.length / 3))
-    const notes = about.toolNotes.join(' ')
-    text(`<span class="cap">${md(notes)}</span>`, notes, P_CAP)
-    head('How I work')
+    section('Tools')
+    about.toolGroups.forEach((g) => {
+      L.tx(`<span class="cap">${md(g.use)}</span>`, 16, y, W)
+      y = step(y)
+      g.tools.forEach((t, k) => L.lab(t, 16 + 125 * k, y, 108))
+      y = step(y, 2)
+    })
+    section('How I work')
     about.howIWork.forEach((t) => text(md(t), t))
-    head('A note to you')
+    section('A note to you')
     about.note.forEach((t) => text(nl(t), t))
-    head('Off the clock')
-    text(`<span class="cap">${md(about.offClock.text)}</span>`, about.offClock.text, P_CAP)
-    // photos in pairs, each with its label underneath
+    section('Off the clock')
+    // photos in pairs, 11 lines tall, each with its label right underneath
     for (let i = 0; i < ph.length; i += 2) {
-      const ly = at(y + 272)
-      for (const j of [i, i + 1]) {
-        if (!ph[j]) continue
-        const x = j === i ? 16 : 203
-        photo(j, x, y, 171, 272)
-        L.lab(ph[j]!.short, x, ly, 171, { cls: 's' })
-      }
-      y = step(ly, 2)
+      const h = +(step(y, 11) - y).toFixed(1)
+      photo(i, 16, y, h)
+      if (ph[i + 1]) photo(i + 1, 203, y, h)
+      y = step(y, 13)
     }
-    head('Let’s talk')
-    text(
-      `Email me. It’s the fastest way to reach me: ${md(site.email)}`,
-      `Email me. It’s the fastest way to reach me: ${site.email}`,
-    )
-    L.links(281, [y, step(y, 2), step(y, 4)], site)
-    y = step(y, 4)
-    L.height = Math.ceil(y + 49.6 + 48)
+    section('Let’s talk')
+    contact([16, y, W], [16, step(y, 3)], [203, step(y, 3)])
+    L.height = Math.ceil(step(y, 5) + 48)
   }
   return L
 }

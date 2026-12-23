@@ -27,29 +27,16 @@ export const background: BackgroundRow[] = [
   },
 ]
 
-/** The tool stamps on the About sheet. Each one shows where it was used. */
-export const tools = [
-  'Figma',
-  'Illustrator',
-  'Photoshop',
-  'InDesign',
-  'C#',
-  'Vue',
-  'TypeScript',
-  'Claude',
+/** Tools grouped by what they are for, so each use is written once. */
+export const toolGroups = [
+  { use: 'Product and UI', tools: ['Figma'] },
+  { use: 'Brand and print', tools: ['Illustrator', 'Photoshop', 'InDesign'] },
+  { use: 'ASP.NET, Avalonia, this portfolio', tools: ['C#', 'Vue', 'TypeScript'] },
+  { use: 'Organizing information', tools: ['Claude'] },
 ]
 
 /** Top right of the About page. */
-export const now = 'Contract graphic designer, MediaCorp Canada. Since Sept 2024.'
 export const openTo = 'UX/UI roles'
-
-/** Where each tool was used. */
-export const toolNotes = [
-  'Figma: product and UI.',
-  'Illustrator, Photoshop, InDesign: brand and print.',
-  'C#: ASP.NET backends and desktop apps in Avalonia. Vue: this portfolio.',
-  'TypeScript: this portfolio. Claude: organizing information.',
-]
 
 export const howIWork = [
   '**I make the logo, then the app it lives in.** Brand and product come from one hand, so they match.',
@@ -62,7 +49,6 @@ export const note = [
 ]
 
 export const offClock = {
-  text: 'Designer, programmer, gamer. The three labels up top, in pictures.',
   photos: [
     {
       src: '/about/about-bar.webp',

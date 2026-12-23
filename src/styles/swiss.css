@@ -180,6 +180,20 @@ a {
   height: 18px;
   flex: none;
 }
+.lnk.wide {
+  padding: 0 12px 0 8px;
+  font-size: 14px;
+}
+.lnk.wide .in {
+  flex: 1;
+  justify-content: space-between;
+}
+/* the line that leads the About page */
+.say {
+  font: 800 72px/74.4px 'Hanken Grotesk';
+  letter-spacing: -2.75px;
+  text-wrap: pretty;
+}
 .card {
   padding: 0 8px;
 }
@@ -280,8 +294,15 @@ b {
   padding-top: 4px;
 }
 .bg > .lb {
-  padding-top: 7px;
-  font: 500 14px/18px 'Hanken Grotesk';
+  font: 500 14px/24.8px 'Hanken Grotesk';
+}
+.bg.pairs {
+  grid-template-columns: 127px 1fr;
+  padding-top: 8px;
+}
+.bg.pairs .small {
+  font-size: 14px;
+  line-height: 20px;
 }
 .bgrow {
   padding: 4px 0 8px;
@@ -346,6 +367,7 @@ b {
 }
 .m.cover img {
   object-fit: cover;
+  object-position: var(--focus, center);
 }
 .m.act::after,
 .tile::after {
@@ -615,6 +637,11 @@ b {
   line-height: 34px;
   letter-spacing: -0.8px;
 }
+.mt .say {
+  font-size: 54px;
+  line-height: 62px;
+  letter-spacing: -2px;
+}
 .mt .ct {
   font-size: 20px;
 }
@@ -631,6 +658,11 @@ b {
   font-size: 26px;
   line-height: 30px;
   letter-spacing: -0.6px;
+}
+.mp .say {
+  font-size: 32px;
+  line-height: 37.2px;
+  letter-spacing: -1.1px;
 }
 .mp .ct {
   font-size: 18px;

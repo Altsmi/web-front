@@ -71,6 +71,8 @@ export interface Item {
   edge?: string
   act?: Act
   icon?: 'mail' | 'ext'
+  /** Marks a strip as a real heading, for screen readers. */
+  level?: 2 | 3
   pressed?: boolean
   current?: boolean
 }
