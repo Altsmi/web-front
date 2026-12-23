@@ -57,8 +57,8 @@ export const photos = {
     short: 'Fixing film cameras',
   },
   blossom: {
-    src: '/about/about-blossom.webp',
-    alt: 'Illya walking under cherry blossoms',
+    src: '/about/about-blossoms.webp',
+    alt: 'Illya, seen from behind, under cherry blossoms in a busy park',
     caption: 'Out for the cherry blossoms',
     short: 'Cherry blossoms',
   },

@@ -3,7 +3,7 @@
 export const imageMeta: Record<string, [number, number, string]> = {
   '/Illya-sm.webp': [1300, 1010, '#e8d8c8'],
   '/about/about-bar.webp': [720, 1280, '#f8f8f8'],
-  '/about/about-blossom.webp': [900, 1200, '#888078'],
+  '/about/about-blossoms.webp': [960, 1280, '#b0c8e8'],
   '/about/about-desk.webp': [720, 1280, '#605858'],
   '/about/about-dexter.webp': [900, 1200, '#f8f8f0'],
   '/design_img/album/album_1-sm.webp': [480, 369, '#f0f0e8'],

@@ -668,7 +668,7 @@ export function aboutPage(mode: Mode) {
     facts('Tools', about.tools, 1, 1, 11)
     photo(desk, 2, 1, 11, 2, '62%')
     photo(dexter, 2, 1, 13, 2, '85%')
-    photo(blossom, 3, 2, 11, 4, '92%', 4)
+    photo(blossom, 3, 2, 11, 4, '88%', 4)
     close(14, 16, 136)
   } else if (mode === 't') {
     L.height = RY(26)
