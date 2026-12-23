@@ -48,6 +48,9 @@ export type Kind =
   | 'mos'
   | 'lbimg'
 
+/** Projects whose banner is drawn live (see BANNERS in SwissItem.vue). */
+export type LiveBanner = 'brew' | 'not-telling'
+
 export interface Item {
   kind: Kind
   x: number
@@ -61,8 +64,8 @@ export interface Item {
   src?: string
   /** Looping video shown in place of `src`, which becomes its poster. */
   video?: string
-  /** Draws the Not Telling banner in place of the picture. */
-  live?: boolean
+  /** Draws this project's live banner in place of the picture. */
+  live?: LiveBanner
   alt?: string
   cover?: boolean
   edge?: string

@@ -68,7 +68,7 @@ export interface CaseStudy {
   hero: CaseImage
   /** Wide banner on the project page. Falls back to `hero`. */
   banner?: CaseImage
-  /** The banner is drawn live (NotTellingBanner). `hero` stays the picture on other pages. */
+  /** The banner is drawn live (BrewBanner, NotTellingBanner). `hero` stays the picture on other pages. */
   liveBanner?: CaseImage['alt']
   /** Image on the sheet in the Work stack (keep it about 960px wide). Falls back to `hero`. */
   card?: CaseImage
@@ -94,6 +94,12 @@ export interface CaseStudy {
   sections: CaseSection[]
 }
 
+/** A Brew picture. */
+const brew = (name: string, alt: string): CaseImage => ({
+  src: `/projects/brew/brew-${name}.webp`,
+  alt,
+})
+
 /** A Not Telling picture. */
 const nt = (name: string, alt: string): CaseImage => ({
   src: `/projects/not-telling/nt-${name}.webp`,
@@ -105,21 +111,19 @@ export const caseStudies: CaseStudy[] = [
     slug: 'brew',
     title: 'Brew',
     kind: 'Branding and app design',
-    hero: {
-      src: '/projects/brew/brew-01-banner-screens.webp',
-      alt: 'Three Brew phone screens: beans, pick a method, and the brew result',
-    },
-    banner: {
-      src: '/projects/brew/brew-00-preview.webp',
-      alt: 'Brew landing page and app screens',
-    },
-    card: {
-      src: '/projects/brew/brew-tile.webp',
-      alt: 'The Brew cup on an orange phone screen, above the words Brew something good',
-    },
+    hero: brew(
+      'banner',
+      'The Brew website on a laptop with a big smiling cup, next to the pour timer on a phone',
+    ),
+    liveBanner:
+      'The word Brew in big letters. A smiling kettle fills them with coffee, and a cup on top winks',
+    card: brew(
+      'tile',
+      'The Brew cup on an orange phone screen, above the words Brew something good',
+    ),
     summary:
       'Brew takes one pour-over from beans to cup, then lets you share it with your friends.',
-    problem: 'Most brewing apps run a recipe like a script.',
+    problem: 'Real pours don’t follow a fixed clock.',
     result: '6 of 6 baristas said they’d download it.',
     outcome: {
       value: '6/6',
@@ -127,14 +131,14 @@ export const caseStudies: CaseStudy[] = [
       source: 'Including a V60 specialist with 10+ years behind the bar',
     },
     story: [
-      'Most brewing apps run a recipe like a script. I’ve worked **4 years as a barista**, so I designed Brew from what I see behind the bar, not from a survey.',
-      'Brew takes one pour-over from beans to cup: pick a method, set the ratio, follow each stage, then **share the cup** with a friend.',
-      'Most baristas wanted **more flexibility in timing each pour**, so now you start every stage yourself and the report marks any stage you started early.',
+      'A recipe has a clock. Real pours drift. I’ve worked **4 years as a barista**, so I designed Brew from what I see behind the bar.',
+      'Most baristas wanted **more flexibility in timing each pour**. So you start every pour yourself, and Brew waits.',
+      'Then the report shows **how each pour ran against your plan**, and you share the cup with a friend.',
     ],
     role: 'Solo designer: brand, website and app',
     timeline: '2 weeks',
     tools: ['Figma', 'Illustrator'],
-    platform: 'Android app',
+    platform: 'Android app + website',
     sections: [
       {
         label: 'Preview',
@@ -142,157 +146,144 @@ export const caseStudies: CaseStudy[] = [
         images: [
           [
             {
-              src: '/projects/brew/brew-flow.webp',
+              ...brew(
+                'flow',
+                'The app on a phone: pick a bean, start each pour, read the report, share the cup',
+              ),
               video: '/projects/brew/brew-flow.mp4',
-              alt: 'Add a bag of beans, brew a cup with it, then share it',
-              caption: 'Add, brew, share',
+              caption: 'Pick it, pour it, share it',
             },
           ],
-          [{ src: '/projects/brew/brew-02-hero.webp', alt: 'Brew setup, home and result screens' }],
+          [brew('trio', 'Three phones: set the ratio, follow the pour, read the report')],
           [
-            {
-              src: '/projects/brew/brew-07-beans.webp',
-              alt: 'Beans list, bean detail and bean picker',
-            },
+            brew(
+              'banner',
+              'The Brew website on a laptop with a big smiling cup, next to the pour timer on a phone',
+            ),
           ],
-          [{ src: '/projects/brew/brew-03-mascot.webp', alt: 'The Brew cup mascot as app icons' }],
-        ],
-      },
-      {
-        label: 'Problem',
-        title: 'Real pours don’t follow a fixed clock',
-        text: [
-          'Most brewing apps run a recipe like a script: a **30-second bloom**, then the next pour starts on its own.',
-          'Real pours drift. I’ve worked **4 years as a barista**, so I designed Brew from what I see behind the bar.',
-        ],
-        images: [
-          [
-            {
-              src: '/projects/brew/brew-01-banner-screens.webp',
-              alt: 'Three Brew phone screens: beans, pick a method, and the brew result',
-            },
-          ],
+          [brew('strip', 'Five cups and a kettle, each with its own face')],
         ],
       },
       {
         label: 'Research',
         title: 'Designing from behind the bar',
         text: [
-          'I designed Brew from **4 years of brewing** for guests, not from a survey.',
-          'Then I asked **6 baristas** to review the brew flow, from newer baristas to a V60 specialist with 10+ years. No formal study: they judged it from their own work.',
+          'I started from **my own shifts**, then asked **6 baristas** to review the brew flow, from newer ones to a V60 specialist. No formal study: they judged it from their own work.',
+          'I also read the **store pages of seven brewing apps**. Most help you share. None mention a report that compares your pours with your plan.',
         ],
-        steps: [
-          {
-            label: 'Step 1',
-            title: '4 years behind the bar',
-            text: 'What I see guests and baristas do',
-          },
-          { label: 'Step 2', title: 'First flow in Figma', text: 'Stages ran on a fixed clock' },
-          {
-            label: 'Step 3',
-            title: '6 baristas tried the flow',
-            text: 'From newer baristas to a V60 specialist with 10+ years',
-          },
+        stats: [
+          { value: '4', label: 'years I’ve worked as a barista' },
+          { value: '6', label: 'baristas reviewed the flow' },
+          { value: '0 of 7', label: 'store pages mention a pour report' },
         ],
+        images: [
+          [
+            brew(
+              'audit',
+              'A table of seven brewing apps and Brew: pour report, sharing, bean log and who starts the next step',
+            ),
+          ],
+        ],
+      },
+      {
+        label: 'Problem',
+        title: 'Real pours don’t follow a fixed clock',
+        text: ['Three moments behind the bar, and what Brew does about each.'],
         cards: [
-          { label: 'Insight 1', title: 'Real pours don’t follow a fixed clock.', text: '' },
-          { label: 'Insight 2', title: 'Baristas want to start each stage themselves.', text: '' },
-          { label: 'Insight 3', title: 'The report should show where a brew drifted.', text: '' },
+          {
+            label: 'Moment',
+            title: 'You need more time',
+            text: 'The next pour waits for your tap.',
+          },
+          {
+            label: 'Moment',
+            title: 'You pour too early',
+            text: 'The report shows by how many seconds.',
+          },
+          {
+            label: 'Moment',
+            title: 'You want that cup again',
+            text: 'Each bag keeps its brews and taste notes.',
+          },
         ],
-        outro:
-          'These notes shaped the two biggest changes: the **stage timer** and the **brew report**.',
+      },
+      {
+        label: 'User flow',
+        title: 'From a bag to a shared cup',
+        images: [
+          [
+            brew(
+              'flow-map',
+              'The user flow: choose a bag, set the ratio, start each pour, read the report, share the cup, with side paths for no beans, a late pour and no connection',
+            ),
+          ],
+        ],
       },
       {
         label: 'Key decision',
         title: 'Follow the pour, not the clock',
-        lead: [
-          {
-            title: 'Initial assumption',
-            text: 'each stage runs on a fixed timer, then the next one starts by itself.',
-          },
-          {
-            title: 'Insight from review',
-            text: 'real pours drift, and baristas wanted to set the pace.',
-          },
-          { title: 'Decision', text: 'you start the next stage when you pour.' },
-          { title: 'Impact', text: 'the brew report shows any stage you started early.' },
+        text: [
+          'In the first version each stage started **by itself**. Most baristas wanted more flexibility in timing each pour, so now **you start it**, and the report shows the difference.',
         ],
         images: [
           [
             {
-              src: '/projects/brew/brew-11-stages-before.webp',
-              alt: 'Lo-fi wireframe of the first version: stages run on a fixed clock and the next one starts by itself',
-              caption: 'Old: fixed clock (lo-fi, recreated)',
-            },
-          ],
-          [
-            {
-              src: '/projects/brew/brew-10-stages.webp',
-              alt: 'Timer with the stage list and a Finish button, next to the brew report with each stage marked on a bar',
-              caption: 'New: you start each stage',
+              ...brew(
+                'before-after',
+                'Three phones: the first version on a fixed clock, the new timer with a Start pour 2 button, and the report',
+              ),
+              caption: 'First version (recreated), final timer, final report',
             },
           ],
         ],
       },
       {
         label: 'Brand',
-        title: 'A brew log that isn’t boring',
-        text: [
-          'Brew is mostly a log of your brews and shots. The mascot and warm colours make it **fun to keep**, and your best cups are easy to **share with friends** or post, so others can brew the same bean.',
-        ],
+        title: 'A brew log with a face',
+        text: ['The cup shows how the brew is going. It turns up only at key moments.'],
         images: [
-          [{ src: '/projects/brew/brew-03-mascot.webp', alt: 'The Brew cup mascot as app icons' }],
           [
-            {
-              src: '/projects/brew/brew-04-palette.webp',
-              alt: 'Brew colors: cream, orange, green and ink',
-            },
-            {
-              src: '/projects/brew/brew-08-tagline.webp',
-              alt: 'Brew mascot with the line "Pick it. Pour it. Share it."',
-            },
+            brew(
+              'cups',
+              'Six moods: hello, counting down, pouring, brew saved, cup shared, something broke',
+            ),
           ],
+          [brew('colour', 'Five colours: cream, orange, ink, green and sage')],
+          [
+            brew(
+              'type',
+              'Three typefaces: Corben for what to do now, Rubik for reading, Space Mono for times and grams',
+            ),
+          ],
+        ],
+      },
+      {
+        label: 'App',
+        title: 'Pick it. Pour it. Share it.',
+        images: [
+          [brew('app', 'Five phones: home, set the ratio, the pour, the report, cup shared')],
+          [brew('beans', 'Four phones: your beans, one bag, adding a bag and your history')],
           [
             {
-              src: '/projects/brew/brew-05-components.webp',
-              alt: 'Brew components: taste pills, button and navigation',
+              ...brew(
+                'states',
+                'Three phones: no bags yet, no connection while sharing, and cup shared',
+              ),
+              caption: 'Empty, offline and done',
             },
           ],
         ],
       },
       {
-        label: 'Solution',
-        title: 'Pick it. Pour it. Share it.',
-        list: [
-          { title: 'Pick', text: 'a method and your beans, then set the ratio.' },
-          { title: 'Pour', text: 'follow each stage at your own pace.' },
-          { title: 'Share', text: 'send the cup to a friend, so they can brew the same bean.' },
-        ],
+        label: 'Website',
+        title: 'One cup, one promise per screen',
         images: [
+          [brew('pages', 'Two laptops: the home page and the pour report page')],
           [
-            {
-              src: '/projects/brew/brew-06-flow.webp',
-              alt: 'The Brew flow: splash, home, setup, timer and result',
-            },
-          ],
-          [
-            {
-              src: '/projects/brew/brew-share.webp',
-              video: '/projects/brew/brew-share.mp4#t=2',
-              alt: 'Open History and share a past brew with one tap',
-              caption: 'Share a past brew',
-            },
-          ],
-          [
-            {
-              src: '/projects/brew/brew-07-beans.webp',
-              alt: 'Beans list, bean detail and bean picker',
-            },
-            {
-              src: '/projects/brew/brew-09-bean-detail.webp',
-              alt: 'Bean detail screen with roast date and flavours',
-              caption: 'Every bag you open, with its roast date',
-            },
+            brew(
+              'website',
+              'The page You start every pour on a laptop, next to the report on a phone',
+            ),
           ],
         ],
       },
@@ -311,15 +302,11 @@ export const caseStudies: CaseStudy[] = [
         list: [
           {
             title: 'Every barista has their own pace',
-            text: 'My own routine is one way to pour. The flow needed **room for other baristas’ timing**.',
-          },
-          {
-            title: 'Follow the pour',
-            text: 'A recipe is a plan. The app should **follow the pace of the pour**, not set it.',
+            text: 'My routine is one way to pour. The flow needed **room for other baristas’ timing**.',
           },
           {
             title: 'More ways to brew',
-            text: 'Next I’d expand Brew to **other brewing methods** and other ways to make coffee.',
+            text: 'Next I’d expand Brew to **other brewing methods**.',
           },
         ],
       },
