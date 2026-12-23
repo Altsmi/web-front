@@ -123,7 +123,7 @@ export const caseStudies: CaseStudy[] = [
     ),
     summary:
       'Brew takes one pour-over from beans to cup, then lets you share it with your friends.',
-    problem: 'Real pours don’t follow a fixed clock.',
+    problem: 'Every barista pours at their own pace.',
     result: '6 of 6 baristas said they’d download it.',
     outcome: {
       value: '6/6',
@@ -131,7 +131,7 @@ export const caseStudies: CaseStudy[] = [
       source: 'Including a V60 specialist with 10+ years behind the bar',
     },
     story: [
-      'A recipe has a clock. Real pours drift. I’ve worked **4 years as a barista**, so I designed Brew from what I see behind the bar.',
+      'Every barista pours at their own pace. I’ve worked **4 years as a barista**, so I designed Brew from what I see behind the bar.',
       'Most baristas wanted **more flexibility in timing each pour**. So you start every pour yourself, and Brew waits.',
       'Then the report shows **how each pour ran against your plan**, and you share the cup with a friend.',
     ],
@@ -187,7 +187,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         label: 'Problem',
-        title: 'Real pours don’t follow a fixed clock',
+        title: 'Every barista pours at their own pace',
         text: ['Three moments behind the bar, and what Brew does about each.'],
         cards: [
           {
@@ -265,6 +265,13 @@ export const caseStudies: CaseStudy[] = [
           [brew('beans', 'Four phones: your beans, one bag, adding a bag and your history')],
           [
             {
+              ...brew('share', 'Open History and share a past brew with one tap'),
+              video: '/projects/brew/brew-share.mp4',
+              caption: 'Share a past brew',
+            },
+          ],
+          [
+            {
               ...brew(
                 'states',
                 'Three phones: no bags yet, no connection while sharing, and cup shared',
@@ -301,8 +308,8 @@ export const caseStudies: CaseStudy[] = [
         title: 'What I learned, and what’s next',
         list: [
           {
-            title: 'Every barista has their own pace',
-            text: 'My routine is one way to pour. The flow needed **room for other baristas’ timing**.',
+            title: 'My way is one way',
+            text: 'I know my own routine. The flow needed **room for other baristas’ timing**.',
           },
           {
             title: 'More ways to brew',

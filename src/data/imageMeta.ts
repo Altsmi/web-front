@@ -156,6 +156,7 @@ export const imageMeta: Record<string, [number, number, string]> = {
   '/projects/brew/brew-pages@1.38.webp': [1800, 1305, '#f8f8e8'],
   '/projects/brew/brew-pages@1.87.webp': [1800, 962, '#f8f8e8'],
   '/projects/brew/brew-pages@1.99.webp': [1800, 903, '#f8f8e8'],
+  '/projects/brew/brew-share.webp': [1600, 1200, '#e0e8d8'],
   '/projects/brew/brew-states.webp': [2000, 1250, '#f8f8e8'],
   '/projects/brew/brew-states@1.32.webp': [2000, 1520, '#f8f8e8'],
   '/projects/brew/brew-states@1.87.webp': [2000, 1069, '#f8f8e8'],
