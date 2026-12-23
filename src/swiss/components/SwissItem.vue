@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import type { Act, Item } from '../layout'
 import LoopVideo from './LoopVideo.vue'
+import NinoxBanner from './NinoxBanner.vue'
 import NotTellingBanner from './NotTellingBanner.vue'
 
 /**
@@ -12,6 +13,8 @@ import NotTellingBanner from './NotTellingBanner.vue'
 const props = defineProps<{ item: Item; covered?: boolean }>()
 const emit = defineEmits<{ act: [act: Act] }>()
 const router = useRouter()
+/** Banners drawn live, by project. */
+const BANNERS = { ninox: NinoxBanner, 'not-telling': NotTellingBanner }
 
 const it = computed(() => props.item)
 const style = computed(() => {
@@ -127,7 +130,14 @@ const cls = computed(() => [it.value.cls, act.value ? 'act' : ''])
     :aria-label="act ? `Open ${it.alt || (it.video ? 'video' : 'image')}` : undefined"
     @click="onClick"
   >
-    <NotTellingBanner v-if="it.live" :w="it.w" :h="it.h ?? it.w" :alt="it.alt" :active="!covered" />
+    <component
+      :is="BANNERS[it.live]"
+      v-if="it.live"
+      :w="it.w"
+      :h="it.h ?? it.w"
+      :alt="it.alt"
+      :active="!covered"
+    />
     <LoopVideo
       v-else-if="it.video"
       :active="!covered"
