@@ -149,6 +149,13 @@ export function lines(text: string, width: number, font = '400 16px "Hanken Grot
   }
   return n
 }
+/** How far to shift a line so its first letter's ink, not its side bearing, starts on the column. */
+export function inkLeft(text: string, font: string) {
+  if (typeof document === 'undefined') return 0
+  ctx ??= document.createElement('canvas').getContext('2d')
+  ctx!.font = font
+  return ctx!.measureText(text.charAt(0)).actualBoundingBoxLeft
+}
 /** Rows needed for a block of n lines of 24.8px text. */
 export const rowsFor = (n: number) => Math.max(1, Math.ceil((n * SUB - 124) / 148) + 1)
 
