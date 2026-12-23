@@ -76,5 +76,3 @@ export const offClock = {
     },
   ],
 }
-
-export const labels = ['Designer', 'Programmer', 'Gamer']

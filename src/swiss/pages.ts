@@ -625,7 +625,6 @@ export function aboutPage(mode: Mode) {
   if (mode === 'd') {
     L.height = 1948
     L.lab('← All work', 25, 25, 118, { act: { to: '/' } })
-    about.labels.forEach((t, i) => L.lab(t, [1015, 1156, 1297][i]!, 25))
     title(24, 98)
     L.mount(site.photo, 24, 172, 542, 421, { alt: site.name, cover: true })
       .tx(say, 590, 172, 826)
@@ -649,7 +648,6 @@ export function aboutPage(mode: Mode) {
     contact([307, 1850, 542], [873, 1850], [1156, 1850])
   } else if (mode === 't') {
     L.lab('← All work', 24, 24, 118, { act: { to: '/' } })
-    about.labels.forEach((t, i) => L.lab(t, [294, 429, 564][i]!, 24, 111))
     title(24, 73.6)
     L.mount(site.photo, 24, 172, 516, 272, {
       alt: site.name,
@@ -685,7 +683,6 @@ export function aboutPage(mode: Mode) {
   } else {
     L.lab('← All work', 16, 24, 118, { act: { to: '/' } })
     title(16, 73.6)
-    about.labels.forEach((t, i) => L.lab(t, 203, [24, 73.6, 123.2][i]!, 118))
     L.mount(site.photo, 16, 172, 358, 272, { alt: site.name, cover: true }).tx(say, 16, 468, 358)
     // from here the phone page flows: its parts follow tightly, text gets the full width and
     // only small pieces sit side by side
