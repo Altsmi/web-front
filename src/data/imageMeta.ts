@@ -205,7 +205,7 @@ export const imageMeta: Record<string, [number, number, string]> = {
   '/projects/ninox/ninox-client@1.32.webp': [1800, 1368, '#d8e0e8'],
   '/projects/ninox/ninox-client@1.87.webp': [1800, 962, '#d8e0e8'],
   '/projects/ninox/ninox-client@1.96.webp': [1800, 916, '#d8e0e8'],
-  '/projects/ninox/ninox-flow.webp': [1144, 1200, '#d8e0e8'],
+  '/projects/ninox/ninox-flow-loop.webp': [1144, 1200, '#d8e0e8'],
   '/projects/ninox/ninox-hub.webp': [1800, 1125, '#d8e0e8'],
   '/projects/ninox/ninox-hub@1.23.webp': [1800, 1465, '#d8e0e8'],
   '/projects/ninox/ninox-hub@1.29.webp': [1800, 1395, '#d8e0e8'],
