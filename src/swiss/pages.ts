@@ -12,6 +12,7 @@ import {
   RY,
   SUB,
   fitH,
+  inkLeft,
   lines,
   md,
   ratio,
@@ -544,20 +545,6 @@ export function casePanel(
 let imgSide = 0
 
 /* ---------- ABOUT ---------- */
-const bgTable = (cols: string) =>
-  `<div class="bg" style="grid-template-columns:${cols}">${about.background
-    .map(
-      (b) =>
-        `<span class="soft lb">${md(b.label)}</span><b>${md(b.title)}</b><span>${md(b.meta)}</span>`,
-    )
-    .join('')}</div>`
-const bgStack = () =>
-  about.background
-    .map(
-      (b) =>
-        `<div class="bgrow"><div class="cap">${md(b.label)}</div><b>${md(b.title)}</b><div class="small">${md(b.meta)}</div></div>`,
-    )
-    .join('')
 const nl = (s: string) => md(s).replace(/\\n|\n/g, '<br>')
 
 /* ---------- PHONE FLOW ---------- */
@@ -576,166 +563,153 @@ function step(y: number, n = 1) {
   }
   return y
 }
-/** The top of the next row, or y itself when it already is one. */
-function rowTop(y: number) {
-  const r = (y - 24) / 148
-  return Math.abs(r - Math.round(r)) < 0.01 ? y : RY(Math.floor(r) + 1)
-}
 /** Height of plain text at a width, in whole lines. */
 const txN = (t: string, w: number, font?: string) => lines(t.replace(/\*\*/g, ''), w - 2, font)
 const P_BODY = '400 16px "Hanken Grotesk"'
-const P_CAP = '500 13px "Hanken Grotesk"'
 
+/**
+ * A magazine page set in the grid boxes: one big line per row, one paragraph per box, and photos
+ * that start and end on box edges. Rows are counted from the top of the page.
+ */
 export function aboutPage(mode: Mode) {
   const L = new Page(mode)
-  const ph = about.offClock.photos
-  const stmt = `<span class="sec">${md(about.aboutStatement)}</span>`
-  const intro = about.aboutIntro.map((p, i) => `<p${i ? ' class="gap"' : ''}>${md(p)}</p>`).join('')
-  const photo = (i: number, x: number, y: number, w: number, h: number) =>
-    L.mount(ph[i]!.src, x, y, w, h, { alt: ph[i]!.alt, cover: true })
+  const { CX, CW } = L.c
+  const { bar, desk, blossom, dexter } = about.photos
+  const wide = (n: number) => CX[n - 1]! - CX[0]! + CW
+  const y = (row: number, sub = 0) => RY(row) + SUB * sub
+
+  /** Big lines, each `pitch` rows apart, with the first letter's ink on the column line. */
+  const big = (t: string[], col: number, row: number, size: number, pitch = 1, cls = '') =>
+    t.forEach((line, i) => {
+      const font = `800 ${size}px "Hanken Grotesk"`
+      const html = `<p style="margin-left:${inkLeft(line, font).toFixed(1)}px">${md(line)}</p>`
+      const style = `font-size:${size}px;line-height:${pitch === 1 ? 108 : 66}px`
+      const at = i * pitch
+      const r = row + Math.floor(at)
+      L.tx(html, CX[col]!, y(r, at % 1 ? 3 : 0), wide(CX.length - col), {
+        cls: `big ${cls}`,
+        style,
+      })
+    })
+  const para = (t: string, col: number, n: number, row: number, sub = 0) =>
+    L.tx(md(t), CX[col]!, y(row, sub), wide(n), { cls: 'para' })
+  const photo = (
+    p: typeof bar,
+    col: number,
+    n: number,
+    row: number,
+    rows: number,
+    focus: string,
+    capCol = col,
+  ) => {
+    const h = 148 * rows - 24
+    const style = `--focus:center ${focus}`
+    L.mount(p.src, CX[col]!, y(row), wide(n), h, { alt: p.alt, cover: true, style })
+    const cap = mode === 'p' ? p.short : p.caption
+    L.lab(cap, CX[capCol]!, y(row + rows - 1, 4), CW, { cls: 'cap' })
+  }
+  const portrait = (col: number, n: number, row: number, rows: number, focus: string) =>
+    L.mount(site.photo, CX[col]!, y(row), wide(n), 148 * rows - 24, {
+      alt: site.name,
+      cover: true,
+      style: `--focus:center ${focus}`,
+    })
+  const fact = (f: about.Fact, col: number, n: number, row: number, sub = 0) =>
+    L.tx(`<b>${md(f.title)}</b><br>${nl(f.detail)}`, CX[col]!, y(row, sub), wide(n))
+  /** A label, one fact under it, then two facts to a box. */
+  const facts = (t: string, list: about.Fact[], col: number, n: number, row: number) => {
+    L.lab(t, CX[col]!, y(row), wide(n), { level: 2 })
+    list.forEach((f, i) =>
+      i ? fact(f, col, n, row + Math.ceil(i / 2), i % 2 ? 0 : 3) : fact(f, col, n, row, 2),
+    )
+  }
+  const file = (t: string, href: string, col: number, row: number) =>
+    L.add('link', CX[col]!, y(row, 3), CW, 49, {
+      html: t,
+      icon: 'ext',
+      cls: 'wide',
+      act: { href, ext: true },
+    })
+  const top = () => {
+    const last = CX.length - 1
+    L.lab('← All work', CX[0]!, y(0), 118, { act: { to: '/' } })
+    L.head('About me', CX[0]!, y(0, 3), CW, { level: 2, cls: 'lt' })
+    const open = mode === 'p' ? last : last - 1
+    L.lab(about.openTo, CX[open]!, y(0, 3), CW, { h: 49.6 })
+  }
+  /** What I'm looking for with the resume and LinkedIn, then the email after an empty row. */
+  const close = (row: number, emailRow: number, size: number) => {
+    para(about.team, 0, 2, row)
+    file('Resume', site.resume, 0, row)
+    file('LinkedIn', site.linkedin, 1, row)
+    const font = `800 ${size}px "Hanken Grotesk"`
+    const ink = inkLeft(site.email, font).toFixed(1)
+    L.tx(
+      `<a href="mailto:${site.email}" style="margin-left:${ink}px">${md(site.email)}</a>`,
+      CX[0]!,
+      y(emailRow),
+      wide(CX.length),
+      { cls: 'big', style: `font-size:${size}px;line-height:${mode === 'p' ? 49.6 : 98}px` },
+    )
+  }
+
+  top()
   if (mode === 'd') {
-    L.height = 1948
-    L.lab('← All work', 25, 25, 118, { act: { to: '/' } })
-    about.labels.forEach((t, i) => L.lab(t, [1015, 1156, 1297][i]!, 25))
-    L.head('About me', 25, 98, 258)
-      .mount(site.photo, 24, 172, 542, 421, { alt: site.name, cover: true })
-      .tx(stmt, 590, 172, 825)
-      .tx(intro, 591, 320, 259)
-      .lab('Now', 873, 320, 118, { cls: 's' })
-      .tx(md(about.now), 874, 370, 259)
-      .lab('Open to', 1156, 320, 118, { cls: 's' })
-      .tx(md(about.openTo), 1158, 370, 259)
-      .btn('Get in touch', 1156, 543, 259, { a: 'mail' })
-      .head('Background', 24, 616)
-      .card(bgTable('275px 283px 1fr'), 307, 616, 1109, 247)
-      .head('Tools', 24, 912)
-    about.tools.forEach((t, i) => L.lab(t, [307, 448, 590, 731, 873, 1014, 1156, 1297][i]!, 912))
-    about.toolNotes.forEach((t, i) =>
-      L.tx(`<span class="cap">${md(t)}</span>`, [307, 590, 873, 1156][i]!, 966, 259),
-    )
-    L.head('How I work', 24, 1060)
-      .tx(md(about.howIWork[0]!), 307, 1060, 259)
-      .tx(md(about.howIWork[1]!), 590, 1060, 259)
-      .head('A note to you', 873, 1060)
-      .tx(nl(about.note[0]!), 1156, 1060, 259)
-      .tx(nl(about.note[1]!), 1156, 1208, 259)
-      .head('Off the clock', 24, 1356)
-      .tx(`<span class="cap">${md(about.offClock.text)}</span>`, 24, 1431, 259)
-    ph.forEach((p, i) => {
-      photo(i, [307, 590, 873, 1156][i]!, 1356, 259, 420)
-      L.lab(p.caption, [307, 590, 873, 1156][i]!, 1776, 259, { cls: 's' })
-    })
-    L.head('Let’s talk', 24, 1800)
-      .tx(`Email me. It’s the fastest way to reach me: ${md(site.email)}`, 307, 1824, 542)
-      .links(1322, [1800, 1849.6, 1899.2], site)
+    L.height = RY(17)
+    L.btn('Get in touch', CX[4]!, y(0, 3), CW, { a: 'mail' })
+    big(about.lead.d, 0, 1, 120)
+    portrait(2, 3, 3, 4, '20%')
+    about.story.forEach((t, i) => para(t, 0, 2, 4 + i))
+    photo(bar, 0, 2, 7, 4, '42%')
+    big(about.quote, 2, 7, 120, 1, 'acc')
+    para(about.quoteNote, 2, 1, 10)
+    para(about.method, 3, 2, 10)
+    facts('Background', about.background, 0, 1, 11)
+    facts('Tools', about.tools, 1, 1, 11)
+    photo(desk, 2, 1, 11, 2, '62%')
+    photo(dexter, 2, 1, 13, 2, '85%')
+    photo(blossom, 3, 2, 11, 4, '88%', 4)
+    close(14, 16, 136)
   } else if (mode === 't') {
-    L.height = 2984
-    L.lab('← All work', 24, 24, 118, { act: { to: '/' } })
-    about.labels.forEach((t, i) => L.lab(t, [294, 429, 564][i]!, 24, 111))
-    L.head('About me', 24, 73.6, 246)
-      .mount(site.photo, 24, 172, 516, 272, { alt: site.name, cover: true })
-      .lab('Now', 564, 172, 118, { cls: 's' })
-      .tx(md(about.now), 564, 221.6, 246)
-      .lab('Open to', 564, 320, 118, { cls: 's' })
-      .tx(md(about.openTo), 564, 344.8, 246)
-      .btn('Get in touch', 564, 394.4, 246, { a: 'mail' })
-      .tx(stmt, 24, 468, 786)
-      .tx(intro, 24, 616, 516)
-      .head('Background', 24, 912, 246)
-      .card(bgTable('76px 206px 1fr'), 294, 912, 516, 272)
-      .head('Tools', 24, 1208, 246)
-    about.tools.forEach((t, k) => L.lab(t, 294 + 135 * (k % 4), k < 4 ? 1208 : 1257.6, 111))
-    const notes = [
-      about.toolNotes[0] + ' ' + about.toolNotes[3]!.split('. ')[1],
-      about.toolNotes[1]!,
-      about.toolNotes[2]!.replace('Vue:', 'Vue and TypeScript:'),
-    ]
-    notes.forEach((t, i) =>
-      L.tx(`<span class="cap">${md(t!)}</span>`, [24, 294, 564][i]!, 1356, 246),
-    )
-    L.head('How I work', 24, 1504, 246)
-      .tx(md(about.howIWork[0]!), 294, 1504, 246)
-      .tx(md(about.howIWork[1]!), 564, 1504, 246)
-      .head('A note to you', 24, 1652, 246)
-      .tx(nl(about.note[0]!), 294, 1652, 516)
-      .tx(nl(about.note[1]!), 294, 1800, 516)
-      .head('Off the clock', 24, 1948, 246)
-      .tx(`<span class="cap">${md(about.offClock.text)}</span>`, 24, 2022.4, 246)
-    ;[
-      [294, 1948],
-      [564, 1948],
-      [294, 2392],
-      [564, 2392],
-    ].forEach(([x, y], i) => {
-      photo(i, x!, y!, 246, 420)
-      L.lab(ph[i]!.caption, x!, y! + 420, 246, { cls: 's' })
-    })
-    L.head('Let’s talk', 24, 2836, 246)
-      .tx(`Email me. It’s the fastest way to reach me: ${md(site.email)}`, 294, 2836, 516)
-      .links(717, [2836, 2885.6, 2935.2], site)
+    L.height = RY(26)
+    L.btn('Get in touch', CX[2]!, y(0, 3), CW, { a: 'mail' })
+    big(about.lead.t, 0, 1, 104)
+    portrait(0, 3, 5, 4, '30%')
+    about.story.forEach((t, i) => para(t, 0, 2, 9 + i))
+    photo(bar, 2, 1, 9, 3, '50%')
+    big(about.quote, 0, 12, 104, 1, 'acc')
+    para(about.quoteNote, 0, 1, 15)
+    para(about.method, 1, 2, 15)
+    facts('Background', about.background, 0, 1, 16)
+    facts('Tools', about.tools, 1, 1, 16)
+    photo(desk, 2, 1, 16, 2, '62%')
+    photo(dexter, 2, 1, 18, 2, '85%')
+    photo(blossom, 0, 3, 20, 4, '94%', 2)
+    close(19, 25, 76)
   } else {
-    L.lab('← All work', 16, 24, 118, { act: { to: '/' } }).head('About me', 16, 73.6, 171)
-    about.labels.forEach((t, i) => L.lab(t, 203, [24, 73.6, 123.2][i]!, 118))
-    L.mount(site.photo, 16, 172, 358, 272, { alt: site.name, cover: true })
-      .tx(stmt, 16, 468, 358)
-      .tx(intro, 16, 616, 358)
-    // from here the phone page flows: each section starts on a row, its parts follow tightly,
-    // text gets the full width and only small pieces sit side by side
-    const W = 358
-    const introN = about.aboutIntro.reduce((n, t) => n + txN(t, W, P_BODY) + 1, -1)
-    let y = rowTop(step(616, introN + 1))
-    const text = (html: string, plain: string, font = P_BODY, w = W, x = 16) => {
-      L.tx(html, x, y, w)
-      y = step(y, txN(plain, w, font) + 1)
-    }
-    // sections keep an even two-line gap; a heading never starts in a gutter
-    const head = (t: string) => {
-      y = step(y)
-      if (Math.abs(((y - 24) % 148) - 124) < 0.5) y = step(y)
-      L.head(t, 16, y, 171)
-      y = step(y, 3)
-    }
-    L.lab('Now', 16, y, 118, { cls: 's' })
-    y = step(y)
-    text(md(about.now), about.now)
-    L.lab('Open to', 16, y, 118, { cls: 's' })
-    y = step(y)
-    text(md(about.openTo), about.openTo)
-    L.btn('Get in touch', 16, y, 171, { a: 'mail' })
-    y = step(y, 3)
-    head('Background')
-    L.card(bgStack(), 16, y, W, 420)
-    y = step(at(y + 420))
-    head('Tools')
-    about.tools.forEach((t, k) => L.lab(t, 16 + 125 * (k % 3), step(y, 2 * Math.floor(k / 3)), 108))
-    y = step(y, 2 * Math.ceil(about.tools.length / 3))
-    const notes = about.toolNotes.join(' ')
-    text(`<span class="cap">${md(notes)}</span>`, notes, P_CAP)
-    head('How I work')
-    about.howIWork.forEach((t) => text(md(t), t))
-    head('A note to you')
-    about.note.forEach((t) => text(nl(t), t))
-    head('Off the clock')
-    text(`<span class="cap">${md(about.offClock.text)}</span>`, about.offClock.text, P_CAP)
-    // photos in pairs, each with its label underneath
-    for (let i = 0; i < ph.length; i += 2) {
-      const ly = at(y + 272)
-      for (const j of [i, i + 1]) {
-        if (!ph[j]) continue
-        const x = j === i ? 16 : 203
-        photo(j, x, y, 171, 272)
-        L.lab(ph[j]!.short, x, ly, 171, { cls: 's' })
-      }
-      y = step(ly, 2)
-    }
-    head('Let’s talk')
-    text(
-      `Email me. It’s the fastest way to reach me: ${md(site.email)}`,
-      `Email me. It’s the fastest way to reach me: ${site.email}`,
-    )
-    L.links(281, [y, step(y, 2), step(y, 4)], site)
-    y = step(y, 4)
-    L.height = Math.ceil(y + 49.6 + 48)
+    L.height = RY(27) + 98
+    // two big lines to a row, so the lead ends halfway down the third
+    big(about.lead.p, 0, 1, 58, 0.5)
+    L.btn('Get in touch', CX[0]!, y(3, 3), wide(2), { a: 'mail' })
+    portrait(0, 2, 4, 2, '50%')
+    about.story.forEach((t, i) => para(t, 0, 2, 6 + i))
+    photo(bar, 0, 2, 9, 3, '45%')
+    big(about.quote, 0, 12, 52, 0.5, 'acc')
+    para(about.quoteNote, 0, 2, 13, 3)
+    para(about.method, 0, 2, 14)
+    facts('Background', about.background, 0, 2, 15)
+    const [figma, brand, code, claude] = about.tools as [
+      about.Fact,
+      about.Fact,
+      about.Fact,
+      about.Fact,
+    ]
+    facts('Tools', [figma, brand, code], 0, 2, 18)
+    fact(claude, 1, 1, 18, 2)
+    photo(desk, 0, 1, 20, 2, '62%')
+    photo(dexter, 1, 1, 20, 2, '85%')
+    photo(blossom, 0, 2, 22, 3, '90%', 1)
+    close(25, 27, 35)
   }
   return L
 }

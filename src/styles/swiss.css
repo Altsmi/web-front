@@ -180,6 +180,47 @@ a {
   height: 18px;
   flex: none;
 }
+.lnk.wide {
+  padding: 0 12px 0 8px;
+  font-size: 14px;
+}
+.lnk.wide .in {
+  flex: 1;
+  justify-content: space-between;
+}
+/* the About page's big lines, one per grid row */
+.tx.big {
+  font-weight: 800;
+  letter-spacing: -0.043em;
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+.big.acc {
+  color: var(--acc);
+}
+.big a {
+  display: block;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.big a:hover {
+  color: var(--acc);
+}
+.big a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+/* four lines of 31px fill one 124px box */
+.para {
+  font-size: 22px;
+  line-height: 31px;
+}
+/* a caption lies on its photo, so its strip is solid */
+.lab.cap {
+  background: var(--inset);
+  color: var(--ink);
+  box-shadow: none;
+}
 .card {
   padding: 0 8px;
 }
@@ -271,25 +312,6 @@ b {
   gap: 0 12px;
   font: 500 13px/24.8px 'Hanken Grotesk';
 }
-.bg {
-  display: grid;
-  font-size: 16px;
-}
-.bg > * {
-  height: 49.6px;
-  padding-top: 4px;
-}
-.bg > .lb {
-  padding-top: 7px;
-  font: 500 14px/18px 'Hanken Grotesk';
-}
-.bgrow {
-  padding: 4px 0 8px;
-}
-.bgrow .small {
-  font-size: 14px;
-  line-height: 20px;
-}
 .head.two {
   text-align: right;
   line-height: 31px;
@@ -346,6 +368,7 @@ b {
 }
 .m.cover img {
   object-fit: cover;
+  object-position: var(--focus, center);
 }
 .m.act::after,
 .tile::after {
@@ -631,6 +654,10 @@ b {
   font-size: 26px;
   line-height: 30px;
   letter-spacing: -0.6px;
+}
+.mp .para {
+  font-size: 16px;
+  line-height: 24.8px;
 }
 .mp .ct {
   font-size: 18px;

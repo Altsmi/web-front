@@ -30,7 +30,15 @@ const act = computed(() => it.value.act)
 const to = computed(() => (act.value && 'to' in act.value ? act.value.to : undefined))
 const href = computed(() => (act.value && 'href' in act.value ? act.value : undefined))
 /** Element for an item: a real link for page changes and outside links, a button for the rest. */
-const tag = computed(() => (to.value || href.value ? 'a' : act.value ? 'button' : 'div'))
+const tag = computed(() =>
+  to.value || href.value
+    ? 'a'
+    : act.value
+      ? 'button'
+      : it.value.level
+        ? `h${it.value.level}`
+        : 'div',
+)
 const attrs = computed(() => {
   if (to.value) return { href: to.value }
   if (href.value)
