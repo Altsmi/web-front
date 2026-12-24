@@ -15,9 +15,9 @@ export const openTo = 'Open to UX/UI roles'
 
 /** One paragraph per grid box, so keep each under 170 characters. */
 export const story = [
-  'I moved to Toronto three years ago, and I work as a graphic designer and a barista.',
-  'Graphic design taught me to care about how things look. Now I’m moving into UX/UI, so I can also care about how things work, and test them with real people.',
-  'I spent 4 years behind a coffee bar. It taught me to watch how people actually use things, then fix what gets in their way.',
+  'I started in graphic design, so I care about how things look. Now I’m moving into UX/UI, so I can also care about how things work, and test them with real people.',
+  'I have 4 years of customer service behind a coffee bar. It taught me to watch how people actually use things, then fix what gets in their way.',
+  'I’ve fixed electronics all my life, and now I repair old film cameras as a hobby. That’s where my attention to detail comes from.',
 ]
 
 export const quote = ['I make the logo,', 'then the app', 'it lives in.']
