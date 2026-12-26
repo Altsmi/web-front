@@ -287,6 +287,10 @@ a {
   font: 400 15px/24.8px 'Hanken Grotesk';
   margin-top: 24.8px;
 }
+/* four lines in the narrow desktop strip: no empty line under the title */
+.md .intro {
+  margin-top: 0;
+}
 .soft {
   color: var(--soft);
 }
