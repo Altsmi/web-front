@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { fitTo, ratio } from '../layout'
+import { edgeOf, fitTo, ratio } from '../layout'
 import { allWork, type WorkTile } from '../work'
 import BrewTile from './BrewTile.vue'
 import NinoxTile from './NinoxTile.vue'
@@ -41,9 +41,7 @@ interface Col {
 }
 
 const list = computed(() =>
-  props.filter === 'all'
-    ? allWork
-    : allWork.filter((p) => (props.filter === 'ux' ? p.kind === 'ux' : p.kind !== 'ux')),
+  props.filter === 'all' ? allWork : allWork.filter((p) => p.kinds.some((k) => k === props.filter)),
 )
 
 const layout = computed(() => {
@@ -60,17 +58,26 @@ const layout = computed(() => {
   const cols: Col[] = []
   const ready = items.filter((o) => !o.it.soon)
   const soon = items.filter((o) => o.it.soon)
-  if (!moving && ready.length === 3 && soon.length === 2) {
-    // three finished cases and two coming soon, all on the page's rows (124 + a 24 gutter). The box
-    // ends on a row line on every screen, so rows are counted up from its bottom edge.
+  // a tile on the page's rows (124 + a 24 gutter). The box ends on a row line on every screen, so
+  // rows are counted up from its bottom edge.
+  const put = (it: WorkTile, col: number, span: number, row: number, rows: number) => {
+    const left = COLX[col]!
+    const w = COLX[col + span - 1]! + TW - left
+    const y = BOX + GAP - (4 - row) * 148
+    cols.push({ left, w, period: 0, tiles: [{ it, x: 0, y, w, h: rows * 148 - GAP }] })
+  }
+  if (props.filter === 'brand' && items.length === 4) {
+    // two brands with a product on top, two identities under them
+    const [a, b, c2, d] = items.map((o) => o.it) as [WorkTile, WorkTile, WorkTile, WorkTile]
+    const wide = COLX.length > 2 ? 2 : 1
+    put(a, 0, 1, 0, 2)
+    put(c2, 1, wide, 0, 2)
+    put(d, 0, 1, 2, 2)
+    put(wide > 1 && b.wideThumb ? { ...b, thumb: b.wideThumb } : b, 1, wide, 2, 2)
+  } else if (!moving && ready.length === 3 && soon.length === 2) {
+    // three finished cases and two coming soon
     const [a, b, n] = ready as [(typeof items)[0], (typeof items)[0], (typeof items)[0]]
     const [s, r] = soon as [(typeof items)[0], (typeof items)[0]]
-    const put = (it: WorkTile, col: number, span: number, row: number, rows: number) => {
-      const left = COLX[col]!
-      const w = COLX[col + span - 1]! + TW - left
-      const y = BOX + GAP - (4 - row) * 148
-      cols.push({ left, w, period: 0, tiles: [{ it, x: 0, y, w, h: rows * 148 - GAP }] })
-    }
     if (COLX.length > 2) {
       put(a.it, 0, 1, 0, 2)
       put(n.it, 1, 2, 0, 2)
@@ -151,7 +158,7 @@ const layout = computed(() => {
       cols.push({ left: COLX[j]!, w: TW, tiles, period: 0 })
     })
   }
-  return { moving, cols }
+  return { moving: cols.some((k) => k.period > 0), cols }
 })
 
 /* ---- drift ---- */
@@ -174,7 +181,8 @@ function move(d: number) {
 function reset() {
   offs = layout.value.cols.map(() => 0)
   cq = layout.value.cols.map(() => 0)
-  colEls.value.forEach((e) => (e.style.transform = ''))
+  // refs of columns that are gone are null
+  colEls.value.forEach((e) => e && (e.style.transform = ''))
 }
 watch(layout, reset)
 
@@ -292,7 +300,12 @@ function open(t: WorkTile) {
         :class="{ live: t.it.live, soon: t.it.soon }"
         :role="t.it.soon ? 'img' : undefined"
         :href="t.it.to"
-        :style="{ top: t.y + 'px', width: t.w + 'px', height: t.h + 'px' }"
+        :style="{
+          top: t.y + 'px',
+          width: t.w + 'px',
+          height: t.h + 'px',
+          background: t.it.thumb && !t.it.live ? edgeOf(t.it.thumb) : undefined,
+        }"
         :tabindex="col.period && t.y >= col.period ? -1 : undefined"
         :aria-hidden="col.period && t.y >= col.period ? 'true' : undefined"
         :aria-label="t.it.soon ? `${t.it.title}, coming soon` : `Open ${t.it.title}`"

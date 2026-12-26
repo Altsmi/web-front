@@ -1,9 +1,9 @@
 /** Name, links and the lines on the name sticker. One place to change them. */
 export const site = {
   name: 'Illya Shpylka',
-  role: 'UX/UI designer',
+  role: 'UX/UI and graphic designer',
   based: 'Toronto, ON',
-  status: 'Open to junior roles',
+  status: 'Open to design roles',
   email: 'illya.shpylka@gmail.com',
   linkedin: 'https://www.linkedin.com/in/illya-shpylka-a60315198/',
   resume: '/Illya_Shpylka_Resume_UX-UI.pdf',

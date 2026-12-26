@@ -19,6 +19,7 @@ export const imageMeta: Record<string, [number, number, string]> = {
   '/design_img/arcane/arcane_3-sm.webp': [480, 270, '#d02828'],
   '/design_img/arcane/arcane_3.webp': [1920, 1080, '#d02828'],
   '/design_img/arcane/arcane_4-sm.webp': [480, 270, '#f8f0e8'],
+  '/design_img/arcane/arcane_4-wide.webp': [1084, 544, '#f8f0e8'],
   '/design_img/arcane/arcane_4.webp': [1920, 1080, '#f8f0e8'],
   '/design_img/arcane/arcane_5-sm.webp': [480, 270, '#080808'],
   '/design_img/arcane/arcane_5.webp': [1920, 1080, '#080808'],
