@@ -27,7 +27,7 @@ import {
 const liveBanner = (c: CaseStudy) => (c.liveBanner ? (c.slug as LiveBanner) : undefined)
 
 const nameHTML = `<div class="disp name">Illya<br>Shpylka</div>`
-const introHTML = `<p class="lb strong">${md(site.role)}</p><p class="intro">I make the logo, put it on a poster, then design the app it lives&nbsp;in.</p>`
+const introHTML = `<p class="lb strong">${md(site.role)}</p><p class="intro">I like giving small companies a brand, then marketing, then an app or website to reach more&nbsp;people.</p>`
 
 export const MOS = {
   d: { x: 307, y: 172, w: 826, h: 568, cols: [0, 283, 566], tw: 259 },
