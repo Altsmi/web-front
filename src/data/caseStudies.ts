@@ -406,6 +406,18 @@ export const caseStudies: CaseStudy[] = [
           ],
           [
             nx(
+              'userflow',
+              'The user flow in two lanes: on site with no account, then at the desk signed in, joined at the Save to Ninox question',
+            ),
+          ],
+          [
+            nx(
+              'rows',
+              'The invoice list with the late one lifted out: Highland Park, $1,850.00, 14 days late, with a Remind button',
+            ),
+          ],
+          [
+            nx(
               'hub',
               'The dashboard on a laptop with a red Overdue card, next to the invoice list on a phone',
             ),
@@ -414,12 +426,6 @@ export const caseStudies: CaseStudy[] = [
             nx(
               'send',
               'Four phones: who are you billing, add items, review and send, invoice sent',
-            ),
-          ],
-          [
-            nx(
-              'rows',
-              'The invoice list with the late one lifted out: Highland Park, $1,850.00, 14 days late, with a Remind button',
             ),
           ],
         ],

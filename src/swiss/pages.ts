@@ -147,8 +147,8 @@ export function projectPage(
   const v = c.outcome.value
   const vh = `<div class="disp six ${bigValue(v)}">${md(v)}</div>`
   if (mode === 'd') {
-    // the taller video slot pushes everything below it down by two rows
-    let dy = clip ? 296 : 0
+    // the pictures around the video take seven rows, four more than the plain layout
+    let dy = clip ? 592 : 0
     L.lab('← All work', 25, 25, 118, { act: { to: '/' } })
     tags.forEach((t, i) => L.lab(t, [1015, 1156, 1297][i]!, 25))
     L.card(titleHTML(c), 24, 74, 259, 74)
@@ -181,14 +181,16 @@ export function projectPage(
           v.length <= 2 ? 912 : v.length <= 4 ? 888.8 : 864,
           259,
         )
-        .head('Preview', 24, 1060)
       if (clip) {
-        playLab(L, 24, 1134.4, c.liveBanner && 'motion')
-        img(clip, 307, 1060, 542, 568)
-        img(prev[2], 307, 1652, 542, 124)
-        img(prev[0], 873, 1060, 542, 420)
-        img(prev[1], 873, 1504, 542, 272)
+        // the flow first: the moving phone, its map and a strip, then a wide picture and a smaller one
+        playLab(L, 307, 25, c.liveBanner && 'motion')
+        img(clip, 24, 1060, 542, 568)
+        img(prev[0], 590, 1060, 825, 420)
+        img(prev[1], 590, 1504, 825, 124)
+        img(prev[2], 24, 1652, 825, 420)
+        img(prev[3], 873, 1652, 542, 420)
       } else {
+        L.head('Preview', 24, 1060)
         img(prev[0], 307, 1060, 542, 420)
         img(prev[1], 873, 1060, 542, prev[2] ? 272 : 420)
         img(prev[2], 873, 1356, 542, 124)
@@ -207,7 +209,7 @@ export function projectPage(
       })
       .links(1322, [1652 + dy, 1702 + dy, 1751 + dy], site)
   } else if (mode === 't') {
-    let dy = clip ? 592 : 0
+    let dy = clip ? 1776 : 0
     L.lab('← All work', 24, 24, 118, { act: { to: '/' } })
     tags.forEach((t, i) => L.lab(t, [294, 429, 564][i]!, 24, 111))
     L.card(titleHTML(c), 24, 74.4, 246, 74.4)
@@ -253,14 +255,19 @@ export function projectPage(
           690.4,
           246,
         )
-      L.head('Preview', 24, 764, 246)
       if (clip) {
-        playLab(L, 24, 838.4, c.liveBanner && 'motion')
-        img(clip, 294, 764, 516, 568)
+        playLab(L, 159, 24, c.liveBanner && 'motion')
+        img(clip, 24, 764, 786, 568)
+        img(prev[0], 24, 1356, 786, 420)
+        img(prev[1], 24, 1800, 786, 124)
+        img(prev[2], 24, 1948, 786, 420)
+        img(prev[3], 24, 2392, 786, 568)
+      } else {
+        L.head('Preview', 24, 764, 246)
+        img(prev[0], 294, 764, 516, 420)
+        img(prev[1], 24, 912, 246, 124)
+        img(prev[2], 24, 1060, 246, 124)
       }
-      img(prev[0], 294, 764 + dy, 516, 420)
-      img(prev[1], 24, 912 + dy, 246, 124)
-      img(prev[2], 24, 1060 + dy, 246, 124)
     }
     L.height = 1504 + dy
     L.head('Next project', 24, 1208 + dy, 246)
@@ -329,21 +336,27 @@ export function projectPage(
         )
       y = step(y, 6)
       head('Overview')
+      if (clip) playLab(L, 203, headY, c.liveBanner && 'motion')
       for (const p of story.slice(0, 3)) {
         L.tx(md(p), 16, y, 358)
         y = step(y, txN(p, 358, P_BODY) + 1)
       }
-      head('Preview')
       if (clip) {
-        playLab(L, 203, headY, c.liveBanner && 'motion')
         img(clip, 16, y, 358, at(y + 568) - y)
         y = step(at(y + 568))
+        for (const im of [prev[0], prev[2]]) {
+          img(im, 16, y, 358, 272)
+          y = step(at(y + 272))
+        }
+      } else {
+        head('Preview')
+        img(prev[0], 16, y, 358, 272)
+        y = step(at(y + 272))
       }
-      img(prev[0], 16, y, 358, 272)
-      y = step(at(y + 272))
-      img(prev[1], 16, y, 171, 124)
-      img(prev[2], 203, y, 171, 124)
-      if (prev[1] || prev[2]) y = step(at(y + 124))
+      const [a, b] = clip ? [prev[3], prev[1]] : [prev[1], prev[2]]
+      img(a, 16, y, 171, 124)
+      img(b, 203, y, 171, 124)
+      if (a || b) y = step(at(y + 124))
     }
     head('Next project')
     // the next project's name sits beside the heading, its text and picture under both
