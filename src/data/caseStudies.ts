@@ -93,7 +93,7 @@ export interface CaseStudy {
   platform: string
   /**
    * Makes this an image-first page: a short brief, then every picture on the page, with no full
-   * case to open. The story ends with its impact on a line of its own. The sections stay in the file but are not shown.
+   * case to open. The story fills its box (8 lines on desktop) and ends with a fact on a line of its own. The sections stay in the file but are not shown.
    */
   brand?: { story: string; gallery: CaseImage[] }
   sections: CaseSection[]
@@ -152,7 +152,7 @@ export const caseStudies: CaseStudy[] = [
     platform: 'Android app + website',
     brand: {
       story:
-        'Brew tracks every pour and gives you a detailed report, so you can repeat the perfect cup and share it with friends.\n**Approved by real baristas: 6 of 6 said they’d download it.**',
+        'A great pour is hard to repeat if you can’t remember what you did. Brew tracks every pour and gives you a detailed report, so you can repeat the perfect cup and share it with friends.\n**6 of 6 baristas said they’d download it for their own brews.**',
       gallery: [
         {
           ...brew('flow', 'The app on a phone: pick a bean, start each pour, share the cup'),
@@ -693,7 +693,7 @@ export const caseStudies: CaseStudy[] = [
     platform: 'iPhone app + website',
     brand: {
       story:
-        'Going to the movies can feel predictable. Here the film stays a mystery, so you might try a genre you’d never pick yourself.\n**Guessing it is a game, made to keep people coming back.**',
+        'Going to the movies can feel predictable. Here the film stays a mystery, so you might try a genre you’d never pick yourself. Guessing it is a game, made to keep people coming back.\n**Of 6 cinemas checked, only 2 give a clue before you pay.**',
       gallery: [
         {
           ...nt('flow', 'The app on a phone: heads duck, a guess wins a seat, the ticket appears'),
