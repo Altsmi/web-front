@@ -113,20 +113,12 @@ const bigValue = (v: string) => (v.length <= 2 ? 'big' : v.length <= 4 ? 'mid' :
 const playLab = (L: Page, x: number, y: number, what = 'video') =>
   L.lab(`${playing.value ? 'Pause' : 'Play'} ${what}`, x, y, 118, { act: { a: 'play' } })
 
-/** Desktop slots of an image-first page: column, columns wide and rows tall. A new row starts at column 0. */
-const GALLERY: [col: number, span: number, rows: number][] = [
-  [0, 5, 5],
-  [0, 3, 3],
-  [3, 2, 3],
-  [0, 5, 5],
-  [0, 2, 4],
-  [2, 3, 4],
-  [0, 5, 5],
-  [0, 3, 3],
-  [3, 2, 3],
-  [0, 2, 3],
-  [2, 3, 3],
-  [0, 5, 5],
+/** Desktop pairs of an image-first page, three rows tall: a wide picture and a smaller one, then the other way round. */
+const GALLERY: [col: number, span: number][] = [
+  [0, 3],
+  [3, 2],
+  [0, 2],
+  [2, 3],
 ]
 
 export function projectPage(
@@ -171,9 +163,9 @@ export function projectPage(
       playLab(L, 307, 25, 'motion')
       let r = 5
       brand.gallery.forEach((im, k) => {
-        const [col, span, rows] = GALLERY[k % GALLERY.length]!
-        img(im, 24 + col * 283, RY(r), span * 283 - 24, rows * 148 - 24)
-        if (col + span === 5) r += rows
+        const [col, span] = GALLERY[k % GALLERY.length]!
+        img(im, 24 + col * 283, RY(r), span * 283 - 24, 420)
+        if (col + span === 5) r += 3
       })
       dy = RY(r) - 1504
     } else {
@@ -231,7 +223,7 @@ export function projectPage(
       let r = 4
       for (const im of brand.gallery) {
         // closer to square: four rows instead of three
-        const rows = im.video || ratio(im.src) < 1.5 ? 4 : 3
+        const rows = !im.video && ratio(im.src) < 1.5 ? 4 : 3
         img(im, 24, RY(r), 786, rows * 148 - 24)
         r += rows
       }
