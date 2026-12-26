@@ -44,6 +44,10 @@ function caseImages(c: CaseStudy) {
     seen.add(src)
     out.push({ m: src, t: src, alt, cap: alt, v })
   }
+  if (c.brand) {
+    // the pictures speak for themselves: no text on them
+    return c.brand.gallery.map((im) => ({ m: im.src, t: im.src, alt: im.alt, v: im.video }))
+  }
   // the banner is the page's cover, not one of the pictures
   if (!c.liveBanner) seen.add((c.banner ?? c.hero).src)
   for (const s of c.sections)

@@ -5,19 +5,24 @@ import { designProjects, thumbOf } from '@/data/designProjects'
 /** Cases with their own moving tile. */
 const LIVE = ['brew', 'ninox', 'not-telling'] as const
 
-export type Kind = 'ux' | 'brand' | 'graphic'
+/** 'case' is a full project: branding, UX/UI or both. 'graphic' is a print piece. */
+export type Kind = 'case' | 'graphic'
 
 /** Graphic design projects that are a whole identity, not a single print. */
 const BRANDS = ['arcane-branding', 'swift_branding']
 
+/**
+ * Hidden from the home page for now, with all their files kept. Delete a line to bring one back.
+ * The two identities still open from a direct link, /creative/<slug>.
+ */
+const ARCHIVED = ['arcane-branding', 'arcane-app', 'swift_branding', 'swift-app']
+
 export interface WorkTile {
   slug: string
   title: string
-  /** The filters it shows under. A case that includes the brand is under both UX/UI and Branding. */
-  kinds: Kind[]
+  /** The filter it shows under. */
+  kind: Kind
   thumb: string
-  /** Landscape picture for a tile two columns wide. */
-  wideThumb?: string
   /** Drawn live by BrewTile, NinoxTile or NotTellingTile instead of the still thumb. */
   live?: (typeof LIVE)[number]
   /** Still in progress: drawn by SoonTile, square, and not a link. */
@@ -29,21 +34,20 @@ export interface WorkTile {
 const ux: WorkTile[] = caseStudies.map((c) => ({
   slug: c.slug,
   title: c.title,
-  kinds: /brand/i.test(c.kind) ? ['ux', 'brand'] : ['ux'],
+  kind: 'case',
   thumb: (c.card ?? c.hero).src,
   live: LIVE.find((l) => l === c.slug),
   to: `/work/${c.slug}`,
 }))
 const soon: WorkTile[] = [
-  { slug: 'swift-app', title: 'Swift Venture', kinds: ['ux'], thumb: '', soon: 'swift' },
-  { slug: 'arcane-app', title: 'Arcane Bookstore', kinds: ['ux'], thumb: '', soon: 'arcane' },
+  { slug: 'swift-app', title: 'Swift Venture', kind: 'case', thumb: '', soon: 'swift' },
+  { slug: 'arcane-app', title: 'Arcane Bookstore', kind: 'case', thumb: '', soon: 'arcane' },
 ]
 const graphic: WorkTile[] = designProjects.map((p) => ({
   slug: p.slug,
   title: p.label ?? p.title,
-  kinds: [BRANDS.includes(p.slug) ? 'brand' : 'graphic'],
+  kind: BRANDS.includes(p.slug) ? 'case' : 'graphic',
   thumb: thumbOf(p.cover ?? p.images[0]?.src ?? ''),
-  wideThumb: p.slug === 'arcane-branding' ? '/design_img/arcane/arcane_4-wide.webp' : undefined,
   to: `/creative/${p.slug}`,
 }))
 
@@ -67,4 +71,4 @@ export const allWork: WorkTile[] = [
   ...rest.slice(3, 7),
   soon[1]!,
   ...rest.slice(7),
-]
+].filter((w) => !ARCHIVED.includes(w.slug))

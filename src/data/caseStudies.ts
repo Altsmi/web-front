@@ -91,6 +91,11 @@ export interface CaseStudy {
   timeline: string
   tools: string[]
   platform: string
+  /**
+   * Makes this an image-first page: a short brief, then every picture on the page, with no full
+   * case to open. The story fills its box (8 lines on desktop) and runs story, approach, result, with the result on a line of its own. The sections stay in the file but are not shown.
+   */
+  brand?: { story: string; gallery: CaseImage[] }
   sections: CaseSection[]
 }
 
@@ -116,7 +121,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'brew',
     title: 'Brew',
-    kind: 'Branding and app design',
+    kind: 'Branding and UX/UI design',
     hero: brew(
       'banner',
       'The Brew website on a laptop with a big smiling cup, next to the pour timer on a phone',
@@ -145,6 +150,36 @@ export const caseStudies: CaseStudy[] = [
     timeline: '2 weeks',
     tools: ['Figma', 'Illustrator'],
     platform: 'Android app + website',
+    brand: {
+      story:
+        'A great pour is hard to repeat if you can’t remember what you did. So Brew tracks every pour and gives you a detailed report, so you can repeat the perfect cup and share it with friends.\n**6 of 6 baristas said they’d download it for their own brews.**',
+      gallery: [
+        {
+          ...brew('flow', 'The app on a phone: pick a bean, start each pour, share the cup'),
+          video: '/projects/brew/brew-flow.mp4',
+        },
+        brew(
+          'flow-map',
+          'The user flow: choose a bag, set the ratio, start each pour, read the report, share the cup',
+        ),
+        brew('banner', 'The Brew website on a laptop, next to the pour timer on a phone'),
+        brew('cups', 'Six moods of the cup: hello, counting down, pouring, saved, shared, broken'),
+        brew('type', 'Three typefaces: Corben, Rubik and Space Mono'),
+        brew(
+          'posters',
+          'Three Brew posters: Brew something good, Start when you’re ready, and Pick it, pour it, share it',
+        ),
+        brew('app', 'Five phones: home, set the ratio, the pour, the report, cup shared'),
+        brew('beans', 'Four phones: your beans, one bag, adding a bag and your history'),
+        {
+          ...brew('share', 'Open History and share a past brew with one tap'),
+          video: '/projects/brew/brew-share.mp4',
+        },
+        brew('colour', 'Five colours: cream, orange, ink, green and sage'),
+        brew('pages', 'Two laptops: the home page and the pour report page'),
+        brew('website', 'The page You start every pour on a laptop, next to the report on a phone'),
+      ],
+    },
     sections: [
       {
         label: 'Preview',
@@ -372,6 +407,18 @@ export const caseStudies: CaseStudy[] = [
           ],
           [
             nx(
+              'userflow',
+              'The user flow in two lanes: on site with no account, then at the desk signed in, joined at the Save to Ninox question',
+            ),
+          ],
+          [
+            nx(
+              'rows',
+              'The invoice list with the late one lifted out: Highland Park, $1,850.00, 14 days late, with a Remind button',
+            ),
+          ],
+          [
+            nx(
               'hub',
               'The dashboard on a laptop with a red Overdue card, next to the invoice list on a phone',
             ),
@@ -380,12 +427,6 @@ export const caseStudies: CaseStudy[] = [
             nx(
               'send',
               'Four phones: who are you billing, add items, review and send, invoice sent',
-            ),
-          ],
-          [
-            nx(
-              'rows',
-              'The invoice list with the late one lifted out: Highland Park, $1,850.00, 14 days late, with a Remind button',
             ),
           ],
         ],
@@ -625,7 +666,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'not-telling',
     title: 'Not Telling',
-    kind: 'Branding and app design',
+    kind: 'Branding and UX/UI design',
     hero: nt(
       'banner',
       'The Not Telling website on a laptop, its clue blocked by three heads, next to the app on a phone saying Shhh, you got it',
@@ -650,6 +691,36 @@ export const caseStudies: CaseStudy[] = [
     timeline: '1 week',
     tools: ['Figma'],
     platform: 'iPhone app + website',
+    brand: {
+      story:
+        'Going to the movies can feel predictable. So I kept the film a secret and made guessing it a game: fewer clues, bigger prize. You might even try a genre you’d never pick yourself.\n**Goal: 8 of 10 people who guess a film come back to guess again.**',
+      gallery: [
+        {
+          ...nt('flow', 'The app on a phone: heads duck, a guess wins a seat, the ticket appears'),
+          video: '/projects/not-telling/nt-flow.mp4',
+        },
+        nt(
+          'wf-flow',
+          'The user flow: clues, check my list, pick a seat, pay and ticket, then the night itself',
+        ),
+        nt('banner', 'The website on a laptop, next to the app on a phone saying Shhh, you got it'),
+        nt('color', 'Four colors: Beam, House, Screen and Exit'),
+        nt('game', 'One hint wins a free seat, two actors half off, a blurred still popcorn'),
+        nt('logo', 'A screen plus a head makes the Not Telling logo, above eight heads'),
+        nt(
+          'posters',
+          'Three posters: Not Telling behind two heads, We’re not telling you what’s on, and Guess it and your seat is free',
+        ),
+        nt('dark', 'Four phones in dark mode: seats, clue, ticket and the avoid list'),
+        nt(
+          'answers',
+          'Three phones: leave early, already seen it, and the list of things to avoid',
+        ),
+        nt('app', 'Five phones: the clue is blocked, they duck, whispers, a guess, a free seat'),
+        nt('booking', 'Two laptops: the clue page and the seat map'),
+        nt('booked', 'A laptop with the booked page and a phone with the ticket'),
+      ],
+    },
     sections: [
       {
         label: 'Preview',

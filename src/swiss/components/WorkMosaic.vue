@@ -41,7 +41,7 @@ interface Col {
 }
 
 const list = computed(() =>
-  props.filter === 'all' ? allWork : allWork.filter((p) => p.kinds.some((k) => k === props.filter)),
+  props.filter === 'all' ? allWork : allWork.filter((p) => p.kind === props.filter),
 )
 
 const layout = computed(() => {
@@ -66,14 +66,13 @@ const layout = computed(() => {
     const y = BOX + GAP - (4 - row) * 148
     cols.push({ left, w, period: 0, tiles: [{ it, x: 0, y, w, h: rows * 148 - GAP }] })
   }
-  if (props.filter === 'brand' && items.length === 4) {
-    // two brands with a product on top, two identities under them
-    const [a, b, c2, d] = items.map((o) => o.it) as [WorkTile, WorkTile, WorkTile, WorkTile]
-    const wide = COLX.length > 2 ? 2 : 1
+  if (props.filter === 'case' && ready.length === 3 && !soon.length) {
+    const [a, b, n] = ready.map((o) => o.it) as [WorkTile, WorkTile, WorkTile]
+    // the first case keeps its square shape, the second fills the rest of its row, the third runs
+    // the full width below
     put(a, 0, 1, 0, 2)
-    put(c2, 1, wide, 0, 2)
-    put(d, 0, 1, 2, 2)
-    put(wide > 1 && b.wideThumb ? { ...b, thumb: b.wideThumb } : b, 1, wide, 2, 2)
+    put(b, 1, COLX.length - 1, 0, 2)
+    put(n, 0, COLX.length, 2, 2)
   } else if (!moving && ready.length === 3 && soon.length === 2) {
     // three finished cases and two coming soon
     const [a, b, n] = ready as [(typeof items)[0], (typeof items)[0], (typeof items)[0]]

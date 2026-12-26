@@ -24,7 +24,12 @@ const router = createRouter({
       path: '/work/:slug/case',
       name: 'case',
       component: Empty,
-      beforeEnter: (to) => !!findCase(String(to.params.slug)) || { name: 'home' },
+      beforeEnter: (to) => {
+        const c = findCase(String(to.params.slug))
+        if (!c) return { name: 'home' }
+        // image-first projects have everything on the page itself
+        return c.brand ? `/work/${c.slug}` : true
+      },
     },
     {
       path: '/creative/:slug',
