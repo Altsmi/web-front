@@ -26,7 +26,7 @@ export const method =
   'I design from what I see people do, then ask them. Brew started behind the bar, then 6 baristas checked it.'
 
 export const background: Fact[] = [
-  { title: 'Contract graphic designer', detail: 'MediaCorp Canada\nSince Sept 2024' },
+  { title: 'Contract Graphic Designer', detail: 'MediaCorp Canada\nSince Sept 2024' },
   { title: 'Freelance brand identity', detail: 'Logos, posters, album artwork' },
   { title: 'Interactive Media Design', detail: 'Algonquin College' },
   { title: 'Google UX Design', detail: 'Professional Certificate' },

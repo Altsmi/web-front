@@ -1,7 +1,7 @@
 /** Name, links and the lines on the name sticker. One place to change them. */
 export const site = {
   name: 'Illya Shpylka',
-  role: 'UX/UI and graphic designer',
+  role: 'UX/UI and Graphic Designer',
   based: 'Toronto, ON',
   status: 'Open to design roles',
   email: 'illya.shpylka@gmail.com',
