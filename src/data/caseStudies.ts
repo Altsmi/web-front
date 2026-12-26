@@ -116,7 +116,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'brew',
     title: 'Brew',
-    kind: 'Branding and app design',
+    kind: 'Branding and UX/UI design',
     hero: brew(
       'banner',
       'The Brew website on a laptop with a big smiling cup, next to the pour timer on a phone',
@@ -625,7 +625,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'not-telling',
     title: 'Not Telling',
-    kind: 'Branding and app design',
+    kind: 'Branding and UX/UI design',
     hero: nt(
       'banner',
       'The Not Telling website on a laptop, its clue blocked by three heads, next to the app on a phone saying Shhh, you got it',

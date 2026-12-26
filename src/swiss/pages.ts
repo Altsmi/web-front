@@ -48,9 +48,8 @@ export function homePage(mode: Mode, filter: string) {
       .btn('About me', 24, 321, 259, { to: '/about' })
       .head('Selected works', 874, 98)
     f('All', 'all', 307, 764)
-    f('UX/UI', 'ux', 449, 764)
-    f('Branding', 'brand', 590, 764)
-    f('Graphic design', 'graphic', 732, 764)
+    f('Branding & UX', 'case', 449, 764)
+    f('Graphic design', 'graphic', 590, 764)
     L.links(1322, [764, 814, 864], site)
   } else if (mode === 't') {
     L.height = 1112
@@ -59,9 +58,8 @@ export function homePage(mode: Mode, filter: string) {
       .btn('About me', 24, 172, 246, { to: '/about' })
       .head('Selected works', 294, 172, 246)
     f('All', 'all', 24, 320)
-    f('UX/UI', 'ux', 24, 369.6)
-    f('Branding', 'brand', 24, 419.2)
-    f('Graphic design', 'graphic', 24, 468)
+    f('Branding & UX', 'case', 24, 369.6)
+    f('Graphic design', 'graphic', 24, 419.2)
     L.links(717, [912, 961.6, 1011.2], site)
   } else {
     L.height = 1208
@@ -69,9 +67,8 @@ export function homePage(mode: Mode, filter: string) {
       .btn('About me', 203, 98.4, 171, { to: '/about' })
       .card(introHTML, 16, 172, 358, 124)
       .add('head', 16, 320, 171, 74.4, { html: 'Selected<br>works', cls: 'two' })
-    f('All', 'all', 16, 419.2)
-    f('UX/UI', 'ux', 203, 320)
-    f('Branding', 'brand', 203, 369.6)
+    f('All', 'all', 203, 320)
+    f('Branding & UX', 'case', 203, 369.6)
     f('Graphic design', 'graphic', 203, 419.2)
     L.links(281, [1060, 1109.6, 1159.2], site)
   }
