@@ -113,12 +113,12 @@ const bigValue = (v: string) => (v.length <= 2 ? 'big' : v.length <= 4 ? 'mid' :
 const playLab = (L: Page, x: number, y: number, what = 'video') =>
   L.lab(`${playing.value ? 'Pause' : 'Play'} ${what}`, x, y, 118, { act: { a: 'play' } })
 
-/** Desktop pairs of an image-first page, three rows tall: a wide picture and a smaller one, then the other way round. */
+/** Desktop pairs of an image-first page, three rows tall: a small picture and a wide one, then the other way round. */
 const GALLERY: [col: number, span: number][] = [
-  [0, 3],
-  [3, 2],
   [0, 2],
   [2, 3],
+  [0, 3],
+  [3, 2],
 ]
 
 export function projectPage(

@@ -153,6 +153,14 @@ export const caseStudies: CaseStudy[] = [
     brand: {
       idea: 'The cup is the brand. Its face shows **how the brew is going**, and it turns up only at key moments. All 6 baristas who reviewed the app said they’d download it.',
       gallery: [
+        {
+          ...brew('flow', 'The app on a phone: pick a bean, start each pour, share the cup'),
+          video: '/projects/brew/brew-flow.mp4',
+        },
+        brew(
+          'flow-map',
+          'The user flow: choose a bag, set the ratio, start each pour, read the report, share the cup',
+        ),
         brew('banner', 'The Brew website on a laptop, next to the pour timer on a phone'),
         brew('cups', 'Six moods of the cup: hello, counting down, pouring, saved, shared, broken'),
         brew('type', 'Three typefaces: Corben, Rubik and Space Mono'),
@@ -160,20 +168,15 @@ export const caseStudies: CaseStudy[] = [
           'posters',
           'Three Brew posters: Brew something good, Start when you’re ready, and Pick it, pour it, share it',
         ),
-        brew('beans', 'Four phones: your beans, one bag, adding a bag and your history'),
-        {
-          ...brew('flow', 'The app on a phone: pick a bean, start each pour, share the cup'),
-          video: '/projects/brew/brew-flow.mp4',
-        },
-        brew('trio', 'Three phones: set the ratio, follow the pour, read the report'),
         brew('app', 'Five phones: home, set the ratio, the pour, the report, cup shared'),
-        brew('colour', 'Five colours: cream, orange, ink, green and sage'),
+        brew('beans', 'Four phones: your beans, one bag, adding a bag and your history'),
         {
           ...brew('share', 'Open History and share a past brew with one tap'),
           video: '/projects/brew/brew-share.mp4',
         },
-        brew('website', 'The page You start every pour on a laptop, next to the report on a phone'),
+        brew('colour', 'Five colours: cream, orange, ink, green and sage'),
         brew('pages', 'Two laptops: the home page and the pour report page'),
+        brew('website', 'The page You start every pour on a laptop, next to the report on a phone'),
       ],
     },
     sections: [
@@ -684,27 +687,30 @@ export const caseStudies: CaseStudy[] = [
     brand: {
       idea: 'The logo is **somebody in your way**: a cinema screen plus a head. The same heads block every clue, until you say “Excuse me” and they duck.',
       gallery: [
-        nt('banner', 'The website on a laptop, next to the app on a phone saying Shhh, you got it'),
-        nt('color', 'Four colors: Beam, House, Screen and Exit'),
-        nt('duck', 'Three phones: heads block the clue, they duck, and people whisper guesses'),
-        nt('logo', 'A screen plus a head makes the Not Telling logo, above eight heads'),
-        nt(
-          'posters',
-          'Three posters: Not Telling behind two heads, We’re not telling you what’s on, and Guess it and your seat is free',
-        ),
         {
           ...nt('flow', 'The app on a phone: heads duck, a guess wins a seat, the ticket appears'),
           video: '/projects/not-telling/nt-flow.mp4',
         },
         nt(
+          'wf-flow',
+          'The user flow: clues, check my list, pick a seat, pay and ticket, then the night itself',
+        ),
+        nt('banner', 'The website on a laptop, next to the app on a phone saying Shhh, you got it'),
+        nt('color', 'Four colors: Beam, House, Screen and Exit'),
+        nt('game', 'One hint wins a free seat, two actors half off, a blurred still popcorn'),
+        nt('logo', 'A screen plus a head makes the Not Telling logo, above eight heads'),
+        nt(
+          'posters',
+          'Three posters: Not Telling behind two heads, We’re not telling you what’s on, and Guess it and your seat is free',
+        ),
+        nt('dark', 'Four phones in dark mode: seats, clue, ticket and the avoid list'),
+        nt(
           'answers',
           'Three phones: leave early, already seen it, and the list of things to avoid',
         ),
         nt('app', 'Five phones: the clue is blocked, they duck, whispers, a guess, a free seat'),
-        nt('game', 'One hint wins a free seat, two actors half off, a blurred still popcorn'),
-        nt('dark', 'Four phones in dark mode: seats, clue, ticket and the avoid list'),
-        nt('booked', 'A laptop with the booked page and a phone with the ticket'),
         nt('booking', 'Two laptops: the clue page and the seat map'),
+        nt('booked', 'A laptop with the booked page and a phone with the ticket'),
       ],
     },
     sections: [
