@@ -93,9 +93,9 @@ export interface CaseStudy {
   platform: string
   /**
    * Makes this an image-first page: a short brief, then every picture on the page, with no full
-   * case to open. The sections stay in the file but are not shown.
+   * case to open. The story ends with its impact on a line of its own. The sections stay in the file but are not shown.
    */
-  brand?: { idea: string; gallery: CaseImage[] }
+  brand?: { story: string; gallery: CaseImage[] }
   sections: CaseSection[]
 }
 
@@ -151,7 +151,8 @@ export const caseStudies: CaseStudy[] = [
     tools: ['Figma', 'Illustrator'],
     platform: 'Android app + website',
     brand: {
-      idea: 'The cup is the brand. Its face shows **how the brew is going**, and it turns up only at key moments. All 6 baristas who reviewed the app said they’d download it.',
+      story:
+        'Brew tracks every pour and gives you a detailed report, so you can repeat the perfect cup and share it with friends.\n**Approved by real baristas: 6 of 6 said they’d download it.**',
       gallery: [
         {
           ...brew('flow', 'The app on a phone: pick a bean, start each pour, share the cup'),
@@ -691,7 +692,8 @@ export const caseStudies: CaseStudy[] = [
     tools: ['Figma'],
     platform: 'iPhone app + website',
     brand: {
-      idea: 'The logo is **somebody in your way**: a cinema screen plus a head. The same heads block every clue, until you say “Excuse me” and they duck.',
+      story:
+        'Going to the movies can feel predictable. Here the film stays a mystery, so you might try a genre you’d never pick yourself.\n**Guessing it is a game, made to keep people coming back.**',
       gallery: [
         {
           ...nt('flow', 'The app on a phone: heads duck, a guess wins a seat, the ticket appears'),

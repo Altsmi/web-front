@@ -159,7 +159,7 @@ export function projectPage(
         live: liveBanner(c),
       })
     if (brand) {
-      L.head('The idea', 24, 468).tx(md(brand.idea), 24, 542, 259)
+      L.head('Story', 24, 468).tx(md(brand.story).replace('\n', '<br>'), 24, 542, 259)
       playLab(L, 307, 25, 'motion')
       let r = 5
       brand.gallery.forEach((im, k) => {
@@ -220,7 +220,7 @@ export function projectPage(
       .card(`<p>${md(c.summary)}</p>`, 24, 172, 246, 124)
       .card(metaHTML(c, 56), 24, 320, 246, 124)
     if (brand) {
-      L.head('The idea', 24, 468, 246).tx(md(brand.idea), 294, 468, 516)
+      L.head('Story', 24, 468, 246).tx(md(brand.story).replace('\n', '<br>'), 294, 468, 516)
       playLab(L, 24, 542.4, 'motion')
       let r = 4
       for (const im of brand.gallery) {
@@ -308,10 +308,10 @@ export function projectPage(
       y = step(y, 3)
     }
     if (brand) {
-      head('The idea')
+      head('Story')
       playLab(L, 203, headY, 'motion')
-      L.tx(md(brand.idea), 16, y, 358)
-      y = step(y, txN(brand.idea, 358, P_BODY) + 1)
+      L.tx(md(brand.story).replace('\n', '<br>'), 16, y, 358)
+      y = step(y, txN(brand.story, 358, P_BODY) + 1)
       for (const im of brand.gallery) {
         img(im, 16, y, 358, 272)
         y = step(at(y + 272))
