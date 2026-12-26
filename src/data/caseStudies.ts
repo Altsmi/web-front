@@ -693,7 +693,7 @@ export const caseStudies: CaseStudy[] = [
     platform: 'iPhone app + website',
     brand: {
       story:
-        'Going to the movies can feel predictable. So I kept the film a secret and made guessing it a game: fewer clues, bigger prize. You might even try a genre you’d never pick yourself.\n**In 1 week it became a brand, an iPhone app and a website.**',
+        'Going to the movies can feel predictable. So I kept the film a secret and made guessing it a game: fewer clues, bigger prize. You might even try a genre you’d never pick yourself.\n**The chance to win a free seat gives people a reason to come back.**',
       gallery: [
         {
           ...nt('flow', 'The app on a phone: heads duck, a guess wins a seat, the ticket appears'),
