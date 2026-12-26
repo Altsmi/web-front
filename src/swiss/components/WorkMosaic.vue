@@ -68,16 +68,11 @@ const layout = computed(() => {
   }
   if (props.filter === 'case' && ready.length === 3 && !soon.length) {
     const [a, b, n] = ready.map((o) => o.it) as [WorkTile, WorkTile, WorkTile]
-    if (COLX.length > 2) {
-      // the first case stands the full height, the other two lie beside it
-      put(a, 0, 1, 0, 4)
-      put(b, 1, 2, 0, 2)
-      put(n, 1, 2, 2, 2)
-    } else {
-      put(a, 0, 1, 0, 2)
-      put(b, 1, 1, 0, 2)
-      put(n, 0, 2, 2, 2)
-    }
+    // the first case keeps its square shape, the second fills the rest of its row, the third runs
+    // the full width below
+    put(a, 0, 1, 0, 2)
+    put(b, 1, COLX.length - 1, 0, 2)
+    put(n, 0, COLX.length, 2, 2)
   } else if (!moving && ready.length === 3 && soon.length === 2) {
     // three finished cases and two coming soon
     const [a, b, n] = ready as [(typeof items)[0], (typeof items)[0], (typeof items)[0]]
