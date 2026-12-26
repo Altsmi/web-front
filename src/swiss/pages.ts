@@ -113,6 +113,22 @@ const bigValue = (v: string) => (v.length <= 2 ? 'big' : v.length <= 4 ? 'mid' :
 const playLab = (L: Page, x: number, y: number, what = 'video') =>
   L.lab(`${playing.value ? 'Pause' : 'Play'} ${what}`, x, y, 118, { act: { a: 'play' } })
 
+/** Desktop slots of an image-first page: column, columns wide and rows tall. A new row starts at column 0. */
+const GALLERY: [col: number, span: number, rows: number][] = [
+  [0, 5, 5],
+  [0, 3, 3],
+  [3, 2, 3],
+  [0, 5, 5],
+  [0, 2, 4],
+  [2, 3, 4],
+  [0, 5, 5],
+  [0, 3, 3],
+  [3, 2, 3],
+  [0, 2, 3],
+  [2, 3, 3],
+  [0, 5, 5],
+]
+
 export function projectPage(
   mode: Mode,
   c: CaseStudy,
@@ -132,6 +148,7 @@ export function projectPage(
       act: { a: 'img', i: previewIdx(im.src) },
       video: im.video,
     })
+  const brand = c.brand
   const story = c.story ?? [c.summary]
   const tags = tagsOf(c)
   const nextImg = next.banner ?? next.hero
@@ -139,41 +156,53 @@ export function projectPage(
   const vh = `<div class="disp six ${bigValue(v)}">${md(v)}</div>`
   if (mode === 'd') {
     // the taller video slot pushes everything below it down by two rows
-    const dy = clip ? 296 : 0
-    L.height = 1800 + dy
+    let dy = clip ? 296 : 0
     L.lab('← All work', 25, 25, 118, { act: { to: '/' } })
     tags.forEach((t, i) => L.lab(t, [1015, 1156, 1297][i]!, 25))
     L.card(titleHTML(c), 24, 74, 259, 74)
       .card(`<p>${md(c.summary)}</p>`, 24, 172, 259, 124)
       .card(metaHTML(c, 56), 24, 321, 259, 124)
-      .btn('Read the full case', 24, 468, 259, { a: 'case' })
-      .lab(caseLine(c), 24, 567, 259, { cls: 's' })
       .mount(banner.src, 307, 74, 1108, 666, {
         alt: c.liveBanner ?? banner.alt,
         live: liveBanner(c),
       })
-      .head('Overview', 24, 764)
-    story.slice(0, 3).forEach((p, i) => L.tx(md(p), [307, 590, 873][i]!, 764, 259))
-    L.lab(c.outcome.heading ?? 'Impact', 1156, 764, 118, { cls: 's' })
-      .add('text', 1156, 789, 259, 99, { html: vh })
-      .tx(
-        `${md(c.outcome.label)}.${c.outcome.source ? `<br><span class="soft">${md(c.outcome.source)}.</span>` : ''}`,
-        1156,
-        v.length <= 2 ? 912 : v.length <= 4 ? 888.8 : 864,
-        259,
-      )
-      .head('Preview', 24, 1060)
-    if (clip) {
-      playLab(L, 24, 1134.4, c.liveBanner && 'motion')
-      img(clip, 307, 1060, 542, 568)
-      img(prev[2], 307, 1652, 542, 124)
-      img(prev[0], 873, 1060, 542, 420)
-      img(prev[1], 873, 1504, 542, 272)
+    if (brand) {
+      L.head('The idea', 24, 468).tx(md(brand.idea), 24, 542, 259)
+      playLab(L, 307, 25, 'motion')
+      let r = 5
+      brand.gallery.forEach((im, k) => {
+        const [col, span, rows] = GALLERY[k % GALLERY.length]!
+        img(im, 24 + col * 283, RY(r), span * 283 - 24, rows * 148 - 24)
+        if (col + span === 5) r += rows
+      })
+      dy = RY(r) - 1504
     } else {
-      img(prev[0], 307, 1060, 542, 420)
-      img(prev[1], 873, 1060, 542, prev[2] ? 272 : 420)
-      img(prev[2], 873, 1356, 542, 124)
+      L.btn('Read the full case', 24, 468, 259, { a: 'case' })
+        .lab(caseLine(c), 24, 567, 259, { cls: 's' })
+        .head('Overview', 24, 764)
+      story.slice(0, 3).forEach((p, i) => L.tx(md(p), [307, 590, 873][i]!, 764, 259))
+      L.lab(c.outcome.heading ?? 'Impact', 1156, 764, 118, { cls: 's' })
+        .add('text', 1156, 789, 259, 99, { html: vh })
+        .tx(
+          `${md(c.outcome.label)}.${c.outcome.source ? `<br><span class="soft">${md(c.outcome.source)}.</span>` : ''}`,
+          1156,
+          v.length <= 2 ? 912 : v.length <= 4 ? 888.8 : 864,
+          259,
+        )
+        .head('Preview', 24, 1060)
+      if (clip) {
+        playLab(L, 24, 1134.4, c.liveBanner && 'motion')
+        img(clip, 307, 1060, 542, 568)
+        img(prev[2], 307, 1652, 542, 124)
+        img(prev[0], 873, 1060, 542, 420)
+        img(prev[1], 873, 1504, 542, 272)
+      } else {
+        img(prev[0], 307, 1060, 542, 420)
+        img(prev[1], 873, 1060, 542, prev[2] ? 272 : 420)
+        img(prev[2], 873, 1356, 542, 124)
+      }
     }
+    L.height = 1800 + dy
     L.head('Next project', 24, 1504 + dy)
       .add('text', 307, 1506 + dy, 259, undefined, {
         html: nameOf(next),
@@ -186,8 +215,7 @@ export function projectPage(
       })
       .links(1322, [1652 + dy, 1702 + dy, 1751 + dy], site)
   } else if (mode === 't') {
-    const dy = clip ? 592 : 0
-    L.height = 1504 + dy
+    let dy = clip ? 592 : 0
     L.lab('← All work', 24, 24, 118, { act: { to: '/' } })
     tags.forEach((t, i) => L.lab(t, [294, 429, 564][i]!, 24, 111))
     L.card(titleHTML(c), 24, 74.4, 246, 74.4)
@@ -197,38 +225,52 @@ export function projectPage(
       })
       .card(`<p>${md(c.summary)}</p>`, 24, 172, 246, 124)
       .card(metaHTML(c, 56), 24, 320, 246, 124)
-      .btn('Read the full case', 24, 468, 246, { a: 'case' })
-      .lab(caseLine(c), 24, 567.2, 246, { cls: 's' })
-      .head('Overview', 294, 468, 246)
-    const sp = [
-      [564, 468],
-      [294, 616],
-      [564, 616],
-    ]
-    story.slice(0, 3).forEach((p, i) => L.tx(md(p), sp[i]![0]!, sp[i]![1]!, 246))
-    L.lab(c.outcome.heading ?? 'Impact', 24, 616, 118, { cls: 's' })
-    if (v.length <= 2)
-      L.add('text', 24, 640.8, 90, 99, { html: vh }).tx(
-        `<span class="cap ink">${md(c.outcome.label)}</span>`,
-        122,
-        665.6,
-        148,
-      )
-    else
-      L.add('text', 24, 640.8, 246, 49.6, { html: vh }).tx(
-        `<span class="cap ink">${md(c.outcome.label)}</span>`,
-        24,
-        690.4,
-        246,
-      )
-    L.head('Preview', 24, 764, 246)
-    if (clip) {
-      playLab(L, 24, 838.4, c.liveBanner && 'motion')
-      img(clip, 294, 764, 516, 568)
+    if (brand) {
+      L.head('The idea', 24, 468, 246).tx(md(brand.idea), 294, 468, 516)
+      playLab(L, 24, 542.4, 'motion')
+      let r = 4
+      for (const im of brand.gallery) {
+        // closer to square: four rows instead of three
+        const rows = im.video || ratio(im.src) < 1.5 ? 4 : 3
+        img(im, 24, RY(r), 786, rows * 148 - 24)
+        r += rows
+      }
+      dy = RY(r) - 1208
+    } else {
+      L.btn('Read the full case', 24, 468, 246, { a: 'case' })
+        .lab(caseLine(c), 24, 567.2, 246, { cls: 's' })
+        .head('Overview', 294, 468, 246)
+      const sp = [
+        [564, 468],
+        [294, 616],
+        [564, 616],
+      ]
+      story.slice(0, 3).forEach((p, i) => L.tx(md(p), sp[i]![0]!, sp[i]![1]!, 246))
+      L.lab(c.outcome.heading ?? 'Impact', 24, 616, 118, { cls: 's' })
+      if (v.length <= 2)
+        L.add('text', 24, 640.8, 90, 99, { html: vh }).tx(
+          `<span class="cap ink">${md(c.outcome.label)}</span>`,
+          122,
+          665.6,
+          148,
+        )
+      else
+        L.add('text', 24, 640.8, 246, 49.6, { html: vh }).tx(
+          `<span class="cap ink">${md(c.outcome.label)}</span>`,
+          24,
+          690.4,
+          246,
+        )
+      L.head('Preview', 24, 764, 246)
+      if (clip) {
+        playLab(L, 24, 838.4, c.liveBanner && 'motion')
+        img(clip, 294, 764, 516, 568)
+      }
+      img(prev[0], 294, 764 + dy, 516, 420)
+      img(prev[1], 24, 912 + dy, 246, 124)
+      img(prev[2], 24, 1060 + dy, 246, 124)
     }
-    img(prev[0], 294, 764 + dy, 516, 420)
-    img(prev[1], 24, 912 + dy, 246, 124)
-    img(prev[2], 24, 1060 + dy, 246, 124)
+    L.height = 1504 + dy
     L.head('Next project', 24, 1208 + dy, 246)
       .add('text', 294, 1210 + dy, 246, undefined, {
         html: nameOf(next),
@@ -258,24 +300,6 @@ export function projectPage(
     )
     L.card(metaHTML(c, 80), 16, y, 358, step(y, metaN) - y)
     y = step(y, metaN + 1)
-    L.btn('Read the full case', 16, y, 171, { a: 'case' })
-      .add('lab', 16, step(y, 3), 171, 49.6, { html: md(caseLine(c)), cls: 's wrap' })
-      .lab(c.outcome.heading ?? 'Impact', 203, y, 118, { cls: 's' })
-    if (v.length <= 2)
-      L.add('text', 203, step(y), 64, 99, { html: vh }).tx(
-        `<span class="cap ink">${md(c.outcome.label)}</span>`,
-        271,
-        step(y, 2),
-        103,
-      )
-    else
-      L.add('text', 203, step(y), 171, 49.6, { html: vh }).tx(
-        `<span class="cap ink">${md(c.outcome.label)}</span>`,
-        203,
-        step(y, 3),
-        171,
-      )
-    y = step(y, 6)
     let headY = y
     const head = (t: string) => {
       y = step(y)
@@ -284,22 +308,51 @@ export function projectPage(
       L.head(t, 16, y, 171)
       y = step(y, 3)
     }
-    head('Overview')
-    for (const p of story.slice(0, 3)) {
-      L.tx(md(p), 16, y, 358)
-      y = step(y, txN(p, 358, P_BODY) + 1)
+    if (brand) {
+      head('The idea')
+      playLab(L, 203, headY, 'motion')
+      L.tx(md(brand.idea), 16, y, 358)
+      y = step(y, txN(brand.idea, 358, P_BODY) + 1)
+      for (const im of brand.gallery) {
+        img(im, 16, y, 358, 272)
+        y = step(at(y + 272))
+      }
+    } else {
+      L.btn('Read the full case', 16, y, 171, { a: 'case' })
+        .add('lab', 16, step(y, 3), 171, 49.6, { html: md(caseLine(c)), cls: 's wrap' })
+        .lab(c.outcome.heading ?? 'Impact', 203, y, 118, { cls: 's' })
+      if (v.length <= 2)
+        L.add('text', 203, step(y), 64, 99, { html: vh }).tx(
+          `<span class="cap ink">${md(c.outcome.label)}</span>`,
+          271,
+          step(y, 2),
+          103,
+        )
+      else
+        L.add('text', 203, step(y), 171, 49.6, { html: vh }).tx(
+          `<span class="cap ink">${md(c.outcome.label)}</span>`,
+          203,
+          step(y, 3),
+          171,
+        )
+      y = step(y, 6)
+      head('Overview')
+      for (const p of story.slice(0, 3)) {
+        L.tx(md(p), 16, y, 358)
+        y = step(y, txN(p, 358, P_BODY) + 1)
+      }
+      head('Preview')
+      if (clip) {
+        playLab(L, 203, headY, c.liveBanner && 'motion')
+        img(clip, 16, y, 358, at(y + 568) - y)
+        y = step(at(y + 568))
+      }
+      img(prev[0], 16, y, 358, 272)
+      y = step(at(y + 272))
+      img(prev[1], 16, y, 171, 124)
+      img(prev[2], 203, y, 171, 124)
+      if (prev[1] || prev[2]) y = step(at(y + 124))
     }
-    head('Preview')
-    if (clip) {
-      playLab(L, 203, headY, c.liveBanner && 'motion')
-      img(clip, 16, y, 358, at(y + 568) - y)
-      y = step(at(y + 568))
-    }
-    img(prev[0], 16, y, 358, 272)
-    y = step(at(y + 272))
-    img(prev[1], 16, y, 171, 124)
-    img(prev[2], 203, y, 171, 124)
-    if (prev[1] || prev[2]) y = step(at(y + 124))
     head('Next project')
     // the next project's name sits beside the heading, its text and picture under both
     L.add('text', 203, headY, 171, undefined, {
