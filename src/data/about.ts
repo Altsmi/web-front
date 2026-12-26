@@ -11,13 +11,13 @@ export const lead = {
   p: ['From Ukraine', 'to Toronto,', 'through', 'graphic design', 'and coffee.'],
 }
 
-export const openTo = 'Open to UX/UI roles'
+export const openTo = 'Open to design roles'
 
-/** One paragraph per grid box, so keep each under 190 characters. */
+/** One paragraph per grid box, so keep each under 190 characters. \u2060 stops a line break. */
 export const story = [
-  'I work as a graphic designer, and I’m moving into UX/UI. I still enjoy the visual side, but I also want to work on how a product functions and test it with the people who use it.',
-  'I’ve worked as a barista for 4 years, so I’m used to talking with customers all day. I notice when something is confusing or slow for them, and I try to fix it.',
-  'Fixing things is also what I do outside of work. I’ve repaired electronics my whole life, and now old film cameras are my hobby. The parts are tiny, so I have to pay attention to details.',
+  'My work started in graphic design, with logos, posters and magazine pages. Now I design apps and websites too, and I test them with people, because a good-\u2060looking screen can still confuse.',
+  'Noticing that confusion comes from my job as a barista. For 4 years I’ve talked with customers all day, and when something is unclear or slow for them, I try to fix it.',
+  'Fixing things continues at home. I’ve repaired electronics my whole life, and now it’s mostly old film cameras. The parts are tiny, and I check spacing and type with the same care.',
 ]
 
 export const quote = ['I make the logo,', 'then the app', 'it lives in.']
@@ -26,7 +26,7 @@ export const method =
   'I design from what I see people do, then ask them. Brew started behind the bar, then 6 baristas checked it.'
 
 export const background: Fact[] = [
-  { title: 'Contract graphic designer', detail: 'MediaCorp Canada\nSince Sept 2024' },
+  { title: 'Contract Graphic Designer', detail: 'MediaCorp Canada\nSince Sept 2024' },
   { title: 'Freelance brand identity', detail: 'Logos, posters, album artwork' },
   { title: 'Interactive Media Design', detail: 'Algonquin College' },
   { title: 'Google UX Design', detail: 'Professional Certificate' },

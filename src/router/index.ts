@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { findCase } from '@/data/caseStudies'
 import { findDesign } from '@/data/designProjects'
+import { site } from '@/data/site'
 
 /**
  * Pages: home (all work), a project page with its full case sliding in on top, and About.
@@ -50,7 +51,7 @@ const router = createRouter({
   },
 })
 
-const NAME = 'Illya Shpylka'
+const NAME = site.name
 router.afterEach((to) => {
   const slug = String(to.params.slug ?? '')
   const t =
@@ -61,7 +62,7 @@ router.afterEach((to) => {
         : to.name === 'about'
           ? 'About'
           : undefined
-  document.title = t ? `${t} / ${NAME}` : `${NAME}, UX/UI designer`
+  document.title = t ? `${t} / ${NAME}` : `${NAME}, ${site.role}`
 })
 
 export default router
