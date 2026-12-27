@@ -390,6 +390,8 @@ export const imageMeta: Record<string, [number, number, string]> = {
   '/projects/webbie/wb-poster.webp': [1300, 1007, '#101010'],
   '/projects/webbie/wb-poster@1.32.webp': [1300, 988, '#101010'],
   '/projects/webbie/wb-poster@1.38.webp': [1300, 939, '#101010'],
+  '/projects/webbie/wb-reel-loop.webp': [1084, 840, '#c8c8c8'],
+  '/projects/webbie/wb-reel-loop@1.32.webp': [1064, 798, '#d8d8d8'],
   '/projects/webbie/wb-replies-loop.webp': [1652, 840, '#f8f8f8'],
   '/projects/webbie/wb-replies-loop@1.32.webp': [1064, 798, '#f8f8f8'],
   '/projects/webbie/wb-tile.webp': [800, 800, '#f8e030'],
