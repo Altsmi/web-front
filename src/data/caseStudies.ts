@@ -22,6 +22,8 @@ export interface CaseImage {
   video?: string
   /** The same video filmed closer, for phones. */
   videoPhone?: string
+  /** The same video in the shape of the full-width tablet slot. */
+  videoTablet?: string
 }
 
 export interface CaseSection {
@@ -124,11 +126,12 @@ const wb = (name: string, alt: string): CaseImage => ({
   alt,
 })
 
-/** A Webbie flow on a real page: a wide video, and a closer one for phones. */
+/** A Webbie flow on a real page: a wide video, one for tablets and a closer one for phones. */
 const wbFlow = (name: string, alt: string): CaseImage => ({
   ...wb(name, alt),
   video: `/projects/webbie/wb-${name}.mp4`,
   videoPhone: `/projects/webbie/wb-${name}-phone.mp4`,
+  videoTablet: `/projects/webbie/wb-${name}-tablet.mp4`,
 })
 
 /** A Ninox picture. */

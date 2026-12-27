@@ -5,7 +5,15 @@ import { caseStudies, findCase, nextCase, type CaseStudy } from '@/data/caseStud
 import { findDesign, thumbOf } from '@/data/designProjects'
 import { site } from '@/data/site'
 import { CFG, md, ratio, type Act } from '@/swiss/layout'
-import { MOS, aboutPage, casePanel, homePage, lightboxPage, projectPage } from '@/swiss/pages'
+import {
+  MOS,
+  aboutPage,
+  casePanel,
+  clipFor,
+  homePage,
+  lightboxPage,
+  projectPage,
+} from '@/swiss/pages'
 import { mode, vh, vw } from '@/swiss/viewport'
 import { unreveal } from '@/swiss/dom'
 import { playing } from '@/swiss/playback'
@@ -50,7 +58,7 @@ function caseImages(c: CaseStudy) {
       m: im.src,
       t: im.src,
       alt: im.alt,
-      v: (mode.value === 'p' && im.videoPhone) || im.video,
+      v: clipFor(mode.value, im),
     }))
   }
   // the banner is the page's cover, not one of the pictures

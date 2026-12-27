@@ -26,6 +26,10 @@ import {
 /** Which live banner a case has, if any. */
 const liveBanner = (c: CaseStudy) => (c.liveBanner ? (c.slug as LiveBanner) : undefined)
 
+/** The cut of a video that has the shape of this screen's slot. */
+export const clipFor = (mode: Mode, im: CaseImage) =>
+  (mode === 'p' && im.videoPhone) || (mode === 't' && im.videoTablet) || im.video
+
 const nameHTML = `<div class="disp name">Illya<br>Shpylka</div>`
 const introHTML = `<p class="lb strong">${md(site.role)}</p><p class="intro">I create brands and marketing materials for small companies, then an app or website to reach even more&nbsp;people.</p>`
 
@@ -138,7 +142,7 @@ export function projectPage(
     L.mount(im.src, x, y, w, h, {
       alt: im.alt,
       act: { a: 'img', i: previewIdx(im.src) },
-      video: (mode === 'p' && im.videoPhone) || im.video,
+      video: clipFor(mode, im),
     })
   const brand = c.brand
   const story = c.story ?? [c.summary]
