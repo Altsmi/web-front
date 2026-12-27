@@ -450,9 +450,6 @@ b {
   top: 8px;
   bottom: auto;
 }
-.lab.pick {
-  font-size: 16px;
-}
 .flt[aria-pressed='true'] {
   color: var(--acc);
 }

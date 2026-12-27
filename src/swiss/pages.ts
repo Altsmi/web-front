@@ -6,7 +6,6 @@
 import { site } from '@/data/site'
 import * as about from '@/data/about'
 import { playing } from './playback'
-import { FLOWS, flow, watching } from './webbieFlows'
 import type { CaseImage, CaseSection, CaseStudy } from '@/data/caseStudies'
 import {
   Page,
@@ -114,19 +113,6 @@ const bigValue = (v: string) => (v.length <= 2 ? 'big' : v.length <= 4 ? 'mid' :
 const playLab = (L: Page, x: number, y: number, what = 'video') =>
   L.lab(`${playing.value ? 'Pause' : 'Play'} ${what}`, x, y, 118, { act: { a: 'play' } })
 
-/** The strips that steer a clickable demo: one per flow, and one to watch it play. */
-const flowLab = (L: Page, k: number, x: number, y: number, w: number) =>
-  L.add('lab', x, y, w, 49.6, {
-    html: FLOWS[k]![1],
-    act: { a: 'flow', f: FLOWS[k]![0] },
-    pressed: flow.value === FLOWS[k]![0],
-    cls: 'flt pick',
-  })
-const watchBtn = (L: Page, x: number, y: number, w: number) =>
-  L.btn(watching.value ? 'Try it yourself' : 'Watch it', x, y, w, { a: 'watch' })
-const demoNote = (t: string) =>
-  `<span class="cap">${md(t)} <a href="/projects/webbie/flows/photo-credits.txt" target="_blank" rel="noopener">Photo credits</a></span>`
-
 /** Desktop pairs of an image-first page, three rows tall: a small picture and a wide one, then the other way round. */
 const GALLERY: [col: number, span: number][] = [
   [0, 2],
@@ -150,8 +136,9 @@ export function projectPage(
   const img = (im: CaseImage | undefined, x: number, y: number, w: number, h: number) =>
     im &&
     L.mount(im.src, x, y, w, h, {
+      ...(im.demo && { live: 'webbie-flows', demo: im.demo }),
       alt: im.alt,
-      act: { a: 'img', i: previewIdx(im.src) },
+      act: im.demo ? undefined : { a: 'img', i: previewIdx(im.src) },
       video: im.video,
     })
   const brand = c.brand
@@ -176,15 +163,6 @@ export function projectPage(
       L.head('Story', 24, 468).tx(md(brand.story).replace('\n', '<br>'), 24, 542, 259)
       playLab(L, 307, 25, 'motion')
       let r = 5
-      if (brand.demo) {
-        const d = brand.demo
-        L.head(d.title, 24, RY(5)).tx(md(d.text), 24, RY(5) + 74.4, 259)
-        FLOWS.forEach((_, k) => flowLab(L, k, 24, [RY(6), RY(6) + 74.4, RY(7)][k]!, 259))
-        watchBtn(L, 24, RY(7) + 74.4, 259)
-          .tx(demoNote(d.note), 24, RY(8), 259)
-          .mount('', 307, RY(5), 1108, 568, { alt: d.alt, live: 'webbie-flows' })
-        r = 9
-      }
       brand.gallery.forEach((im, k) => {
         const [col, span] = GALLERY[k % GALLERY.length]!
         img(im, 24 + col * 283, RY(r), span * 283 - 24, 420)
@@ -220,6 +198,7 @@ export function projectPage(
       }
     }
     L.height = 1800 + dy
+    if (brand?.note) L.tx(`<span class="cap">${md(brand.note)}</span>`, 24, 1578 + dy, 259)
     L.head('Next project', 24, 1504 + dy)
       .add('text', 307, 1506 + dy, 259, undefined, {
         html: nameOf(next),
@@ -246,17 +225,9 @@ export function projectPage(
       L.head('Story', 24, 468, 246).tx(md(brand.story).replace('\n', '<br>'), 294, 468, 516)
       playLab(L, 24, 542.4, 'motion')
       let r = 4
-      if (brand.demo) {
-        const d = brand.demo
-        L.head(d.title, 24, RY(4), 246).tx(md(d.text), 294, RY(4), 516)
-        FLOWS.forEach((_, k) => flowLab(L, k, [24, 294, 564][k]!, RY(4) + 74.4, 246))
-        L.mount('', 24, RY(5), 786, 568, { alt: d.alt, live: 'webbie-flows' })
-        watchBtn(L, 24, RY(9), 246).tx(demoNote(d.note), 294, RY(9), 516)
-        r = 10
-      }
       for (const im of brand.gallery) {
         // closer to square: four rows instead of three
-        const rows = !im.video && ratio(im.src) < 1.5 ? 4 : 3
+        const rows = im.demo || (!im.video && ratio(im.src) < 1.5) ? 4 : 3
         img(im, 24, RY(r), 786, rows * 148 - 24)
         r += rows
       }
@@ -301,6 +272,7 @@ export function projectPage(
       }
     }
     L.height = 1504 + dy
+    if (brand?.note) L.tx(`<span class="cap">${md(brand.note)}</span>`, 24, 1282.4 + dy, 246)
     L.head('Next project', 24, 1208 + dy, 246)
       .add('text', 294, 1210 + dy, 246, undefined, {
         html: nameOf(next),
@@ -343,27 +315,11 @@ export function projectPage(
       playLab(L, 203, headY, 'motion')
       L.tx(md(brand.story).replace('\n', '<br>'), 16, y, 358)
       y = step(y, txN(brand.story, 358, P_BODY) + 1)
-      if (brand.demo) {
-        const d = brand.demo
-        head(d.title)
-        L.tx(md(d.text), 16, y, 358)
-        y = step(y, txN(d.text, 358, P_BODY) + 1)
-        FLOWS.forEach((_, k) => {
-          flowLab(L, k, 16, y, 358)
-          y = step(y, 3)
-        })
-        y = at(y)
-        L.mount('', 16, y, 358, 716, { alt: d.alt, live: 'webbie-flows' })
-        y = step(at(y + 716))
-        watchBtn(L, 16, y, 358)
-        y = step(y, 3)
-        L.tx(demoNote(d.note), 16, y, 358)
-        y = step(y, txN(`${d.note} Photo credits`, 358, '500 13px "Hanken Grotesk"'))
-        y = at(step(y))
-      }
       for (const im of brand.gallery) {
-        img(im, 16, y, 358, 272)
-        y = step(at(y + 272))
+        // a demo is a phone screen here, so people can use it
+        const h = im.demo ? 716 : 272
+        img(im, 16, y, 358, h)
+        y = step(at(y + h))
       }
     } else {
       L.btn('Read the full case', 16, y, 171, { a: 'case' })
@@ -421,6 +377,7 @@ export function projectPage(
     L.btn(`Open ${next.title}`, 16, ns, 171, { to: `/work/${next.slug}` })
     y = step(Math.max(step(ns, 2), at(y + 124)), 2)
     L.links(281, [y, step(y, 2), step(y, 4)], site)
+    if (brand?.note) L.tx(`<span class="cap">${md(brand.note)}</span>`, 16, y, 240)
     L.height = Math.ceil(step(y, 4) + 49.6 + 48)
   }
   return L

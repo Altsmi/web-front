@@ -154,6 +154,7 @@ const cls = computed(() => [it.value.cls, act.value ? 'act' : ''])
       :h="it.h ?? it.w"
       :alt="it.alt"
       :active="!covered"
+      :demo="it.demo"
     />
     <LoopVideo
       v-else-if="it.video"

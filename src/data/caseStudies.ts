@@ -20,6 +20,8 @@ export interface CaseImage {
   /** Plays a muted looping video instead of the image, with `src` as its poster. Add #t=2 to
    * start at 2 seconds, so the poster and the first frame match. */
   video?: string
+  /** Shows this Webbie flow as a clickable demo instead of a picture. */
+  demo?: string
 }
 
 export interface CaseSection {
@@ -97,8 +99,8 @@ export interface CaseStudy {
    */
   brand?: {
     story: string
-    /** A clickable demo shown first, above the pictures. */
-    demo?: { title: string; text: string; note: string; alt: string }
+    /** Small print at the end of the page. */
+    note?: string
     gallery: CaseImage[]
   }
   sections: CaseSection[]
@@ -121,6 +123,9 @@ const wb = (name: string, alt: string): CaseImage => ({
   src: `/projects/webbie/wb-${name}.webp`,
   alt,
 })
+
+/** A clickable Webbie flow in a picture slot. */
+const wbDemo = (demo: string, alt: string): CaseImage => ({ src: '', alt, demo })
 
 /** A Ninox picture. */
 const nx = (name: string, alt: string): CaseImage => ({
@@ -937,22 +942,21 @@ export const caseStudies: CaseStudy[] = [
     brand: {
       story:
         'You’ve changed, but your old posts haven’t. So Webbie finds them by what they say, even when a friend only calls you “kitty”, and asks if it’s you. Then it blacks them out, like its logo.\n**Nothing is deleted before your copy is saved.**',
-      demo: {
-        title: 'Try Webbie',
-        text: 'Pick a flow, then click the yellow button in the browser.',
-        note: 'A concept. Every account is invented, and it’s not made with or by X or WhatsApp.',
-        alt: 'Clickable demo of Webbie on X and WhatsApp',
-      },
+      note: 'A concept. Every account is invented, and it’s not made with or by X or WhatsApp.',
       gallery: [
         wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
+        wbDemo('replies', 'Clickable demo: delete old replies on X and keep a copy'),
         wb(
           'flow',
           'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
         ),
-        wb('laptop', 'Webbie on a laptop, marking three Google results that are about you'),
         wb('poster', 'A poster with a blacked-out post and the line You can take it back now'),
         wb('logo', 'The Webbie logo above its three colours: yellow, black and light grey'),
+        wbDemo('bots', 'Clickable demo: cross out likely bots under a post on X'),
+        wbDemo('chat', 'Clickable demo: take back messages in a WhatsApp group'),
         wb('gone', 'Replies blacked out on X, next to the copy you keep'),
+        wb('check', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
+        wb('laptop', 'Webbie on a laptop, marking three Google results that are about you'),
       ],
     },
     sections: [],

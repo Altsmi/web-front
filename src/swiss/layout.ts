@@ -32,9 +32,9 @@ export const RY = (r: number) => 24 + 148 * r
 export type Act =
   | { to: string }
   | { href: string; ext?: boolean }
-  | { a: 'case' | 'close' | 'prev' | 'next' | 'mail' | 'play' | 'watch' }
+  | { a: 'case' | 'close' | 'prev' | 'next' | 'mail' | 'play' }
   | { a: 'img' | 'thumb'; i: number }
-  | { a: 'filter' | 'flow'; f: string }
+  | { a: 'filter'; f: string }
 
 export type Kind =
   | 'head'
@@ -66,6 +66,8 @@ export interface Item {
   video?: string
   /** Draws this project's live banner in place of the picture. */
   live?: LiveBanner
+  /** Which flow a clickable demo shows. */
+  demo?: string
   alt?: string
   cover?: boolean
   edge?: string
