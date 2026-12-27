@@ -941,7 +941,7 @@ export const caseStudies: CaseStudy[] = [
     },
     role: 'Designer',
     timeline: '2 weeks',
-    tools: ['[Add your tools]'],
+    tools: ['Figma', 'Photoshop', 'Illustrator'],
     platform: 'Web add-on',
     brand: {
       story:
