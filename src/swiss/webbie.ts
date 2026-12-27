@@ -129,18 +129,18 @@ export const shove: Scene = {
 
 /* ---- the banner: the same six posts hide three messages ---- */
 const WALL = [
-  'You and I were so young then',
-  'nobody can dance like me, sorry',
-  'please take my number off this',
-  'I said it and I was wrong',
-  'never going back to that party',
-  'my ex is typing right now',
+  'You owe me a sandwich, Greg',
+  'nobody can sing like me, sorry',
+  'about to take a nap at my desk',
+  'so can my mom and it hurts',
+  'never going back to that gym',
+  'my boss can see this now',
 ].map((s) => s.split(' '))
-/** The words each message keeps, by row. */
+/** The words each message keeps, by row: my boss can see this / so can my mom / You can take it back now. */
 const KEEP: number[][][] = [
-  [[0, 3, 4, 5], [], [], [], [], []],
-  [[], [], [], [4, 5, 6], [], []],
-  [[0], [1], [1], [2], [2], [5]],
+  [[], [], [], [], [], [0, 1, 2, 3, 4]],
+  [[], [], [], [0, 1, 2, 3], [], []],
+  [[0], [1], [2], [5], [2], [5]],
 ]
 /** When the bars start to close on each message, and when its words are marked. */
 const CLOSE = [1, 3.9, 6.2]
@@ -317,6 +317,9 @@ export const confessions: Scene = {
   },
 }
 
+/** One clock per scene, so every copy of a tile in the endless mosaic shows the same moment. */
+const clocks = new Map<Scene, { t: number; last: number }>()
+
 /**
  * Plays a scene on a canvas while `on` is true and the canvas is on screen, and holds the frame
  * when it stops. Starts on the still frame for people who ask for less motion.
@@ -327,8 +330,8 @@ export function useLoop(
   on: () => boolean,
 ) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-  let t = calm ? scene.still : 0
-  let last = 0
+  const clock = clocks.get(scene) ?? { t: calm ? scene.still : 0, last: 0 }
+  clocks.set(scene, clock)
   let raf = 0
   let seen = false
   let ready = false
@@ -348,17 +351,19 @@ export function useLoop(
       c.translate((scene.w - scene.w * s) / 2, (h - scene.h * s) / 2)
       c.scale(s, s)
     }
-    scene.draw(c, t, h)
+    scene.draw(c, clock.t, h)
   }
   function tick(now: number) {
-    if (last) t = (t + Math.min(0.1, (now - last) / 1000)) % scene.loop
-    last = now
+    // several copies can run in one frame: only the first moves the clock
+    if (now > clock.last) {
+      if (clock.last) clock.t = (clock.t + Math.min(0.05, (now - clock.last) / 1000)) % scene.loop
+      clock.last = now
+    }
     paint()
     raf = requestAnimationFrame(tick)
   }
   function sync() {
     cancelAnimationFrame(raf)
-    last = 0
     if (ready && seen && on()) raf = requestAnimationFrame(tick)
     else paint()
   }
