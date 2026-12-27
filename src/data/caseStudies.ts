@@ -940,7 +940,7 @@ export const caseStudies: CaseStudy[] = [
       label: 'nothing is deleted before your copy is saved',
     },
     role: 'Designer',
-    timeline: '[Add your time]',
+    timeline: '2 weeks',
     tools: ['[Add your tools]'],
     platform: 'Web add-on',
     brand: {
