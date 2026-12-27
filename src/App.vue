@@ -46,9 +46,12 @@ function caseImages(c: CaseStudy) {
   }
   if (c.brand) {
     // the pictures speak for themselves: no text on them
-    return c.brand.gallery
-      .filter((im) => !im.demo)
-      .map((im) => ({ m: im.src, t: im.src, alt: im.alt, v: im.video }))
+    return c.brand.gallery.map((im) => ({
+      m: im.src,
+      t: im.src,
+      alt: im.alt,
+      v: (mode.value === 'p' && im.videoPhone) || im.video,
+    }))
   }
   // the banner is the page's cover, not one of the pictures
   if (!c.liveBanner) seen.add((c.banner ?? c.hero).src)

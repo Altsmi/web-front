@@ -363,6 +363,10 @@ export const imageMeta: Record<string, [number, number, string]> = {
   '/projects/not-telling/nt-wf-win@1.32.webp': [2000, 1520, '#e0e8f8'],
   '/projects/not-telling/nt-wf-win@1.87.webp': [2000, 1069, '#e0e8f8'],
   '/projects/not-telling/nt-wf-win@1.96.webp': [2000, 1018, '#e0e8f8'],
+  '/projects/webbie/wb-bots.webp': [1652, 840, '#f8f8f8'],
+  '/projects/webbie/wb-bots@1.32.webp': [1064, 798, '#f8f8f8'],
+  '/projects/webbie/wb-chat.webp': [1652, 840, '#d8e0e0'],
+  '/projects/webbie/wb-chat@1.32.webp': [1064, 798, '#f8f8f8'],
   '/projects/webbie/wb-check.webp': [1300, 1007, '#101010'],
   '/projects/webbie/wb-check@1.32.webp': [1300, 988, '#101010'],
   '/projects/webbie/wb-check@1.38.webp': [1300, 939, '#101010'],
@@ -386,5 +390,7 @@ export const imageMeta: Record<string, [number, number, string]> = {
   '/projects/webbie/wb-poster.webp': [1300, 1007, '#101010'],
   '/projects/webbie/wb-poster@1.32.webp': [1300, 988, '#101010'],
   '/projects/webbie/wb-poster@1.38.webp': [1300, 939, '#101010'],
+  '/projects/webbie/wb-replies.webp': [1652, 840, '#f8f8f8'],
+  '/projects/webbie/wb-replies@1.32.webp': [1064, 798, '#f8f8f8'],
   '/projects/webbie/wb-tile.webp': [800, 800, '#f8e030'],
 }

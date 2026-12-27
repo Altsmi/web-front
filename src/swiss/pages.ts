@@ -136,10 +136,9 @@ export function projectPage(
   const img = (im: CaseImage | undefined, x: number, y: number, w: number, h: number) =>
     im &&
     L.mount(im.src, x, y, w, h, {
-      ...(im.demo && { live: 'webbie-flows', demo: im.demo }),
       alt: im.alt,
-      act: im.demo ? undefined : { a: 'img', i: previewIdx(im.src) },
-      video: im.video,
+      act: { a: 'img', i: previewIdx(im.src) },
+      video: (mode === 'p' && im.videoPhone) || im.video,
     })
   const brand = c.brand
   const story = c.story ?? [c.summary]
@@ -227,7 +226,7 @@ export function projectPage(
       let r = 4
       for (const im of brand.gallery) {
         // closer to square: four rows instead of three
-        const rows = im.demo || (!im.video && ratio(im.src) < 1.5) ? 4 : 3
+        const rows = !im.video && ratio(im.src) < 1.5 ? 4 : 3
         img(im, 24, RY(r), 786, rows * 148 - 24)
         r += rows
       }
@@ -316,10 +315,8 @@ export function projectPage(
       L.tx(md(brand.story).replace('\n', '<br>'), 16, y, 358)
       y = step(y, txN(brand.story, 358, P_BODY) + 1)
       for (const im of brand.gallery) {
-        // a demo is a phone screen here, so people can use it
-        const h = im.demo ? 716 : 272
-        img(im, 16, y, 358, h)
-        y = step(at(y + h))
+        img(im, 16, y, 358, 272)
+        y = step(at(y + 272))
       }
     } else {
       L.btn('Read the full case', 16, y, 171, { a: 'case' })

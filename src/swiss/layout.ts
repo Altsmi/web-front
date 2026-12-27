@@ -49,7 +49,7 @@ export type Kind =
   | 'lbimg'
 
 /** Projects whose banner is drawn live (see BANNERS in SwissItem.vue). */
-export type LiveBanner = 'brew' | 'ninox' | 'not-telling' | 'webbie' | 'webbie-flows'
+export type LiveBanner = 'brew' | 'ninox' | 'not-telling' | 'webbie'
 
 export interface Item {
   kind: Kind
@@ -66,8 +66,6 @@ export interface Item {
   video?: string
   /** Draws this project's live banner in place of the picture. */
   live?: LiveBanner
-  /** Which flow a clickable demo shows. */
-  demo?: string
   alt?: string
   cover?: boolean
   edge?: string

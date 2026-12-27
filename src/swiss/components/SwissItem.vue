@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import type { Act, Item } from '../layout'
+import { ratio, type Act, type Item } from '../layout'
 import BrewBanner from './BrewBanner.vue'
 import LoopVideo from './LoopVideo.vue'
 import NinoxBanner from './NinoxBanner.vue'
 import NotTellingBanner from './NotTellingBanner.vue'
 import WebbieBanner from './WebbieBanner.vue'
-import WebbieFlows from './WebbieFlows.vue'
 
 /**
  * One strip, text block, button or image mount on the grid. Its markup comes from the site's
@@ -22,7 +21,6 @@ const BANNERS = {
   ninox: NinoxBanner,
   'not-telling': NotTellingBanner,
   webbie: WebbieBanner,
-  'webbie-flows': WebbieFlows,
 }
 
 const it = computed(() => props.item)
@@ -154,10 +152,10 @@ const cls = computed(() => [it.value.cls, act.value ? 'act' : ''])
       :h="it.h ?? it.w"
       :alt="it.alt"
       :active="!covered"
-      :demo="it.demo"
     />
     <LoopVideo
       v-else-if="it.video"
+      :class="{ wide: ratio(it.src ?? '') > 1.6 }"
       :active="!covered"
       :src="it.video"
       :poster="it.src ?? ''"
