@@ -370,6 +370,13 @@ b {
   max-width: none;
   transform: translateX(-50%);
 }
+/* a filmed browser window: the whole window shows */
+.m video.wide {
+  width: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: top;
+}
 .m.cover img {
   object-fit: cover;
   object-position: var(--focus, center);

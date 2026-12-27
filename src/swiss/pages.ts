@@ -26,6 +26,10 @@ import {
 /** Which live banner a case has, if any. */
 const liveBanner = (c: CaseStudy) => (c.liveBanner ? (c.slug as LiveBanner) : undefined)
 
+/** The cut of a video that has the shape of this screen's slot. */
+export const clipFor = (mode: Mode, im: CaseImage) =>
+  (mode === 'p' && im.videoPhone) || (mode === 't' && im.videoTablet) || im.video
+
 const nameHTML = `<div class="disp name">Illya<br>Shpylka</div>`
 const introHTML = `<p class="lb strong">${md(site.role)}</p><p class="intro">I create brands and marketing materials for small companies, then an app or website to reach even more&nbsp;people.</p>`
 
@@ -138,7 +142,7 @@ export function projectPage(
     L.mount(im.src, x, y, w, h, {
       alt: im.alt,
       act: { a: 'img', i: previewIdx(im.src) },
-      video: im.video,
+      video: clipFor(mode, im),
     })
   const brand = c.brand
   const story = c.story ?? [c.summary]
@@ -197,6 +201,7 @@ export function projectPage(
       }
     }
     L.height = 1800 + dy
+    if (brand?.note) L.tx(`<span class="cap">${md(brand.note)}</span>`, 24, 1578 + dy, 259)
     L.head('Next project', 24, 1504 + dy)
       .add('text', 307, 1506 + dy, 259, undefined, {
         html: nameOf(next),
@@ -270,6 +275,7 @@ export function projectPage(
       }
     }
     L.height = 1504 + dy
+    if (brand?.note) L.tx(`<span class="cap">${md(brand.note)}</span>`, 24, 1282.4 + dy, 246)
     L.head('Next project', 24, 1208 + dy, 246)
       .add('text', 294, 1210 + dy, 246, undefined, {
         html: nameOf(next),
@@ -372,6 +378,7 @@ export function projectPage(
     L.btn(`Open ${next.title}`, 16, ns, 171, { to: `/work/${next.slug}` })
     y = step(Math.max(step(ns, 2), at(y + 124)), 2)
     L.links(281, [y, step(y, 2), step(y, 4)], site)
+    if (brand?.note) L.tx(`<span class="cap">${md(brand.note)}</span>`, 16, y, 240)
     L.height = Math.ceil(step(y, 4) + 49.6 + 48)
   }
   return L

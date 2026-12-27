@@ -20,6 +20,10 @@ export interface CaseImage {
   /** Plays a muted looping video instead of the image, with `src` as its poster. Add #t=2 to
    * start at 2 seconds, so the poster and the first frame match. */
   video?: string
+  /** The same video filmed closer, for phones. */
+  videoPhone?: string
+  /** The same video in the shape of the full-width tablet slot. */
+  videoTablet?: string
 }
 
 export interface CaseSection {
@@ -95,7 +99,12 @@ export interface CaseStudy {
    * Makes this an image-first page: a short brief, then every picture on the page, with no full
    * case to open. The story fills its box (8 lines on desktop) and runs story, approach, result, with the result on a line of its own. The sections stay in the file but are not shown.
    */
-  brand?: { story: string; gallery: CaseImage[] }
+  brand?: {
+    story: string
+    /** Small print at the end of the page. */
+    note?: string
+    gallery: CaseImage[]
+  }
   sections: CaseSection[]
 }
 
@@ -109,6 +118,20 @@ const brew = (name: string, alt: string): CaseImage => ({
 const nt = (name: string, alt: string): CaseImage => ({
   src: `/projects/not-telling/nt-${name}.webp`,
   alt,
+})
+
+/** A Webbie picture. */
+const wb = (name: string, alt: string): CaseImage => ({
+  src: `/projects/webbie/wb-${name}.webp`,
+  alt,
+})
+
+/** A Webbie flow on a real page: a wide video, one for tablets and a closer one for phones. */
+const wbFlow = (name: string, alt: string): CaseImage => ({
+  ...wb(name, alt),
+  video: `/projects/webbie/wb-${name}.mp4`,
+  videoPhone: `/projects/webbie/wb-${name}-phone.mp4`,
+  videoTablet: `/projects/webbie/wb-${name}-tablet.mp4`,
 })
 
 /** A Ninox picture. */
@@ -902,6 +925,60 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
     ],
+  },
+  {
+    slug: 'webbie',
+    title: 'Webbie',
+    kind: 'Branding and UX/UI design',
+    hero: wb('hero', 'Webbie on a laptop, marking three Google results that are about you'),
+    liveBanner:
+      'A wall of old posts. Black bars cover them until a few words are left: my boss can see all this, then and so can my mom too, then You can take it back now',
+    card: wb('tile', 'The Webbie logo: five black bars on yellow, the top one with two eyes'),
+    summary: 'A browser add-on that finds your old posts, saves you a copy and takes them down.',
+    problem: 'Old posts stay online long after you’ve changed.',
+    result: 'A brand and a browser add-on that cleans up your own history.',
+    outcome: {
+      heading: 'The promise',
+      value: 'Copy first',
+      label: 'nothing is deleted before your copy is saved',
+    },
+    role: 'Designer',
+    timeline: '2 weeks',
+    tools: ['Figma', 'Photoshop', 'Illustrator'],
+    platform: 'Web add-on',
+    brand: {
+      story:
+        'Time changes us, but not our internet past. Webbie uses context to find old posts, messages and people mentioning you, even if they never use your name, and helps you delete them.\n**Nothing is deleted before your copy is saved.**',
+      note: 'A concept. Every account is invented, and it’s not made with or by X, WhatsApp or Instagram.',
+      gallery: [
+        wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
+        wbFlow(
+          'replies-loop',
+          'Webbie finds four old replies on X, deletes three and keeps a copy',
+        ),
+        wb(
+          'flow',
+          'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
+        ),
+        wb('poster', 'A poster with a blacked-out post and the line You can take it back now'),
+        wb('logo', 'The Webbie logo above its three colours: yellow, black and light grey'),
+        wbFlow(
+          'bots-loop',
+          'Webbie marks two likely bots under a post on X, then crosses them out',
+        ),
+        wbFlow(
+          'chat-loop',
+          'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
+        ),
+        wbFlow(
+          'reel-loop',
+          'An Instagram reel ad: an old post gets blacked out, then the bars become the Webbie logo',
+        ),
+        wb('check', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
+        wb('laptop', 'Webbie on a laptop, marking three Google results that are about you'),
+      ],
+    },
+    sections: [],
   },
 ]
 

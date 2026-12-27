@@ -7,6 +7,7 @@ import BrewTile from './BrewTile.vue'
 import NinoxTile from './NinoxTile.vue'
 import NotTellingTile from './NotTellingTile.vue'
 import SoonTile from './SoonTile.vue'
+import WebbieTile from './WebbieTile.vue'
 
 /**
  * All work as an endless masonry that drifts upward. Images are never cropped: each tile takes its
@@ -66,7 +67,15 @@ const layout = computed(() => {
     const y = BOX + GAP - (4 - row) * 148
     cols.push({ left, w, period: 0, tiles: [{ it, x: 0, y, w, h: rows * 148 - GAP }] })
   }
-  if (props.filter === 'case' && ready.length === 3 && !soon.length) {
+  if (props.filter === 'case' && ready.length === 4 && !soon.length) {
+    // a square and a wide case, then the same pair turned around
+    const [a, b, w, n] = ready.map((o) => o.it) as [WorkTile, WorkTile, WorkTile, WorkTile]
+    const last = COLX.length - 1
+    put(a, 0, 1, 0, 2)
+    put(b, 1, last, 0, 2)
+    put(n, 0, last, 2, 2)
+    put(w, last, 1, 2, 2)
+  } else if (props.filter === 'case' && ready.length === 3 && !soon.length) {
     const [a, b, n] = ready.map((o) => o.it) as [WorkTile, WorkTile, WorkTile]
     // the first case keeps its square shape, the second fills the rest of its row, the third runs
     // the full width below
@@ -317,6 +326,7 @@ function open(t: WorkTile) {
           :running="running"
         />
         <NotTellingTile v-else-if="t.it.live === 'not-telling'" :wide="t.w > t.h * 1.2" />
+        <WebbieTile v-else-if="t.it.live === 'webbie'" :running="running" />
         <SoonTile v-else-if="t.it.soon" :mark="t.it.soon" :wide="t.w > t.h * 1.2" />
         <img v-else :src="fitTo(t.it.thumb, t.w, t.h)" alt="" loading="lazy" decoding="async" />
         <span class="g lab tag"

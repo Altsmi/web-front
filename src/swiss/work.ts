@@ -3,7 +3,7 @@ import { caseStudies } from '@/data/caseStudies'
 import { designProjects, thumbOf } from '@/data/designProjects'
 
 /** Cases with their own moving tile. */
-const LIVE = ['brew', 'ninox', 'not-telling'] as const
+const LIVE = ['brew', 'ninox', 'not-telling', 'webbie'] as const
 
 /** 'case' is a full project: branding, UX/UI or both. 'graphic' is a print piece. */
 export type Kind = 'case' | 'graphic'
@@ -23,7 +23,7 @@ export interface WorkTile {
   /** The filter it shows under. */
   kind: Kind
   thumb: string
-  /** Drawn live by BrewTile, NinoxTile or NotTellingTile instead of the still thumb. */
+  /** Drawn live by BrewTile, NinoxTile, NotTellingTile or WebbieTile instead of the still thumb. */
   live?: (typeof LIVE)[number]
   /** Still in progress: drawn by SoonTile, square, and not a link. */
   soon?: 'arcane' | 'swift'
@@ -56,6 +56,7 @@ const first = [
   'brew',
   'arcane-branding',
   'not-telling',
+  'webbie',
   'ninox',
   'swift_branding',
   'solaris-poster',

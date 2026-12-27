@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource-variable/wix-madefor-display": "^6.0.0",
     "@fontsource/hanken-grotesk": "^5.3.1",
     "vue": "^3.5.38",
     "vue-router": "^5.1.0"
