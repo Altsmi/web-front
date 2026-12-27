@@ -9,6 +9,7 @@ import { MOS, aboutPage, casePanel, homePage, lightboxPage, projectPage } from '
 import { mode, vh, vw } from '@/swiss/viewport'
 import { unreveal } from '@/swiss/dom'
 import { playing } from '@/swiss/playback'
+import { flow, watchAsked } from '@/swiss/webbieFlows'
 import LoopVideo from '@/swiss/components/LoopVideo.vue'
 import PageStage from '@/swiss/components/PageStage.vue'
 import WorkMosaic from '@/swiss/components/WorkMosaic.vue'
@@ -46,12 +47,7 @@ function caseImages(c: CaseStudy) {
   }
   if (c.brand) {
     // the pictures speak for themselves: no text on them
-    return c.brand.gallery.map((im) => ({
-      m: im.src,
-      t: im.src,
-      alt: im.alt,
-      v: (mode.value === 'p' && im.videoPhone) || im.video,
-    }))
+    return c.brand.gallery.map((im) => ({ m: im.src, t: im.src, alt: im.alt, v: im.video }))
   }
   // the banner is the page's cover, not one of the pictures
   if (!c.liveBanner) seen.add((c.banner ?? c.hero).src)
@@ -258,6 +254,12 @@ function onAct(a: Act) {
         break
       case 'filter':
         filter.value = a.f
+        break
+      case 'flow':
+        flow.value = a.f
+        break
+      case 'watch':
+        watchAsked.value++
         break
     }
   }

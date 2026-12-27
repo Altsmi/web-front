@@ -32,9 +32,9 @@ export const RY = (r: number) => 24 + 148 * r
 export type Act =
   | { to: string }
   | { href: string; ext?: boolean }
-  | { a: 'case' | 'close' | 'prev' | 'next' | 'mail' | 'play' }
+  | { a: 'case' | 'close' | 'prev' | 'next' | 'mail' | 'play' | 'watch' }
   | { a: 'img' | 'thumb'; i: number }
-  | { a: 'filter'; f: string }
+  | { a: 'filter' | 'flow'; f: string }
 
 export type Kind =
   | 'head'
@@ -49,7 +49,7 @@ export type Kind =
   | 'lbimg'
 
 /** Projects whose banner is drawn live (see BANNERS in SwissItem.vue). */
-export type LiveBanner = 'brew' | 'ninox' | 'not-telling' | 'webbie'
+export type LiveBanner = 'brew' | 'ninox' | 'not-telling' | 'webbie' | 'webbie-flows'
 
 export interface Item {
   kind: Kind

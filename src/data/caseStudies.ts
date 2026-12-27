@@ -20,8 +20,6 @@ export interface CaseImage {
   /** Plays a muted looping video instead of the image, with `src` as its poster. Add #t=2 to
    * start at 2 seconds, so the poster and the first frame match. */
   video?: string
-  /** The same video filmed closer, for phones. */
-  videoPhone?: string
 }
 
 export interface CaseSection {
@@ -97,7 +95,12 @@ export interface CaseStudy {
    * Makes this an image-first page: a short brief, then every picture on the page, with no full
    * case to open. The story fills its box (8 lines on desktop) and runs story, approach, result, with the result on a line of its own. The sections stay in the file but are not shown.
    */
-  brand?: { story: string; gallery: CaseImage[] }
+  brand?: {
+    story: string
+    /** A clickable demo shown first, above the pictures. */
+    demo?: { title: string; text: string; note: string; alt: string }
+    gallery: CaseImage[]
+  }
   sections: CaseSection[]
 }
 
@@ -117,13 +120,6 @@ const nt = (name: string, alt: string): CaseImage => ({
 const wb = (name: string, alt: string): CaseImage => ({
   src: `/projects/webbie/wb-${name}.webp`,
   alt,
-})
-
-/** A Webbie flow on a real page: a wide video, and a closer one for phones. */
-const wbFlow = (name: string, alt: string): CaseImage => ({
-  ...wb(name, alt),
-  video: `/projects/webbie/wb-${name}.mp4`,
-  videoPhone: `/projects/webbie/wb-${name}-phone.mp4`,
 })
 
 /** A Ninox picture. */
@@ -941,23 +937,22 @@ export const caseStudies: CaseStudy[] = [
     brand: {
       story:
         'You’ve changed, but your old posts haven’t. So Webbie finds them by what they say, even when a friend only calls you “kitty”, and asks if it’s you. Then it blacks them out, like its logo.\n**Nothing is deleted before your copy is saved.**',
+      demo: {
+        title: 'Try Webbie',
+        text: 'Pick a flow, then click the yellow button in the browser.',
+        note: 'A concept. Every account is invented, and it’s not made with or by X or WhatsApp.',
+        alt: 'Clickable demo of Webbie on X and WhatsApp',
+      },
       gallery: [
         wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
-        wbFlow('replies', 'Webbie finds four old replies on X, deletes three and keeps a copy'),
         wb(
           'flow',
           'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
         ),
-        wb('poster', 'A poster with a blacked-out post and the line You can take it back now'),
-        wb('gone', 'Replies blacked out on X, next to the copy you keep'),
-        wbFlow('bots', 'Webbie marks two likely bots under a post on X, then crosses them out'),
-        wbFlow(
-          'chat',
-          'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
-        ),
-        wb('logo', 'The Webbie logo above its three colours: yellow, black and light grey'),
-        wb('check', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
         wb('laptop', 'Webbie on a laptop, marking three Google results that are about you'),
+        wb('poster', 'A poster with a blacked-out post and the line You can take it back now'),
+        wb('logo', 'The Webbie logo above its three colours: yellow, black and light grey'),
+        wb('gone', 'Replies blacked out on X, next to the copy you keep'),
       ],
     },
     sections: [],

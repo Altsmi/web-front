@@ -1,0 +1,8 @@
+Photos from the Open Images set.
+cat.jpg: "Copperfield" by Eli Christman, https://www.flickr.com/photos/gammaman/6367529499, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), cropped
+cover.jpg: "My Okinawa Trip / 沖縄旅行" by Yusuke Umezawa, https://www.flickr.com/photos/umezy12/8573802600, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), cropped
+hana.jpg: "Mother's Day Coffee" by SurFeRGiRL30, https://www.flickr.com/photos/surfergirl30/5700089665, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), cropped
+tomas.jpg: "Dog Park" by dave.see, https://www.flickr.com/photos/dave_see/5652496789, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), cropped
+jonah.jpg: "National Bonsai & Penjing Museum" by William Neuheisel, https://www.flickr.com/photos/wneuheisel/15730143342, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), cropped
+ingrid.jpg: "Retrato" by Cesar Hugo STORERO, https://www.flickr.com/photos/hugostorero/15986552764, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), cropped
+bruno.jpg: "Водонапорная башня / Water tower" by Alexander Ulyanov, https://www.flickr.com/photos/127234558@N06/17540582108, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), cropped
