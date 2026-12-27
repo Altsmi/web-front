@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import type { Act, Item } from '../layout'
+import { ratio, type Act, type Item } from '../layout'
 import BrewBanner from './BrewBanner.vue'
 import LoopVideo from './LoopVideo.vue'
 import NinoxBanner from './NinoxBanner.vue'
@@ -155,6 +155,7 @@ const cls = computed(() => [it.value.cls, act.value ? 'act' : ''])
     />
     <LoopVideo
       v-else-if="it.video"
+      :class="{ wide: ratio(it.src ?? '') > 1.6 }"
       :active="!covered"
       :src="it.video"
       :poster="it.src ?? ''"

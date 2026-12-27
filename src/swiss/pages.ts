@@ -138,7 +138,7 @@ export function projectPage(
     L.mount(im.src, x, y, w, h, {
       alt: im.alt,
       act: { a: 'img', i: previewIdx(im.src) },
-      video: im.video,
+      video: (mode === 'p' && im.videoPhone) || im.video,
     })
   const brand = c.brand
   const story = c.story ?? [c.summary]

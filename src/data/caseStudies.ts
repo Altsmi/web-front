@@ -20,6 +20,8 @@ export interface CaseImage {
   /** Plays a muted looping video instead of the image, with `src` as its poster. Add #t=2 to
    * start at 2 seconds, so the poster and the first frame match. */
   video?: string
+  /** The same video filmed closer, for phones. */
+  videoPhone?: string
 }
 
 export interface CaseSection {
@@ -115,6 +117,13 @@ const nt = (name: string, alt: string): CaseImage => ({
 const wb = (name: string, alt: string): CaseImage => ({
   src: `/projects/webbie/wb-${name}.webp`,
   alt,
+})
+
+/** A Webbie flow on a real page: a wide video, and a closer one for phones. */
+const wbFlow = (name: string, alt: string): CaseImage => ({
+  ...wb(name, alt),
+  video: `/projects/webbie/wb-${name}.mp4`,
+  videoPhone: `/projects/webbie/wb-${name}-phone.mp4`,
 })
 
 /** A Ninox picture. */
@@ -915,7 +924,7 @@ export const caseStudies: CaseStudy[] = [
     kind: 'Branding and UX/UI design',
     hero: wb('hero', 'Webbie on a laptop, marking three Google results that are about you'),
     liveBanner:
-      'A wall of old posts. Black bars cover them until a few words are left: My boss can see this, then So can my mom, then You can take it back now',
+      'A wall of old posts. Black bars cover them until a few words are left: my boss can see all this, then and so can my mom too, then You can take it back now',
     card: wb('tile', 'The Webbie logo: five black bars on yellow, the top one with two eyes'),
     summary: 'A browser add-on that finds your old posts, saves you a copy and takes them down.',
     problem: 'Old posts stay online long after you’ve changed.',
@@ -933,31 +942,22 @@ export const caseStudies: CaseStudy[] = [
       story:
         'You’ve changed, but your old posts haven’t. So Webbie finds them by what they say, even when a friend only calls you “kitty”, and asks if it’s you. Then it blacks them out, like its logo.\n**Nothing is deleted before your copy is saved.**',
       gallery: [
-        {
-          ...wb('replies', 'Webbie finds four old replies on X, deletes three and keeps a copy'),
-          video: '/projects/webbie/wb-replies.mp4',
-        },
+        wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
+        wbFlow('replies', 'Webbie finds four old replies on X, deletes three and keeps a copy'),
         wb(
           'flow',
           'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
         ),
-        wb('laptop', 'Webbie on a laptop, marking three Google results that are about you'),
-        {
-          ...wb('bots', 'Webbie marks two likely bots under a post on X, then crosses them out'),
-          video: '/projects/webbie/wb-bots.mp4',
-        },
-        {
-          ...wb(
-            'chat',
-            'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
-          ),
-          video: '/projects/webbie/wb-chat.mp4',
-        },
-        wb('check', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
-        wb('gone', 'The posts are blacked out online, next to the copy you keep'),
-        wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
         wb('poster', 'A poster with a blacked-out post and the line You can take it back now'),
+        wb('gone', 'Replies blacked out on X, next to the copy you keep'),
+        wbFlow('bots', 'Webbie marks two likely bots under a post on X, then crosses them out'),
+        wbFlow(
+          'chat',
+          'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
+        ),
         wb('logo', 'The Webbie logo above its three colours: yellow, black and light grey'),
+        wb('check', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
+        wb('laptop', 'Webbie on a laptop, marking three Google results that are about you'),
       ],
     },
     sections: [],

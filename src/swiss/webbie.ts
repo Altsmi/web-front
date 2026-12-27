@@ -129,22 +129,22 @@ export const shove: Scene = {
 
 /* ---- the banner: the same six posts hide three messages ---- */
 const WALL = [
-  'You owe me a sandwich, Greg',
-  'nobody can sing like me, sorry',
-  'about to take a nap at my desk',
-  'so can my mom and it hurts',
-  'never going back to that gym',
-  'my boss can see this now',
+  'You and my ex look happy',
+  'my boss can dance so badly',
+  'I can take it from here, Greg',
+  'my cat did not see it coming',
+  'mom wants all pans back today',
+  'this is too much cake for now',
 ].map((s) => s.split(' '))
-/** The words each message keeps, by row: my boss can see this / so can my mom / You can take it back now. */
-const KEEP: number[][][] = [
-  [[], [], [], [], [], [0, 1, 2, 3, 4]],
-  [[], [], [], [0, 1, 2, 3], [], []],
-  [[0], [1], [2], [5], [2], [5]],
+/** Each message takes one word from every row, read from top to bottom. */
+const KEEP = [
+  [2, 1, 1, 4, 2, 0], // my boss can see all this
+  [1, 4, 1, 0, 0, 2], // and so can my mom too
+  [0, 2, 2, 5, 4, 6], // You can take it back now
 ]
-/** When the bars start to close on each message, and when its words are marked. */
-const CLOSE = [1, 3.9, 6.2]
-const MARK = [2.3, 5.2, 7.6]
+/** When the bars close on the first message, and when they slide on to the next ones. */
+const TURN = [1, 4.3, 6.5]
+const MARK = 2.5
 /** The last message leaves the wall and becomes the closing line. */
 const FLY = 8.9
 const SIZE = 62
@@ -162,65 +162,57 @@ function measure(c: C, words: string[]): Span[] {
     return [from, to]
   })
 }
-/** The bars over a row and the marked parts between them. */
-function runs(xs: Span[], keep: number[]) {
-  const bars: Span[] = []
-  const marks: Span[] = []
-  for (let j = 0; j < xs.length; ) {
-    const kept = keep.includes(j)
-    let e = j
-    while (e + 1 < xs.length && keep.includes(e + 1) === kept) e++
-    if (kept) marks.push([xs[j]![0] - 10, xs[e]![1] + 10])
-    else
-      bars.push([
-        j ? xs[j - 1]![1] + 14 : 30,
-        e + 1 < xs.length ? xs[e + 1]![0] - 14 : xs[e]![1] + 18,
-      ])
-    j = e + 1
-  }
-  return { bars, marks }
-}
+/** The kept word's marked box in a row. */
+const hole = (xs: Span[], key: number): Span => [xs[key]![0] - 10, xs[key]![1] + 10]
+/** The bars on both sides of it. A side with no words has no bar. */
+const around = (xs: Span[], [a, b]: Span): Span[] =>
+  (
+    [
+      [30, a - 4],
+      [b + 4, xs.at(-1)![1] + 18],
+    ] as Span[]
+  ).filter(([x0, x1]) => x1 - x0 > 24)
 
 function wall(c: C, t: number, H: number) {
   const pitch = (H - 60) / WALL.length
-  // the message being shown, and the one before it
-  const m = CLOSE.filter((from) => t >= from).length - 1
+  type(c, SIZE)
   WALL.forEach((words, i) => {
-    type(c, SIZE)
     const y = 30 + pitch * (i + 0.5)
     const xs = measure(c, words)
-    const old = m > 0 ? runs(xs, KEEP[m - 1]![i]!) : { bars: [], marks: [] }
-    const now = m < 0 ? { bars: [], marks: [] } : runs(xs, KEEP[m]![i]!)
-    const same = m > 0 && String(old.bars) === String(now.bars)
-    const k = m < 0 ? 0 : clamp(seg(t, CLOSE[m]!, CLOSE[m]! + 1.2) * 1.6 - i * 0.12)
-    const open = glide(seg(k, 0, 0.42))
-    const shut = glide(seg(k, 0.42, 1))
-    if (open < 1) {
-      c.globalAlpha = 1 - open
-      for (const [a, b] of old.marks) box(c, a, y - 38, b - a, 76, 12, YELLOW)
-      c.globalAlpha = 1
+    const spot = (m: number) => hole(xs, KEEP[m]![i]!)
+    const shut = glide(seg(t, TURN[0]! + i * 0.08, TURN[0]! + 0.9 + i * 0.08))
+    const write = () => {
+      c.fillStyle = INK
+      words.forEach((w, j) => c.fillText(w, xs[j]![0], y + 21))
     }
-    const mark = m < 0 ? 0 : land(seg(t, MARK[m]! + i * 0.03, MARK[m]! + 0.35 + i * 0.03))
-    for (const [a, b] of now.marks) box(c, a, y - 38, (b - a) * mark, 76, 12, YELLOW)
-    // words under a closed bar are left out, so nothing shows at its round ends
-    const closed =
-      m >= 0 && shut === 1 ? KEEP[m]![i]! : m > 0 && open === 0 ? KEEP[m - 1]![i]! : null
-    c.fillStyle = INK
-    words.forEach((w, j) => {
-      if (!closed || closed.includes(j)) c.fillText(w, xs[j]![0], y + 21)
-    })
-    const bars: Span[] = same
-      ? now.bars
-      : m > 0 && open < 1
-        ? old.bars.map(([a, b]) => [mix(a, b, open), b])
-        : shut > 0
-          ? now.bars.map(([a, b]) => [a, Math.max(a + (shut < 1 ? 46 : 0), mix(a, b, shut))])
-          : []
+    let gap = spot(0)
+    let bars = around(xs, gap)
+    if (shut < 1) {
+      write()
+      if (shut === 0) return
+      bars = bars.map(([a, b]) => [a, Math.max(a + 46, mix(a, b, shut))])
+    } else {
+      // the row stays covered and its opening slides along to the next word
+      for (const m of [1, 2]) {
+        const k = glide(seg(t, TURN[m]! + i * 0.08, TURN[m]! + 0.7 + i * 0.08))
+        const to = spot(m)
+        gap = [mix(gap[0], to[0], k), mix(gap[1], to[1], k)]
+      }
+      bars = around(xs, gap)
+      const mark = land(seg(t, MARK + i * 0.05, MARK + 0.35 + i * 0.05))
+      box(c, gap[0], y - 38, (gap[1] - gap[0]) * mark, 76, 12, YELLOW)
+      c.save()
+      c.beginPath()
+      c.rect(gap[0], y - 50, gap[1] - gap[0], 100)
+      c.clip()
+      write()
+      c.restore()
+    }
     bars.forEach(([x0, x1], j) => {
       const b = { x0, x1, cy: y, h: 76 }
       bar(c, b)
       if (i === 0 && j === bars.length - 1 && x1 - x0 > 150)
-        eyes(c, b, PAPER, { lid: blink(t, 3.2) * blink(t, 5.8) })
+        eyes(c, b, PAPER, { lid: blink(t, 3.4) * blink(t, 5.9) })
     })
   })
 }
@@ -252,13 +244,14 @@ function ending(c: C, t: number, H: number) {
     type(c, SIZE)
     const y = 30 + pitch * (i + 0.5)
     const xs = measure(c, words)
-    const key = KEEP[2]![i]![0]!
-    const { bars, marks } = runs(xs, [key])
+    const key = KEEP[2]![i]!
+    const mark = hole(xs, key)
+    const bars = around(xs, mark)
     const fly = glide(seg(u, i * 0.07, 1.1 + i * 0.07))
     const pale = 1 - seg(u, -0.1, 0.1)
     if (pale > 0) {
       c.globalAlpha = pale
-      for (const [a, b] of marks) box(c, a, y - 38, b - a, 76, 12, YELLOW)
+      box(c, mark[0], y - 38, mark[1] - mark[0], 76, 12, YELLOW)
       c.globalAlpha = 1
     }
     // bars before the word slide off, the one after it becomes a bar of the logo
