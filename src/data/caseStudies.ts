@@ -111,6 +111,12 @@ const nt = (name: string, alt: string): CaseImage => ({
   alt,
 })
 
+/** A Webbie picture. */
+const wb = (name: string, alt: string): CaseImage => ({
+  src: `/projects/webbie/wb-${name}.webp`,
+  alt,
+})
+
 /** A Ninox picture. */
 const nx = (name: string, alt: string): CaseImage => ({
   src: `/projects/ninox/ninox-${name}.webp`,
@@ -902,6 +908,45 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
     ],
+  },
+  {
+    slug: 'webbie',
+    title: 'Webbie',
+    kind: 'Branding and UX/UI design',
+    hero: wb('hero', 'Webbie on a laptop, marking three Google results that are about you'),
+    liveBanner:
+      'A wall of old posts. Black bars cover them until a few words are left: You were so young, then I was wrong, then You can take it back now',
+    card: wb('tile', 'The Webbie logo: five black bars on yellow, the top one with two eyes'),
+    summary: 'A browser add-on that finds your old posts, saves you a copy and takes them down.',
+    problem: 'Old posts stay online long after you’ve changed.',
+    result: 'A brand and a browser add-on that cleans up your own history.',
+    outcome: {
+      heading: 'The promise',
+      value: 'Copy first',
+      label: 'nothing is deleted before your copy is saved',
+    },
+    role: 'Designer',
+    timeline: '[Add your time]',
+    tools: ['[Add your tools]'],
+    platform: 'Web add-on',
+    brand: {
+      story:
+        'You’ve changed, but your old posts haven’t. So Webbie finds them by what they say, even when a friend only calls you “kitty”, and asks if it’s you. Then it blacks them out, like its logo.\n**Nothing is deleted before your copy is saved.**',
+      gallery: [
+        wb('laptop', 'Webbie on a laptop, marking three Google results that are about you'),
+        wb(
+          'flow',
+          'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
+        ),
+        wb('check', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
+        wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
+        wb('poster', 'A poster with a blacked-out post and the line You can take it back now'),
+        wb('gone', 'The posts are blacked out online, next to the copy you keep'),
+        wb('social', 'Webbie on a laptop, marking two likely bots under a post'),
+        wb('logo', 'The Webbie logo above its three colours: yellow, black and light grey'),
+      ],
+    },
+    sections: [],
   },
 ]
 

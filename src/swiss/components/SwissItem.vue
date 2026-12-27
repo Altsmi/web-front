@@ -6,6 +6,7 @@ import BrewBanner from './BrewBanner.vue'
 import LoopVideo from './LoopVideo.vue'
 import NinoxBanner from './NinoxBanner.vue'
 import NotTellingBanner from './NotTellingBanner.vue'
+import WebbieBanner from './WebbieBanner.vue'
 
 /**
  * One strip, text block, button or image mount on the grid. Its markup comes from the site's
@@ -15,7 +16,12 @@ const props = defineProps<{ item: Item; covered?: boolean }>()
 const emit = defineEmits<{ act: [act: Act] }>()
 const router = useRouter()
 /** Banners drawn live, by project. */
-const BANNERS = { brew: BrewBanner, ninox: NinoxBanner, 'not-telling': NotTellingBanner }
+const BANNERS = {
+  brew: BrewBanner,
+  ninox: NinoxBanner,
+  'not-telling': NotTellingBanner,
+  webbie: WebbieBanner,
+}
 
 const it = computed(() => props.item)
 const style = computed(() => {

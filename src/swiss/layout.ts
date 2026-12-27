@@ -49,7 +49,7 @@ export type Kind =
   | 'lbimg'
 
 /** Projects whose banner is drawn live (see BANNERS in SwissItem.vue). */
-export type LiveBanner = 'brew' | 'ninox' | 'not-telling'
+export type LiveBanner = 'brew' | 'ninox' | 'not-telling' | 'webbie'
 
 export interface Item {
   kind: Kind
