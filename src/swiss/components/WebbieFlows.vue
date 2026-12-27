@@ -1,10 +1,23 @@
 <script setup lang="ts">
-/** One clickable Webbie flow on X or WhatsApp: a small page of its own, in a picture slot. */
-defineProps<{ w: number; h: number; alt?: string; active: boolean; demo?: string }>()
+/** One Webbie flow on X or WhatsApp, in a picture slot. It plays by itself until someone taps it. */
+import { useTemplateRef } from 'vue'
+import { useDemo } from '../demos'
+import { playing } from '../playback'
+
+const props = defineProps<{
+  w: number
+  h: number
+  alt?: string
+  active: boolean
+  demo?: string
+}>()
+const frame = useTemplateRef<HTMLIFrameElement>('frame')
+useDemo(frame, () => playing.value && props.active)
 </script>
 
 <template>
   <iframe
+    ref="frame"
     class="flows"
     :src="`/projects/webbie/flows/index.html?embed&flow=${demo}`"
     :title="alt"
