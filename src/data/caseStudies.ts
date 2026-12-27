@@ -945,7 +945,7 @@ export const caseStudies: CaseStudy[] = [
     platform: 'Web add-on',
     brand: {
       story:
-        'You’ve changed, but your old posts haven’t. So Webbie finds them by what they say, even when a friend only calls you “kitty”, and asks if it’s you. Then it blacks them out, like its logo.\n**Nothing is deleted before your copy is saved.**',
+        'Time changes us, but not our internet past. Webbie uses context to find old posts, messages and people mentioning you, even if they only call you “kitty”, and helps you delete them.\n**Nothing is deleted before your copy is saved.**',
       note: 'A concept. Every account is invented, and it’s not made with or by X or WhatsApp.',
       gallery: [
         wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
