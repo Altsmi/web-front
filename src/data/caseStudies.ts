@@ -949,19 +949,25 @@ export const caseStudies: CaseStudy[] = [
       note: 'A concept. Every account is invented, and it’s not made with or by X or WhatsApp.',
       gallery: [
         wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
-        wbFlow('replies', 'Webbie finds four old replies on X, deletes three and keeps a copy'),
+        wbFlow(
+          'replies-loop',
+          'Webbie finds four old replies on X, deletes three and keeps a copy',
+        ),
         wb(
           'flow',
           'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
         ),
         wb('poster', 'A poster with a blacked-out post and the line You can take it back now'),
         wb('logo', 'The Webbie logo above its three colours: yellow, black and light grey'),
-        wbFlow('bots', 'Webbie marks two likely bots under a post on X, then crosses them out'),
         wbFlow(
-          'chat',
+          'bots-loop',
+          'Webbie marks two likely bots under a post on X, then crosses them out',
+        ),
+        wbFlow(
+          'chat-loop',
           'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
         ),
-        wb('gone', 'Replies blacked out on X, next to the copy you keep'),
+        wb('copy', 'Replies blacked out on X, next to the copy you keep'),
         wb('check', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
         wb('laptop', 'Webbie on a laptop, marking three Google results that are about you'),
       ],
