@@ -191,8 +191,8 @@ const webbieSteps: StoryStep[] = [
       [
         {
           im: wb(
-            'doug',
-            'Two phones on concrete: an old post about a fake sick day, and Doug from work asking “Is this you?”',
+            'isthisyou',
+            'Two phones: an old post about a fake sick day, and Doug from work asking “Is this you?”',
           ),
           col: 1,
           span: 4,
@@ -245,40 +245,17 @@ const webbieSteps: StoryStep[] = [
   {
     title: 'How it works',
     text: 'Webbie marks what it found. You say yes before it deletes.',
-    side: wb('confirm', 'Webbie asks before deleting: Delete 14 posts from X? Your copy is saved'),
+    side: wb('ask', 'Webbie asks before deleting: Delete 14 posts from X? Your copy is saved'),
     rows: [
       [
         {
           im: wb(
-            'mac',
+            'macbook',
             'A laptop on X with Webbie open: four replies about work, marked in yellow',
           ),
           col: 1,
           span: 4,
           tall: 4,
-        },
-      ],
-      [
-        {
-          im: wbFlow('bots-loop', 'Webbie marks likely bots under a post on X, you cross them out'),
-          col: 0,
-          span: 3,
-        },
-        { im: wb('bot', '2,000 posts in one month: likely a bot'), col: 3, span: 2 },
-      ],
-      [
-        {
-          im: wb(
-            'steps',
-            'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
-          ),
-          col: 2,
-          span: 3,
-        },
-        {
-          im: wb('copy', 'Two replies blacked out on X, and the saved copy beside them'),
-          col: 0,
-          span: 2,
         },
       ],
       [
@@ -291,10 +268,33 @@ const webbieSteps: StoryStep[] = [
           span: 3,
         },
         {
-          im: wb('kitty', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
+          im: wb('verify', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
           col: 3,
           span: 2,
         },
+      ],
+      [
+        {
+          im: wb('copy', 'Two replies blacked out on X, and the saved copy beside them'),
+          col: 3,
+          span: 2,
+        },
+        {
+          im: wb(
+            'steps',
+            'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
+          ),
+          col: 0,
+          span: 3,
+        },
+      ],
+      [
+        {
+          im: wbFlow('bots-loop', 'Webbie marks likely bots under a post on X, you cross them out'),
+          col: 2,
+          span: 3,
+        },
+        { im: wb('bot', '2,000 posts in one month: likely a bot'), col: 0, span: 2 },
       ],
     ],
   },
@@ -328,7 +328,7 @@ const webbieSteps: StoryStep[] = [
         },
         {
           im: wb(
-            'news',
+            'paper',
             'A newspaper with every line blacked out, except: You can take it back now',
           ),
           col: 2,
@@ -1140,7 +1140,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'webbie',
     title: 'Webbie',
     kind: 'Branding and UX/UI design',
-    hero: wb('laptop-x', 'Webbie open on a laptop, marking old replies on X'),
+    hero: wb('macbook-x', 'Webbie open on a laptop, marking old replies on X'),
     liveBanner:
       'A wall of old posts. Black bars cover them until a few words are left: my boss can see all this, then and so can my mom too, then You can take it back now',
     card: wb('tile', 'The Webbie logo: five black bars on yellow, the top one with two eyes'),
