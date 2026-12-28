@@ -285,7 +285,7 @@ function open(t: WorkTile) {
 <template>
   <div
     class="mos"
-    :class="{ still: !running, hold: !layout.moving }"
+    :class="{ still: !running }"
     :style="{ left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px' }"
     role="region"
     aria-label="All work"
@@ -300,52 +300,39 @@ function open(t: WorkTile) {
       class="mcol"
       :style="{ left: col.left + 'px', width: col.w + 'px' }"
     >
-      <!-- a case's name sits in the gutter under its tile, so nothing lies on the picture -->
-      <template v-for="(t, i) in col.tiles" :key="i">
-        <span
-          v-if="t.it.what"
-          class="under"
-          aria-hidden="true"
-          :style="{ top: t.y + t.h + 'px', width: t.w + 'px' }"
-          ><b>{{ t.it.title }}</b
-          >{{ t.it.what }}</span
+      <component
+        :is="t.it.to ? 'a' : 'div'"
+        v-for="(t, i) in col.tiles"
+        :key="i"
+        class="tile"
+        :class="{ live: t.it.live, soon: t.it.soon }"
+        :role="t.it.soon ? 'img' : undefined"
+        :href="t.it.to"
+        :style="{
+          top: t.y + 'px',
+          width: t.w + 'px',
+          height: t.h + 'px',
+          background: t.it.thumb && !t.it.live ? edgeOf(t.it.thumb) : undefined,
+        }"
+        :tabindex="col.period && t.y >= col.period ? -1 : undefined"
+        :aria-hidden="col.period && t.y >= col.period ? 'true' : undefined"
+        :aria-label="t.it.soon ? `${t.it.title}, coming soon` : `Open ${t.it.title}`"
+        @click.prevent="open(t.it)"
+      >
+        <BrewTile v-if="t.it.live === 'brew'" />
+        <NinoxTile
+          v-else-if="t.it.live === 'ninox'"
+          :side="Math.min(t.w, t.h)"
+          :running="running"
+        />
+        <NotTellingTile v-else-if="t.it.live === 'not-telling'" :wide="t.w > t.h * 1.2" />
+        <WebbieTile v-else-if="t.it.live === 'webbie'" :running="running" />
+        <SoonTile v-else-if="t.it.soon" :mark="t.it.soon" :wide="t.w > t.h * 1.2" />
+        <img v-else :src="fitTo(t.it.thumb, t.w, t.h)" alt="" loading="lazy" decoding="async" />
+        <span class="g lab tag"
+          ><span class="in">{{ t.it.title }}</span></span
         >
-        <component
-          :is="t.it.to ? 'a' : 'div'"
-          class="tile"
-          :class="{ live: t.it.live, soon: t.it.soon }"
-          :role="t.it.soon ? 'img' : undefined"
-          :href="t.it.to"
-          :style="{
-            top: t.y + 'px',
-            width: t.w + 'px',
-            height: t.h + 'px',
-            background: t.it.thumb && !t.it.live ? edgeOf(t.it.thumb) : undefined,
-          }"
-          :tabindex="col.period && t.y >= col.period ? -1 : undefined"
-          :aria-hidden="col.period && t.y >= col.period ? 'true' : undefined"
-          :aria-label="
-            t.it.soon
-              ? `${t.it.title}, coming soon`
-              : `Open ${t.it.title}${t.it.what ? `, ${t.it.what}` : ''}`
-          "
-          @click.prevent="open(t.it)"
-        >
-          <BrewTile v-if="t.it.live === 'brew'" />
-          <NinoxTile
-            v-else-if="t.it.live === 'ninox'"
-            :side="Math.min(t.w, t.h)"
-            :running="running"
-          />
-          <NotTellingTile v-else-if="t.it.live === 'not-telling'" :wide="t.w > t.h * 1.2" />
-          <WebbieTile v-else-if="t.it.live === 'webbie'" :running="running" />
-          <SoonTile v-else-if="t.it.soon" :mark="t.it.soon" :wide="t.w > t.h * 1.2" />
-          <img v-else :src="fitTo(t.it.thumb, t.w, t.h)" alt="" loading="lazy" decoding="async" />
-          <span v-if="!t.it.what" class="g lab tag"
-            ><span class="in">{{ t.it.title }}</span></span
-          >
-        </component>
-      </template>
+      </component>
     </div>
   </div>
 </template>

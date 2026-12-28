@@ -5,14 +5,6 @@ import { designProjects, thumbOf } from '@/data/designProjects'
 /** Cases with their own moving tile. */
 const LIVE = ['brew', 'ninox', 'not-telling', 'webbie'] as const
 
-/** What each case is, in the words of its label on the home page. */
-const WHAT: Record<string, string> = {
-  brew: 'Pour-over app',
-  ninox: 'Invoicing app',
-  'not-telling': 'Film club',
-  webbie: 'Browser add-on',
-}
-
 /** 'case' is a full project: branding, UX/UI or both. 'graphic' is a print piece. */
 export type Kind = 'case' | 'graphic'
 
@@ -28,8 +20,6 @@ const ARCHIVED = ['arcane-branding', 'arcane-app', 'swift_branding', 'swift-app'
 export interface WorkTile {
   slug: string
   title: string
-  /** What it is, beside the name under a case's tile. */
-  what?: string
   /** The filter it shows under. */
   kind: Kind
   thumb: string
@@ -44,7 +34,6 @@ export interface WorkTile {
 const ux: WorkTile[] = caseStudies.map((c) => ({
   slug: c.slug,
   title: c.title,
-  what: WHAT[c.slug],
   kind: 'case',
   thumb: (c.card ?? c.hero).src,
   live: LIVE.find((l) => l === c.slug),

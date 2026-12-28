@@ -417,21 +417,6 @@ b {
 .mos.still .tile * {
   animation-play-state: paused !important;
 }
-.mos.hold {
-  overflow: visible;
-}
-.under {
-  position: absolute;
-  left: 0;
-  display: flex;
-  gap: 8px;
-  font: 500 13px/24px 'Hanken Grotesk';
-  color: var(--soft);
-  white-space: nowrap;
-}
-.under b {
-  color: var(--ink);
-}
 .mcol {
   position: absolute;
   top: 0;
