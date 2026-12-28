@@ -244,15 +244,20 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'How it works',
-    text: 'Webbie shows why it thinks a post is about you, like a nickname your friends use. If it’s wrong, you say no and the post stays.',
+    text: 'Write what to find, like “me at karaoke”. Webbie searches posts and messages by context, and can even spot your nickname.',
     side: wb('confirm', 'Webbie asks before deleting: Delete 14 posts from X? Your copy is saved'),
     rows: [
       [
         {
-          im: wb(
-            'macbook',
-            'A laptop on X with Webbie open: four replies about work, marked in yellow',
-          ),
+          im: {
+            ...wbFlow(
+              'chat-loop',
+              'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
+            ),
+            src: '/projects/webbie/wb-chat-wide.webp',
+            video: '/projects/webbie/wb-chat-wide.mp4',
+            videoTablet: '/projects/webbie/wb-chat-lead-tablet.mp4',
+          },
           col: 1,
           span: 4,
           tall: 4,
@@ -260,9 +265,9 @@ const webbieSteps: StoryStep[] = [
       ],
       [
         {
-          im: wbFlow(
-            'chat-loop',
-            'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
+          im: wb(
+            'macbook',
+            'A laptop on X with Webbie open: four replies about work, marked in yellow',
           ),
           col: 0,
           span: 3,
