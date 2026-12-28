@@ -107,6 +107,8 @@ export interface CaseStudy {
     /** Tells the pictures as a story, part by part, instead of an even gallery. */
     steps?: StoryStep[]
   }
+  /** Tells the page's preview as a story, part by part. The full case stays in the side window. */
+  steps?: StoryStep[]
   sections: CaseSection[]
 }
 
@@ -158,6 +160,422 @@ const nx = (name: string, alt: string): CaseImage => ({
   src: `/projects/ninox/ninox-${name}.webp`,
   alt,
 })
+
+/** Ninox: the finished flow first, then the problem, the idea, what testing changed, how it works, the desk. */
+const ninoxSteps: StoryStep[] = [
+  {
+    rows: [
+      [
+        {
+          im: {
+            ...nx(
+              'flow-wide',
+              'The send flow on a phone in three steps, next to the invoice it makes',
+            ),
+            video: '/projects/ninox/ninox-flow-wide.mp4',
+            videoTablet: '/projects/ninox/ninox-flow-tablet.mp4',
+            videoPhone: '/projects/ninox/ninox-flow-ph.mp4',
+          },
+          col: 0,
+          span: 5,
+          tall: 5,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The problem',
+    text: 'After a job Marcus has one hand free and no time to sign up. If the bill waits until evening, he forgets parts and hours.',
+    side: nx('steps5', 'More than five steps before your first invoice in FreshBooks'),
+    rows: [
+      [
+        {
+          im: nx(
+            'persona-marcus',
+            'Persona card: Marcus Vance, electrician, wants to send an itemized invoice in under 2 minutes',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The idea',
+    text: 'An account only makes sense once you have something to save. So Ninox asks after the invoice is sent, and you can say no.',
+    side: nx('app', 'The Ninox icon: a white n and a dot on navy'),
+    rows: [
+      [
+        {
+          im: nx('first', 'Three phones: add items, review and send, then the offer to save it'),
+          col: 1,
+          span: 4,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The testing',
+    text: '4 of 5 people struggled to change a rate, so small links became real buttons. Late invoices turned red to be seen first.',
+    side: nx('time', '1m 42s on average to send an invoice from a phone'),
+    rows: [
+      [
+        {
+          im: nx('rate', 'The items step: tested with small links, final with buttons'),
+          col: 1,
+          span: 2,
+        },
+        {
+          im: nx('latedesk', 'The tested dashboard, where every row looked the same'),
+          col: 3,
+          span: 2,
+        },
+      ],
+      [
+        {
+          im: nx('latefinal', 'The final dashboard: late money in red with a Remind button'),
+          col: 0,
+          span: 3,
+        },
+        {
+          im: nx('phones2', 'Two phones: the invoice list and a late invoice'),
+          col: 3,
+          span: 2,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'How it works',
+    text: 'Your client gets a text with a link to view and pay. Hours go up and down with a tap, so there’s little to type on site.',
+    side: nx('text', 'The text a client gets: Vance Electric sent you an invoice for $1,850.00'),
+    rows: [
+      [
+        {
+          im: nx('send4', 'Four phones: who is it for, add hours and parts, text it, save it'),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: nx(
+            'userflow',
+            'The user flow in two lanes: on site with no account, then at the desk signed in, joined at the Save to Ninox question',
+          ),
+          col: 0,
+          span: 3,
+        },
+        {
+          im: nx('start', 'The website on a laptop: start an invoice right away'),
+          col: 3,
+          span: 2,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'At the desk',
+    text: 'Back at the desk the question is who still owes you. Late money sits on top, and one tap sends a reminder for you.',
+    side: nx('late1', 'Highland Park, 14 days late, $1,850.00, with a Remind button'),
+    rows: [
+      [
+        {
+          im: nx('list', 'The invoice list in large: the late one first, in red'),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: nx('desk', 'The dashboard on a laptop next to the invoice list on a phone'),
+          col: 0,
+          span: 5,
+          tall: 5,
+        },
+      ],
+    ],
+  },
+]
+
+/** Brew: the finished app first, then the problem, the idea, the brand, how it works, the cups. */
+const brewSteps: StoryStep[] = [
+  {
+    rows: [
+      [
+        {
+          im: {
+            ...brew('flow-wide', 'The app on a phone: pick a bean, start each pour, share the cup'),
+            video: '/projects/brew/brew-flow-wide.mp4',
+            videoTablet: '/projects/brew/brew-flow-tablet.mp4',
+            videoPhone: '/projects/brew/brew-flow.mp4',
+          },
+          col: 0,
+          span: 5,
+          tall: 5,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The problem',
+    text: 'Every barista pours at their own pace. In my first version the next pour started by itself, even if you weren’t ready for it.',
+    side: brew('early', 'Pour 2 is starting in three seconds, next to a worried, cracked cup'),
+    rows: [
+      [
+        {
+          im: brew(
+            'first',
+            'The first sketch moved on by itself. The final timer waits for your tap',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The idea',
+    text: 'Now the next pour waits for your tap. Brew still counts the time, so the report can show which pour was early or late.',
+    side: brew('kettle', 'The smiling kettle that pours with you'),
+    rows: [
+      [{ im: brew('waits', 'Three timer screens: bloom, pour 1 and pour 2'), col: 1, span: 4 }],
+    ],
+  },
+  {
+    title: 'The brand',
+    text: 'The cup shows what’s happening before you read a word. It counts down, pours with you, and looks broken when something fails.',
+    side: brew('icon', 'The app icon: the cup on orange'),
+    rows: [
+      [
+        { im: brew('five', 'Five colours: cream, orange, ink, green and sage'), col: 1, span: 2 },
+        { im: brew('letters', 'The typeface in large: Pour to 150 g'), col: 3, span: 2 },
+      ],
+      [
+        {
+          im: brew(
+            'cups',
+            'Six moods of the cup: hello, counting down, pouring, saved, shared, broken',
+          ),
+          col: 0,
+          span: 3,
+        },
+        { im: brew('name', 'The word Brew in large letters'), col: 3, span: 2 },
+      ],
+    ],
+  },
+  {
+    title: 'How it works',
+    text: 'Pick a bag, set the ratio and start each pour yourself. Every brew is saved, so you can look up a good one and repeat it.',
+    side: brew('report', 'The report: bloom 8 seconds early, pour 1 and pour 2 a little late'),
+    rows: [
+      [
+        {
+          im: brew(
+            'five-steps',
+            'Five phones: pick a bag, set the ratio, pour, read the report, share',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: brew(
+            'flow-map',
+            'The user flow: choose a bag, set the ratio, start each pour, read the report, share the cup',
+          ),
+          col: 0,
+          span: 3,
+        },
+        {
+          im: brew('bags', 'Two phones: one bag with its brews, and the history'),
+          col: 3,
+          span: 2,
+        },
+      ],
+      [
+        {
+          im: {
+            ...brew('share', 'Open History and share a past brew with one tap'),
+            video: '/projects/brew/brew-share-w.mp4',
+            videoTablet: '/projects/brew/brew-share-t.mp4',
+            videoPhone: '/projects/brew/brew-share.mp4',
+          },
+          col: 3,
+          span: 2,
+        },
+        {
+          im: brew('site', 'The Brew website on a laptop with a big smiling cup'),
+          col: 0,
+          span: 3,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'Out there',
+    text: 'A friend gets your beans, ratio and pour times, so they can make the same cup at home. The cups and posters carry the same face.',
+    side: brew('card', 'A shared brew: beans, ratio and the weight of each pour'),
+    rows: [
+      [
+        {
+          im: brew('wall', 'Three Brew posters on a white tiled café wall'),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: brew('paper', 'Paper cups in a row, each with its own face, on orange'),
+          col: 0,
+          span: 5,
+          tall: 5,
+        },
+      ],
+    ],
+  },
+]
+
+/** Not Telling: the finished app first, then the problem, the idea, the brand, how it works, the posters. */
+const ntSteps: StoryStep[] = [
+  {
+    rows: [
+      [
+        {
+          im: {
+            ...nt(
+              'flow-wide',
+              'The app on a phone: heads duck, a guess wins a seat, the ticket appears',
+            ),
+            video: '/projects/not-telling/nt-flow-wide.mp4',
+            videoTablet: '/projects/not-telling/nt-flow-tablet.mp4',
+            videoPhone: '/projects/not-telling/nt-flow.mp4',
+          },
+          col: 0,
+          span: 5,
+          tall: 5,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The problem',
+    text: 'Paying for a film you can’t name feels risky. What if you’ve seen it, or it has jump scares? The app checks before you pay.',
+    side: nt('whatfilm', 'What film is it? Not telling.'),
+    rows: [
+      [
+        {
+          im: nt(
+            'worries',
+            'Three phones: you’ve seen this one, things I avoid, and leaving early',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The idea',
+    text: 'In a cinema there’s always a head in the way. Here the heads cover the clue, and you say “Excuse me” to make them duck.',
+    side: nt('inway', 'The clue Set on one boat behind two heads'),
+    rows: [
+      [
+        {
+          im: nt('formula', 'A cinema screen plus someone’s head makes the Not Telling logo'),
+          col: 1,
+          span: 4,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The brand',
+    text: 'There’s a set of different heads, so every poster and screen can have its own crowd. Green is only for the button you need next.',
+    side: nt('icon', 'The app icon: one round head on blue'),
+    rows: [
+      [
+        { im: nt('colours', 'Four colours: Beam, House, Screen and Exit'), col: 1, span: 2 },
+        { im: nt('letters', 'The typeface in large: Shhh.'), col: 3, span: 2 },
+      ],
+      [
+        { im: nt('mark', 'The Not Telling logo on blue'), col: 3, span: 2 },
+        { im: nt('crowd', 'A cinema crowd made of the different heads'), col: 0, span: 3 },
+      ],
+    ],
+  },
+  {
+    title: 'How it works',
+    text: 'There are three clues, one at a time. Guess from the first and your seat is free. Guess from the last and you still get popcorn.',
+    side: nt('prizes', 'First clue wins a free seat, second half off, third popcorn'),
+    rows: [
+      [
+        {
+          im: nt(
+            'steps',
+            'Five phones: the clue is blocked, they duck, whispers, a guess, a free seat',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: nt(
+            'wf-flow',
+            'The user flow: clues, check my list, pick a seat, pay and ticket, then the night itself',
+          ),
+          col: 0,
+          span: 3,
+        },
+        { im: nt('dark2', 'Two dark phones: picking a seat and the ticket'), col: 3, span: 2 },
+      ],
+      [
+        { im: nt('door', 'The ticket on a bright screen, ready for the door'), col: 3, span: 2 },
+        {
+          im: nt('site', 'The website on a laptop, its clue blocked by three heads'),
+          col: 0,
+          span: 3,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'Out there',
+    text: 'The posters don’t show a film, because the secret is what we sell. They give you the rule instead: guess it and sit for free.',
+    side: nt('stub', 'A paper ticket: Friday, row E, seat 5. Film: not telling'),
+    rows: [
+      [
+        {
+          im: nt('wall', 'Three Not Telling posters glued to a street wall in the sun'),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: nt(
+            'cinema',
+            'A cinema from the back row. The screen says We’re not telling you what’s on, heads in front',
+          ),
+          col: 0,
+          span: 5,
+          tall: 5,
+        },
+      ],
+    ],
+  },
+]
 
 /** Webbie: the finished tool first, then the problem, the idea, the brand, how it works, the ads. */
 const webbieSteps: StoryStep[] = [
@@ -391,32 +809,11 @@ export const caseStudies: CaseStudy[] = [
     brand: {
       story:
         'A great pour is hard to repeat if you can’t remember what you did. So Brew tracks every pour and gives you a detailed report, so you can repeat the perfect cup and share it with friends.\n**6 of 6 baristas said they’d download it for their own brews.**',
-      gallery: [
-        {
-          ...brew('flow', 'The app on a phone: pick a bean, start each pour, share the cup'),
-          video: '/projects/brew/brew-flow.mp4',
-        },
-        brew(
-          'flow-map',
-          'The user flow: choose a bag, set the ratio, start each pour, read the report, share the cup',
-        ),
-        brew('banner', 'The Brew website on a laptop, next to the pour timer on a phone'),
-        brew('cups', 'Six moods of the cup: hello, counting down, pouring, saved, shared, broken'),
-        brew('type', 'Three typefaces: Corben, Rubik and Space Mono'),
-        brew(
-          'posters',
-          'Three Brew posters: Brew something good, Start when you’re ready, and Pick it, pour it, share it',
-        ),
-        brew('app', 'Five phones: home, set the ratio, the pour, the report, cup shared'),
-        brew('beans', 'Four phones: your beans, one bag, adding a bag and your history'),
-        {
-          ...brew('share', 'Open History and share a past brew with one tap'),
-          video: '/projects/brew/brew-share.mp4',
-        },
-        brew('colour', 'Five colours: cream, orange, ink, green and sage'),
-        brew('pages', 'Two laptops: the home page and the pour report page'),
-        brew('website', 'The page You start every pour on a laptop, next to the report on a phone'),
-      ],
+      steps: brewSteps,
+      gallery: brewSteps.flatMap((s) => [
+        ...(s.side ? [s.side] : []),
+        ...s.rows.flat().map((x) => x.im),
+      ]),
     },
     sections: [
       {
@@ -628,6 +1025,7 @@ export const caseStudies: CaseStudy[] = [
     timeline: '4 weeks',
     tools: ['Figma', 'FigJam', 'Maze'],
     platform: 'Mobile web + desktop',
+    steps: ninoxSteps,
     sections: [
       {
         label: 'Preview',
@@ -932,32 +1330,11 @@ export const caseStudies: CaseStudy[] = [
     brand: {
       story:
         'Going to the movies can feel predictable. So I kept the film a secret and made guessing it a game: fewer clues, bigger prize. You might even try a genre you’d never pick yourself.\n**Goal: 8 of 10 people who guess a film come back to guess again.**',
-      gallery: [
-        {
-          ...nt('flow', 'The app on a phone: heads duck, a guess wins a seat, the ticket appears'),
-          video: '/projects/not-telling/nt-flow.mp4',
-        },
-        nt(
-          'wf-flow',
-          'The user flow: clues, check my list, pick a seat, pay and ticket, then the night itself',
-        ),
-        nt('banner', 'The website on a laptop, next to the app on a phone saying Shhh, you got it'),
-        nt('color', 'Four colors: Beam, House, Screen and Exit'),
-        nt('game', 'One hint wins a free seat, two actors half off, a blurred still popcorn'),
-        nt('logo', 'A screen plus a head makes the Not Telling logo, above eight heads'),
-        nt(
-          'posters',
-          'Three posters: Not Telling behind two heads, We’re not telling you what’s on, and Guess it and your seat is free',
-        ),
-        nt('dark', 'Four phones in dark mode: seats, clue, ticket and the avoid list'),
-        nt(
-          'answers',
-          'Three phones: leave early, already seen it, and the list of things to avoid',
-        ),
-        nt('app', 'Five phones: the clue is blocked, they duck, whispers, a guess, a free seat'),
-        nt('booking', 'Two laptops: the clue page and the seat map'),
-        nt('booked', 'A laptop with the booked page and a phone with the ticket'),
-      ],
+      steps: ntSteps,
+      gallery: ntSteps.flatMap((s) => [
+        ...(s.side ? [s.side] : []),
+        ...s.rows.flat().map((x) => x.im),
+      ]),
     },
     sections: [
       {
