@@ -139,6 +139,17 @@ const nt = (name: string, alt: string): CaseImage => ({
   alt,
 })
 
+/** A moving brand scene: one film per screen size, all closing on the frame they start with. */
+const alive = (image: CaseImage): CaseImage => {
+  const base = image.src.replace('.webp', '')
+  return {
+    ...image,
+    video: `${base}.mp4`,
+    videoTablet: `${base}-tablet.mp4`,
+    videoPhone: `${base}-phone.mp4`,
+  }
+}
+
 /** A Webbie picture. */
 const wb = (name: string, alt: string): CaseImage => ({
   src: `/projects/webbie/wb-${name}.webp`,
@@ -397,18 +408,28 @@ const brewSteps: StoryStep[] = [
     rows: [
       [
         { im: brew('five', 'Five colours: cream, orange, ink, green and sage'), col: 1, span: 2 },
-        { im: brew('letters', 'The typeface in large: Pour to 150 g'), col: 3, span: 2 },
+        {
+          im: alive(brew('stack', 'One more: cups pile up, start to wobble and fall over')),
+          col: 3,
+          span: 2,
+        },
       ],
       [
         {
-          im: brew(
-            'cups',
-            'Six moods of the cup: hello, counting down, pouring, saved, shared, broken',
+          im: alive(
+            brew(
+              'moods',
+              'Six moods of the cup moving: hello, counting down, pouring, saved, shared, broken',
+            ),
           ),
           col: 0,
           span: 3,
         },
-        { im: brew('name', 'The word Brew in large letters'), col: 3, span: 2 },
+        {
+          im: alive(brew('slurp', 'The cup hops along the letters of the word slurp')),
+          col: 3,
+          span: 2,
+        },
       ],
     ],
   },
@@ -464,7 +485,7 @@ const brewSteps: StoryStep[] = [
   },
   {
     title: 'Out there',
-    text: 'A friend gets your ratio and pour times on one card. A roaster can print the same recipe on the bag, so nobody has to guess.',
+    text: 'A friend gets your recipe on one card, and a roaster can print it on the bag. On the posters the cup wakes up as the timer runs.',
     side: brew('sent', 'A winking cup above the message: August shared a cup'),
     rows: [
       [
@@ -477,7 +498,12 @@ const brewSteps: StoryStep[] = [
       ],
       [
         {
-          im: brew('tag', 'An orange paper tag on a string with the recipe for Ethiopia Guji'),
+          im: alive(
+            brew(
+              'wake',
+              'Three posters: the cup sleeps at 0:00, squints at 1:30 and jumps awake at 2:45',
+            ),
+          ),
           col: 0,
           span: 5,
           tall: 5,
@@ -534,7 +560,12 @@ const ntSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: nt('formula', 'A cinema screen plus someone’s head makes the Not Telling logo'),
+          im: alive(
+            nt(
+              'knows',
+              'A crowd under the words Somebody here knows. One white head pops up and winks',
+            ),
+          ),
           col: 1,
           span: 4,
         },
@@ -552,7 +583,16 @@ const ntSteps: StoryStep[] = [
       ],
       [
         { im: nt('mark', 'The Not Telling logo on blue'), col: 3, span: 2 },
-        { im: nt('crowd', 'A cinema crowd made of the different heads'), col: 0, span: 3 },
+        {
+          im: alive(
+            nt(
+              'whisper',
+              'Two heads start to give the film away, a third says Not telling! and they duck',
+            ),
+          ),
+          col: 0,
+          span: 3,
+        },
       ],
     ],
   },
@@ -595,14 +635,16 @@ const ntSteps: StoryStep[] = [
   },
   {
     title: 'Out there',
-    text: 'The posters don’t show a film, because the secret is what we sell. They give you the rule instead: guess it and sit for free.',
+    text: 'The posters are film reviews with every spoiler hidden behind a head. You learn how people felt, but not which film it was.',
     side: nt('guess', 'Two heads whispering: Titanic? Nope.'),
     rows: [
       [
         {
-          im: nt(
-            'taped',
-            'A small poster taped to an old blue door: Guess it and your seat is free',
+          im: alive(
+            nt(
+              'reviews',
+              'Three posters with film reviews, different heads keep popping up in place of the spoilers',
+            ),
           ),
           col: 1,
           span: 4,
