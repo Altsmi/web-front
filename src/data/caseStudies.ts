@@ -477,10 +477,7 @@ const brewSteps: StoryStep[] = [
       ],
       [
         {
-          im: brew(
-            'sign',
-            'A round orange Brew sign with the smiling cup, on a café wall in the sun',
-          ),
+          im: brew('tag', 'An orange paper tag on a string with the recipe for Ethiopia Guji'),
           col: 0,
           span: 5,
           tall: 5,
@@ -604,8 +601,8 @@ const ntSteps: StoryStep[] = [
       [
         {
           im: nt(
-            'bus',
-            'A bus stop ad: Guess it and your seat is free, with two heads from behind',
+            'taped',
+            'A small poster taped to an old blue door: Guess it and your seat is free',
           ),
           col: 1,
           span: 4,
@@ -614,7 +611,10 @@ const ntSteps: StoryStep[] = [
       ],
       [
         {
-          im: nt('sign', 'A lit round Not Telling sign over a street at night'),
+          im: nt(
+            'admit',
+            'Rows of blue paper tickets around a dark one that says: You guessed, your seat is free',
+          ),
           col: 0,
           span: 5,
           tall: 5,
