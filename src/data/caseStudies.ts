@@ -182,7 +182,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'The problem',
-    text: 'Google your name. Old jokes sit right under your job.',
+    text: 'Old jokes stay online, and your boss can find them too.',
     side: wb(
       'post',
       'A post from 2016: I am calling in sick tomorrow. I am not sick. Still online',
@@ -191,8 +191,8 @@ const webbieSteps: StoryStep[] = [
       [
         {
           im: wb(
-            'search',
-            'A Google search for Noor Halvorsen: two old posts right under a work page',
+            'doug',
+            'Two phones on concrete: an old post about a fake sick day, and Doug from work asking “Is this you?”',
           ),
           col: 1,
           span: 4,
@@ -244,12 +244,15 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'How it works',
-    text: 'The same search, with Webbie. You say yes before it deletes.',
+    text: 'Webbie marks what it found. You say yes before it deletes.',
     side: wb('confirm', 'Webbie asks before deleting: Delete 14 posts from X? Your copy is saved'),
     rows: [
       [
         {
-          im: wb('found', 'The same Google search with Webbie open: two posts marked in yellow'),
+          im: wb(
+            'mac',
+            'A laptop on X with Webbie open: four replies about work, marked in yellow',
+          ),
           col: 1,
           span: 4,
           tall: 4,
@@ -298,7 +301,10 @@ const webbieSteps: StoryStep[] = [
   {
     title: 'Out there',
     text: 'Every ad is a confession, already blacked out.',
-    side: wb('flyer', 'A Found flyer with an old post and tear-off strips'),
+    side: wb(
+      'marker',
+      'A Webbie marker that just blacked out a word: Sorry about, then a black bar with eyes',
+    ),
     rows: [
       [
         {
@@ -322,8 +328,8 @@ const webbieSteps: StoryStep[] = [
         },
         {
           im: wb(
-            'swipe',
-            'An Instagram post you swipe: the black bars run from one slide to the next',
+            'news',
+            'A newspaper with every line blacked out, except: You can take it back now',
           ),
           col: 2,
           span: 3,
@@ -1134,7 +1140,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'webbie',
     title: 'Webbie',
     kind: 'Branding and UX/UI design',
-    hero: wb('hero', 'Webbie on a laptop, marking three Google results that are about you'),
+    hero: wb('laptop-x', 'Webbie open on a laptop, marking old replies on X'),
     liveBanner:
       'A wall of old posts. Black bars cover them until a few words are left: my boss can see all this, then and so can my mom too, then You can take it back now',
     card: wb('tile', 'The Webbie logo: five black bars on yellow, the top one with two eyes'),
