@@ -5,7 +5,6 @@
  */
 import { site } from '@/data/site'
 import * as about from '@/data/about'
-import { playing } from './playback'
 import type { CaseImage, CaseSection, CaseStudy } from '@/data/caseStudies'
 import {
   Page,
@@ -116,10 +115,6 @@ const tagsOf = (c: CaseStudy) =>
 
 const bigValue = (v: string) => (v.length <= 2 ? 'big' : v.length <= 4 ? 'mid' : 'small')
 
-/** Stops or starts the looping videos. */
-const playLab = (L: Page, x: number, y: number, what = 'video') =>
-  L.lab(`${playing.value ? 'Pause' : 'Play'} ${what}`, x, y, 118, { act: { a: 'play' } })
-
 /** Desktop pairs of an image-first page, three rows tall: a small picture and a wide one, then the other way round. */
 const GALLERY: [col: number, span: number][] = [
   [0, 2],
@@ -158,18 +153,25 @@ export function projectPage(
     let dy = clip ? 592 : 0
     L.lab('← All work', 25, 25, 118, { act: { to: '/' } })
     tags.forEach((t, i) => L.lab(t, [1015, 1156, 1297][i]!, 25))
-    L.card(titleHTML(c), 24, 74, 259, 74)
-      .card(`<p>${md(c.summary)}</p>`, 24, 172, 259, brand?.guide ? 74.4 : 124)
-      .card(metaHTML(c, 56), 24, 321, 259, 124)
-      .mount(banner.src, 307, 74, 1108, 666, {
-        alt: c.liveBanner ?? banner.alt,
-        live: liveBanner(c),
-      })
+    L.card(titleHTML(c), 24, 74, 259, 74).mount(banner.src, 307, 74, 1108, 666, {
+      alt: c.liveBanner ?? banner.alt,
+      live: liveBanner(c),
+    })
+    if (brand?.guide) {
+      // summary (3 lines) and facts (4 lines) share one strip, a line apart, so the button has a
+      // full line of space above and below it
+      L.card(
+        `<p>${md(c.summary)}</p><div style="margin-top:24.8px">${metaHTML(c, 56)}</div>`,
+        24,
+        172,
+        259,
+        198.4,
+      ).btn(GUIDE, 24, 394.4, 259, { a: 'case' })
+    } else {
+      L.card(`<p>${md(c.summary)}</p>`, 24, 172, 259, 124).card(metaHTML(c, 56), 24, 321, 259, 124)
+    }
     if (brand) {
-      // the button takes the last two lines of the summary's box
-      if (brand.guide) L.btn(GUIDE, 24, 246.4, 259, { a: 'case' })
       L.head('Story', 24, 468).tx(md(brand.story).replace('\n', '<br>'), 24, 542, 259)
-      playLab(L, 307, 25, 'motion')
       let r = 5
       brand.gallery.forEach((im, k) => {
         const [col, span] = GALLERY[k % GALLERY.length]!
@@ -192,7 +194,6 @@ export function projectPage(
         )
       if (clip) {
         // the flow first: the moving phone, its map and a strip, then a wide picture and a smaller one
-        playLab(L, 307, 25, c.liveBanner && 'motion')
         img(clip, 24, 1060, 542, 568)
         img(prev[0], 590, 1060, 825, 420)
         img(prev[1], 590, 1504, 825, 124)
@@ -231,7 +232,6 @@ export function projectPage(
       .card(metaHTML(c, 56), 24, 320, 246, 124)
     if (brand) {
       L.head('Story', 24, 468, 246).tx(md(brand.story).replace('\n', '<br>'), 294, 468, 516)
-      playLab(L, brand.guide ? 159 : 24, brand.guide ? 24 : 542.4, 'motion')
       if (brand.guide) L.btn(GUIDE, 24, 542.4, 246, { a: 'case' })
       let r = 4
       for (const im of brand.gallery) {
@@ -267,7 +267,6 @@ export function projectPage(
           246,
         )
       if (clip) {
-        playLab(L, 159, 24, c.liveBanner && 'motion')
         img(clip, 24, 764, 786, 568)
         img(prev[0], 24, 1356, 786, 420)
         img(prev[1], 24, 1800, 786, 124)
@@ -325,7 +324,6 @@ export function projectPage(
         y = step(y, 2)
       }
       head('Story')
-      playLab(L, 203, headY, 'motion')
       L.tx(md(brand.story).replace('\n', '<br>'), 16, y, 358)
       y = step(y, txN(brand.story, 358, P_BODY) + 1)
       for (const im of brand.gallery) {
@@ -352,7 +350,6 @@ export function projectPage(
         )
       y = step(y, 6)
       head('Overview')
-      if (clip) playLab(L, 203, headY, c.liveBanner && 'motion')
       for (const p of story.slice(0, 3)) {
         L.tx(md(p), 16, y, 358)
         y = step(y, txN(p, 358, P_BODY) + 1)
@@ -555,7 +552,7 @@ export function casePanel(
       L.add('lab', x, y, w, 49.6, { html: md(t), cls: 's wrap' })
     else L.lab(t, x, y, w, { cls: 's' })
   }
-  /** A looping video of a phone: a tall slot, its name and the pause strip in the free column. */
+  /** A looping video of a phone: a tall slot, its name in the free column. */
   function clip(im: CaseImage) {
     const left = !two && imgSide++ % 2 === 0
     const x = two ? 16 : left ? 24 : 307
@@ -567,13 +564,11 @@ export function casePanel(
     r += rowsOf(568)
     if (two) {
       L.lab(im.caption ?? '', 16, RY(r), W, { cls: 's' })
-      playLab(L, 203, RY(r))
       r++
     } else {
       const cx = left ? 590 : 24
       const y = RY(r - rowsOf(568))
       L.lab(im.caption ?? '', cx, y, W, { cls: 's' })
-      playLab(L, cx, y + 2 * SUB)
     }
   }
   function images(row: CaseImage[]) {

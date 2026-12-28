@@ -16,7 +16,7 @@ import {
 } from '@/swiss/pages'
 import { mode, vh, vw } from '@/swiss/viewport'
 import { unreveal } from '@/swiss/dom'
-import { playing } from '@/swiss/playback'
+import { motionOk, playing } from '@/swiss/playback'
 import LoopVideo from '@/swiss/components/LoopVideo.vue'
 import PageStage from '@/swiss/components/PageStage.vue'
 import WorkMosaic from '@/swiss/components/WorkMosaic.vue'
@@ -156,6 +156,8 @@ function closeViewer() {
   if (el) unreveal(el)
   lbOut.value = true
   lbOn.value = false
+  // a video paused in the viewer must not leave the page still: there is no button for it there
+  playing.value = motionOk
   outT = window.setTimeout(() => (lbOut.value = false), 800)
   if (lb.value?.fromRoute && route.name === 'creative') leaveTo('/')
 }
@@ -273,9 +275,6 @@ function onAct(a: Act) {
         break
       case 'mail':
         location.href = `mailto:${site.email}`
-        break
-      case 'play':
-        playing.value = !playing.value
         break
       case 'filter':
         filter.value = a.f

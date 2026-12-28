@@ -1,6 +1,8 @@
 import { ref } from 'vue'
 
-/** Whether the looping videos run. Off from the start for people who ask for less motion. */
-export const playing = ref(
-  typeof matchMedia === 'undefined' || !matchMedia('(prefers-reduced-motion: reduce)').matches,
-)
+/** False for people whose device asks for less motion. */
+export const motionOk =
+  typeof matchMedia === 'undefined' || !matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Whether the loops run. Only the image viewer can pause them, and closing it starts them again. */
+export const playing = ref(motionOk)
