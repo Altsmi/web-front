@@ -338,7 +338,7 @@ const webbieSteps: StoryStep[] = [
       [
         {
           im: wb(
-            'billboard',
+            'billboard-sm',
             'A lit yellow billboard in a dark subway station: Dear neighbours, sorry about the accordion, with black bars between the words',
           ),
           col: 0,
