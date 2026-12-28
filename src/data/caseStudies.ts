@@ -110,17 +110,18 @@ export interface CaseStudy {
   sections: CaseSection[]
 }
 
-/** One part of a story page: a title and a short text in the first column, pictures beside it. */
+/** One part of a story page: a title and a two-line text in the first column, pictures beside it. The opening part has neither. */
 export interface StoryStep {
-  title: string
-  text: string
+  title?: string
+  text?: string
+  /** A small picture under the text, so the first column is never empty. Phones skip it. */
+  side?: CaseImage
   rows: StorySlot[][]
 }
 
-/** A picture or a short note on the desktop grid: first column (0 to 4), columns and rows it takes. */
+/** A picture on the desktop grid: first column (0 to 4), columns and rows it takes. */
 export interface StorySlot {
-  im?: CaseImage
-  note?: string
+  im: CaseImage
   col: number
   span?: number
   tall?: number
@@ -158,11 +159,34 @@ const nx = (name: string, alt: string): CaseImage => ({
   alt,
 })
 
-/** Webbie, told in five parts: the problem, the idea, the brand, the tool, the ads. */
+/** Webbie: the finished tool first, then the problem, the idea, the brand, how it works, the ads. */
 const webbieSteps: StoryStep[] = [
   {
+    rows: [
+      [
+        {
+          im: {
+            ...wbFlow(
+              'replies-loop',
+              'Webbie finds four old replies on X, deletes three and keeps a copy',
+            ),
+            src: '/projects/webbie/wb-replies-wide.webp',
+            video: '/projects/webbie/wb-replies-wide.mp4',
+          },
+          col: 0,
+          span: 5,
+          tall: 5,
+        },
+      ],
+    ],
+  },
+  {
     title: 'The problem',
-    text: 'Search your own name. A post from 2013 sits right under your job, and anyone can read it.',
+    text: 'Google your name. Old jokes sit right under your job.',
+    side: wb(
+      'post',
+      'A post from 2016: I am calling in sick tomorrow. I am not sick. Still online',
+    ),
     rows: [
       [
         {
@@ -179,7 +203,8 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'The idea',
-    text: 'Black out the words you regret. Stack the black lines and you get a face that looks out for you.',
+    text: 'Black out what you regret. The black lines become a face.',
+    side: wb('build', 'The logo on its guide lines: five bars of one size, moved left and right'),
     rows: [
       [
         {
@@ -192,7 +217,8 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'The brand',
-    text: 'Yellow is the highlighter: Webbie found it. Black is the marker: it’s gone, and you keep the copy.',
+    text: 'Yellow marks what it found. Black marks what’s gone.',
+    side: wb('icon', 'The add-on icon: the logo on a yellow square'),
     rows: [
       [
         {
@@ -218,7 +244,8 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'How it works',
-    text: 'The same search, now with Webbie. It marks what’s yours and leaves out the dentist with your name.',
+    text: 'The same search, with Webbie. You say yes before it deletes.',
+    side: wb('confirm', 'Webbie asks before deleting: Delete 14 posts from X? Your copy is saved'),
     rows: [
       [
         {
@@ -236,8 +263,8 @@ const webbieSteps: StoryStep[] = [
         },
         {
           im: wbFlow(
-            'replies-loop',
-            'Webbie finds four old replies on X, deletes three and keeps a copy',
+            'chat-loop',
+            'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
           ),
           col: 2,
           span: 3,
@@ -245,24 +272,22 @@ const webbieSteps: StoryStep[] = [
       ],
       [
         {
-          im: wb(
-            'flow',
-            'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
-          ),
+          im: wbFlow('bots-loop', 'Webbie marks likely bots under a post on X, you cross them out'),
           col: 0,
           span: 3,
         },
-        {
-          note: 'You always say yes first. Your copy is saved before anything is deleted.',
-          col: 3,
-        },
+        { im: wb('bot', '2,000 posts in one month: likely a bot'), col: 3, span: 2 },
       ],
       [
-        { note: 'In a group chat, Webbie asks a friend to delete what you can’t.', col: 1 },
         {
-          im: wbFlow(
-            'chat-loop',
-            'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
+          im: wb('copy', 'Two replies blacked out on X, and the saved copy beside them'),
+          col: 0,
+          span: 2,
+        },
+        {
+          im: wb(
+            'flow',
+            'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
           ),
           col: 2,
           span: 3,
@@ -272,7 +297,8 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'Out there',
-    text: 'Every ad is a confession, already blacked out. You fill in the rest.',
+    text: 'Every ad is a confession, already blacked out.',
+    side: wb('flyer', 'A Found flyer with an old post and tear-off strips'),
     rows: [
       [
         {
@@ -295,13 +321,12 @@ const webbieSteps: StoryStep[] = [
           span: 2,
         },
         {
-          im: wb('flyer', 'A flyer that says Found, with an old post and strips to tear off'),
+          im: wb(
+            'swipe',
+            'An Instagram post you swipe: the black bars run from one slide to the next',
+          ),
           col: 2,
-          span: 2,
-        },
-        {
-          note: 'A reel that blacks itself out, and a “Found” flyer with strips to tear off.',
-          col: 4,
+          span: 3,
         },
       ],
       [
@@ -1130,7 +1155,10 @@ export const caseStudies: CaseStudy[] = [
         'Time changes us, but not our internet past. Webbie uses context to find old posts, messages and people mentioning you, even if they never use your name, and helps you delete them.\n**Nothing is deleted before your copy is saved.**',
       note: 'A concept. Every account is invented, and it’s not made with or by X, WhatsApp or Instagram.',
       steps: webbieSteps,
-      gallery: webbieSteps.flatMap((s) => s.rows.flat().flatMap((x) => x.im ?? [])),
+      gallery: webbieSteps.flatMap((s) => [
+        ...(s.side ? [s.side] : []),
+        ...s.rows.flat().map((x) => x.im),
+      ]),
     },
     sections: [],
   },

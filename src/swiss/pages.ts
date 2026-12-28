@@ -161,10 +161,11 @@ export function projectPage(
       L.head('Story', 24, 468).tx(md(brand.story).replace('\n', '<br>'), 24, 542, 259)
       let r = 5
       brand.steps?.forEach((s) => {
-        L.head(s.title, 24, RY(r)).tx(md(s.text), 24, RY(r) + 74, 259)
+        if (s.title) L.head(s.title, 24, RY(r)).tx(md(s.text ?? ''), 24, RY(r) + 74, 259)
+        // the side picture fills the first column under the text, down to the end of the row
+        img(s.side, 24, RY(r + 1), 259, ((s.rows[0]?.[0]?.tall ?? 3) - 1) * 148 - 24)
         for (const row of s.rows) {
-          for (const { im, note, col, span = 1, tall = 3 } of row) {
-            if (note) L.tx(md(note), 24 + col * 283, RY(r), 259)
+          for (const { im, col, span = 1, tall = 3 } of row) {
             img(im, 24 + col * 283, RY(r), span * 283 - 24, tall * 148 - 24)
           }
           r += Math.max(...row.map((x) => x.tall ?? 3))
@@ -239,12 +240,15 @@ export function projectPage(
       }
       if (!brand.steps) brand.gallery.forEach(pic)
       brand.steps?.forEach((s) => {
-        L.head(s.title, 24, RY(r), 246).tx(md(s.text), 294, RY(r), 516)
-        r++
-        for (const x of s.rows.flat()) {
-          if (x.im) pic(x.im)
-          if (x.note) L.tx(md(x.note), 294, RY(r++), 516)
-        }
+        const [lead, ...rest] = s.rows.flat().map((x) => x.im)
+        if (s.title) {
+          // text and the side picture share the first column, the lead picture takes the other two
+          L.head(s.title, 24, RY(r), 246).tx(md(s.text ?? ''), 24, RY(r) + 74, 246)
+          img(s.side, 24, RY(r + 1), 246, 272)
+          img(lead, 294, RY(r), 516, 420)
+          r += 3
+        } else if (lead) pic(lead)
+        rest.forEach(pic)
       })
       dy = RY(r) - 1208
     } else {
@@ -334,16 +338,12 @@ export function projectPage(
       }
       if (!brand.steps) brand.gallery.forEach(pic)
       brand.steps?.forEach((s) => {
-        head(s.title)
-        L.tx(md(s.text), 16, y, 358)
-        y = step(y, txN(s.text, 358, P_BODY) + 1)
-        for (const x of s.rows.flat()) {
-          if (x.im) pic(x.im)
-          if (x.note) {
-            L.tx(md(x.note), 16, y, 358)
-            y = step(y, txN(x.note, 358, P_BODY) + 1)
-          }
+        if (s.title && s.text) {
+          head(s.title)
+          L.tx(md(s.text), 16, y, 358)
+          y = step(y, txN(s.text, 358, P_BODY) + 1)
         }
+        s.rows.flat().forEach((x) => pic(x.im))
       })
     } else {
       L.btn('Read the full case', 16, y, 171, { a: 'case' })
