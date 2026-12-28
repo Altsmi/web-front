@@ -203,7 +203,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'The idea',
-    text: 'Black out what you regret. The black lines become a face.',
+    text: 'Black out what you regret, so it stops following you.',
     side: wb('grid', 'The logo on its guide lines: five bars of one size, moved left and right'),
     rows: [
       [
@@ -217,7 +217,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'The brand',
-    text: 'Yellow marks what it found. Black marks what’s gone.',
+    text: 'Yellow means found, black means gone. No reading needed.',
     side: wb('app', 'The add-on icon: the logo on a yellow square'),
     rows: [
       [
@@ -300,7 +300,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'Out there',
-    text: 'Every ad is a confession, already blacked out.',
+    text: 'Everyone has a post like this. The ads say it out loud.',
     side: wb(
       'marker',
       'A Webbie marker that just blacked out a word: Sorry about, then a black bar with eyes',
