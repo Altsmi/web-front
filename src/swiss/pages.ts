@@ -31,7 +31,7 @@ export const clipFor = (mode: Mode, im: CaseImage) =>
   (mode === 'p' && im.videoPhone) || (mode === 't' && im.videoTablet) || im.video
 
 const nameHTML = `<div class="disp name">Illya<br>Shpylka</div>`
-const introHTML = `<p class="lb strong">${md(site.role)}</p><p class="intro">I create brands and marketing materials for small companies, then an app or website to reach even more&nbsp;people.</p>`
+const introHTML = `<p class="lb strong">${md(site.role)}</p><p class="intro">I create brands and marketing materials, then an app or website to reach even more people. It all looks like one&nbsp;brand.</p>`
 
 export const MOS = {
   d: { x: 307, y: 172, w: 826, h: 568, cols: [0, 283, 566], tw: 259 },
@@ -96,6 +96,9 @@ const nameOf = (c: CaseStudy, cls = '') =>
   `<div class="disp ${cls}${c.title.length > 7 ? ' long' : ''}">${md(c.title)}</div>`
 const titleHTML = (c: CaseStudy) => nameOf(c, 'title')
 
+/** Opens the brand guide of an image-first project. */
+const GUIDE = 'See the brand guide'
+
 /** Labels of the full case, for the line under its button. */
 const caseLine = (c: CaseStudy) => {
   const ls = c.sections.slice(1).map((s) => (s.label ?? '').toLowerCase())
@@ -156,13 +159,15 @@ export function projectPage(
     L.lab('← All work', 25, 25, 118, { act: { to: '/' } })
     tags.forEach((t, i) => L.lab(t, [1015, 1156, 1297][i]!, 25))
     L.card(titleHTML(c), 24, 74, 259, 74)
-      .card(`<p>${md(c.summary)}</p>`, 24, 172, 259, 124)
+      .card(`<p>${md(c.summary)}</p>`, 24, 172, 259, brand?.guide ? 74.4 : 124)
       .card(metaHTML(c, 56), 24, 321, 259, 124)
       .mount(banner.src, 307, 74, 1108, 666, {
         alt: c.liveBanner ?? banner.alt,
         live: liveBanner(c),
       })
     if (brand) {
+      // the button takes the last two lines of the summary's box
+      if (brand.guide) L.btn(GUIDE, 24, 246.4, 259, { a: 'case' })
       L.head('Story', 24, 468).tx(md(brand.story).replace('\n', '<br>'), 24, 542, 259)
       playLab(L, 307, 25, 'motion')
       let r = 5
@@ -226,7 +231,8 @@ export function projectPage(
       .card(metaHTML(c, 56), 24, 320, 246, 124)
     if (brand) {
       L.head('Story', 24, 468, 246).tx(md(brand.story).replace('\n', '<br>'), 294, 468, 516)
-      playLab(L, 24, 542.4, 'motion')
+      playLab(L, brand.guide ? 159 : 24, brand.guide ? 24 : 542.4, 'motion')
+      if (brand.guide) L.btn(GUIDE, 24, 542.4, 246, { a: 'case' })
       let r = 4
       for (const im of brand.gallery) {
         // closer to square: four rows instead of three
@@ -314,6 +320,10 @@ export function projectPage(
       y = step(y, 3)
     }
     if (brand) {
+      if (brand.guide) {
+        L.btn(GUIDE, 16, y, 358, { a: 'case' })
+        y = step(y, 2)
+      }
       head('Story')
       playLab(L, 203, headY, 'motion')
       L.tx(md(brand.story).replace('\n', '<br>'), 16, y, 358)
@@ -414,7 +424,7 @@ export function casePanel(
   let r = 1
   imgSide = 0
   L.lab('Close  ×', two ? 16 : 25, 25, 94, { act: { a: 'close' } })
-  for (const s of c.sections.slice(1)) section(s)
+  for (const s of c.brand?.guide ?? c.sections.slice(1)) section(s)
   L.btn(`Next project: ${next.title}`, two ? 16 : X[2]!, RY(r), two ? FULL : W, {
     to: `/work/${next.slug}`,
   })
@@ -570,7 +580,8 @@ export function casePanel(
     if (row.length === 1 && row[0]!.video) return clip(row[0]!)
     if (two) {
       row.forEach((im) => {
-        const h = fitH(FULL, im.src, 2)
+        // guide boards have their own phone version, two rows tall
+        const h = c.brand ? 272 : fitH(FULL, im.src, 2)
         L.mount(im.src, 16, RY(r), FULL, h, { alt: im.alt, act: { a: 'img', i: imgIdx(im.src) } })
         r += rowsOf(h)
         if (im.caption) capt(im.caption, 16, RY(r) - 24, FULL)

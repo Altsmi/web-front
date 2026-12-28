@@ -27,8 +27,8 @@ const router = createRouter({
       beforeEnter: (to) => {
         const c = findCase(String(to.params.slug))
         if (!c) return { name: 'home' }
-        // image-first projects have everything on the page itself
-        return c.brand ? `/work/${c.slug}` : true
+        // an image-first project opens its brand guide here, if it has one
+        return c.brand && !c.brand.guide ? `/work/${c.slug}` : true
       },
     },
     {

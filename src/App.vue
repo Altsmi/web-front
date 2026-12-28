@@ -44,7 +44,7 @@ const filter = ref('all')
 const current = computed(() => findCase(slug.value) ?? caseStudies[0]!)
 
 /** Every image of a case, in reading order, for the image viewer. */
-function caseImages(c: CaseStudy) {
+function caseImages(c: CaseStudy, guide = false) {
   const seen = new Set<string>()
   const out: Shot[] = []
   const add = (src: string, alt: string, v?: string) => {
@@ -52,7 +52,7 @@ function caseImages(c: CaseStudy) {
     seen.add(src)
     out.push({ m: src, t: src, alt, cap: alt, v })
   }
-  if (c.brand) {
+  if (c.brand && !guide) {
     // the pictures speak for themselves: no text on them
     return c.brand.gallery.map((im) => ({
       m: im.src,
@@ -62,17 +62,19 @@ function caseImages(c: CaseStudy) {
     }))
   }
   // the banner is the page's cover, not one of the pictures
-  if (!c.liveBanner) seen.add((c.banner ?? c.hero).src)
-  for (const s of c.sections)
+  if (!c.liveBanner && !guide) seen.add((c.banner ?? c.hero).src)
+  for (const s of (guide && c.brand?.guide) || c.sections)
     for (const row of s.images ?? [])
       for (const im of row) add(im.src, im.caption ?? im.alt, im.video)
   return out
 }
-const idxIn = (c: CaseStudy) => (src: string) =>
-  Math.max(
-    0,
-    caseImages(c).findIndex((x) => x.m === src),
-  )
+const idxIn =
+  (c: CaseStudy, guide = false) =>
+  (src: string) =>
+    Math.max(
+      0,
+      caseImages(c, guide).findIndex((x) => x.m === src),
+    )
 
 const page = computed(() => {
   const m = mode.value
@@ -96,7 +98,12 @@ watch(
   { immediate: true },
 )
 const panel = computed(() =>
-  casePanel(mode.value, panelCase.value, idxIn(panelCase.value), nextCase(panelCase.value.slug)),
+  casePanel(
+    mode.value,
+    panelCase.value,
+    idxIn(panelCase.value, !!panelCase.value.brand),
+    nextCase(panelCase.value.slug),
+  ),
 )
 const panelW = computed(() => ({ d: 874, t: 834, p: 390 })[mode.value])
 const panelEl = ref<HTMLElement>()
@@ -246,7 +253,13 @@ function onAct(a: Act) {
         break
       case 'img': {
         const c = panelOpen.value ? panelCase.value : current.value
-        openViewer(caseImages(c), a.i, `${c.title} images`, undefined, false)
+        openViewer(
+          caseImages(c, panelOpen.value && !!c.brand),
+          a.i,
+          `${c.title} images`,
+          undefined,
+          false,
+        )
         break
       }
       case 'thumb':
@@ -350,7 +363,7 @@ watchEffect(() => {
     :class="{ on: panelOpen }"
     role="dialog"
     aria-modal="true"
-    :aria-label="`${panelCase.title} full case`"
+    :aria-label="`${panelCase.title} ${panelCase.brand ? 'brand guide' : 'full case'}`"
     :inert="!panelOpen || lbOn || undefined"
   >
     <div class="dim" @click="leaveTo(`/work/${panelCase.slug}`)" />

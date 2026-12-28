@@ -104,6 +104,12 @@ export interface CaseStudy {
     /** Small print at the end of the page. */
     note?: string
     gallery: CaseImage[]
+    /**
+     * The brand guide, in the panel that slides in. In this order: Idea, Logo, Colour, Type, Marks
+     * (what the brand repeats), Voice, then one "Why ..." section per decision, each showing what
+     * was tried next to what was picked. Without it the page has no guide button.
+     */
+    guide?: CaseSection[]
   }
   sections: CaseSection[]
 }
@@ -976,6 +982,127 @@ export const caseStudies: CaseStudy[] = [
         ),
         wb('check', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
         wb('laptop', 'Webbie on a laptop, marking three Google results that are about you'),
+      ],
+      guide: [
+        {
+          label: 'Idea',
+          title: 'Black it out, but keep a copy',
+          text: [
+            'Webbie looks like a document somebody went over with a marker. **Yellow finds a post, black removes it.** Everything else in the brand follows from those two moves.',
+          ],
+        },
+        {
+          label: 'Logo',
+          title: 'Five blacked-out lines, looking at you',
+          text: [
+            'Each bar covers a line of text, like on the poster. The eyes make it a helper, not a censor.',
+          ],
+          images: [
+            [
+              wb(
+                'guide-build',
+                'How the logo is built: one bar is 3.2 times as long as it is high, the gap is one eighth of a bar, clear space is one bar on every side',
+              ),
+            ],
+            [
+              wb(
+                'guide-versions',
+                'The logo in black on white, black on yellow and yellow on black, and the icon in three sizes',
+              ),
+            ],
+          ],
+        },
+        {
+          label: 'Colour',
+          title: 'Two colours do the work',
+          text: [
+            'Yellow always carries black text, at **14:1 contrast**. White text never goes on yellow.',
+          ],
+          images: [
+            [
+              wb(
+                'guide-colour',
+                'Highlighter yellow #FFE033 for found, Marker black #111111 for deleted, Paper grey #F1F1F3 for quiet areas',
+              ),
+            ],
+          ],
+        },
+        {
+          label: 'Type',
+          title: 'Loud headlines, calm instructions',
+          text: [
+            '**Wix Madefor Display** has round, heavy letters that match the bars. **Wix Madefor Text** takes over for anything you have to read before you tap.',
+          ],
+          images: [
+            [
+              wb(
+                'guide-type',
+                'Wix Madefor Display in ExtraBold for headlines, Wix Madefor Text for instructions',
+              ),
+            ],
+          ],
+        },
+        {
+          label: 'Marks',
+          title: 'You always see what will happen to a post',
+          text: ['Every state has its own shape, so none of them depends on colour alone.'],
+          images: [[wb('marks', 'Five marks: find, check, save, delete and likely a bot')]],
+        },
+        {
+          label: 'Voice',
+          title: 'Says what happens, then stops',
+          cards: [
+            {
+              label: 'Poster',
+              title: 'You can take it back\u00a0now.',
+              text: 'A promise, not a warning.',
+            },
+            {
+              label: 'Done',
+              title: '14 posts are gone. You still have them.',
+              text: 'Stays calm.',
+            },
+            { label: 'Not sure', title: 'Is “kitty” you?', text: 'Webbie asks before it guesses.' },
+          ],
+        },
+        {
+          label: 'Why this logo',
+          title: 'Only one mark could do a job',
+          text: [
+            'Out of ten marks, this one was more than a logo. Its bars could **black out real sentences**, so the logo became the product.',
+          ],
+          images: [[wb('guide-marks', 'Ten logo ideas, with the five stacked bars picked')]],
+        },
+        {
+          label: 'Why yellow',
+          title: 'Four colours on the same poster',
+          text: [
+            'Pink went first. Then I tested blue, green, orange and yellow on one poster. **Yellow already means “highlighted”**, so nobody has to learn it.',
+          ],
+          images: [
+            [
+              wb(
+                'guide-yellow',
+                'The same poster in blue, green, orange and yellow, yellow picked',
+              ),
+            ],
+          ],
+        },
+        {
+          label: 'Why real pages',
+          title: 'A made-up app hid the idea',
+          text: [
+            'My first screens used an app I invented. On a page you know, you see at once **what Webbie adds**.',
+          ],
+          images: [
+            [
+              wb(
+                'guide-real',
+                'First version on an invented app, final version on a full X profile page',
+              ),
+            ],
+          ],
+        },
       ],
     },
     sections: [],
