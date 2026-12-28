@@ -182,7 +182,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'The problem',
-    text: 'Time changes us, but not our internet past. Old posts, messages and mentions stay online, and anyone can still find them.',
+    text: 'You forget a post from 2016, but it still has your name on it. A new boss can read it before they even meet you.',
     side: wb(
       'post',
       'A post from 2016: I am calling in sick tomorrow. I am not sick. Still online',
@@ -203,7 +203,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'The idea',
-    text: 'Webbie uses context to find old posts, messages and people mentioning you, even if they never use your name.',
+    text: 'People cross out words on paper to hide them. Webbie does the same with posts, and that crossed-out line became the logo.',
     side: wb('grid', 'The logo on its guide lines: five bars of one size, moved left and right'),
     rows: [
       [
@@ -217,7 +217,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'The brand',
-    text: 'Yellow marks what Webbie found. A dashed line means it needs your answer. Black means the post is deleted.',
+    text: 'You may have hundreds of posts to check, so colour sorts them. Yellow is found, dashed needs your answer, black is deleted.',
     side: wb('addon', 'The add-on icon: the logo on a yellow square'),
     rows: [
       [
@@ -244,7 +244,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'How it works',
-    text: 'Webbie finds the posts and helps you delete them. You say yes first, and nothing is deleted before your copy is saved.',
+    text: 'Webbie shows why it thinks a post is about you, like a nickname your friends use. If it’s wrong, you say no and the post stays.',
     side: wb('confirm', 'Webbie asks before deleting: Delete 14 posts from X? Your copy is saved'),
     rows: [
       [
@@ -300,7 +300,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'Out there',
-    text: 'The ads show old posts and messages with the words people regret blacked out, the same way Webbie deletes them.',
+    text: 'The best part of each confession is hidden on purpose. The ads are made for people to stop, guess the words and see the name.',
     side: wb(
       'marker',
       'A Webbie marker that just blacked out a word: Sorry about, then a black bar with eyes',
