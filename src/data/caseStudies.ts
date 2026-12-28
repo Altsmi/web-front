@@ -218,7 +218,7 @@ const webbieSteps: StoryStep[] = [
   {
     title: 'The brand',
     text: 'Yellow means found, black means gone. No reading needed.',
-    side: wb('app', 'The add-on icon: the logo on a yellow square'),
+    side: wb('addon', 'The add-on icon: the logo on a yellow square'),
     rows: [
       [
         {
@@ -230,7 +230,7 @@ const webbieSteps: StoryStep[] = [
       ],
       [
         {
-          im: wb('colours', 'The same poster in blue, green, orange and yellow. Yellow won'),
+          im: wb('fourcolours', 'The same poster in blue, green, orange and yellow. Yellow won'),
           col: 0,
           span: 3,
         },
@@ -245,7 +245,7 @@ const webbieSteps: StoryStep[] = [
   {
     title: 'How it works',
     text: 'Webbie marks what it found. You say yes before it deletes.',
-    side: wb('ask', 'Webbie asks before deleting: Delete 14 posts from X? Your copy is saved'),
+    side: wb('confirm', 'Webbie asks before deleting: Delete 14 posts from X? Your copy is saved'),
     rows: [
       [
         {
@@ -268,7 +268,7 @@ const webbieSteps: StoryStep[] = [
           span: 3,
         },
         {
-          im: wb('verify', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
+          im: wb('isitme', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
           col: 3,
           span: 2,
         },
@@ -281,7 +281,7 @@ const webbieSteps: StoryStep[] = [
         },
         {
           im: wb(
-            'steps',
+            'userflow',
             'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
           ),
           col: 0,
