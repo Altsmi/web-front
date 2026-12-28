@@ -464,12 +464,12 @@ const brewSteps: StoryStep[] = [
   },
   {
     title: 'Out there',
-    text: 'A friend gets your beans, ratio and pour times on one card, so they can make the same cup at home without guessing.',
+    text: 'A friend gets your ratio and pour times on one card. A roaster can print the same recipe on the bag, so nobody has to guess.',
     side: brew('sent', 'A winking cup above the message: August shared a cup'),
     rows: [
       [
         {
-          im: brew('frames', 'Three Brew posters in wooden frames on a green café wall'),
+          im: brew('roast', 'Three coffee bags, each with its recipe printed on the front'),
           col: 1,
           span: 4,
           tall: 4,
@@ -478,8 +478,8 @@ const brewSteps: StoryStep[] = [
       [
         {
           im: brew(
-            'cards',
-            'Three recipe cards on orange: Ethiopia Guji, House blend and Colombia Huila',
+            'sign',
+            'A round orange Brew sign with the smiling cup, on a café wall in the sun',
           ),
           col: 0,
           span: 5,
@@ -603,7 +603,10 @@ const ntSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: nt('frames', 'Three lit Not Telling posters in a cinema hallway'),
+          im: nt(
+            'bus',
+            'A bus stop ad: Guess it and your seat is free, with two heads from behind',
+          ),
           col: 1,
           span: 4,
           tall: 4,
@@ -611,10 +614,7 @@ const ntSteps: StoryStep[] = [
       ],
       [
         {
-          im: nt(
-            'tickets',
-            'Four paper tickets with day, time, seat and a different head on each stub, never the film',
-          ),
+          im: nt('sign', 'A lit round Not Telling sign over a street at night'),
           col: 0,
           span: 5,
           tall: 5,
