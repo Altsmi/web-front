@@ -63,9 +63,6 @@ function caseImages(c: CaseStudy) {
   }
   // the banner is the page's cover, not one of the pictures
   if (!c.liveBanner) seen.add((c.banner ?? c.hero).src)
-  for (const s of c.steps ?? [])
-    for (const im of [...(s.side ? [s.side] : []), ...s.rows.flat().map((x) => x.im)])
-      add(im.src, im.alt, clipFor(mode.value, im))
   for (const s of c.sections)
     for (const row of s.images ?? [])
       for (const im of row) add(im.src, im.caption ?? im.alt, im.video)

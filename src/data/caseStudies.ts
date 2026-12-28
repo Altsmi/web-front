@@ -107,8 +107,6 @@ export interface CaseStudy {
     /** Tells the pictures as a story, part by part, instead of an even gallery. */
     steps?: StoryStep[]
   }
-  /** Tells the page's preview as a story, part by part. The full case stays in the side window. */
-  steps?: StoryStep[]
   sections: CaseSection[]
 }
 
@@ -161,7 +159,7 @@ const nx = (name: string, alt: string): CaseImage => ({
   alt,
 })
 
-/** Ninox: the finished flow first, then the problem, the idea, what testing changed, how it works, the desk. */
+/** Ninox: the finished flow first, then the problem, the idea, the look, what testing changed, how it works, the desk. */
 const ninoxSteps: StoryStep[] = [
   {
     rows: [
@@ -186,7 +184,7 @@ const ninoxSteps: StoryStep[] = [
   {
     title: 'The problem',
     text: 'After a job Marcus has one hand free and no time to sign up. If the bill waits until evening, he forgets parts and hours.',
-    side: nx('steps5', 'More than five steps before your first invoice in FreshBooks'),
+    side: nx('ten', '10 people I talked with: 5 in trades, 5 freelancers'),
     rows: [
       [
         {
@@ -199,26 +197,66 @@ const ninoxSteps: StoryStep[] = [
           tall: 4,
         },
       ],
+      [
+        {
+          im: nx(
+            'tools',
+            'FreshBooks, Wave and Invoice Simple next to Ninox: steps before the first invoice, phone first, shows who owes you',
+          ),
+          col: 0,
+          span: 3,
+        },
+        {
+          im: nx(
+            'three',
+            'Three problems from the talks: sign up first, one hand free, who still owes me',
+          ),
+          col: 3,
+          span: 2,
+        },
+      ],
     ],
   },
   {
     title: 'The idea',
     text: 'An account only makes sense once you have something to save. So Ninox asks after the invoice is sent, and you can say no.',
-    side: nx('app', 'The Ninox icon: a white n and a dot on navy'),
+    side: nx('three5', '3 of 5 testers saved an account after sending'),
     rows: [
       [
         {
-          im: nx('first', 'Three phones: add items, review and send, then the offer to save it'),
+          im: nx('after', 'The invoice is sent, then the phone offers to save it'),
           col: 1,
           span: 4,
         },
+      ],
+      [
+        {
+          im: nx(
+            '22-sketches',
+            'Paper sketches of steps 1 to 3, with 3 versions of the items step',
+          ),
+          col: 0,
+          span: 3,
+        },
+        { im: nx('grey', 'Two grey wireframes, as tested in Maze'), col: 3, span: 2 },
+      ],
+    ],
+  },
+  {
+    title: 'The look',
+    text: 'Red is only used for late money, so you spot it without reading. The rest stays navy and white, so amounts come first.',
+    side: nx('app', 'The Ninox icon: a white n and a dot on navy'),
+    rows: [
+      [
+        { im: nx('col', 'Four colours: navy, late red, paid green and the page'), col: 1, span: 2 },
+        { im: nx('amount', 'The typeface in large: $1,850.00'), col: 3, span: 2 },
       ],
     ],
   },
   {
     title: 'The testing',
     text: '4 of 5 people struggled to change a rate, so small links became real buttons. Late invoices turned red to be seen first.',
-    side: nx('time', '1m 42s on average to send an invoice from a phone'),
+    side: nx('14', '14 seconds on average to find who was late'),
     rows: [
       [
         {
@@ -239,7 +277,10 @@ const ninoxSteps: StoryStep[] = [
           span: 3,
         },
         {
-          im: nx('phones2', 'Two phones: the invoice list and a late invoice'),
+          im: nx(
+            'said',
+            'A tester, paraphrased: I like that I can send an invoice without making an account',
+          ),
           col: 3,
           span: 2,
         },
@@ -253,7 +294,10 @@ const ninoxSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: nx('send4', 'Four phones: who is it for, add hours and parts, text it, save it'),
+          im: nx(
+            'userflow',
+            'The user flow in two lanes: on site with no account, then at the desk signed in, joined at the Save to Ninox question',
+          ),
           col: 1,
           span: 4,
           tall: 4,
@@ -262,36 +306,36 @@ const ninoxSteps: StoryStep[] = [
       [
         {
           im: nx(
-            'userflow',
-            'The user flow in two lanes: on site with no account, then at the desk signed in, joined at the Save to Ninox question',
+            'front',
+            'The website on a laptop: the first step of the invoice is already on it',
           ),
-          col: 0,
+          col: 2,
           span: 3,
         },
-        {
-          im: nx('start', 'The website on a laptop: start an invoice right away'),
-          col: 3,
-          span: 2,
-        },
+        { im: nx('check', 'Two phones: a late invoice and the client list'), col: 0, span: 2 },
       ],
     ],
   },
   {
     title: 'At the desk',
-    text: 'Back at the desk the question is who still owes you. Late money sits on top, and one tap sends a reminder for you.',
-    side: nx('late1', 'Highland Park, 14 days late, $1,850.00, with a Remind button'),
+    text: 'Each invoice shows when it was sent, opened and reminded. So you know if a client forgot or never saw it before you call.',
+    side: nx('seen', 'Sent Sep 14, opened Sep 15, reminder sent Oct 5'),
     rows: [
       [
         {
-          im: nx('list', 'The invoice list in large: the late one first, in red'),
+          im: nx('remindnow', 'A laptop with the Remind Highland Park window'),
           col: 1,
           span: 4,
           tall: 4,
         },
       ],
       [
+        { im: nx('one', 'A laptop with one late invoice and its activity'), col: 0, span: 3 },
+        { im: nx('who', 'A laptop with the client page of Highland Park'), col: 3, span: 2 },
+      ],
+      [
         {
-          im: nx('desk', 'The dashboard on a laptop next to the invoice list on a phone'),
+          im: nx('all', 'The full invoice list on a laptop and a phone'),
           col: 0,
           span: 5,
           tall: 5,
@@ -420,12 +464,12 @@ const brewSteps: StoryStep[] = [
   },
   {
     title: 'Out there',
-    text: 'A friend gets your beans, ratio and pour times, so they can make the same cup at home. The cups and posters carry the same face.',
-    side: brew('card', 'A shared brew: beans, ratio and the weight of each pour'),
+    text: 'A friend gets your beans, ratio and pour times on one card, so they can make the same cup at home without guessing.',
+    side: brew('sent', 'A winking cup above the message: August shared a cup'),
     rows: [
       [
         {
-          im: brew('wall', 'Three Brew posters on a white tiled café wall'),
+          im: brew('frames', 'Three Brew posters in wooden frames on a green café wall'),
           col: 1,
           span: 4,
           tall: 4,
@@ -433,7 +477,10 @@ const brewSteps: StoryStep[] = [
       ],
       [
         {
-          im: brew('paper', 'Paper cups in a row, each with its own face, on orange'),
+          im: brew(
+            'cards',
+            'Three recipe cards on orange: Ethiopia Guji, House blend and Colombia Huila',
+          ),
           col: 0,
           span: 5,
           tall: 5,
@@ -552,11 +599,11 @@ const ntSteps: StoryStep[] = [
   {
     title: 'Out there',
     text: 'The posters don’t show a film, because the secret is what we sell. They give you the rule instead: guess it and sit for free.',
-    side: nt('stub', 'A paper ticket: Friday, row E, seat 5. Film: not telling'),
+    side: nt('guess', 'Two heads whispering: Titanic? Nope.'),
     rows: [
       [
         {
-          im: nt('wall', 'Three Not Telling posters glued to a street wall in the sun'),
+          im: nt('frames', 'Three lit Not Telling posters in a cinema hallway'),
           col: 1,
           span: 4,
           tall: 4,
@@ -565,8 +612,8 @@ const ntSteps: StoryStep[] = [
       [
         {
           im: nt(
-            'cinema',
-            'A cinema from the back row. The screen says We’re not telling you what’s on, heads in front',
+            'tickets',
+            'Four paper tickets with day, time, seat and a different head on each stub, never the film',
           ),
           col: 0,
           span: 5,
@@ -1025,7 +1072,16 @@ export const caseStudies: CaseStudy[] = [
     timeline: '4 weeks',
     tools: ['Figma', 'FigJam', 'Maze'],
     platform: 'Mobile web + desktop',
-    steps: ninoxSteps,
+    brand: {
+      story:
+        'Contractors want to bill right after a job, but most invoice apps make them sign up first. So Ninox lets you send in three steps and asks about an account after.\n**5 of 5 testers sent an invoice without help, in 1m 42s on average.**',
+      note: 'My own concept, tested on wireframes with 5 people per task. Next: test the final screens and design the page where the client pays.',
+      steps: ninoxSteps,
+      gallery: ninoxSteps.flatMap((s) => [
+        ...(s.side ? [s.side] : []),
+        ...s.rows.flat().map((x) => x.im),
+      ]),
+    },
     sections: [
       {
         label: 'Preview',

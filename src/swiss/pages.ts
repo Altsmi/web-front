@@ -140,8 +140,6 @@ export function projectPage(
       video: clipFor(mode, im),
     })
   const brand = c.brand
-  // the pictures told part by part: instead of the gallery, or of the preview above a full case
-  const steps = brand?.steps ?? c.steps
   const story = c.story ?? [c.summary]
   const tags = tagsOf(c)
   const nextImg = next.banner ?? next.hero
@@ -159,9 +157,10 @@ export function projectPage(
         alt: c.liveBanner ?? banner.alt,
         live: liveBanner(c),
       })
-    /** Draws the parts from row r down, returns the row after them. */
-    const drawSteps = (r: number) => {
-      steps?.forEach((s) => {
+    if (brand) {
+      L.head('Story', 24, 468).tx(md(brand.story).replace('\n', '<br>'), 24, 542, 259)
+      let r = 5
+      brand.steps?.forEach((s) => {
         // a free row before each part groups its pictures
         if (s.title) r++
         if (s.title) L.head(s.title, 24, RY(r)).tx(md(s.text ?? ''), 24, RY(r) + 74, 259)
@@ -175,17 +174,13 @@ export function projectPage(
           r += Math.max(...row.map((x) => x.tall ?? 3))
         }
       })
-      return r + 1
-    }
-    if (brand) {
-      L.head('Story', 24, 468).tx(md(brand.story).replace('\n', '<br>'), 24, 542, 259)
-      let r = brand.steps ? drawSteps(5) : 5
       if (!brand.steps)
         brand.gallery.forEach((im, k) => {
           const [col, span] = GALLERY[k % GALLERY.length]!
           img(im, 24 + col * 283, RY(r), span * 283 - 24, 420)
           if (col + span === 5) r += 3
         })
+      if (brand.steps) r++
       dy = RY(r) - 1504
     } else {
       L.btn('Read the full case', 24, 468, 259, { a: 'case' })
@@ -200,8 +195,7 @@ export function projectPage(
           v.length <= 2 ? 912 : v.length <= 4 ? 888.8 : 864,
           259,
         )
-      if (steps) dy = RY(drawSteps(7)) - 1504
-      else if (clip) {
+      if (clip) {
         // the flow first: the moving phone, its map and a strip, then a wide picture and a smaller one
         img(clip, 24, 1060, 542, 568)
         img(prev[0], 590, 1060, 825, 420)
@@ -239,17 +233,17 @@ export function projectPage(
       })
       .card(`<p>${md(c.summary)}</p>`, 24, 172, 246, 124)
       .card(metaHTML(c, 56), 24, 320, 246, 124)
-    let r = 4
-    const pic = (im: CaseImage) => {
-      // closer to square: four rows instead of three
-      const rows = !im.video && ratio(im.src) < 1.5 ? 4 : 3
-      img(im, 24, RY(r), 786, rows * 148 - 24)
-      r += rows
-    }
-    /** Draws the parts from row `from` down, returns the row after them. */
-    const drawSteps = (from: number) => {
-      r = from
-      steps?.forEach((s) => {
+    if (brand) {
+      L.head('Story', 24, 468, 246).tx(md(brand.story).replace('\n', '<br>'), 294, 468, 516)
+      let r = 4
+      const pic = (im: CaseImage) => {
+        // closer to square: four rows instead of three
+        const rows = !im.video && ratio(im.src) < 1.5 ? 4 : 3
+        img(im, 24, RY(r), 786, rows * 148 - 24)
+        r += rows
+      }
+      if (!brand.steps) brand.gallery.forEach(pic)
+      brand.steps?.forEach((s) => {
         const [lead, ...rest] = s.rows.flat().map((x) => x.im)
         if (s.title) {
           r++
@@ -261,15 +255,8 @@ export function projectPage(
         } else if (lead) pic(lead)
         rest.forEach(pic)
       })
-      return r + 1
-    }
-    if (brand) {
-      L.head('Story', 24, 468, 246).tx(md(brand.story).replace('\n', '<br>'), 294, 468, 516)
-      if (brand.steps) dy = RY(drawSteps(4)) - 1208
-      else {
-        brand.gallery.forEach(pic)
-        dy = RY(r) - 1208
-      }
+      if (brand.steps) r++
+      dy = RY(r) - 1208
     } else {
       L.btn('Read the full case', 24, 468, 246, { a: 'case' })
         .lab(caseLine(c), 24, 567.2, 246, { cls: 's' })
@@ -295,8 +282,7 @@ export function projectPage(
           690.4,
           246,
         )
-      if (steps) dy = RY(drawSteps(5)) - 1208
-      else if (clip) {
+      if (clip) {
         img(clip, 24, 764, 786, 568)
         img(prev[0], 24, 1356, 786, 420)
         img(prev[1], 24, 1800, 786, 124)
@@ -348,12 +334,16 @@ export function projectPage(
       L.head(t, 16, y, 171)
       y = step(y, 3)
     }
-    const pic = (im: CaseImage) => {
-      img(im, 16, y, 358, 272)
-      y = step(at(y + 272))
-    }
-    const drawSteps = () =>
-      steps?.forEach((s) => {
+    if (brand) {
+      head('Story')
+      L.tx(md(brand.story).replace('\n', '<br>'), 16, y, 358)
+      y = step(y, txN(brand.story, 358, P_BODY) + 1)
+      const pic = (im: CaseImage) => {
+        img(im, 16, y, 358, 272)
+        y = step(at(y + 272))
+      }
+      if (!brand.steps) brand.gallery.forEach(pic)
+      brand.steps?.forEach((s) => {
         if (s.title && s.text) {
           head(s.title)
           L.tx(md(s.text), 16, y, 358)
@@ -361,12 +351,6 @@ export function projectPage(
         }
         s.rows.flat().forEach((x) => pic(x.im))
       })
-    if (brand) {
-      head('Story')
-      L.tx(md(brand.story).replace('\n', '<br>'), 16, y, 358)
-      y = step(y, txN(brand.story, 358, P_BODY) + 1)
-      if (brand.steps) drawSteps()
-      else brand.gallery.forEach(pic)
     } else {
       L.btn('Read the full case', 16, y, 171, { a: 'case' })
         .add('lab', 16, step(y, 3), 171, 49.6, { html: md(caseLine(c)), cls: 's wrap' })
@@ -391,25 +375,22 @@ export function projectPage(
         L.tx(md(p), 16, y, 358)
         y = step(y, txN(p, 358, P_BODY) + 1)
       }
-      if (steps) drawSteps()
-      else {
-        if (clip) {
-          img(clip, 16, y, 358, at(y + 568) - y)
-          y = step(at(y + 568))
-          for (const im of [prev[0], prev[2]]) {
-            img(im, 16, y, 358, 272)
-            y = step(at(y + 272))
-          }
-        } else {
-          head('Preview')
-          img(prev[0], 16, y, 358, 272)
+      if (clip) {
+        img(clip, 16, y, 358, at(y + 568) - y)
+        y = step(at(y + 568))
+        for (const im of [prev[0], prev[2]]) {
+          img(im, 16, y, 358, 272)
           y = step(at(y + 272))
         }
-        const [a, b] = clip ? [prev[3], prev[1]] : [prev[1], prev[2]]
-        img(a, 16, y, 171, 124)
-        img(b, 203, y, 171, 124)
-        if (a || b) y = step(at(y + 124))
+      } else {
+        head('Preview')
+        img(prev[0], 16, y, 358, 272)
+        y = step(at(y + 272))
       }
+      const [a, b] = clip ? [prev[3], prev[1]] : [prev[1], prev[2]]
+      img(a, 16, y, 171, 124)
+      img(b, 203, y, 171, 124)
+      if (a || b) y = step(at(y + 124))
     }
     head('Next project')
     // the next project's name sits beside the heading, its text and picture under both
