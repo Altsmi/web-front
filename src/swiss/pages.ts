@@ -164,8 +164,9 @@ export function projectPage(
         // a free row before each part groups its pictures
         if (s.title) r++
         if (s.title) L.head(s.title, 24, RY(r)).tx(md(s.text ?? ''), 24, RY(r) + 74, 259)
-        // the side picture fills the first column under the text, down to the end of the row
-        img(s.side, 24, RY(r + 1), 259, ((s.rows[0]?.[0]?.tall ?? 3) - 1) * 148 - 24)
+        // the side picture fills the first column under the four-line text, down to the end of the row
+        const top = 148 + 2 * SUB
+        img(s.side, 24, RY(r) + top, 259, (s.rows[0]?.[0]?.tall ?? 3) * 148 - 24 - top)
         for (const row of s.rows) {
           for (const { im, col, span = 1, tall = 3 } of row) {
             img(im, 24 + col * 283, RY(r), span * 283 - 24, tall * 148 - 24)
@@ -248,7 +249,7 @@ export function projectPage(
           r++
           // text and the side picture share the first column, the lead picture takes the other two
           L.head(s.title, 24, RY(r), 246).tx(md(s.text ?? ''), 24, RY(r) + 74, 246)
-          img(s.side, 24, RY(r + 1), 246, 272)
+          img(s.side, 24, RY(r + 1) + 2 * SUB, 246, 272 - 2 * SUB)
           img(lead, 294, RY(r), 516, 420)
           r += 3
         } else if (lead) pic(lead)

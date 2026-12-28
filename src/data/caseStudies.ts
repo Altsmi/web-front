@@ -182,7 +182,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'The problem',
-    text: 'Old jokes stay online, and your boss can find them too.',
+    text: 'Time changes us, but not our internet past. Old posts, messages and mentions stay online, and anyone can still find them.',
     side: wb(
       'post',
       'A post from 2016: I am calling in sick tomorrow. I am not sick. Still online',
@@ -203,7 +203,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'The idea',
-    text: 'Black out what you regret, so it stops following you.',
+    text: 'Webbie uses context to find old posts, messages and people mentioning you, even if they never use your name.',
     side: wb('grid', 'The logo on its guide lines: five bars of one size, moved left and right'),
     rows: [
       [
@@ -217,7 +217,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'The brand',
-    text: 'Yellow means found, black means gone. No reading needed.',
+    text: 'Yellow marks what Webbie found. A dashed line means it needs your answer. Black means the post is deleted.',
     side: wb('addon', 'The add-on icon: the logo on a yellow square'),
     rows: [
       [
@@ -244,7 +244,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'How it works',
-    text: 'Webbie marks what it found. You say yes before it deletes.',
+    text: 'Webbie finds the posts and helps you delete them. You say yes first, and nothing is deleted before your copy is saved.',
     side: wb('confirm', 'Webbie asks before deleting: Delete 14 posts from X? Your copy is saved'),
     rows: [
       [
@@ -300,7 +300,7 @@ const webbieSteps: StoryStep[] = [
   },
   {
     title: 'Out there',
-    text: 'Everyone has a post like this. The ads say it out loud.',
+    text: 'The ads show old posts and messages with the words people regret blacked out, the same way Webbie deletes them.',
     side: wb(
       'marker',
       'A Webbie marker that just blacked out a word: Sorry about, then a black bar with eyes',
