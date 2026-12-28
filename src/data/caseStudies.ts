@@ -104,8 +104,26 @@ export interface CaseStudy {
     /** Small print at the end of the page. */
     note?: string
     gallery: CaseImage[]
+    /** Tells the pictures as a story, part by part, instead of an even gallery. */
+    steps?: StoryStep[]
   }
   sections: CaseSection[]
+}
+
+/** One part of a story page: a title and a short text in the first column, pictures beside it. */
+export interface StoryStep {
+  title: string
+  text: string
+  rows: StorySlot[][]
+}
+
+/** A picture or a short note on the desktop grid: first column (0 to 4), columns and rows it takes. */
+export interface StorySlot {
+  im?: CaseImage
+  note?: string
+  col: number
+  span?: number
+  tall?: number
 }
 
 /** A Brew picture. */
@@ -139,6 +157,167 @@ const nx = (name: string, alt: string): CaseImage => ({
   src: `/projects/ninox/ninox-${name}.webp`,
   alt,
 })
+
+/** Webbie, told in five parts: the problem, the idea, the brand, the tool, the ads. */
+const webbieSteps: StoryStep[] = [
+  {
+    title: 'The problem',
+    text: 'Search your own name. A post from 2013 sits right under your job, and anyone can read it.',
+    rows: [
+      [
+        {
+          im: wb(
+            'search',
+            'A Google search for Noor Halvorsen: two old posts right under a work page',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The idea',
+    text: 'Black out the words you regret. Stack the black lines and you get a face that looks out for you.',
+    rows: [
+      [
+        {
+          im: wb('idea', 'My boss dances like a wet cat, then blacked out, then the Webbie logo'),
+          col: 1,
+          span: 4,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The brand',
+    text: 'Yellow is the highlighter: Webbie found it. Black is the marker: it’s gone, and you keep the copy.',
+    rows: [
+      [
+        {
+          im: wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
+          col: 1,
+          span: 2,
+        },
+        { im: wb('type', 'The typeface in large: 14 posts are gone'), col: 3, span: 2 },
+      ],
+      [
+        {
+          im: wb('yellow', 'The same poster in blue, green, orange and yellow. Yellow won'),
+          col: 0,
+          span: 3,
+        },
+        {
+          im: wb('logo', 'The Webbie logo above its three colours: yellow, black and light grey'),
+          col: 3,
+          span: 2,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'How it works',
+    text: 'The same search, now with Webbie. It marks what’s yours and leaves out the dentist with your name.',
+    rows: [
+      [
+        {
+          im: wb('found', 'The same Google search with Webbie open: two posts marked in yellow'),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: wb('check', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
+          col: 0,
+          span: 2,
+        },
+        {
+          im: wbFlow(
+            'replies-loop',
+            'Webbie finds four old replies on X, deletes three and keeps a copy',
+          ),
+          col: 2,
+          span: 3,
+        },
+      ],
+      [
+        {
+          im: wb(
+            'flow',
+            'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
+          ),
+          col: 0,
+          span: 3,
+        },
+        {
+          note: 'You always say yes first. Your copy is saved before anything is deleted.',
+          col: 3,
+        },
+      ],
+      [
+        { note: 'In a group chat, Webbie asks a friend to delete what you can’t.', col: 1 },
+        {
+          im: wbFlow(
+            'chat-loop',
+            'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
+          ),
+          col: 2,
+          span: 3,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'Out there',
+    text: 'Every ad is a confession, already blacked out. You fill in the rest.',
+    rows: [
+      [
+        {
+          im: wb(
+            'wall',
+            'Three posters glued to a concrete wall in the sun, yellow, black and white',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: wbFlow(
+            'reel-loop',
+            'An Instagram reel ad: an old post gets blacked out, then the bars become the Webbie logo',
+          ),
+          col: 0,
+          span: 2,
+        },
+        {
+          im: wb('flyer', 'A flyer that says Found, with an old post and strips to tear off'),
+          col: 2,
+          span: 2,
+        },
+        {
+          note: 'A reel that blacks itself out, and a “Found” flyer with strips to tear off.',
+          col: 4,
+        },
+      ],
+      [
+        {
+          im: wb(
+            'subway',
+            'A lit yellow billboard in a dark subway station: You can take it back now',
+          ),
+          col: 0,
+          span: 5,
+          tall: 5,
+        },
+      ],
+    ],
+  },
+]
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -950,33 +1129,8 @@ export const caseStudies: CaseStudy[] = [
       story:
         'Time changes us, but not our internet past. Webbie uses context to find old posts, messages and people mentioning you, even if they never use your name, and helps you delete them.\n**Nothing is deleted before your copy is saved.**',
       note: 'A concept. Every account is invented, and it’s not made with or by X, WhatsApp or Instagram.',
-      gallery: [
-        wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
-        wbFlow(
-          'replies-loop',
-          'Webbie finds four old replies on X, deletes three and keeps a copy',
-        ),
-        wb(
-          'flow',
-          'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
-        ),
-        wb('poster', 'A poster with a blacked-out post and the line You can take it back now'),
-        wb('logo', 'The Webbie logo above its three colours: yellow, black and light grey'),
-        wbFlow(
-          'bots-loop',
-          'Webbie marks two likely bots under a post on X, then crosses them out',
-        ),
-        wbFlow(
-          'chat-loop',
-          'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
-        ),
-        wbFlow(
-          'reel-loop',
-          'An Instagram reel ad: an old post gets blacked out, then the bars become the Webbie logo',
-        ),
-        wb('check', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
-        wb('laptop', 'Webbie on a laptop, marking three Google results that are about you'),
-      ],
+      steps: webbieSteps,
+      gallery: webbieSteps.flatMap((s) => s.rows.flat().flatMap((x) => x.im ?? [])),
     },
     sections: [],
   },

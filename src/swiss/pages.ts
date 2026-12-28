@@ -160,11 +160,22 @@ export function projectPage(
     if (brand) {
       L.head('Story', 24, 468).tx(md(brand.story).replace('\n', '<br>'), 24, 542, 259)
       let r = 5
-      brand.gallery.forEach((im, k) => {
-        const [col, span] = GALLERY[k % GALLERY.length]!
-        img(im, 24 + col * 283, RY(r), span * 283 - 24, 420)
-        if (col + span === 5) r += 3
+      brand.steps?.forEach((s) => {
+        L.head(s.title, 24, RY(r)).tx(md(s.text), 24, RY(r) + 74, 259)
+        for (const row of s.rows) {
+          for (const { im, note, col, span = 1, tall = 3 } of row) {
+            if (note) L.tx(md(note), 24 + col * 283, RY(r), 259)
+            img(im, 24 + col * 283, RY(r), span * 283 - 24, tall * 148 - 24)
+          }
+          r += Math.max(...row.map((x) => x.tall ?? 3))
+        }
       })
+      if (!brand.steps)
+        brand.gallery.forEach((im, k) => {
+          const [col, span] = GALLERY[k % GALLERY.length]!
+          img(im, 24 + col * 283, RY(r), span * 283 - 24, 420)
+          if (col + span === 5) r += 3
+        })
       dy = RY(r) - 1504
     } else {
       L.btn('Read the full case', 24, 468, 259, { a: 'case' })
@@ -220,12 +231,21 @@ export function projectPage(
     if (brand) {
       L.head('Story', 24, 468, 246).tx(md(brand.story).replace('\n', '<br>'), 294, 468, 516)
       let r = 4
-      for (const im of brand.gallery) {
+      const pic = (im: CaseImage) => {
         // closer to square: four rows instead of three
         const rows = !im.video && ratio(im.src) < 1.5 ? 4 : 3
         img(im, 24, RY(r), 786, rows * 148 - 24)
         r += rows
       }
+      if (!brand.steps) brand.gallery.forEach(pic)
+      brand.steps?.forEach((s) => {
+        L.head(s.title, 24, RY(r), 246).tx(md(s.text), 294, RY(r), 516)
+        r++
+        for (const x of s.rows.flat()) {
+          if (x.im) pic(x.im)
+          if (x.note) L.tx(md(x.note), 294, RY(r++), 516)
+        }
+      })
       dy = RY(r) - 1208
     } else {
       L.btn('Read the full case', 24, 468, 246, { a: 'case' })
@@ -308,10 +328,23 @@ export function projectPage(
       head('Story')
       L.tx(md(brand.story).replace('\n', '<br>'), 16, y, 358)
       y = step(y, txN(brand.story, 358, P_BODY) + 1)
-      for (const im of brand.gallery) {
+      const pic = (im: CaseImage) => {
         img(im, 16, y, 358, 272)
         y = step(at(y + 272))
       }
+      if (!brand.steps) brand.gallery.forEach(pic)
+      brand.steps?.forEach((s) => {
+        head(s.title)
+        L.tx(md(s.text), 16, y, 358)
+        y = step(y, txN(s.text, 358, P_BODY) + 1)
+        for (const x of s.rows.flat()) {
+          if (x.im) pic(x.im)
+          if (x.note) {
+            L.tx(md(x.note), 16, y, 358)
+            y = step(y, txN(x.note, 358, P_BODY) + 1)
+          }
+        }
+      })
     } else {
       L.btn('Read the full case', 16, y, 171, { a: 'case' })
         .add('lab', 16, step(y, 3), 171, 49.6, { html: md(caseLine(c)), cls: 's wrap' })
