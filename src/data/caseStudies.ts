@@ -204,7 +204,7 @@ const webbieSteps: StoryStep[] = [
   {
     title: 'The idea',
     text: 'Black out what you regret. The black lines become a face.',
-    side: wb('build', 'The logo on its guide lines: five bars of one size, moved left and right'),
+    side: wb('grid', 'The logo on its guide lines: five bars of one size, moved left and right'),
     rows: [
       [
         {
@@ -218,7 +218,7 @@ const webbieSteps: StoryStep[] = [
   {
     title: 'The brand',
     text: 'Yellow marks what it found. Black marks what’s gone.',
-    side: wb('icon', 'The add-on icon: the logo on a yellow square'),
+    side: wb('app', 'The add-on icon: the logo on a yellow square'),
     rows: [
       [
         {
@@ -230,7 +230,7 @@ const webbieSteps: StoryStep[] = [
       ],
       [
         {
-          im: wb('yellow', 'The same poster in blue, green, orange and yellow. Yellow won'),
+          im: wb('colours', 'The same poster in blue, green, orange and yellow. Yellow won'),
           col: 0,
           span: 3,
         },
@@ -260,21 +260,6 @@ const webbieSteps: StoryStep[] = [
       ],
       [
         {
-          im: wb('check', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
-          col: 0,
-          span: 2,
-        },
-        {
-          im: wbFlow(
-            'chat-loop',
-            'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
-          ),
-          col: 2,
-          span: 3,
-        },
-      ],
-      [
-        {
           im: wbFlow('bots-loop', 'Webbie marks likely bots under a post on X, you cross them out'),
           col: 0,
           span: 3,
@@ -283,17 +268,32 @@ const webbieSteps: StoryStep[] = [
       ],
       [
         {
-          im: wb('copy', 'Two replies blacked out on X, and the saved copy beside them'),
-          col: 0,
-          span: 2,
-        },
-        {
           im: wb(
-            'flow',
+            'steps',
             'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
           ),
           col: 2,
           span: 3,
+        },
+        {
+          im: wb('copy', 'Two replies blacked out on X, and the saved copy beside them'),
+          col: 0,
+          span: 2,
+        },
+      ],
+      [
+        {
+          im: wbFlow(
+            'chat-loop',
+            'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
+          ),
+          col: 0,
+          span: 3,
+        },
+        {
+          im: wb('kitty', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
+          col: 3,
+          span: 2,
         },
       ],
     ],

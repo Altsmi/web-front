@@ -161,6 +161,8 @@ export function projectPage(
       L.head('Story', 24, 468).tx(md(brand.story).replace('\n', '<br>'), 24, 542, 259)
       let r = 5
       brand.steps?.forEach((s) => {
+        // a free row before each part groups its pictures
+        if (s.title) r++
         if (s.title) L.head(s.title, 24, RY(r)).tx(md(s.text ?? ''), 24, RY(r) + 74, 259)
         // the side picture fills the first column under the text, down to the end of the row
         img(s.side, 24, RY(r + 1), 259, ((s.rows[0]?.[0]?.tall ?? 3) - 1) * 148 - 24)
@@ -177,6 +179,7 @@ export function projectPage(
           img(im, 24 + col * 283, RY(r), span * 283 - 24, 420)
           if (col + span === 5) r += 3
         })
+      if (brand.steps) r++
       dy = RY(r) - 1504
     } else {
       L.btn('Read the full case', 24, 468, 259, { a: 'case' })
@@ -242,6 +245,7 @@ export function projectPage(
       brand.steps?.forEach((s) => {
         const [lead, ...rest] = s.rows.flat().map((x) => x.im)
         if (s.title) {
+          r++
           // text and the side picture share the first column, the lead picture takes the other two
           L.head(s.title, 24, RY(r), 246).tx(md(s.text ?? ''), 24, RY(r) + 74, 246)
           img(s.side, 24, RY(r + 1), 246, 272)
@@ -250,6 +254,7 @@ export function projectPage(
         } else if (lead) pic(lead)
         rest.forEach(pic)
       })
+      if (brand.steps) r++
       dy = RY(r) - 1208
     } else {
       L.btn('Read the full case', 24, 468, 246, { a: 'case' })
