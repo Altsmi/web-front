@@ -49,6 +49,7 @@ function open(e: MouseEvent) {
   >
     <span
       class="tile"
+      :data-work="it.slug"
       :class="{ live: it.live, soon: it.soon }"
       :style="{
         width: w + 'px',
