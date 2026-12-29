@@ -145,6 +145,7 @@ export function projectPage(
       .mount(banner.src, 307, 74, 1108, 666, {
         alt: c.liveBanner ?? banner.alt,
         live: liveBanner(c),
+        work: c.slug,
       })
     if (brand) {
       L.head('Story', 24, 468).tx(md(brand.story).replace('\n', '<br>'), 24, 542, 259)
@@ -209,6 +210,7 @@ export function projectPage(
       .btn(`Open ${next.title}`, 307, 1727 + dy, 259, { to: `/work/${next.slug}` })
       .mount(nextImg.src, 590, 1504 + dy, 542, 272, {
         alt: nextImg.alt,
+        work: next.slug,
         act: { to: `/work/${next.slug}` },
       })
       .links(1322, [1652 + dy, 1702 + dy, 1751 + dy], site)
@@ -220,6 +222,7 @@ export function projectPage(
       .mount(banner.src, 294, 74.4, 516, 369.6, {
         alt: c.liveBanner ?? banner.alt,
         live: liveBanner(c),
+        work: c.slug,
       })
       .card(`<p>${md(c.summary)}</p>`, 24, 172, 246, 124)
       .card(metaHTML(c, 56), 24, 320, 246, 124)
@@ -308,6 +311,7 @@ export function projectPage(
       .btn(`Open ${next.title}`, 294, 1380.8 + dy, 246, { to: `/work/${next.slug}` })
       .mount(nextImg.src, 564, 1208 + dy, 246, 124, {
         alt: nextImg.alt,
+        work: next.slug,
         act: { to: `/work/${next.slug}` },
       })
       .links(717, [1356 + dy, 1405.6 + dy, 1455.2 + dy], site)
@@ -317,6 +321,7 @@ export function projectPage(
     L.mount(banner.src, 16, 172, 358, 272, {
       alt: c.liveBanner ?? banner.alt,
       live: liveBanner(c),
+      work: c.slug,
     })
     // the rest flows: each part follows the one above with an even gap
     let y = 468
@@ -406,6 +411,7 @@ export function projectPage(
     y = step(headY, 3)
     L.tx(md(next.summary), 16, y, 171).mount(nextImg.src, 203, y, 171, 124, {
       alt: nextImg.alt,
+      work: next.slug,
       act: { to: `/work/${next.slug}` },
     })
     const ns = step(y, txN(next.summary, 171, P_BODY) + 1)

@@ -4,8 +4,9 @@
  * walls that scroll separately, projects on the left and prints on the right. Phones get one normal
  * page: projects at full width, then prints in two columns.
  */
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted } from 'vue'
 import { RY, ratio, type Mode } from '../layout'
+import { home } from '../moves'
 import { PHONE, WALL_Y } from '../pages'
 import { cases, prints, type WorkTile } from '../work'
 import HomeLinks from './HomeLinks.vue'
@@ -39,6 +40,22 @@ const walls = computed(() => {
   }))
   return { y: WALL_Y[props.mode], left: { ...left, columns: a }, right: { ...right, columns: b } }
 })
+/** Phones: pieces slide in as you reach them, but only on the first visit of the page. */
+const fresh = !home.opened
+let seen: IntersectionObserver | undefined
+onMounted(() => {
+  home.opened = true
+  if (!fresh || props.mode !== 'p') return
+  seen = new IntersectionObserver((es) =>
+    es.forEach((e) => {
+      if (!e.isIntersecting) return
+      e.target.classList.add('in')
+      seen?.unobserve(e.target)
+    }),
+  )
+  document.querySelectorAll('.piece.put').forEach((el) => seen!.observe(el))
+})
+onBeforeUnmount(() => seen?.disconnect())
 const at = (x: number, y: number) => ({ left: x + 'px', top: y + 'px' })
 </script>
 
@@ -70,6 +87,7 @@ const at = (x: number, y: number) => ({ left: x + 'px', top: y + 'px' })
       v-for="(it, i) in cases"
       :key="it.slug"
       class="put"
+      :class="{ up: fresh }"
       :style="at(16, RY(PHONE.cases + 2 * i))"
       :it="it"
       :w="358"
@@ -82,6 +100,7 @@ const at = (x: number, y: number) => ({ left: x + 'px', top: y + 'px' })
       v-for="(it, i) in prints"
       :key="it.slug"
       class="put"
+      :class="fresh && (i % 2 ? 'fl' : 'fr')"
       :style="at(i % 2 ? 16 : 203, RY(PHONE.prints + (i % 2) + 2 * Math.floor(i / 2)))"
       :it="it"
       :w="171"

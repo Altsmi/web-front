@@ -150,6 +150,8 @@ function openViewer(
 }
 function closeViewer() {
   if (!lbOn.value) return
+  // a print's address closes with its page change, so its picture can go back to the wall
+  if (lb.value?.fromRoute && route.name === 'creative') return leaveTo('/')
   const el = lbStage.value?.el
   if (el) unreveal(el)
   lbOut.value = true
@@ -157,7 +159,6 @@ function closeViewer() {
   // a video paused in the viewer must not leave the page still: there is no button for it there
   playing.value = motionOk
   outT = window.setTimeout(() => (lbOut.value = false), 800)
-  if (lb.value?.fromRoute && route.name === 'creative') leaveTo('/')
 }
 const shot = computed(() => lb.value?.items[at.value])
 const lbPage = computed(() => {
@@ -201,6 +202,8 @@ const playBox = computed(() => {
     }
   )
 })
+/** The print in the viewer, kept while it closes. */
+const lbSlug = ref('')
 /** The big image fades out, loads, then fades in. */
 const shown = ref<Shot>()
 const imgOn = ref(true)
@@ -229,6 +232,7 @@ watch(
     }
     const p = findDesign(s)
     if (!p) return
+    lbSlug.value = s
     openViewer(
       p.images.map((im) => ({ m: im.src, t: thumbOf(im.src), alt: im.alt, cap: im.caption })),
       0,
@@ -406,7 +410,8 @@ watchEffect(() => {
             v-else-if="shown"
             :src="shown.m"
             :alt="shown.alt"
-            :style="{ opacity: imgOn ? 1 : 0 }"
+            :data-work="lb.fromRoute && shown === lb.items[0] ? lbSlug : undefined"
+            :style="{ ...playBox, opacity: imgOn ? 1 : 0 }"
           />
           <button
             v-if="shown?.v"

@@ -59,6 +59,8 @@ export interface Item {
   cover?: boolean
   edge?: string
   act?: Act
+  /** The project this picture stands for, when it can grow into that project's page. */
+  work?: string
   icon?: 'mail' | 'ext'
   /** Marks a strip as a real heading, for screen readers. */
   level?: 2 | 3

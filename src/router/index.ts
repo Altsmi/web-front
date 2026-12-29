@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import { findCase } from '@/data/caseStudies'
 import { findDesign } from '@/data/designProjects'
 import { site } from '@/data/site'
+import { home } from '@/swiss/moves'
 
 /**
  * Pages: home (all work), a project page with its full case sliding in on top, and About.
@@ -52,7 +53,8 @@ const router = createRouter({
     if (base(to.name) === base(from.name) && to.params.slug === from.params.slug) return false
     if (to.name === 'creative' && from.name === 'home') return false
     if (to.name === 'home' && from.name === 'creative') return false
-    return { top: 0 }
+    // back home, the page is where it was left
+    return { top: to.name === 'home' ? home.top : 0 }
   },
 })
 

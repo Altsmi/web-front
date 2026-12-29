@@ -500,6 +500,25 @@ b {
   padding: 0;
 }
 
+/* phones: pieces come in from their own side as you reach them */
+.piece.up > *,
+.piece.fl > *,
+.piece.fr > * {
+  transition:
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.7s ease-out;
+}
+.piece.up:not(.in) > * {
+  transform: translateY(49.6px);
+  opacity: 0;
+}
+.piece.fl:not(.in) > * {
+  transform: translateX(-187px);
+}
+.piece.fr:not(.in) > * {
+  transform: translateX(187px);
+}
+
 /* about and contact links: every line sits on the small grid rows */
 .hl {
   position: absolute;
@@ -517,6 +536,30 @@ b {
   text-decoration: none;
   white-space: nowrap;
   transition: background 0.2s;
+}
+/* the links slide in one after another from the edge they sit on */
+.hl a {
+  animation: from-edge 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hl a:nth-child(1) {
+  animation-delay: 0.12s;
+}
+.hl a:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.hl a:nth-child(3) {
+  animation-delay: 0.28s;
+}
+.hl a:nth-child(4) {
+  animation-delay: 0.36s;
+}
+.hl.p a:nth-child(odd) {
+  --from: -187px;
+}
+@keyframes from-edge {
+  from {
+    transform: translateX(var(--from, 283px));
+  }
 }
 .hl a:hover {
   background: color-mix(in srgb, var(--acc) 16%, var(--glass));
@@ -735,6 +778,44 @@ b {
   outline: 2px solid var(--acc);
 }
 
+/* moving between pages (see moves.ts): the opened picture travels, the grid under it stays still */
+::view-transition-group(*) {
+  animation-duration: 0.35s;
+}
+::view-transition-group(work) {
+  z-index: 1;
+  overflow: clip;
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.35, 0, 0.1, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+::view-transition-old(work),
+::view-transition-new(work) {
+  height: 100%;
+  object-fit: cover;
+  animation-duration: 0.4s;
+}
+.moved .view {
+  animation: none;
+}
+/* the viewer fades over the home page by itself */
+[data-move='over']::view-transition-old(root) {
+  display: none;
+}
+[data-move='over']::view-transition-new(root) {
+  animation: none;
+}
+[data-move='over'] .lbimg img {
+  opacity: 1 !important;
+  transition: none;
+}
+[data-move='over'] .lb-ov.out .lbimg {
+  visibility: hidden;
+}
+
 /* tablet (3 columns) and phone (2 columns) type */
 .mt .disp,
 .mt .disp.long {
@@ -793,7 +874,8 @@ b {
     animation: none !important;
   }
   .g.l,
-  .g.r {
+  .g.r,
+  .piece > * {
     transform: none !important;
     opacity: 1 !important;
   }
