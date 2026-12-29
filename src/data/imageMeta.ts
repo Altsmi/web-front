@@ -254,7 +254,7 @@ export const imageMeta: Record<string, [number, number, string]> = {
   '/projects/brew/brew-tile.webp': [1080, 1080, '#e0e8d8'],
   '/projects/brew/brew-tour.webp': [1742, 1200, '#f0c8c0'],
   '/projects/brew/brew-tour@1.32.webp': [1600, 1200, '#e0e8d8'],
-  '/projects/brew/brew-tour@1.87.webp': [1572, 840, '#f0c8c0'],
+  '/projects/brew/brew-tour@1.87.webp': [1572, 840, '#f8c8c0'],
   '/projects/brew/brew-tower.webp': [1368, 840, '#f8c8c0'],
   '/projects/brew/brew-tower@1.32.webp': [716, 544, '#f8c8c0'],
   '/projects/brew/brew-tower@1.40.webp': [762, 544, '#f8c8c0'],
