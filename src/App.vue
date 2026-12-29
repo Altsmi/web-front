@@ -6,7 +6,7 @@ import { findDesign, thumbOf } from '@/data/designProjects'
 import { site } from '@/data/site'
 import { CFG, md, ratio, type Act } from '@/swiss/layout'
 import {
-  MOS,
+  WALL_Y,
   aboutPage,
   casePanel,
   clipFor,
@@ -19,7 +19,7 @@ import { unreveal } from '@/swiss/dom'
 import { playing } from '@/swiss/playback'
 import LoopVideo from '@/swiss/components/LoopVideo.vue'
 import PageStage from '@/swiss/components/PageStage.vue'
-import WorkMosaic from '@/swiss/components/WorkMosaic.vue'
+import HomeWork from '@/swiss/components/HomeWork.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -40,7 +40,12 @@ function leaveTo(path: string) {
 }
 
 /* ---- page under everything ---- */
-const filter = ref('all')
+/** Desktop is one fixed screen; on tablet the walls end where the screen ends. */
+const wallH = computed(() =>
+  mode.value === 't'
+    ? Math.max(420, Math.floor((vh.value / vw.value) * C.value.SW) - WALL_Y.t - 24)
+    : 716,
+)
 const current = computed(() => findCase(slug.value) ?? caseStudies[0]!)
 
 /** Every image of a case, in reading order, for the image viewer. */
@@ -79,7 +84,7 @@ const page = computed(() => {
   if (view.value === 'project')
     return projectPage(m, current.value, nextCase(current.value.slug), idxIn(current.value))
   if (view.value === 'about') return aboutPage(m)
-  return homePage(m, filter.value)
+  return homePage(m, wallH.value)
 })
 const viewKey = computed(
   () => `${view.value}-${view.value === 'project' ? current.value.slug : ''}-${mode.value}`,
@@ -264,9 +269,6 @@ function onAct(a: Act) {
       case 'play':
         playing.value = !playing.value
         break
-      case 'filter':
-        filter.value = a.f
-        break
     }
   }
 }
@@ -334,13 +336,7 @@ watchEffect(() => {
     <h1 class="sr-only">{{ site.name }}, {{ site.role }}</h1>
     <div :key="viewKey" class="stage view">
       <PageStage :page="page" :mode="mode" :covered="covered" :reveal-key="viewKey" @act="onAct">
-        <WorkMosaic
-          v-if="view === 'home'"
-          :box="MOS[mode]"
-          :filter="filter"
-          :wheel="mode === 'd'"
-          :running="!covered"
-        />
+        <HomeWork v-if="view === 'home'" :mode="mode" :wall-h="wallH" :running="!covered" />
       </PageStage>
     </div>
   </main>
