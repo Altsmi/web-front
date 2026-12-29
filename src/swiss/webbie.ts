@@ -81,6 +81,8 @@ const eyes = (c: C, b: Bar, colour: string, o: { size?: number; lid?: number; dx
 
 /* ---- the tile: five bars shove a post off the screen, then stack into the logo ---- */
 const POST = ['I sent it', 'to mom', 'and my', 'boss and', 'to Greg']
+/** Room beside the square scene when the tile is wide, so nothing stops short of its edges. */
+const SIDE = 100
 export const shove: Scene = {
   loop: 6.4,
   still: 4.9,
@@ -98,7 +100,7 @@ export const shove: Scene = {
       const push = leave(seg(t, start, start + 0.42))
       const settle = pop(seg(t, start + 0.5, start + 1.05))
       const exit = leave(seg(t, 5.95, 6.4))
-      const [a, b] = fromLeft ? [-w - 10, 430] : [430, -w - 10]
+      const [a, b] = fromLeft ? [-w - 10 - SIDE, 430 + SIDE] : [430 + SIDE, -w - 10 - SIDE]
       let x = mix(a, b, push)
       const rise = pop(seg(t, 0.15 + i * 0.24, 0.45 + i * 0.24))
       if (rise > 0 && push < 1) {
@@ -107,7 +109,7 @@ export const shove: Scene = {
           : Math.min(28, x - 6 - c.measureText(words).width)
         c.save()
         c.beginPath()
-        c.rect(0, home.cy - 38, 420, 76)
+        c.rect(-SIDE, home.cy - 38, 420 + 2 * SIDE, 76)
         c.clip()
         c.fillStyle = INK
         c.fillText(words, tx, home.cy + 23 + (1 - rise) * 70)
@@ -115,7 +117,7 @@ export const shove: Scene = {
       }
       if (push === 0) return
       if (push === 1) x = mix(b, home.x0, settle)
-      x += wobble(t - i * 0.05, 3.9, 6, 9, 2.4) + exit * (fromLeft ? 460 : -460)
+      x += wobble(t - i * 0.05, 3.9, 6, 9, 2.4) + exit * (fromLeft ? 460 + SIDE : -460 - SIDE)
       const now = { ...home, x0: x, x1: x + w }
       bar(c, now)
       if (i === 0)
