@@ -169,11 +169,7 @@ export function projectPage(
       brand.steps?.forEach((s) => {
         // a free row before each part groups its pictures
         if (s.title) r++
-        if (s.title && !s.text) {
-          // a title on its own sits right above its pictures
-          L.head(s.title, 24, RY(r) + 74)
-          r++
-        } else if (s.title) stepText(s.title, s.text!, RY(r), 259)
+        if (s.title) stepText(s.title, s.text!, RY(r), 259)
         if (s.text2) L.tx(md(s.text2), 24, RY(r + 2), 259)
         // the side picture fills the first column under the four-line text, down to the end of the row
         const top = 148 + 2 * SUB
@@ -257,12 +253,7 @@ export function projectPage(
       brand.steps?.forEach((s) => {
         const [first, ...others] = s.rows.flat()
         const lead = first?.im
-        if (s.title && !s.text) {
-          r++
-          L.head(s.title, 24, RY(r) + 74, 246)
-          r++
-          if (lead) pic(lead)
-        } else if (s.title) {
+        if (s.title) {
           r++
           // text and the side picture share the first column, the lead picture takes the other two
           stepText(s.title, s.text!, RY(r), 246)

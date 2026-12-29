@@ -365,7 +365,6 @@ const ninoxSteps: StoryStep[] = [
 /** Brew: the finished app first, then the problem, the idea, the brand, how it works, the cups. */
 const brewSteps: StoryStep[] = [
   {
-    title: 'Preview',
     rows: [
       [
         {
@@ -554,7 +553,6 @@ const brewSteps: StoryStep[] = [
 /** Not Telling: the finished app first, then the problem, the idea, the brand, how it works, the posters. */
 const ntSteps: StoryStep[] = [
   {
-    title: 'Preview',
     rows: [
       [
         {
@@ -747,7 +745,6 @@ const ntSteps: StoryStep[] = [
 /** Webbie: the finished tool first, then the problem, the idea, the brand, how it works, the ads. */
 const webbieSteps: StoryStep[] = [
   {
-    title: 'Preview',
     rows: [
       [
         {
