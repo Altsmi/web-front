@@ -5,10 +5,12 @@ import '@fontsource/hanken-grotesk/latin-800.css'
 import './styles/swiss.css'
 
 import { createApp } from 'vue'
+import { installMoves } from './swiss/moves'
 import App from './App.vue'
 import router from './router'
 
 const app = createApp(App)
+installMoves(router)
 app.use(router)
 // text heights are measured for the layout, so wait (briefly) for the font first
 const fonts = ['400', '500', '700', '800'].map((w) =>

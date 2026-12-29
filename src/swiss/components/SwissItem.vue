@@ -141,6 +141,7 @@ const cls = computed(() => [it.value.cls, act.value ? 'act' : ''])
     v-else-if="it.kind === 'mount'"
     v-bind="attrs"
     :class="['m', cls, { cover: it.cover }]"
+    :data-work="it.work"
     :style="style"
     :aria-label="act ? `Open ${it.alt || (it.video ? 'video' : 'image')}` : undefined"
     @click="onClick"

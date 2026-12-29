@@ -4,6 +4,7 @@
  * the wheel, a drag or a finger on its own, so two walls next to each other scroll separately.
  */
 import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { calm, home } from '../moves'
 import type { WorkTile } from '../work'
 import WorkPiece from './WorkPiece.vue'
 
@@ -36,13 +37,62 @@ const copies = (c: WallColumn) => Math.ceil(props.h / period(c)) + 1
 const root = useTemplateRef<HTMLElement>('root')
 const els = ref<HTMLElement[]>([])
 let off: number[] = []
+
+/* ---- the opening: columns roll up from under the wall's edge and settle into the drift ---- */
+/** Seconds since the wall started to roll in, or undefined once it is in place. */
+let rolled: number | undefined
+const ROLL = 1.9
+/** The right wall follows the left one, its second column a little later. */
+const late = (k: number) => (props.main ? 0.1 : 0.25 + k * 0.12)
+function lift(k: number) {
+  if (rolled === undefined) return 0
+  const t = Math.min(1, Math.max(0, (rolled - late(k)) / (ROLL - 0.4)))
+  return (props.h + 8) * (1 - t) ** 4
+}
+/** Waits briefly for the first pictures, so the wall doesn't roll in empty. */
+async function open() {
+  rolled = 0
+  waiting = true
+  move(0)
+  const first = props.columns.flatMap((c) => c.items.slice(0, 2)).filter((i) => !i.it.live)
+  const load = first.map((i) => {
+    const im = new Image()
+    im.src = i.it.thumb
+    return im.decode().catch(() => {})
+  })
+  await Promise.race([Promise.all(load), new Promise((r) => setTimeout(r, 900))])
+  waiting = false
+}
+let waiting = false
+
+/** Back from a page: the wall is where it was, with the piece that was open on it in view. */
+function restore() {
+  off = [...(home.walls[props.label] ?? [])]
+  if (off.length !== props.columns.length) off = []
+  props.columns.forEach((c, k) => {
+    let y = 0
+    for (const i of c.items) {
+      if (i.it.slug === home.back) {
+        const p = period(c)
+        const at = off[k] ?? 0
+        const inView = [y, y + p].some(
+          (t) => Math.min(t + i.h, at + props.h) - Math.max(t, at) > i.h * 0.3,
+        )
+        if (!inView) off[k] = y
+      }
+      y += step(i)
+    }
+  })
+  move(0)
+}
+
 function move(d: number) {
   props.columns.forEach((c, k) => {
     const el = els.value[k]
     if (!el) return
     const p = period(c)
     off[k] = ((((off[k] ?? 0) + d) % p) + p) % p
-    el.style.transform = `translateY(${-off[k]}px)`
+    el.style.transform = `translateY(${lift(k) - off[k]!}px)`
   })
 }
 watch(
@@ -58,7 +108,7 @@ watch(
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 let raf = 0
 let last = 0
-let speed = DRIFT
+let speed = reduce.matches ? 0 : DRIFT
 /** Wheel, flick and keyboard movement still to come: eased in over a few frames. */
 let queued = 0
 let held = false
@@ -66,11 +116,16 @@ let dragAt: number | null = null
 function tick(t: number) {
   const dt = last ? Math.min(0.05, (t - last) / 1000) : 0
   last = t
+  if (rolled !== undefined && !waiting) {
+    rolled += dt
+    if (rolled > ROLL) rolled = undefined
+  }
   const goal = held || dragAt !== null || reduce.matches ? 0 : DRIFT
   speed += (goal - speed) * (1 - Math.exp(-dt * 2))
   const s = queued * (1 - Math.exp(-dt * 9))
   queued -= s
-  if (props.running && (speed > 0.01 || Math.abs(s) > 0.01)) move(speed * dt + s)
+  if (props.running && (speed > 0.01 || Math.abs(s) > 0.01 || rolled !== undefined))
+    move(speed * dt + s)
   raf = requestAnimationFrame(tick)
 }
 function hold(on: boolean) {
@@ -133,6 +188,8 @@ function onFocus(e: FocusEvent) {
 }
 
 onMounted(() => {
+  if (home.opened || !props.running || calm()) restore()
+  else open()
   raf = requestAnimationFrame(tick)
   addEventListener('wheel', onWheel, { passive: false })
   addEventListener('pointermove', onDrag)
@@ -140,6 +197,7 @@ onMounted(() => {
   addEventListener('pointercancel', onUp)
 })
 onBeforeUnmount(() => {
+  home.walls[props.label] = off
   cancelAnimationFrame(raf)
   removeEventListener('wheel', onWheel)
   removeEventListener('pointermove', onDrag)
