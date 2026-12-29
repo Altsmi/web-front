@@ -21,6 +21,7 @@ import {
   type LiveBanner,
   type Mode,
 } from './layout'
+import { cases, prints } from './work'
 
 /** Which live banner a case has, if any. */
 const liveBanner = (c: CaseStudy) => (c.liveBanner ? (c.slug as LiveBanner) : undefined)
@@ -29,53 +30,35 @@ const liveBanner = (c: CaseStudy) => (c.liveBanner ? (c.slug as LiveBanner) : un
 export const clipFor = (mode: Mode, im: CaseImage) =>
   (mode === 'p' && im.videoPhone) || (mode === 't' && im.videoTablet) || im.video
 
-const nameHTML = `<div class="disp name">Illya<br>Shpylka</div>`
-const introHTML = `<p class="lb strong">${md(site.role)}</p><p class="intro">I create brands and marketing materials for small companies, then an app or website to reach even more&nbsp;people.</p>`
+const bigName = `<div class="mast">Illya Shpylka</div>`
+const roleHTML = `<p class="lb strong">${md(site.role)}</p>`
+const introHTML = `<p class="intro">I create brands and marketing materials for small companies, then an app or website to reach even more&nbsp;people.</p>`
 
-export const MOS = {
-  d: { x: 307, y: 172, w: 826, h: 568, cols: [0, 283, 566], tw: 259 },
-  t: { x: 294, y: 246.4, w: 516, h: 641.6, cols: [0, 270], tw: 246 },
-  p: { x: 16, y: 468, w: 358, h: 568, cols: [0, 187], tw: 171 },
-}
+/** Where the walls of work start on the home page. */
+export const WALL_Y = { d: 172, t: 320 }
+/** On phones, the rows where the projects and the prints start. */
+export const PHONE = { cases: 3, prints: 3 + 2 * cases.length }
 
 /* ---------- HOME ---------- */
-export function homePage(mode: Mode, filter: string) {
+/** The strips of the home page; its links and work are drawn by HomeWork. */
+export function homePage(mode: Mode, wallH: number) {
   const L = new Page(mode)
-  const f = (t: string, k: string, x: number, y: number) =>
-    L.lab(t, x, y, 118, { act: { a: 'filter', f: k }, pressed: filter === k, cls: 'flt' })
-  const m = MOS[mode]
   if (mode === 'd') {
-    L.height = 912
-    L.card(nameHTML, 24, 24, 259, 124)
-      .card(introHTML, 24, 172, 259, 124)
-      .btn('About me', 24, 321, 259, { to: '/about' })
-      .head('Selected works', 874, 98)
-    f('All', 'all', 307, 764)
-    f('Branding & UX', 'case', 449, 764)
-    f('Graphic design', 'graphic', 590, 764)
-    L.links(1322, [764, 814, 864], site)
+    L.card(bigName, 24, 24, 825, 124).card(roleHTML + introHTML, 873, 24, 259, 124)
+    L.height = WALL_Y.d + wallH + 24
   } else if (mode === 't') {
-    L.height = 1112
-    L.card(nameHTML, 24, 24, 246, 124)
-      .card(introHTML, 294, 24, 516, 124)
-      .btn('About me', 24, 172, 246, { to: '/about' })
-      .head('Selected works', 294, 172, 246)
-    f('All', 'all', 24, 320)
-    f('Branding & UX', 'case', 24, 369.6)
-    f('Graphic design', 'graphic', 24, 419.2)
-    L.links(717, [912, 961.6, 1011.2], site)
+    L.card(bigName, 24, 24, 786, 124).card(roleHTML + introHTML, 24, 172, 516, 124)
+    L.height = WALL_Y.t + wallH + 24
   } else {
-    L.height = 1208
-    L.card(nameHTML, 16, 24, 171, 124)
-      .btn('About me', 203, 98.4, 171, { to: '/about' })
-      .card(introHTML, 16, 172, 358, 124)
-      .add('head', 16, 320, 171, 74.4, { html: 'Selected<br>works', cls: 'two' })
-    f('All', 'all', 203, 320)
-    f('Branding & UX', 'case', 203, 369.6)
-    f('Graphic design', 'graphic', 203, 419.2)
-    L.links(281, [1060, 1109.6, 1159.2], site)
+    L.card(bigName, 16, 24, 358, 74.4)
+      .card(roleHTML, 16, 123.2, 358, 24.8)
+      .card(introHTML, 16, 172, 358, 99.2)
+      .head('Graphic design', 16, RY(PHONE.prints), 171, { cls: 'two', h: 74.4, level: 2 })
+    // the last box of each column: two rows, the left one a row lower
+    const right = Math.ceil(prints.length / 2) * 2
+    const left = Math.floor(prints.length / 2) * 2 + 1
+    L.height = RY(PHONE.prints + Math.max(left, right))
   }
-  L.items.push({ kind: 'mos', x: m.x, y: m.y, w: m.w, h: m.h })
   return L
 }
 

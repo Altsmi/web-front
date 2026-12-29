@@ -34,19 +34,8 @@ export type Act =
   | { href: string; ext?: boolean }
   | { a: 'case' | 'close' | 'prev' | 'next' | 'mail' }
   | { a: 'img' | 'thumb'; i: number }
-  | { a: 'filter'; f: string }
 
-export type Kind =
-  | 'head'
-  | 'lab'
-  | 'card'
-  | 'text'
-  | 'btn'
-  | 'mount'
-  | 'link'
-  | 'th'
-  | 'mos'
-  | 'lbimg'
+export type Kind = 'head' | 'lab' | 'card' | 'text' | 'btn' | 'mount' | 'link' | 'th' | 'lbimg'
 
 /** Projects whose banner is drawn live (see BANNERS in SwissItem.vue). */
 export type LiveBanner = 'brew' | 'ninox' | 'not-telling' | 'webbie'

@@ -18,7 +18,7 @@ const props = defineProps<{
 defineEmits<{ act: [act: Act] }>()
 const el = ref<HTMLElement>()
 const grid = computed(() => gridSvg(props.mode, props.page.height, props.gridOffset ?? 0))
-const items = computed(() => props.page.items.filter((i) => i.kind !== 'mos' && i.kind !== 'lbimg'))
+const items = computed(() => props.page.items.filter((i) => i.kind !== 'lbimg'))
 
 async function run() {
   await nextTick()

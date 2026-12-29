@@ -228,9 +228,6 @@ a {
   font: 800 60px/49.6px 'Hanken Grotesk';
   letter-spacing: -2.75px;
 }
-.disp.name {
-  margin-top: 12.4px;
-}
 .disp.title {
   margin-top: 24.8px;
 }
@@ -290,6 +287,18 @@ a {
 /* four lines in the narrow desktop strip: no empty line under the title */
 .md .intro {
   margin-top: 0;
+}
+.mt .intro {
+  margin-top: 0;
+  font-size: 21px;
+  line-height: 31px;
+}
+.mt .card .strong {
+  line-height: 31px;
+}
+.mp .intro {
+  margin-top: 0;
+  font-size: 20px;
 }
 .soft {
   color: var(--soft);
@@ -405,26 +414,54 @@ b {
   opacity: 0;
 }
 
-/* mosaic of all work */
-.mos {
+/* ---- home: walls of work ---- */
+.mast {
+  padding-top: 2px;
+  font: 800 120px/108px 'Hanken Grotesk';
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.mt .mast {
+  font-size: 124px;
+}
+.mp .mast {
+  padding-top: 0;
+  font-size: 64px;
+  line-height: 66px;
+}
+.wall {
   position: absolute;
   overflow: hidden;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
-  box-shadow: 1px 2px 5px 1px var(--sh);
+  /* a finger scrolls the wall it is on, not the page */
+  touch-action: none;
 }
-.mos.still .tile * {
+.wall.still .tile * {
   animation-play-state: paused !important;
 }
-.mcol {
+.wcol {
   position: absolute;
   top: 0;
   will-change: transform;
 }
-.tile {
+.wcol .piece {
+  margin-bottom: 24px;
+}
+.piece {
+  position: relative;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  user-select: none;
+}
+.piece.put {
   position: absolute;
-  left: 0;
+}
+.piece:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -2px;
+}
+.tile {
+  position: relative;
   display: block;
   background: var(--mount);
   overflow: hidden;
@@ -434,40 +471,101 @@ b {
   height: 100%;
   object-fit: contain;
 }
-.tile .tag {
-  left: 8px;
-  bottom: 8px;
-  z-index: 1;
-  height: 24.8px;
-  background: rgba(251, 249, 242, 0.85);
-  color: #22221f;
-  transform: translateX(calc(-100% - 20px));
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+.nm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 14px/18px 'Hanken Grotesk';
+  color: var(--soft);
+  white-space: nowrap;
 }
-.tile:hover .tag,
-.tile:focus-visible .tag {
-  transform: none;
+.nm b {
+  color: var(--ink);
 }
-/* the name goes to the top corner, clear of "Coming soon" */
-.tile.soon {
-  cursor: default;
-  user-select: none;
-}
-.tile.soon .tag {
-  top: 8px;
-  bottom: auto;
-}
-.flt[aria-pressed='true'] {
-  color: var(--acc);
-}
-.flt[aria-pressed='true']::after {
-  content: '';
+.nm.over {
   position: absolute;
-  left: 8px;
-  right: 8px;
-  bottom: 3px;
-  height: 2px;
-  background: var(--acc);
+  left: 0;
+  bottom: 0;
+  height: 24.8px;
+  padding: 0 8px;
+  background: var(--inset);
+  color: var(--ink);
+}
+.nm.under {
+  height: 24px;
+  padding-top: 6px;
+}
+.mp .nm.under {
+  height: 24.8px;
+  padding: 0;
+}
+
+/* about and contact links: every line sits on the small grid rows */
+.hl {
+  position: absolute;
+}
+.hl a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 24.8px;
+  padding: 0 8px;
+  background: var(--glass);
+  font: 500 15px/16px 'Hanken Grotesk';
+  letter-spacing: 0.13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.hl a:hover {
+  background: color-mix(in srgb, var(--acc) 16%, var(--glass));
+}
+.hl a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+  z-index: 1;
+}
+.hl .first {
+  height: 49.6px;
+  background: var(--btn);
+  color: var(--btn-ink);
+}
+.hl .first:hover {
+  background: color-mix(in srgb, var(--acc) 22%, var(--btn));
+}
+.hl svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hl.d {
+  width: 259px;
+}
+.hl.t,
+.hl.p {
+  display: grid;
+  gap: 24.8px 22.4px;
+  grid-template-columns: 111.8px 111.8px;
+}
+.hl.p {
+  column-gap: 16px;
+  grid-template-columns: 171px 171px;
+}
+.hl.t a,
+.hl.p a {
+  height: 49.6px;
+}
+.hl.t a {
+  letter-spacing: 0;
+}
+.hl.p a {
+  font-size: 16px;
 }
 
 /* overlays: full case panel and image viewer */
