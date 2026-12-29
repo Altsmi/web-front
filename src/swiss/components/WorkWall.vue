@@ -146,6 +146,8 @@ let flick = 0
 let stamp = 0
 const zoom = () =>
   parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--z')) || 1
+/** The hand cursor closes while the wall is dragged. */
+const closeHand = (on: boolean) => document.documentElement.classList.toggle('dragging', on)
 function onDown(e: PointerEvent) {
   if (e.button !== 0) return
   dragAt = e.clientY
@@ -157,6 +159,7 @@ function onDrag(e: PointerEvent) {
   const d = (dragAt - e.clientY) / zoom()
   dragAt = e.clientY
   moved += Math.abs(d)
+  if (moved > 6) closeHand(true)
   move(d)
   flick = flick * 0.6 + (d / Math.max(1, e.timeStamp - stamp)) * 0.4
   stamp = e.timeStamp
@@ -165,6 +168,7 @@ function onUp(e: PointerEvent) {
   // a flick keeps going after the finger lifts
   if (dragAt !== null && moved > 6 && e.timeStamp - stamp < 80) queued += flick * 320
   dragAt = null
+  closeHand(false)
 }
 /** The end of a drag is not a click on the piece under it. */
 function onClick(e: MouseEvent) {
@@ -197,6 +201,7 @@ onMounted(() => {
   addEventListener('pointercancel', onUp)
 })
 onBeforeUnmount(() => {
+  closeHand(false)
   home.walls[props.label] = off
   cancelAnimationFrame(raf)
   removeEventListener('wheel', onWheel)
