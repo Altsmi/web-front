@@ -145,6 +145,12 @@ export function projectPage(
   const nextImg = next.banner ?? next.hero
   const v = c.outcome.value
   const vh = `<div class="disp six ${bigValue(v)}">${md(v)}</div>`
+  /** Heading and text of a part; a heading too long for one line gets a two-line strip and the text moves down. */
+  const stepText = (title: string, text: string, y: number, w: number) => {
+    const two = lines(title, w - 16, `700 ${L.P(32, 30, 26)}px "Hanken Grotesk"`) > 1
+    L.head(title, 24, y, w, two ? { h: 74.4, cls: 'two' } : {})
+    L.tx(md(text), 24, y + (two ? 98.8 : 74), w)
+  }
   if (mode === 'd') {
     // the pictures around the video take seven rows, four more than the plain layout
     let dy = clip ? 592 : 0
@@ -163,15 +169,20 @@ export function projectPage(
       brand.steps?.forEach((s) => {
         // a free row before each part groups its pictures
         if (s.title) r++
-        if (s.title) L.head(s.title, 24, RY(r)).tx(md(s.text ?? ''), 24, RY(r) + 74, 259)
+        if (s.title && !s.text) {
+          // a title on its own sits right above its pictures
+          L.head(s.title, 24, RY(r) + 74)
+          r++
+        } else if (s.title) stepText(s.title, s.text!, RY(r), 259)
+        if (s.text2) L.tx(md(s.text2), 24, RY(r + 2), 259)
         // the side picture fills the first column under the four-line text, down to the end of the row
         const top = 148 + 2 * SUB
         img(s.side, 24, RY(r) + top, 259, (s.rows[0]?.[0]?.tall ?? 3) * 148 - 24 - top)
         for (const row of s.rows) {
-          for (const { im, col, span = 1, tall = 3 } of row) {
-            img(im, 24 + col * 283, RY(r), span * 283 - 24, tall * 148 - 24)
+          for (const { im, col, span = 1, tall = 3, drop = 0 } of row) {
+            img(im, 24 + col * 283, RY(r + drop), span * 283 - 24, tall * 148 - 24)
           }
-          r += Math.max(...row.map((x) => x.tall ?? 3))
+          r += Math.max(...row.map((x) => (x.tall ?? 3) + (x.drop ?? 0)))
         }
       })
       if (!brand.steps)
@@ -244,16 +255,34 @@ export function projectPage(
       }
       if (!brand.steps) brand.gallery.forEach(pic)
       brand.steps?.forEach((s) => {
-        const [lead, ...rest] = s.rows.flat().map((x) => x.im)
-        if (s.title) {
+        const [first, ...others] = s.rows.flat()
+        const lead = first?.im
+        if (s.title && !s.text) {
+          r++
+          L.head(s.title, 24, RY(r) + 74, 246)
+          r++
+          if (lead) pic(lead)
+        } else if (s.title) {
           r++
           // text and the side picture share the first column, the lead picture takes the other two
-          L.head(s.title, 24, RY(r), 246).tx(md(s.text ?? ''), 24, RY(r) + 74, 246)
+          stepText(s.title, s.text!, RY(r), 246)
+          if (s.text2) L.tx(md(s.text2), 24, RY(r + 1) + 3 * SUB, 246)
           img(s.side, 24, RY(r + 1) + 2 * SUB, 246, 272 - 2 * SUB)
           img(lead, 294, RY(r), 516, 420)
           r += 3
         } else if (lead) pic(lead)
-        rest.forEach(pic)
+        // halves and stacked pictures stay side by side, two rows tall; strips keep the full width
+        let left = true
+        others.forEach((x) => {
+          if (x.span === 2.5 || x.drop !== undefined) {
+            img(x.im, left ? 24 : 429, RY(r), 381, 272)
+            if (!left) r += 2
+            left = !left
+          } else if (x.tall === 2) {
+            img(x.im, 24, RY(r), 786, 272)
+            r += 2
+          } else pic(x.im)
+        })
       })
       if (brand.steps) r++
       dy = RY(r) - 1208
@@ -331,7 +360,9 @@ export function projectPage(
       y = step(y)
       if (Math.abs(((y - 24) % 148) - 124) < 0.5) y = step(y)
       headY = y
-      L.head(t, 16, y, 171)
+      // a title too long for the first column takes the full width
+      const long = lines(t, 155, '700 26px "Hanken Grotesk"') > 1
+      L.head(t, 16, y, long ? 358 : 171, long ? { cls: 'lt' } : {})
       y = step(y, 3)
     }
     if (brand) {
@@ -344,10 +375,11 @@ export function projectPage(
       }
       if (!brand.steps) brand.gallery.forEach(pic)
       brand.steps?.forEach((s) => {
-        if (s.title && s.text) {
-          head(s.title)
-          L.tx(md(s.text), 16, y, 358)
-          y = step(y, txN(s.text, 358, P_BODY) + 1)
+        if (s.title) head(s.title)
+        for (const t of [s.text, s.text2]) {
+          if (!t) continue
+          L.tx(md(t), 16, y, 358)
+          y = step(y, txN(t, 358, P_BODY) + 1)
         }
         s.rows.flat().forEach((x) => pic(x.im))
       })

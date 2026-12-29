@@ -114,17 +114,23 @@ export interface CaseStudy {
 export interface StoryStep {
   title?: string
   text?: string
+  /** A second text under the first, for parts without a small picture. */
+  text2?: string
   /** A small picture under the text, so the first column is never empty. Phones skip it. */
   side?: CaseImage
   rows: StorySlot[][]
 }
 
-/** A picture on the desktop grid: first column (0 to 4), columns and rows it takes. */
+/**
+ * A picture on the desktop grid: first column (0 to 4), columns and rows it takes. Halves span 2.5.
+ * `drop` starts it that many rows lower, for two small pictures stacked beside a big one.
+ */
 export interface StorySlot {
   im: CaseImage
   col: number
   span?: number
   tall?: number
+  drop?: number
 }
 
 /** A Brew picture. */
@@ -359,18 +365,35 @@ const ninoxSteps: StoryStep[] = [
 /** Brew: the finished app first, then the problem, the idea, the brand, how it works, the cups. */
 const brewSteps: StoryStep[] = [
   {
+    title: 'Preview',
     rows: [
       [
         {
-          im: {
-            ...brew('flow-wide', 'The app on a phone: pick a bean, start each pour, share the cup'),
-            video: '/projects/brew/brew-flow-wide.mp4',
-            videoTablet: '/projects/brew/brew-flow-tablet.mp4',
-            videoPhone: '/projects/brew/brew-flow.mp4',
-          },
+          im: alive(
+            brew('tour', 'The app on a phone: pick a bean, start each pour, share the cup'),
+          ),
           col: 0,
-          span: 5,
-          tall: 5,
+          span: 3,
+          tall: 4,
+        },
+        {
+          im: alive(
+            brew(
+              'faces',
+              'Six moods of the cup moving: hello, counting down, pouring, saved, shared, broken',
+            ),
+          ),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 0,
+        },
+        {
+          im: brew('roast', 'Three coffee bags, each with its recipe printed on the front'),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 2,
         },
       ],
     ],
@@ -394,41 +417,59 @@ const brewSteps: StoryStep[] = [
     ],
   },
   {
-    title: 'The idea',
+    title: 'The solution',
     text: 'Now the next pour waits for your tap. Brew still counts the time, so the report can show which pour was early or late.',
-    side: brew('kettle', 'The smiling kettle that pours with you'),
+    side: brew('kettle4', 'The smiling kettle that pours with you'),
     rows: [
-      [{ im: brew('waits', 'Three timer screens: bloom, pour 1 and pour 2'), col: 1, span: 4 }],
+      [
+        {
+          im: brew('waits4', 'Three timer screens: bloom, pour 1 and pour 2'),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
     ],
   },
   {
     title: 'The brand',
     text: 'The cup shows what’s happening before you read a word. It counts down, pours with you, and looks broken when something fails.',
-    side: brew('icon', 'The app icon: the cup on orange'),
+    side: brew('icon4', 'The app icon: the cup on orange'),
     rows: [
-      [
-        { im: brew('five', 'Five colours: cream, orange, ink, green and sage'), col: 1, span: 2 },
-        {
-          im: alive(brew('stack', 'One more: cups pile up, start to wobble and fall over')),
-          col: 3,
-          span: 2,
-        },
-      ],
       [
         {
           im: alive(
             brew(
-              'moods',
-              'Six moods of the cup moving: hello, counting down, pouring, saved, shared, broken',
+              'made',
+              'The cup is drawn on guide lines, opens its eyes, and the word Brew appears beside it',
             ),
           ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: brew(
+            'strip2',
+            'Five colours, Cream, Orange, Ink, Green and Sage, next to the typeface',
+          ),
           col: 0,
-          span: 3,
+          span: 5,
+          tall: 2,
+        },
+      ],
+      [
+        {
+          im: alive(brew('tower', 'One more: cups pile up, start to wobble and fall over')),
+          col: 0,
+          span: 2.5,
         },
         {
-          im: alive(brew('slurp', 'The cup hops along the letters of the word slurp')),
-          col: 3,
-          span: 2,
+          im: alive(brew('hop', 'The cup hops along the letters of the word slurp')),
+          col: 2.5,
+          span: 2.5,
         },
       ],
     ],
@@ -440,13 +481,22 @@ const brewSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: brew(
-            'five-steps',
-            'Five phones: pick a bag, set the ratio, pour, read the report, share',
-          ),
+          im: alive(brew('pass', 'Open History and share a past brew with one tap')),
           col: 1,
           span: 4,
           tall: 4,
+        },
+      ],
+      [
+        {
+          im: brew('states', 'Three phones: no bags yet, the report, and a shared cup'),
+          col: 0,
+          span: 2.5,
+        },
+        {
+          im: brew('site', 'The Brew website on a laptop with a big smiling cup'),
+          col: 2.5,
+          span: 2.5,
         },
       ],
       [
@@ -464,33 +514,22 @@ const brewSteps: StoryStep[] = [
           span: 2,
         },
       ],
-      [
-        {
-          im: {
-            ...brew('share', 'Open History and share a past brew with one tap'),
-            video: '/projects/brew/brew-share-w.mp4',
-            videoTablet: '/projects/brew/brew-share-t.mp4',
-            videoPhone: '/projects/brew/brew-share.mp4',
-          },
-          col: 3,
-          span: 2,
-        },
-        {
-          im: brew('site', 'The Brew website on a laptop with a big smiling cup'),
-          col: 0,
-          span: 3,
-        },
-      ],
     ],
   },
   {
-    title: 'Out there',
-    text: 'A friend gets your recipe on one card, and a roaster can print it on the bag. On the posters the cup wakes up as the timer runs.',
-    side: brew('sent', 'A winking cup above the message: August shared a cup'),
+    title: 'Marketing and result',
+    text: 'All 6 baristas who saw Brew would download it. One has poured V60 for over 10 years, so it isn’t only for beginners.',
+    text2:
+      'On the posters the cup wakes up as the brew time runs. Each shared cup can also bring a friend to Brew, with the recipe ready.',
     rows: [
       [
         {
-          im: brew('roast', 'Three coffee bags, each with its recipe printed on the front'),
+          im: alive(
+            brew(
+              'rise',
+              'Three posters: the cup sleeps at 0:00, squints at 1:30 and jumps awake at 2:45',
+            ),
+          ),
           col: 1,
           span: 4,
           tall: 4,
@@ -498,15 +537,14 @@ const brewSteps: StoryStep[] = [
       ],
       [
         {
-          im: alive(
-            brew(
-              'wake',
-              'Three posters: the cup sleeps at 0:00, squints at 1:30 and jumps awake at 2:45',
-            ),
-          ),
+          im: brew('website', 'The website on a laptop and the report on a phone'),
           col: 0,
-          span: 5,
-          tall: 5,
+          span: 2.5,
+        },
+        {
+          im: brew('senth', 'A winking cup next to the message: August shared a cup'),
+          col: 2.5,
+          span: 2.5,
         },
       ],
     ],
@@ -516,21 +554,38 @@ const brewSteps: StoryStep[] = [
 /** Not Telling: the finished app first, then the problem, the idea, the brand, how it works, the posters. */
 const ntSteps: StoryStep[] = [
   {
+    title: 'Preview',
     rows: [
       [
         {
-          im: {
-            ...nt(
-              'flow-wide',
-              'The app on a phone: heads duck, a guess wins a seat, the ticket appears',
-            ),
-            video: '/projects/not-telling/nt-flow-wide.mp4',
-            videoTablet: '/projects/not-telling/nt-flow-tablet.mp4',
-            videoPhone: '/projects/not-telling/nt-flow.mp4',
-          },
+          im: alive(
+            nt('tour', 'The app on a phone: heads duck, a guess wins a seat, the ticket appears'),
+          ),
           col: 0,
-          span: 5,
-          tall: 5,
+          span: 3,
+          tall: 4,
+        },
+        {
+          im: alive(
+            nt(
+              'hush',
+              'Two heads start to give the film away, a third says Not telling! and they duck',
+            ),
+          ),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 0,
+        },
+        {
+          im: nt(
+            'admit',
+            'Rows of blue paper tickets around a dark one that says: You guessed, your seat is free',
+          ),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 2,
         },
       ],
     ],
@@ -554,52 +609,9 @@ const ntSteps: StoryStep[] = [
     ],
   },
   {
-    title: 'The idea',
+    title: 'The solution',
     text: 'In a cinema there’s always a head in the way. Here the heads cover the clue, and you say “Excuse me” to make them duck.',
-    side: nt('inway', 'The clue Set on one boat behind two heads'),
-    rows: [
-      [
-        {
-          im: alive(
-            nt(
-              'knows',
-              'A crowd under the words Somebody here knows. One white head pops up and winks',
-            ),
-          ),
-          col: 1,
-          span: 4,
-        },
-      ],
-    ],
-  },
-  {
-    title: 'The brand',
-    text: 'There’s a set of different heads, so every poster and screen can have its own crowd. Green is only for the button you need next.',
-    side: nt('icon', 'The app icon: one round head on blue'),
-    rows: [
-      [
-        { im: nt('colours', 'Four colours: Beam, House, Screen and Exit'), col: 1, span: 2 },
-        { im: nt('letters', 'The typeface in large: Shhh.'), col: 3, span: 2 },
-      ],
-      [
-        { im: nt('mark', 'The Not Telling logo on blue'), col: 3, span: 2 },
-        {
-          im: alive(
-            nt(
-              'whisper',
-              'Two heads start to give the film away, a third says Not telling! and they duck',
-            ),
-          ),
-          col: 0,
-          span: 3,
-        },
-      ],
-    ],
-  },
-  {
-    title: 'How it works',
-    text: 'There are three clues, one at a time. Guess from the first and your seat is free. Guess from the last and you still get popcorn.',
-    side: nt('prizes', 'First clue wins a free seat, second half off, third popcorn'),
+    side: nt('inway4', 'The clue Set on one boat behind two heads'),
     rows: [
       [
         {
@@ -612,6 +624,75 @@ const ntSteps: StoryStep[] = [
           tall: 4,
         },
       ],
+    ],
+  },
+  {
+    title: 'The brand',
+    text: 'There’s a set of different heads, so every poster and screen can have its own crowd. Green is only for the button you need next.',
+    side: nt('icon4', 'The app icon: one round head on blue'),
+    rows: [
+      [
+        {
+          im: alive(
+            nt(
+              'made',
+              'A dark cinema screen opens, the name appears, different heads get in the way and one small white head stays: the logo',
+            ),
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: nt('strip2', 'Four colours, Beam, House, Screen and Exit, next to the typeface'),
+          col: 0,
+          span: 5,
+          tall: 2,
+        },
+      ],
+      [
+        { im: nt('crowd', 'A cinema crowd made of the different heads'), col: 0, span: 2.5 },
+        {
+          im: alive(
+            nt(
+              'crowded',
+              'A crowd under the words Somebody here knows. One white head pops up and winks',
+            ),
+          ),
+          col: 2.5,
+          span: 2.5,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'How it works',
+    text: 'There are three clues, one at a time. Guess from the first and your seat is free. Guess from the last and you still get popcorn.',
+    side: nt('prizes', 'First clue wins a free seat, second half off, third popcorn'),
+    rows: [
+      [
+        {
+          im: alive(
+            nt(
+              'book',
+              'Booking on a phone: read the clue, pick a seat, pay, and the ticket slides in',
+            ),
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: nt('booked', 'The booked page on a laptop and the ticket on a phone'),
+          col: 0,
+          span: 2.5,
+        },
+        { im: nt('dark2h', 'Two dark phones: picking a seat and the ticket'), col: 2.5, span: 2.5 },
+      ],
       [
         {
           im: nt(
@@ -619,24 +700,17 @@ const ntSteps: StoryStep[] = [
             'The user flow: clues, check my list, pick a seat, pay and ticket, then the night itself',
           ),
           col: 0,
-          span: 3,
+          span: 2.5,
         },
-        { im: nt('dark2', 'Two dark phones: picking a seat and the ticket'), col: 3, span: 2 },
-      ],
-      [
-        { im: nt('door', 'The ticket on a bright screen, ready for the door'), col: 3, span: 2 },
-        {
-          im: nt('site', 'The website on a laptop, its clue blocked by three heads'),
-          col: 0,
-          span: 3,
-        },
+        { im: nt('wf-win', 'Five wireframes of the guessing flow'), col: 2.5, span: 2.5 },
       ],
     ],
   },
   {
-    title: 'Out there',
-    text: 'The posters are film reviews with every spoiler hidden behind a head. You learn how people felt, but not which film it was.',
-    side: nt('guess', 'Two heads whispering: Titanic? Nope.'),
+    title: 'Marketing and result',
+    text: 'In one week Not Telling got a brand, an app and a website. The next step is a real screening, to see if people come back.',
+    text2:
+      'The posters are film reviews with every spoiler hidden behind a head. You learn how people felt, but not which film it was.',
     rows: [
       [
         {
@@ -654,12 +728,16 @@ const ntSteps: StoryStep[] = [
       [
         {
           im: nt(
-            'admit',
-            'Rows of blue paper tickets around a dark one that says: You guessed, your seat is free',
+            'posters',
+            'Three posters: Not Telling, We’re not telling you what’s on, Guess it and your seat is free',
           ),
           col: 0,
-          span: 5,
-          tall: 5,
+          span: 2.5,
+        },
+        {
+          im: nt('site', 'The website on a laptop, its clue blocked by three heads'),
+          col: 2.5,
+          span: 2.5,
         },
       ],
     ],
@@ -669,20 +747,38 @@ const ntSteps: StoryStep[] = [
 /** Webbie: the finished tool first, then the problem, the idea, the brand, how it works, the ads. */
 const webbieSteps: StoryStep[] = [
   {
+    title: 'Preview',
     rows: [
       [
         {
-          im: {
-            ...wbFlow(
-              'replies-loop',
-              'Webbie finds four old replies on X, deletes three and keeps a copy',
-            ),
-            src: '/projects/webbie/wb-replies-wide.webp',
-            video: '/projects/webbie/wb-replies-wide.mp4',
-          },
+          im: alive(
+            wb('tour', 'Webbie finds four old replies on X, deletes three and keeps a copy'),
+          ),
           col: 0,
-          span: 5,
-          tall: 5,
+          span: 3,
+          tall: 4,
+        },
+        {
+          im: alive(
+            wb(
+              'swallow',
+              'A black bar with eyes slides over the words I hate Mondays, Greg and takes them away',
+            ),
+          ),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 0,
+        },
+        {
+          im: wb(
+            'paper',
+            'A newspaper with every line blacked out, except: You can take it back now',
+          ),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 2,
         },
       ],
     ],
@@ -709,42 +805,62 @@ const webbieSteps: StoryStep[] = [
     ],
   },
   {
-    title: 'The idea',
-    text: 'People cross out words on paper to hide them. Webbie does the same with posts, and that crossed-out line became the logo.',
-    side: wb('grid', 'The logo on its guide lines: five bars of one size, moved left and right'),
+    title: 'The solution',
+    text: 'Webbie reads your old posts the way a stranger would and marks the risky ones. Nothing is deleted until you say yes.',
+    side: wb('confirm', 'Webbie asks before deleting: Delete 14 posts from X? Your copy is saved'),
     rows: [
       [
         {
-          im: wb('idea', 'My boss dances like a wet cat, then blacked out, then the Webbie logo'),
+          im: wb(
+            'macbook',
+            'A laptop on X with Webbie open: four replies about work, marked in yellow',
+          ),
           col: 1,
           span: 4,
+          tall: 4,
         },
       ],
     ],
   },
   {
     title: 'The brand',
-    text: 'You may have hundreds of posts to check, so colour sorts them. Yellow is found, dashed needs your answer, black is deleted.',
+    text: 'People cross out words on paper to hide them. Webbie does the same with posts, and that crossed-out line became the logo.',
     side: wb('addon', 'The add-on icon: the logo on a yellow square'),
     rows: [
       [
         {
-          im: wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
+          im: alive(
+            wb(
+              'made',
+              'A confession gets blacked out line by line, then the bars slide together and become the Webbie logo',
+            ),
+          ),
           col: 1,
-          span: 2,
+          span: 4,
+          tall: 4,
         },
-        { im: wb('type', 'The typeface in large: 14 posts are gone'), col: 3, span: 2 },
       ],
       [
         {
-          im: wb('fourcolours', 'The same poster in blue, green, orange and yellow. Yellow won'),
+          im: wb(
+            'strip2',
+            'Three colours, yellow Highlighter, black Marker and light Paper, next to the typeface',
+          ),
           col: 0,
-          span: 3,
+          span: 5,
+          tall: 2,
+        },
+      ],
+      [
+        {
+          im: wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
+          col: 0,
+          span: 2.5,
         },
         {
-          im: wb('logo', 'The Webbie logo above its three colours: yellow, black and light grey'),
-          col: 3,
-          span: 2,
+          im: wb('fourcolours', 'The same poster in blue, green, orange and yellow. Yellow won'),
+          col: 2.5,
+          span: 2.5,
         },
       ],
     ],
@@ -752,7 +868,7 @@ const webbieSteps: StoryStep[] = [
   {
     title: 'How it works',
     text: 'Write what to find, like “me at karaoke”. Webbie searches posts and messages by context, and can even spot your nickname.',
-    side: wb('confirm', 'Webbie asks before deleting: Delete 14 posts from X? Your copy is saved'),
+    side: wb('kitty', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
     rows: [
       [
         {
@@ -772,32 +888,17 @@ const webbieSteps: StoryStep[] = [
       ],
       [
         {
-          im: wb(
-            'macbook',
-            'A laptop on X with Webbie open: four replies about work, marked in yellow',
-          ),
-          col: 0,
-          span: 3,
-        },
-        {
-          im: wb('isitme', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
-          col: 3,
-          span: 2,
-        },
-      ],
-      [
-        {
           im: wb('copy', 'Two replies blacked out on X, and the saved copy beside them'),
-          col: 3,
-          span: 2,
+          col: 0,
+          span: 2.5,
         },
         {
           im: wb(
             'userflow',
             'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
           ),
-          col: 0,
-          span: 3,
+          col: 2.5,
+          span: 2.5,
         },
       ],
       [
@@ -811,18 +912,16 @@ const webbieSteps: StoryStep[] = [
     ],
   },
   {
-    title: 'Out there',
-    text: 'The best part of each confession is hidden on purpose. The ads are made for people to stop, guess the words and see the name.',
-    side: wb(
-      'marker',
-      'A Webbie marker that just blacked out a word: Sorry about, then a black bar with eyes',
-    ),
+    title: 'Marketing and result',
+    text: 'In two weeks Webbie got a brand, designed flows for X and WhatsApp, and its first ads. People haven’t tested it yet.',
+    text2:
+      'The best part of each confession is hidden on purpose. The ads are made for people to stop, guess the words and see the name.',
     rows: [
       [
         {
           im: wb(
-            'wall',
-            'Three posters glued to a concrete wall in the sun, yellow, black and white',
+            'billboard-sm',
+            'A lit yellow billboard in a dark subway station: Dear neighbours, sorry about the accordion, with black bars between the words',
           ),
           col: 1,
           span: 4,
@@ -831,31 +930,22 @@ const webbieSteps: StoryStep[] = [
       ],
       [
         {
-          im: wbFlow(
-            'reel-loop',
-            'An Instagram reel ad: an old post gets blacked out, then the bars become the Webbie logo',
+          im: wb(
+            'wall3',
+            'Three posters glued to a concrete wall in the sun, yellow, black and white',
           ),
           col: 0,
-          span: 2,
+          span: 2.5,
         },
         {
-          im: wb(
-            'paper',
-            'A newspaper with every line blacked out, except: You can take it back now',
+          im: alive(
+            wb(
+              'reels',
+              'An Instagram reel ad: an old post gets blacked out, then the bars become the Webbie logo',
+            ),
           ),
-          col: 2,
-          span: 3,
-        },
-      ],
-      [
-        {
-          im: wb(
-            'billboard-sm',
-            'A lit yellow billboard in a dark subway station: Dear neighbours, sorry about the accordion, with black bars between the words',
-          ),
-          col: 0,
-          span: 5,
-          tall: 5,
+          col: 2.5,
+          span: 2.5,
         },
       ],
     ],
