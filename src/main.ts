@@ -3,6 +3,7 @@ import '@fontsource/hanken-grotesk/latin-500.css'
 import '@fontsource/hanken-grotesk/latin-700.css'
 import '@fontsource/hanken-grotesk/latin-800.css'
 import './styles/swiss.css'
+import './styles/cursors.css'
 
 import { createApp } from 'vue'
 import { installMoves } from './swiss/moves'
