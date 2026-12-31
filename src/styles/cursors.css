@@ -1,0 +1,74 @@
+/*
+ * The classic cursors, cut from paper. They are the browser's own cursors with new pictures, so
+ * they never lag behind the mouse. The SVGs next to the PNGs are the drawings to edit.
+ */
+:root {
+  --cur-arrow: default;
+  --cur-hand: pointer;
+  --cur-grab: grab;
+  --cur-grabbing: grabbing;
+  --cur-text: text;
+  --cur-zoom: zoom-in;
+}
+/* browsers that can't take a sharp picture for each screen keep their normal cursors */
+@supports (cursor: image-set(url('x.png') 1x) 0 0, auto) {
+  :root {
+    --cur-arrow:
+      image-set(url('../assets/cursors/arrow@1x.png') 1x, url('../assets/cursors/arrow@2x.png') 2x)
+        4 2,
+      default;
+    --cur-hand:
+      image-set(url('../assets/cursors/hand@1x.png') 1x, url('../assets/cursors/hand@2x.png') 2x) 12
+        2,
+      pointer;
+    --cur-grab:
+      image-set(url('../assets/cursors/grab@1x.png') 1x, url('../assets/cursors/grab@2x.png') 2x) 15
+        14,
+      grab;
+    --cur-grabbing:
+      image-set(
+          url('../assets/cursors/grabbing@1x.png') 1x,
+          url('../assets/cursors/grabbing@2x.png') 2x
+        )
+        15 16,
+      grabbing;
+    --cur-text:
+      image-set(url('../assets/cursors/text@1x.png') 1x, url('../assets/cursors/text@2x.png') 2x) 16
+        16,
+      text;
+    --cur-zoom:
+      image-set(url('../assets/cursors/zoom@1x.png') 1x, url('../assets/cursors/zoom@2x.png') 2x) 13
+        13,
+      zoom-in;
+  }
+}
+
+html {
+  cursor: var(--cur-arrow);
+}
+.wall {
+  cursor: var(--cur-grab);
+}
+/* text that can be selected */
+.tx,
+.card p {
+  cursor: var(--cur-text);
+}
+a,
+button,
+.act,
+.dim {
+  cursor: var(--cur-hand);
+}
+:is(a, button) * {
+  cursor: inherit;
+}
+/* pictures that open bigger */
+button.m.act {
+  cursor: var(--cur-zoom);
+}
+/* a wall being dragged, wherever the mouse goes */
+html.dragging,
+html.dragging * {
+  cursor: var(--cur-grabbing) !important;
+}
