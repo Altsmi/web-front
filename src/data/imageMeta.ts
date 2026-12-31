@@ -251,7 +251,7 @@ export const imageMeta: Record<string, [number, number, string]> = {
   '/projects/brew-goose/brew-strip2@2.89.webp': [1572, 544, '#f8f8e8'],
   '/projects/brew-goose/brew-strip@1.38.webp': [1920, 1391, '#e85838'],
   '/projects/brew-goose/brew-strip@1.98.webp': [1920, 970, '#e85838'],
-  '/projects/brew-goose/brew-tile.webp': [1080, 1080, '#c8d0b8'],
+  '/projects/brew-goose/brew-tile-neck.webp': [1080, 1080, '#f0c8c0'],
   '/projects/brew-goose/brew-tour.webp': [1742, 1200, '#f0c8c0'],
   '/projects/brew-goose/brew-tour@1.32.webp': [1600, 1200, '#e0e8d8'],
   '/projects/brew-goose/brew-tour@1.87.webp': [1572, 840, '#f0c8c0'],

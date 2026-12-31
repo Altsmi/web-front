@@ -1,42 +1,145 @@
 <script setup lang="ts">
 /**
- * Brew's square tile in the home mosaic: the app's orange home header on a phone, with the goose.
- * It stays calm next to the drifting work (one blink every 8 seconds) and only reacts for real under
- * the pointer: the phone lifts and the goose hops and honks. The still version is
- * public/projects/brew-goose/brew-tile.webp.
- * In a tile taller than square the background fills the rest and the phone runs on to the bottom.
+ * Brew's tile on the home page: the goose with its neck wound up like a pour, a bean in its beak.
+ * It rests wound up and blinks every 8 seconds. Under the pointer the neck unwinds until the goose
+ * stands up straight, then winds itself up again; it always finishes. Touch screens have no hover, so
+ * there it plays once each time the tile comes into view.
+ * The still version is public/projects/brew-goose/brew-tile-neck.webp.
  */
-import { GOOSE_FEATHERS, GOOSE_LEGS, GOOSE_STAND, GOOSE_WING } from '../brewGoose'
-import BrewGooseFace from './BrewGooseFace.vue'
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
+import {
+  GOOSE_BODY,
+  GOOSE_FACE,
+  GOOSE_FEATHERS,
+  GOOSE_HOLD,
+  GOOSE_LEGS,
+  GOOSE_WING,
+} from '../brewGoose'
+import { playing } from '../playback'
+
+const INK = '#17130D'
+const ORANGE = '#EC5D3D'
+const PINK = '#F7C8C0'
+
+/* ---- the neck: straight up from the body, then two turns that close in ---- */
+const NECK_X = 144
+const TURNS = Math.PI * 4
+const STEPS = 170
+/** How far the neck is wound, 0 (straight) to 1. */
+const wound = ref(1)
+
+function at(angle: number) {
+  const a = Math.PI + angle
+  const r = 145 - (angle / TURNS) * 110
+  return [289 + r * Math.cos(a), 165 + r * Math.sin(a)] as const
+}
+const neck = computed(() => {
+  const end = wound.value * TURNS
+  let d = `M${NECK_X} 260`
+  for (let i = 0; i <= STEPS; i++) {
+    const [x, y] = at((end * i) / STEPS)
+    d += `L${x.toFixed(1)} ${y.toFixed(1)}`
+  }
+  return d
+})
+const head = computed(() => {
+  const end = wound.value * TURNS
+  const [x, y] = at(end)
+  const [bx, by] = at(end - 0.05)
+  const turn = (Math.atan2(y - by, x - bx) * 180) / Math.PI + 90
+  return `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${turn.toFixed(1)}) translate(0 -5) scale(-0.25 0.25)`
+})
+
+/* ---- one unwind and rewind, in seconds ---- */
+const OUT = 1.1
+const STAND = 0.45
+const IN = 1.5
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
+
+let raf = 0
+function play() {
+  if (raf || !playing.value) return
+  const from = performance.now()
+  const step = (now: number) => {
+    const t = Math.max(0, now - from) / 1000
+    if (t < OUT) wound.value = 1 - ease(t / OUT)
+    else if (t < OUT + STAND) wound.value = 0
+    else wound.value = ease(Math.min(1, (t - OUT - STAND) / IN))
+    raf = t < OUT + STAND + IN ? requestAnimationFrame(step) : 0
+  }
+  raf = requestAnimationFrame(step)
+}
+
+const root = useTemplateRef<SVGSVGElement>('root')
+let piece: Element | null = null
+let seen: IntersectionObserver | undefined
+onMounted(() => {
+  piece = root.value!.closest('a')
+  if (matchMedia('(hover: hover)').matches) piece?.addEventListener('pointerenter', play)
+  else {
+    seen = new IntersectionObserver((e) => e.at(-1)!.isIntersecting && play(), { threshold: 0.7 })
+    seen.observe(root.value!)
+  }
+  piece?.addEventListener('focus', play)
+})
+onBeforeUnmount(() => {
+  cancelAnimationFrame(raf)
+  seen?.disconnect()
+  piece?.removeEventListener('pointerenter', play)
+  piece?.removeEventListener('focus', play)
+})
 </script>
 
 <template>
-  <svg class="brew" viewBox="0 0 400 400" aria-hidden="true">
-    <g class="sparks" fill="none" stroke="#EC5D3D" stroke-width="7" stroke-linecap="round">
-      <path d="M47 58L31 47M59 40L51 22M44 80L25 80" />
-      <path d="M353 58L369 47M341 40L349 22M356 80L375 80" />
-    </g>
-    <g class="phone">
-      <rect x="66" y="40" width="268" height="700" rx="44" fill="#17130D" />
-      <rect x="75" y="49" width="250" height="691" rx="35" fill="#EC5D3D" />
-      <circle cx="200" cy="65" r="6" fill="#17130D" />
+  <svg ref="root" class="brew" viewBox="-10 0 500 450" aria-hidden="true">
+    <g transform="translate(0 14)" :fill="INK">
+      <g transform="translate(96.5 284.5) scale(-0.25 0.25)">
+        <path v-for="d in GOOSE_LEGS" :key="d" :d="d" :fill="ORANGE" />
+        <path :d="GOOSE_BODY" fill-rule="evenodd" />
+        <path :d="GOOSE_WING" :fill="PINK" />
+        <path v-for="d in GOOSE_FEATHERS" :key="d" :d="d" />
+      </g>
       <path
-        transform="translate(59.9 130.1) scale(0.73)"
-        fill="#17130D"
-        d="M146.5 191.5q.8 0 1.4-.3l.8-1 .4-1.4a18 18 0 0 0 0-4.1q-.2-1-.6-1.6t-1-1-1.8-.4q-.8 0-1.2.3-.5.3-.7.8l-.3 1.2v7.3h.4zm0 3.2-3 .2v7.3q0 .8.3 1.2.2.5.7.8t1.2.3q1 0 1.7-.4.7-.3 1.1-1t.5-1.6a13 13 0 0 0 0-4q0-.9-.3-1.5a2 2 0 0 0-.8-1q-.6-.3-1.4-.3m-9.7 14.3q-2.4 0-4.1-.3a12 12 0 0 1-3-.8q-1.3-.6-1.9-1.4-.6-.9-.6-2.1 0-.4.2-.7l.6-.3.7-.2q.5 0 .8-.3l.6-.8.2-1.3v-14.7q0-.8-.2-1.4l-.6-.7-.8-.3-1.3-.5-.2-.7q0-1.2.6-2 .6-1 1.9-1.5a11 11 0 0 1 3-.8q1.8-.3 4-.3h10.5a38 38 0 0 1 9.5 1.3q1.6.5 2.5 1.3a6 6 0 0 1 2.1 3.7l.2 2q0 1.2-.3 2a5 5 0 0 1-2 2.7 8 8 0 0 1-3 1.2l-1.5.2q1.4.1 2.7.5a7 7 0 0 1 2.5 1.3q1 .9 1.8 2.4.7 1.5.7 3.6l-.3 2.4q-.4 1-1.2 2t-2 1.9q-1.3.8-3 1.4a47 47 0 0 1-10.1 1.2zm41.5-7.5q0 .8.2 1.2.2.5.5.7.3.3.7.3l.7.2q.3 0 .5.3t.3.6q0 2.3-2.3 3.2-2.4 1-6.7 1-2.1 0-3.7-.2t-2.8-.8q-1-.5-1.7-1.3-.5-.8-.5-1.9 0-.4.2-.6l.5-.3.7-.2q.3 0 .7-.3t.5-.6l.2-1.2V191q0-.8-.2-1.2t-.5-.6-.7-.3l-.7-.2q-.3 0-.5-.3t-.2-.6q0-1.2.5-2 .6-.7 1.7-1.2t2.8-.8l3.7-.2q2 0 3 .4a4 4 0 0 1 2 1l2.3-1.1a8 8 0 0 1 3.2-.6q1.1 0 2.2.3 1 .2 2 .8.8.6 1.3 1.4.5.9.5 2.2l-.3 1.7a4 4 0 0 1-4.3 2.9 4 4 0 0 1-1.8-.4q-.7-.3-1-.8l-.5-1-.4-1.1-.5-.8q-.3-.4-.9-.4t-.8.2l-.2.4q0 .3.2.9l.1 1.3zm26.3-13.4-1.2.3-1 .9-.6 1.5-.2 2.1h6.3q0-1.3-.3-2.3l-.6-1.4q-.4-.6-1-.8t-1.4-.3m-1.5-5q2.7 0 4.8.8 2.1.7 3.5 2.2 1.5 1.4 2.3 3.2t.8 4q0 .8-.3 1.3t-.6.7l-1.2.3h-10.9q0 2.3.5 3.6a5 5 0 0 0 1.2 2q.8.8 1.9 1a11 11 0 0 0 3.8.2l2.8-.8 1-.5.6-.1q.4 0 .7.3l.2.9v.6a10 10 0 0 1-4 4.8q-1.5.8-3.2 1.4a15 15 0 0 1-11.4-1.5 12 12 0 0 1-4.4-4.9 15 15 0 0 1 0-12.7 12 12 0 0 1 7.9-6.3q1.8-.5 4-.5m53.3 4-.2.6-.6.4-1.5 1-.8.4-.4.6-10 18.7-.4.4-.4.1q-.5 0-.7-.5l-5.4-9.3-5.6 9.3q0 .3-.3.4l-.5.1q-.4 0-.7-.5l-9.8-17.6q-.4-.7-1-1.2l-1-.8-.9-.6q-.5 0-.8-.4l-.6-.4-.2-.7q0-1 .7-1.7t1.8-1q1.2-.4 3-.6a54 54 0 0 1 7.5.1 15 15 0 0 1 3.6 1l1.1 1q.5.4.5 1.2t-.3 1l-.6.5-.6.4-.2.5.1.6 2.6 5.4 2.5-5.4v-.3q0-.3-.3-.6l-1.5-1.2q-.4-.3-.4-1 0-1 .3-1.7.4-.7 1-1l1.8-.5a20 20 0 0 1 4.5 0q.9.2 1.5.6t.9 1q.3.6.3 1.7l-2 2q-.4.5-.4.8v.2l3 5.4 2.8-5.4v-.3q0-.3-.3-.6l-.7-.5-.8-.6q-.3-.4-.3-1 0-1 .3-1.7.5-.7 1.1-1 .7-.5 1.9-.6a18 18 0 0 1 4.4 0q.7 0 1.5.4.7.4 1 1t.5 1.9m-192 46.1q0-.4-.9-.8-.7-.4-2.5-.4l-1.4.1-.8.3-.4.4-.1.6q0 .7.6 1.2l1.6.9 2.4.9a38 38 0 0 1 5.3 2.3q1.4.8 2.4 1.8a7.5 7.5 0 0 1 2.3 5.5 7 7 0 0 1-1 3.9q-1 1.6-2.7 2.6t-3.8 1.5a19 19 0 0 1-8.6 0 16 16 0 0 1-3.7-1.2q-1.7-1-2.7-2a4 4 0 0 1-.8-4l.7-1q.4-.5 1-.6l1-.2q1 0 1.6.2t1 .6.6.8l.5.9.4.9a3 3 0 0 0 1.8 1.3l1.7.2q1.8 0 2.5-.3.8-.3.8-1.1 0-.3-.6-.6l-1.5-.7-4.6-1.7-2.5-1.3q-1.2-.7-2.1-1.7a6.8 6.8 0 0 1-2-5q-.1-1.8.3-3.1a7.5 7.5 0 0 1 3-4.2l2.4-1.2 2.7-.7a20 20 0 0 1 7.4.3q1.8.5 3 1.3 1.2.7 1.8 1.7t.6 1.8a3 3 0 0 1-1 2.3q-.6.4-1.3.6l-1.6.3-1.8-.1-1-.3-.6-.5-.2-.7q0-.3.2-.5l.4-.7zm24 21.3a16 16 0 0 1-7.7-2 13 13 0 0 1-4.7-5 14 14 0 0 1-1.1-9.7 12 12 0 0 1 3.4-5.7q1.2-1.2 3-2.1 1.7-.8 3.8-1.4a21 21 0 0 1 8.9 0 14 14 0 0 1 6 3.5 12 12 0 0 1 3 5.7A13 13 0 0 1 93 254q-2 .5-4.5.5m1-5q.6 0 1-.4.5-.3.8-1.1.2-.7.3-1.7l.2-2.3-.4-7.1-.5-2-.8-1.3q-.5-.5-1.2-.5-.8 0-1.2.4l-.8 1-.4 1.7-.2 2.1.6 7.2.5 2q.4.9.9 1.5t1.2.5m45.6-19 .9-.6q.5-.4 1.6-.8 1-.4 2.8-.7t4.4-.3q2.1 0 3.6.5t2.6 1.3q1 1 1.8 2 .7 1.2 1.1 2.5l.6 2.7.1 2.9v6.3q0 .8.2 1.4l.5.7.7.3.7.2q.4 0 .6.3l.2.6q0 1-.6 2-.5.7-1.6 1.2-1 .5-2.6.8a25 25 0 0 1-7.1 0q-1.6-.2-2.6-.8-1.1-.5-1.6-1.3t-.6-1.9q0-.4.2-.6l.3-.3.5-.2q.3 0 .5-.3l.3-.6.2-1.2v-8.4q0-1.2-.2-2.2l-.4-1.6-1-1q-.5-.3-1.3-.3-1.3 0-2 .8-.5.9-.5 2.1v10.3q0 .9.2 1.3 0 .5.4.8l.5.3.5.2q.3 0 .4.3l.2.6q0 1-.5 2-.3.7-1.3 1.2t-2.4.8a22 22 0 0 1-9.6-.8q-1-.5-1.6-1.3t-.5-1.9v-.6l.5-.3.4-.2q.3 0 .5-.3t.4-.6l.1-1.2v-8.4q0-2.4-.6-3.7t-2-1.3a3 3 0 0 0-3 3v10.3l.2 1.2q.2.5.5.7.2.3.5.3l.6.2.4.3.2.6q0 2.3-2.3 3.2t-6.3 1q-2.1 0-3.6-.2-1.6-.2-2.7-.8-1-.5-1.7-1.3-.5-.8-.5-1.9 0-.4.2-.6l.5-.3.7-.2q.3 0 .7-.3t.5-.6l.2-1.2V236q0-.8-.2-1.2t-.5-.6-.7-.3l-.7-.2q-.3 0-.5-.3t-.2-.6q0-1.2.5-2 .6-.7 1.7-1.2 1-.6 2.6-.8a24 24 0 0 1 5.2-.1 8 8 0 0 1 3 1q.6.3.9 1 1-.8 2.3-1.4a18 18 0 0 1 6.7-1.3q2.3 0 4 .7 1.9.6 2.9 1.7m38 2.6-1.1.3q-.6.3-1 .9l-.6 1.5-.2 2.1h6.2q0-1.3-.2-2.3l-.6-1.4q-.4-.6-1-.8t-1.4-.3m-1.4-5q2.7 0 4.7.8 2.1.7 3.6 2.2 1.5 1.4 2.3 3.2t.8 4q0 .8-.3 1.3t-.7.7l-1 .3h-11q0 2.3.5 3.6a5 5 0 0 0 1.2 2q.7.8 1.9 1a11 11 0 0 0 3.8.2l2.8-.8 1-.5.5-.1q.5 0 .7.3l.3.9v.3l-.1.3a10 10 0 0 1-4 4.8q-1.3.8-3.1 1.4a15 15 0 0 1-11.4-1.5 12 12 0 0 1-4.4-4.9 15 15 0 0 1 0-12.7 12 12 0 0 1 7.8-6.3q1.9-.5 4.1-.5m26.8 16.2v1.2q0 .7.3 1 0 .5.6.8.3.3 1 .3 1.2 0 1.9-.3t1.5-.7l.6-.1q.4-.1.7.4.3.3.3.8l-.1.6a10 10 0 0 1-3.5 4.5 9 9 0 0 1-5.5 1.7q-2.3 0-3.8-.6-1.6-.5-2.6-1.4a8 8 0 0 1-1.7-2.2 12 12 0 0 1-1.5-5.2v-12.6h-1q-.8 0-1.2-.3-.4-.4-.4-1t.6-1a96 96 0 0 0 11.3-9.3l1-.2q.7 0 1 .4t.4 1.3v6.3h5.4l.6.2.5.6.2 1q0 .9-.2 1.2-.2.5-.5.6l-.6.3h-5.4zm22.8-12.8a10 10 0 0 1 5.6-3 14 14 0 0 1 7 .2q1.7.5 2.7 1.5t1.7 2.1q.7 1.2 1 2.6.5 1.4.5 2.7l.1 2.6v6.1q0 .9.3 1.3l.5.8.7.3.7.2q.4 0 .6.3l.2.6q0 2.3-2.3 3.2t-6.6 1q-2.2 0-3.8-.2t-2.7-.8-1.7-1.3q-.6-.8-.6-1.9 0-.4.2-.6l.6-.3.7-.2.7-.3.5-.7q.3-.4.3-1.3v-8l-.2-2.2q-.2-1-.6-1.7-.5-.7-1.2-1a4 4 0 0 0-1.8-.4q-.6 0-1 .2a5 5 0 0 0-2.1 1.3v11.9q0 .8.2 1.2.2.5.5.7.3.3.7.3l.7.2q.3 0 .5.3t.2.6q0 2.3-2.3 3.2t-6.6 1q-4.2 0-6.5-1t-2.2-3.2q0-.4.2-.6l.5-.3.7-.2q.3 0 .7-.3t.5-.6l.2-1.2v-22q0-.8-.2-1.2l-.5-.7-.7-.3-.7-.1-.5-.3q-.2-.2-.2-.6 0-2.3 2.2-3.2t6.5-1q2.1 0 3.3.2t1.9.7.8 1.4l.1 2.2zm26-9.5a4 4 0 0 1 1.3-3q.5-.6 1.2-.9a8 8 0 0 1 4-1l1.1.1a8 8 0 0 1 2.8.9 5 5 0 0 1 2 2.2q.4.7.4 1.7a4 4 0 0 1-1.2 3l-1.2.8a8 8 0 0 1-6.5.6l-1.4-.6q-.7-.3-1.2-.9-.6-.4-.9-1.2t-.3-1.7m12.2 24.6q0 .8.2 1.2.2.5.5.6.4.3.7.3l.7.2.6.3.2.6q0 2.3-2.3 3.2-2.4 1-6.7 1-2 0-3.7-.2-1.6-.2-2.8-.8-1-.5-1.7-1.3-.5-.8-.5-1.9 0-.4.2-.6l.5-.3.7-.2q.3 0 .7-.3t.5-.6.2-1.2V236q0-.8-.2-1.2t-.5-.6-.7-.3l-.7-.2q-.3 0-.5-.3t-.2-.6q0-1.2.5-2 .6-.7 1.7-1.2t2.8-.8a26 26 0 0 1 7 0q1.2.2 1.8.7t.8 1.4l.2 2.2zm19.7-.1q0 .8.2 1.2.2.5.5.7.4.3.7.3l.7.2q.3 0 .5.3t.3.6q0 2.3-2.3 3.2-2.4 1-6.7 1-2.1 0-3.7-.2t-2.8-.8q-1-.5-1.7-1.3-.5-.8-.5-1.9 0-.4.2-.6l.5-.3.7-.2q.4 0 .7-.3t.5-.6l.2-1.2V236q0-.8-.2-1.2t-.5-.6-.7-.3l-.7-.2q-.3 0-.5-.3t-.2-.6q0-1.2.5-2 .6-.7 1.7-1.2t2.8-.8a26 26 0 0 1 6.7.1q1.2.3 1.8.7.7.5 1 1l2.4-1.3a19 19 0 0 1 7-1.3q2.2 0 3.8.6a8 8 0 0 1 4.4 3.5l1 2.5.5 2.7v9q0 .8.3 1.3l.6.7.7.3.7.2q.3 0 .5.3t.2.6q0 2.3-2.3 3.2t-6.6 1q-2.1 0-3.7-.2t-2.8-.8q-1-.5-1.7-1.3-.5-.8-.5-1.9 0-.4.2-.6l.5-.3.7-.2q.4 0 .7-.3.4-.2.6-.6l.2-1.2v-8.4q0-1.2-.2-2.1l-.6-1.6q-.4-.7-1.2-1a4 4 0 0 0-1.8-.4 4 4 0 0 0-2.3.9l-.7 1q-.3.5-.3 1.1zM318 228q2.2 0 4 .5t3 1.2l2.6-1.2 3-.5q.8 0 1.5.2.8.2 1.3.6l.8 1q.3.7.3 1.6a3 3 0 0 1-.8 2.2 3 3 0 0 1-2.5 1q-.8 0-1.3-.2l-.7-.6q-.2-.3-.3-.7l-.3-.8-.3-.6-.7-.2h-.4a7 7 0 0 1 .9 8.2 9 9 0 0 1-2.4 3q-1.5 1.4-4 2.3a16 16 0 0 1-5.4.8q-1.5 0-3-.2v.5q0 .4.7.7.8.2 2 .3l6.1.7 3.3.8q1.6.5 2.9 1.5a7 7 0 0 1 2.8 5.8q0 1.8-.5 3.1a8 8 0 0 1-3.6 4.3q-1.2.8-2.6 1.3t-3.1.7-3.2.3a34 34 0 0 1-6.8-.8q-1.5-.4-2.9-1t-2.3-1.6a7 7 0 0 1-2.1-5.1q0-1.2.3-2l1-1.2q-1.1-.6-1.6-1.8-.6-1-.6-2.6 0-1 .4-2 .4-.8 1-1.5t1.7-1.1l2.1-.8-2-1.3q-.8-.7-1.5-1.7a8 8 0 0 1-1.3-4.4q0-1.5.9-3.2.8-1.6 2.6-2.7a15 15 0 0 1 4.5-2q2.8-.8 6.5-.8m3.2 29.6q0-.5-.4-.8t-1.3-.4l-1.8-.3-7.4-.4v1q0 .5.3 1 .1.4.5 1l1.1.7q.7.3 1.9.5a17 17 0 0 0 5 0l1.4-.6.6-.9zm-4.5-24.6-1.2.3q-.5.2-.8.6l-.4 1-.2 1.1a6 6 0 0 0 .8 3q.4.7 1 1 .5.5 1 .5a2 2 0 0 0 2-1l.6-1.2a5 5 0 0 0 0-2.8l-.6-1.2-1-1q-.4-.3-1.2-.3m-180.4 40q2.2 0 4 .5t3 1.2a11 11 0 0 1 4.2-1.5l1.5-.2q.8 0 1.5.2.8.2 1.2.6.6.4.9 1t.3 1.6a3 3 0 0 1-.8 2.2l-1 .8-1.5.3q-.9 0-1.3-.3l-.7-.6-.4-.7-.2-.8-.4-.6-.6-.2h-.5a7 7 0 0 1 1 8.2 9 9 0 0 1-2.5 3q-1.5 1.4-4 2.3a16 16 0 0 1-5.3.8q-1.6 0-3.1-.2v.5q0 .4.7.7.8.2 2 .3l6.2.7 3.3.8q1.5.5 2.8 1.5a7 7 0 0 1 2.8 5.8q0 1.8-.5 3.1a8 8 0 0 1-3.5 4.3q-1.2.8-2.7 1.3t-3 .7l-3.3.3a34 34 0 0 1-6.7-.8q-1.5-.4-3-1-1.2-.6-2.3-1.6a7 7 0 0 1-1.7-7q.3-.8.9-1.3-1-.6-1.6-1.8-.6-1-.6-2.6 0-1 .4-2l1-1.5q.7-.6 1.7-1.1l2.2-.8-2-1.3q-.9-.7-1.5-1.7a8 8 0 0 1-1.4-4.4q0-1.5 1-3.2.8-1.6 2.6-2.7a15 15 0 0 1 4.5-2q2.8-.8 6.4-.8m3.3 29.6q0-.5-.5-.8l-1.2-.4-1.9-.3-7.3-.4v1q0 .5.2 1l.6 1 1 .7 2 .5a17 17 0 0 0 5 0l1.4-.6.6-.9zm-4.5-24.6q-.7 0-1.2.3t-.8.6l-.5 1-.1 1.1a6 6 0 0 0 .8 3q.3.7.9 1 .5.5 1.1.5a2 2 0 0 0 2-1l.5-1.2a5 5 0 0 0 0-2.8q-.2-.7-.6-1.2t-.9-1q-.4-.3-1.2-.3m31.3 21.4a16 16 0 0 1-7.8-2 13 13 0 0 1-4.6-5 14 14 0 0 1-1.2-9.7 12 12 0 0 1 3.4-5.7q1.3-1.2 3-2.1t3.8-1.4a21 21 0 0 1 8.9 0 14 14 0 0 1 6 3.5 12 12 0 0 1 3.1 5.7 13 13 0 0 1-10 16.2q-2.2.5-4.6.5m.9-5q.7 0 1-.4.6-.3.8-1.1l.4-1.7V289l-.3-7.1q-.1-1.1-.5-2l-.8-1.3q-.4-.5-1.2-.5-.6 0-1.1.4t-.8 1-.5 1.7l-.1 2.1.5 7.2q.2 1.2.6 2t.8 1.5 1.2.5m29.8 5a16 16 0 0 1-7.8-2 13 13 0 0 1-4.6-5 14 14 0 0 1-1.2-9.7 12 12 0 0 1 3.4-5.7q1.4-1.2 3-2.1t3.8-1.4a21 21 0 0 1 8.9 0 14 14 0 0 1 6 3.5 12 12 0 0 1 3.1 5.7 13 13 0 0 1-10 16.2q-2.2.5-4.6.5m.9-5q.7 0 1-.4.6-.3.8-1.1l.4-1.7.1-2.3-.4-7.1q-.1-1.1-.5-2l-.8-1.3q-.5-.5-1.2-.5t-1.1.4q-.6.4-.8 1t-.5 1.7l-.1 2.1.5 7.2q.2 1.2.6 2t.8 1.5 1.2.5m45.8-3q0 .8.2 1.2.2.5.6.7l.6.3.7.2q.4 0 .6.3l.2.6q0 2.3-2.3 3.2a18 18 0 0 1-8.7.8q-.9-.1-1.6-.5l-1-.7-.7-1a13 13 0 0 1-3 1.9l-2.4.7q-1.4.3-3 .3-2.1 0-3.6-.6t-2.6-1.4a9 9 0 0 1-1.8-2.3l-1.2-2.7a18 18 0 0 1-.8-6 23 23 0 0 1 1-6.2q.4-1.6 1.3-2.8a9 9 0 0 1 4.6-3.8q1.6-.6 3.6-.6a14 14 0 0 1 4.5.8 8 8 0 0 1 2.8 1.6v-5.9q0-.8-.2-1.2-.2-.5-.5-.6l-.7-.4-.7-.1-.5-.3-.2-.6q0-1.1.6-2 .6-.7 1.7-1.2 1-.6 2.7-.8a26 26 0 0 1 7 0q1.3.2 1.9.7t.8 1.4l.2 2.2zm-14.8 3q.7 0 1.6-.2l1.3-.7v-14.4l-1.5-.7-1.7-.4q-.8 0-1.4.4t-1 1.4l-.4 2.6a58 58 0 0 0 .4 9.5q.3 1.2 1 1.8t1.7.7m19.6 0a4 4 0 0 1 1.2-2.9q.6-.6 1.3-.9a8 8 0 0 1 5-.9 8 8 0 0 1 2.8.9 5 5 0 0 1 2.1 2.2q.3.6.4 1.7a4 4 0 0 1-1.2 3l-1.3.8a8 8 0 0 1-6.4.6q-.8-.2-1.4-.6-.7-.3-1.3-.9-.5-.4-.8-1.2t-.4-1.7"
+        d="M150 210.7L161.8 210.7C162.2 245 167.4 268 165.4 292C162.5 314 151 328 128 338.2L126 290Z"
       />
-      <g transform="translate(205.5 168.7) scale(0.142)" fill="#17130D">
-        <g class="goose">
-          <path v-for="d in GOOSE_LEGS" :key="d" :d="d" fill="#FDFAEE" />
-          <path :d="GOOSE_STAND" fill-rule="evenodd" />
-          <path :d="GOOSE_WING" fill="#EC5D3D" />
-          <path v-for="d in GOOSE_FEATHERS" :key="d" :d="d" />
-          <g transform="translate(-189 -478)">
-            <BrewGooseFace class="calm" ground="#EC5D3D" beak="#FDFAEE" />
-            <BrewGooseFace class="nap" ground="#EC5D3D" beak="#FDFAEE" shut />
-            <BrewGooseFace class="honk" ground="#EC5D3D" beak="#FDFAEE" open />
-          </g>
+      <path
+        :d="neck"
+        fill="none"
+        :stroke="INK"
+        stroke-width="36"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <g :transform="head">
+        <path :d="GOOSE_HOLD.head" />
+        <path :d="GOOSE_HOLD.mouth" />
+        <path :d="GOOSE_FACE.lower" :fill="ORANGE" transform="rotate(-16.12 -62 11)" />
+        <g transform="translate(-163.9 40.5) rotate(-6) scale(0.7)">
+          <path :d="GOOSE_HOLD.bean" />
+          <path
+            :d="GOOSE_HOLD.cut"
+            :fill="PINK"
+            :stroke="PINK"
+            stroke-width="7"
+            stroke-linejoin="round"
+          />
         </g>
+        <g transform="rotate(6.2 -62 11)">
+          <path :d="GOOSE_FACE.upper" :fill="ORANGE" />
+          <path :d="GOOSE_FACE.nostril" />
+        </g>
+        <g class="eye">
+          <path :d="GOOSE_FACE.eye" :fill="PINK" />
+          <path :d="GOOSE_FACE.pupil" />
+        </g>
+        <path
+          class="shut"
+          d="M-42 -26C-32 -14 -12 -14 -2 -26"
+          fill="none"
+          :stroke="PINK"
+          stroke-width="11"
+          stroke-linecap="round"
+        />
       </g>
     </g>
   </svg>
@@ -47,89 +150,41 @@ import BrewGooseFace from './BrewGooseFace.vue'
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
-  background: #cbd8be;
+  background: #f7c8c0;
 }
-.sparks path {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.nap,
-.honk {
+.shut {
   opacity: 0;
+  animation: shut 8s step-end infinite;
 }
-
-/* ---- on its own ---- */
-.calm {
-  animation: calm 8s step-end infinite;
+.eye {
+  animation: eye 8s step-end infinite;
 }
-.nap {
-  animation: nap 8s step-end infinite;
-}
-@keyframes calm {
+@keyframes eye {
   0% {
     opacity: 1;
   }
   50% {
     opacity: 0;
   }
-  51.6% {
+  51.8% {
     opacity: 1;
   }
 }
-@keyframes nap {
+@keyframes shut {
   0% {
     opacity: 0;
   }
   50% {
     opacity: 1;
   }
-  51.6% {
+  51.8% {
     opacity: 0;
   }
 }
-
-/* ---- under the pointer: the phone lifts, the goose hops and honks ---- */
-.phone {
-  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
-}
-.sparks path {
-  opacity: 0;
-  transform: scale(0.5);
-  transition:
-    transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1),
-    opacity 0.15s;
-}
-.tile:hover .phone,
-.tile:focus-visible .phone {
-  transform: translateY(-10px);
-}
-.tile:hover .sparks path,
-.tile:focus-visible .sparks path {
-  opacity: 1;
-  transform: none;
-}
-.tile:hover .goose,
-.tile:focus-visible .goose {
-  animation: hop 0.6s ease-out;
-}
-.tile:hover .calm,
-.tile:focus-visible .calm,
-.tile:hover .nap,
-.tile:focus-visible .nap {
-  animation: none;
-  opacity: 0;
-}
-.tile:hover .honk,
-.tile:focus-visible .honk {
-  opacity: 1;
-}
-@keyframes hop {
-  35% {
-    transform: translateY(-60px);
-  }
-  70% {
-    transform: none;
+@media (prefers-reduced-motion: reduce) {
+  .eye,
+  .shut {
+    animation: none;
   }
 }
 </style>

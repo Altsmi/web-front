@@ -974,8 +974,8 @@ export const caseStudies: CaseStudy[] = [
     liveBanner:
       'The Brew logo, where a black goose is the letter b. It honks and the other letters jump',
     card: brew(
-      'tile',
-      'The Brew goose on an orange phone screen, above the words Brew something good',
+      'tile-neck',
+      'The Brew goose with its long neck wound into a spiral and a coffee bean in its beak',
     ),
     summary:
       'Brew takes one pour-over from beans to cup, then lets you share it with your friends.',
