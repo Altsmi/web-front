@@ -49,14 +49,19 @@ watch(
 onBeforeUnmount(() => cancelAnimationFrame(raf))
 
 const frame = computed(() => {
-  const i = Math.round(t.value * 30) - GOOSE_FROM
+  const i = Math.round(t.value * 60) - GOOSE_FROM
   return GOOSE_FRAMES[Math.min(GOOSE_FRAMES.length - 1, Math.max(0, i))]!
 })
 const face = computed(() => {
   const [, x, y, r, side] = frame.value
   return `translate(${x} ${y}) rotate(${r}) scale(${side} 1)`
 })
-const honking = computed(() => t.value > 2.05 && t.value < 2.72)
+const soft = (k: number) => {
+  const c = Math.min(1, Math.max(0, k))
+  return c * c * (3 - 2 * c)
+}
+/** How far the beak is open: it opens fast with the honk and closes a little slower. */
+const honk = computed(() => soft((t.value - 2) / 0.13) * (1 - soft((t.value - 2.6) / 0.22)))
 const blink = computed(() => [0.35, 1.55, 4.4, 7].some((b) => t.value > b && t.value < b + 0.12))
 
 /** Each letter jumps a moment after the one before it, then lands and squashes a little. */
@@ -95,13 +100,7 @@ const marks = computed(() => {
       <path :d="GOOSE_SKIN[frame[0]!]" fill-rule="evenodd" />
       <path :d="GOOSE_WING" fill="#EC5D3D" />
       <path v-for="d in GOOSE_FEATHERS" :key="d" :d="d" />
-      <BrewGooseFace
-        :transform="face"
-        ground="#EC5D3D"
-        beak="#FDFAEE"
-        :open="honking"
-        :shut="blink"
-      />
+      <BrewGooseFace :transform="face" ground="#EC5D3D" beak="#FDFAEE" :open="honk" :shut="blink" />
       <path
         v-for="(m, i) in marks"
         :key="i"
