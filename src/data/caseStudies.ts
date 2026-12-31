@@ -135,7 +135,7 @@ export interface StorySlot {
 
 /** A Brew picture. */
 const brew = (name: string, alt: string): CaseImage => ({
-  src: `/projects/brew/brew-${name}.webp`,
+  src: `/projects/brew-goose/brew-${name}.webp`,
   alt,
 })
 
@@ -362,7 +362,7 @@ const ninoxSteps: StoryStep[] = [
   },
 ]
 
-/** Brew: the finished app first, then the problem, the idea, the brand, how it works, the cups. */
+/** Brew: the finished app first, then the problem, the idea, the brand, how it works, the posters. */
 const brewSteps: StoryStep[] = [
   {
     rows: [
@@ -379,7 +379,7 @@ const brewSteps: StoryStep[] = [
           im: alive(
             brew(
               'faces',
-              'Six moods of the cup moving: hello, counting down, pouring, saved, shared, broken',
+              'Six things the goose does: says hello, picks the beans, presses start, waits, honks and shares the bag',
             ),
           ),
           col: 3,
@@ -388,7 +388,10 @@ const brewSteps: StoryStep[] = [
           drop: 0,
         },
         {
-          im: brew('roast', 'Three coffee bags, each with its recipe printed on the front'),
+          im: brew(
+            'coasters-pile',
+            'A pile of Brew coasters: the logo in the middle, the goose waiting, honking and carrying a bag around it',
+          ),
           col: 3,
           span: 2,
           tall: 2,
@@ -400,7 +403,10 @@ const brewSteps: StoryStep[] = [
   {
     title: 'The problem',
     text: 'Every barista pours at their own pace. In my first version the next pour started by itself, even if you weren’t ready for it.',
-    side: brew('early', 'Pour 2 is starting in three seconds, next to a worried, cracked cup'),
+    side: brew(
+      'early',
+      'Pour 2 is starting in three seconds, and the goose leans back in surprise',
+    ),
     rows: [
       [
         {
@@ -418,7 +424,7 @@ const brewSteps: StoryStep[] = [
   {
     title: 'The solution',
     text: 'Now the next pour waits for your tap. Brew still counts the time, so the report can show which pour was early or late.',
-    side: brew('kettle4', 'The smiling kettle that pours with you'),
+    side: brew('kettle4', 'The goose waiting on one leg with its eyes closed'),
     rows: [
       [
         {
@@ -428,19 +434,30 @@ const brewSteps: StoryStep[] = [
           tall: 4,
         },
       ],
+      [
+        {
+          im: brew(
+            'recipe',
+            'A V60 for one in four steps, joined by one long goose neck: 18 g coffee, then water up to 36, 150 and 288 g',
+          ),
+          col: 0,
+          span: 5,
+          tall: 3,
+        },
+      ],
     ],
   },
   {
     title: 'The brand',
-    text: 'The cup shows what’s happening before you read a word. It counts down, pours with you, and looks broken when something fails.',
-    side: brew('icon4', 'The app icon: the cup on orange'),
+    text: 'The goose comes from the gooseneck kettle. It waits on one leg during the timer and honks when a pour starts.',
+    side: brew('icon4', 'The app icon: the goose’s head on orange'),
     rows: [
       [
         {
           im: alive(
             brew(
               'made',
-              'The cup is drawn on guide lines, opens its eyes, and the word Brew appears beside it',
+              'The logo: the letters leave, the goose stands up, sits down again as the letter b, and the letters come back',
             ),
           ),
           col: 1,
@@ -452,7 +469,7 @@ const brewSteps: StoryStep[] = [
         {
           im: brew(
             'strip2',
-            'Five colours, Cream, Orange, Ink, Green and Sage, next to the typeface',
+            'Five colours, Cream, Orange, Ink, Sage and Pink, next to the typeface',
           ),
           col: 0,
           span: 5,
@@ -461,12 +478,19 @@ const brewSteps: StoryStep[] = [
       ],
       [
         {
-          im: alive(brew('tower', 'One more: cups pile up, start to wobble and fall over')),
+          im: alive(
+            brew('pick', 'Pick it: the goose bends down, takes a coffee bean and lifts it'),
+          ),
           col: 0,
           span: 2.5,
         },
         {
-          im: alive(brew('hop', 'The cup hops along the letters of the word slurp')),
+          im: alive(
+            brew(
+              'wait',
+              'Wait: the goose stands on one leg, 30 seconds for the coffee to let its gas out',
+            ),
+          ),
           col: 2.5,
           span: 2.5,
         },
@@ -493,7 +517,7 @@ const brewSteps: StoryStep[] = [
           span: 2.5,
         },
         {
-          im: brew('site', 'The Brew website on a laptop with a big smiling cup'),
+          im: brew('site', 'The Brew website on a laptop with the goose beside the headline'),
           col: 2.5,
           span: 2.5,
         },
@@ -519,14 +543,14 @@ const brewSteps: StoryStep[] = [
     title: 'Marketing and result',
     text: 'All 6 baristas who saw Brew would download it. One has poured V60 for over 10 years, so it isn’t only for beginners.',
     text2:
-      'On the posters the cup wakes up as the brew time runs. Each shared cup can also bring a friend to Brew, with the recipe ready.',
+      'Each poster shows the goose doing one step of the brew, from the pour to sharing it. Each shared cup can also bring a friend to Brew, with the recipe ready.',
     rows: [
       [
         {
           im: alive(
             brew(
-              'rise',
-              'Three posters: the cup sleeps at 0:00, squints at 1:30 and jumps awake at 2:45',
+              'prints',
+              'Three posters: the goose honks, winds its neck in slow circles and brings a bag',
             ),
           ),
           col: 1,
@@ -541,7 +565,10 @@ const brewSteps: StoryStep[] = [
           span: 2.5,
         },
         {
-          im: brew('senth', 'A winking cup next to the message: August shared a cup'),
+          im: brew(
+            'stickers',
+            'Six stickers: the goose honking, waiting and carrying a bag, the Brew logo, the word Honk and a coffee bean',
+          ),
           col: 2.5,
           span: 2.5,
         },
@@ -956,13 +983,13 @@ export const caseStudies: CaseStudy[] = [
     kind: 'Branding and UX/UI design',
     hero: brew(
       'banner',
-      'The Brew website on a laptop with a big smiling cup, next to the pour timer on a phone',
+      'The Brew website on a laptop with the goose beside the headline, next to the pour timer on a phone',
     ),
     liveBanner:
-      'The word Brew in big letters. A smiling kettle fills them with coffee, and a cup on top winks',
+      'The Brew logo, where a black goose is the letter b. It honks and the other letters jump',
     card: brew(
-      'tile',
-      'The Brew cup on an orange phone screen, above the words Brew something good',
+      'tile-neck',
+      'The Brew goose with its long neck wound into a spiral and a coffee bean in its beak',
     ),
     summary:
       'Brew takes one pour-over from beans to cup, then lets you share it with your friends.',
@@ -1002,7 +1029,7 @@ export const caseStudies: CaseStudy[] = [
                 'flow',
                 'The app on a phone: pick a bean, start each pour, read the report, share the cup',
               ),
-              video: '/projects/brew/brew-flow.mp4',
+              video: '/projects/brew-goose/brew-flow.mp4',
               caption: 'Pick it, pour it, share it',
             },
           ],
@@ -1010,7 +1037,7 @@ export const caseStudies: CaseStudy[] = [
           [
             brew(
               'banner',
-              'The Brew website on a laptop with a big smiling cup, next to the pour timer on a phone',
+              'The Brew website on a laptop with the goose beside the headline, next to the pour timer on a phone',
             ),
           ],
           [brew('strip', 'Five cups and a kettle, each with its own face')],
@@ -1118,7 +1145,7 @@ export const caseStudies: CaseStudy[] = [
           [
             {
               ...brew('share', 'Open History and share a past brew with one tap'),
-              video: '/projects/brew/brew-share.mp4',
+              video: '/projects/brew-goose/brew-share.mp4',
               caption: 'Share a past brew',
             },
           ],

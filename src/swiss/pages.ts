@@ -5,7 +5,7 @@
  */
 import { site } from '@/data/site'
 import * as about from '@/data/about'
-import type { CaseImage, CaseSection, CaseStudy } from '@/data/caseStudies'
+import type { CaseImage, CaseSection, CaseStudy, StorySlot } from '@/data/caseStudies'
 import {
   Page,
   RY,
@@ -94,6 +94,9 @@ const tagsOf = (c: CaseStudy) =>
     .slice(0, 3)
 
 const bigValue = (v: string) => (v.length <= 2 ? 'big' : v.length <= 4 ? 'mid' : 'small')
+
+/** A picture across all five columns, three rows tall: steps in a line. */
+const isStrip = (x: StorySlot) => x.span === 5 && x.tall === 3
 
 /** Desktop pairs of an image-first page, three rows tall: a small picture and a wide one, then the other way round. */
 const GALLERY: [col: number, span: number][] = [
@@ -255,7 +258,7 @@ export function projectPage(
             img(x.im, left ? 24 : 429, RY(r), 381, 272)
             if (!left) r += 2
             left = !left
-          } else if (x.tall === 2) {
+          } else if (x.tall === 2 || isStrip(x)) {
             img(x.im, 24, RY(r), 786, 272)
             r += 2
           } else pic(x.im)
@@ -348,11 +351,11 @@ export function projectPage(
       head('Story')
       L.tx(md(brand.story).replace('\n', '<br>'), 16, y, 358)
       y = step(y, txN(brand.story, 358, P_BODY) + 1)
-      const pic = (im: CaseImage) => {
-        img(im, 16, y, 358, 272)
-        y = step(at(y + 272))
+      const pic = (im: CaseImage, h = 272) => {
+        img(im, 16, y, 358, h)
+        y = step(at(y + h))
       }
-      if (!brand.steps) brand.gallery.forEach(pic)
+      if (!brand.steps) brand.gallery.forEach((im) => pic(im))
       brand.steps?.forEach((s) => {
         if (s.title) head(s.title)
         for (const t of [s.text, s.text2]) {
@@ -360,7 +363,8 @@ export function projectPage(
           L.tx(md(t), 16, y, 358)
           y = step(y, txN(t, 358, P_BODY) + 1)
         }
-        s.rows.flat().forEach((x) => pic(x.im))
+        // a strip of steps folds into two rows, so it needs the height
+        s.rows.flat().forEach((x) => pic(x.im, isStrip(x) ? 420 : 272))
       })
     } else {
       L.btn('Read the full case', 16, y, 171, { a: 'case' })
