@@ -135,7 +135,7 @@ export interface StorySlot {
 
 /** A Brew picture. */
 const brew = (name: string, alt: string): CaseImage => ({
-  src: `/projects/brew/brew-${name}.webp`,
+  src: `/projects/brew-goose/brew-${name}.webp`,
   alt,
 })
 
@@ -1015,7 +1015,7 @@ export const caseStudies: CaseStudy[] = [
                 'flow',
                 'The app on a phone: pick a bean, start each pour, read the report, share the cup',
               ),
-              video: '/projects/brew/brew-flow.mp4',
+              video: '/projects/brew-goose/brew-flow.mp4',
               caption: 'Pick it, pour it, share it',
             },
           ],
@@ -1131,7 +1131,7 @@ export const caseStudies: CaseStudy[] = [
           [
             {
               ...brew('share', 'Open History and share a past brew with one tap'),
-              video: '/projects/brew/brew-share.mp4',
+              video: '/projects/brew-goose/brew-share.mp4',
               caption: 'Share a past brew',
             },
           ],

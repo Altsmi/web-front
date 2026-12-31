@@ -3,7 +3,7 @@
  * Brew's square tile in the home mosaic: the app's orange home header on a phone, with the goose.
  * It stays calm next to the drifting work (one blink every 8 seconds) and only reacts for real under
  * the pointer: the phone lifts and the goose hops and honks. The still version is
- * public/projects/brew/brew-tile.webp.
+ * public/projects/brew-goose/brew-tile.webp.
  * In a tile taller than square the background fills the rest and the phone runs on to the bottom.
  */
 import { GOOSE_FEATHERS, GOOSE_LEGS, GOOSE_STAND, GOOSE_WING } from '../brewGoose'
