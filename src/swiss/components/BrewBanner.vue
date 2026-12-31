@@ -1,9 +1,9 @@
 <script setup lang="ts">
 /**
- * Brew's banner: the kettle pours the logo. The four letters start empty, fill with coffee from the
+ * Brew's banner: the teapot pours the logo. The four letters start empty, fill with coffee from the
  * bottom up, and stay as the wordmark while the cup on top winks. Then they drain and it starts over.
  * It opens on the finished logo, which is also what people see with motion turned off.
- * Letters are Corben Bold, the cup and kettle are the Figma vectors.
+ * Letters are Corben Bold, the teapot and cup are the hand-cut brand shapes.
  */
 import { computed } from 'vue'
 import { playing } from '../playback'
@@ -33,6 +33,7 @@ const BREW =
     <clipPath id="brew-word">
       <path transform="translate(47.9 590) scale(0.3068)" :d="BREW" />
     </clipPath>
+    <path class="stream" d="M613 214C617 232 618 250 618 270V412" pathLength="1" />
     <g clip-path="url(#brew-word)">
       <rect class="cream" y="330" :width="W" height="280" />
       <g class="level">
@@ -44,56 +45,118 @@ const BREW =
     </g>
     <path class="line" transform="translate(47.9 590) scale(0.3068)" :d="BREW" />
 
-    <path class="stream" d="M589.3 199.7C602 204.3 616 212 616 236V580" pathLength="1" />
     <g class="kettle">
-      <g class="tilt" stroke-width="4.1">
-        <path
-          class="line"
-          d="M16.1 41.900C5.2 44.6 0.6 51.9 2.4 63.800C5.2 71.1 10.7 73.8 18.9 72"
-        />
-        <path
-          class="line"
-          d="M112 58.300C122.9 58.3 128.7 53 130.1 37.600C131.5 22.2 144.7 23.1 144.7 23.1"
-        />
-        <rect class="line cream" x="13.4" y="25.5" width="104" height="52" rx="11" />
-        <rect class="line cream" x="49" y="11.8" width="32.9" height="13.7" rx="5.5" />
-        <circle class="ink" cx="65.4" cy="4.9" r="4.9" />
-        <ellipse class="ink" cx="46.3" cy="44.6" rx="4.4" ry="6" />
-        <ellipse class="ink" cx="84.6" cy="44.6" rx="4.4" ry="6" />
-        <path class="line" d="M54.5 61.100C61.8 67.4 69.1 67.4 76.4 61.1" />
-        <circle class="cheek" cx="33.9" cy="58.3" r="5.5" />
-        <circle class="cheek" cx="96.9" cy="58.3" r="5.5" />
-      </g>
-    </g>
-
-    <g transform="translate(746.5 192) scale(1.9)">
-      <g class="cup" stroke-width="3">
-        <g class="line" stroke-width="2.6">
+      <g class="tilt">
+        <g class="edge">
           <path
-            class="steam"
-            d="M13.7 31.100C9.7 27.1 9.7 23.1 13.7 19.100C17.7 15.1 17.7 11.1 13.7 7.1"
+            class="ink"
+            d="M71.7 -26.7L75.6 -27.2L81.5 -27.9L89.2 -29.0L97.7 -30.5L106.4 -32.8L115.1 -36.4L123.2 -43.1L127.6 -52.7L128.6 -62.1L128.0 -71.1L126.7 -79.6L125.5 -87.1L125.0 -92.9L125.4 -96.4L127.0 -99.3L129.8 -102.6L133.3 -105.6L137.1 -108.2L140.9 -110.3L144.2 -111.8L146.2 -112.7L147.8 -112.9L150.8 -111.8L154.7 -109.4L158.7 -106.2L162.5 -102.7L166.0 -99.5L168.8 -97.4L172.9 -96.1L177.0 -96.6L180.3 -99.1L181.9 -102.9L181.4 -107.0L179.2 -110.6L177.0 -112.4L173.7 -115.3L169.4 -118.9L164.6 -122.9L159.1 -126.7L152.9 -129.8L145.8 -131.3L139.0 -130.6L132.7 -128.6L126.5 -125.5L120.7 -121.4L115.4 -116.4L110.7 -110.6L106.6 -103.6L104.2 -95.1L103.7 -86.0L104.0 -77.3L104.7 -69.1L105.0 -62.3L104.9 -57.9L104.8 -56.9L103.9 -56.3L100.0 -55.1L93.9 -54.2L86.8 -54.0L79.7 -54.0L73.1 -53.9L68.3 -53.3L62.1 -50.3L58.0 -45.0L57.1 -38.4L59.7 -32.1L65.0 -28.0Z"
           />
           <path
-            class="steam"
-            d="M29.8 25.300C25.8 21.3 25.8 17.3 29.8 13.300C33.8 9.3 33.8 5.3 29.8 1.3"
+            class="ink"
+            d="M-77.0 -103.7L-81.3 -103.9L-87.7 -105.0L-95.7 -106.5L-104.5 -107.7L-113.5 -108.1L-122.4 -106.3L-130.1 -100.5L-134.1 -91.7L-136.2 -81.3L-137.0 -69.6L-136.8 -57.4L-135.7 -45.6L-133.6 -35.0L-129.8 -26.0L-122.9 -19.5L-114.1 -16.1L-104.9 -14.7L-95.8 -14.6L-87.4 -15.0L-80.8 -15.4L-76.3 -15.3L-72.8 -15.8L-70.1 -18.2L-69.0 -21.7L-69.8 -25.2L-72.2 -27.9L-75.7 -28.7L-80.8 -29.0L-87.8 -29.0L-95.7 -29.1L-103.6 -29.5L-110.6 -30.4L-115.6 -32.0L-118.2 -34.0L-120.3 -38.9L-122.0 -47.5L-122.8 -58.0L-122.5 -69.0L-121.3 -79.2L-119.5 -87.3L-117.9 -91.5L-116.5 -92.6L-112.3 -93.6L-105.7 -93.5L-98.1 -92.5L-90.6 -90.8L-83.8 -89.2L-79.0 -88.3L-75.1 -89.1L-72.0 -91.5L-70.6 -95.1L-71.1 -98.9L-73.5 -102.0Z"
           />
+          <path class="ink" d="M-84 -116L82 -122L92 -4L-92 0Z" />
+          <path class="ink" d="M-38 -118L-32 -144L34 -147L40 -120Z" />
           <path
-            class="steam"
-            d="M45.7 31.100C41.7 27.1 41.7 23.1 45.7 19.100C49.7 15.1 49.7 11.1 45.7 7.1"
+            class="ink"
+            d="M-12 -160C-12 -168 -6 -174 1 -174C9 -174 15 -168 14 -160C14 -152 9 -147 1 -147C-6 -147 -12 -152 -12 -160Z"
           />
         </g>
-        <path class="line" d="M57.5 51.400H62.500A12 12 0 0 1 62.5 75.400H57.5" />
         <path
-          class="line cream"
-          d="M1.5 41.400H57.500V75.400A20 20 0 0 1 37.5 95.400H21.500A20 20 0 0 1 1.5 75.400Z"
+          class="cream"
+          d="M71.7 -26.7L75.6 -27.2L81.5 -27.9L89.2 -29.0L97.7 -30.5L106.4 -32.8L115.1 -36.4L123.2 -43.1L127.6 -52.7L128.6 -62.1L128.0 -71.1L126.7 -79.6L125.5 -87.1L125.0 -92.9L125.4 -96.4L127.0 -99.3L129.8 -102.6L133.3 -105.6L137.1 -108.2L140.9 -110.3L144.2 -111.8L146.2 -112.7L147.8 -112.9L150.8 -111.8L154.7 -109.4L158.7 -106.2L162.5 -102.7L166.0 -99.5L168.8 -97.4L172.9 -96.1L177.0 -96.6L180.3 -99.1L181.9 -102.9L181.4 -107.0L179.2 -110.6L177.0 -112.4L173.7 -115.3L169.4 -118.9L164.6 -122.9L159.1 -126.7L152.9 -129.8L145.8 -131.3L139.0 -130.6L132.7 -128.6L126.5 -125.5L120.7 -121.4L115.4 -116.4L110.7 -110.6L106.6 -103.6L104.2 -95.1L103.7 -86.0L104.0 -77.3L104.7 -69.1L105.0 -62.3L104.9 -57.9L104.8 -56.9L103.9 -56.3L100.0 -55.1L93.9 -54.2L86.8 -54.0L79.7 -54.0L73.1 -53.9L68.3 -53.3L62.1 -50.3L58.0 -45.0L57.1 -38.4L59.7 -32.1L65.0 -28.0Z"
         />
-        <ellipse class="line ink" cx="29.5" cy="41.4" rx="28" ry="6" />
-        <path class="line" d="M20.5 77.400C26.5 82.7 32.5 82.7 38.5 77.4" />
-        <path class="wink line" d="M12.3 65.400C15.8 60.2 19.2 60.2 22.7 65.4" />
-        <ellipse class="eye left ink" cx="17.5" cy="63.4" rx="3.2" ry="4.4" />
-        <ellipse class="eye ink" cx="41.5" cy="63.4" rx="3.2" ry="4.4" />
-        <circle class="cheek" cx="10.5" cy="75.4" r="4.5" />
-        <circle class="cheek" cx="48.5" cy="75.4" r="4.5" />
+        <path
+          class="cream"
+          d="M-77.0 -103.7L-81.3 -103.9L-87.7 -105.0L-95.7 -106.5L-104.5 -107.7L-113.5 -108.1L-122.4 -106.3L-130.1 -100.5L-134.1 -91.7L-136.2 -81.3L-137.0 -69.6L-136.8 -57.4L-135.7 -45.6L-133.6 -35.0L-129.8 -26.0L-122.9 -19.5L-114.1 -16.1L-104.9 -14.7L-95.8 -14.6L-87.4 -15.0L-80.8 -15.4L-76.3 -15.3L-72.8 -15.8L-70.1 -18.2L-69.0 -21.7L-69.8 -25.2L-72.2 -27.9L-75.7 -28.7L-80.8 -29.0L-87.8 -29.0L-95.7 -29.1L-103.6 -29.5L-110.6 -30.4L-115.6 -32.0L-118.2 -34.0L-120.3 -38.9L-122.0 -47.5L-122.8 -58.0L-122.5 -69.0L-121.3 -79.2L-119.5 -87.3L-117.9 -91.5L-116.5 -92.6L-112.3 -93.6L-105.7 -93.5L-98.1 -92.5L-90.6 -90.8L-83.8 -89.2L-79.0 -88.3L-75.1 -89.1L-72.0 -91.5L-70.6 -95.1L-71.1 -98.9L-73.5 -102.0Z"
+        />
+        <path class="cream" d="M-84 -116L82 -122L92 -4L-92 0Z" />
+        <path class="cream" d="M-38 -118L-32 -144L34 -147L40 -120Z" />
+        <path
+          class="ink"
+          d="M-12 -160C-12 -168 -6 -174 1 -174C9 -174 15 -168 14 -160C14 -152 9 -147 1 -147C-6 -147 -12 -152 -12 -160Z"
+        />
+        <path
+          d="M-33.9 -116.0Q-2.3 -115.4 36 -122Q-2.5 -121.3 -34.1 -122.0Q-37.0 -118.9 -33.9 -116.0Z"
+          class="ink"
+        />
+        <g class="eye">
+          <g transform="translate(-32 -74) rotate(0) scale(0.8 0.8)">
+            <path
+              d="M-9 1C-10 -13 -4 -20 1 -20C8 -19 11 -8 9 5C7 16 3 20 -1 19C-7 17 -9 10 -9 1Z"
+              class="ink"
+            />
+            <path d="M-4 -12L2 -13L1 -5L-4 -4Z" class="cream" />
+          </g>
+        </g>
+        <g class="eye">
+          <g transform="translate(34 -77) rotate(0) scale(0.8 0.8)">
+            <path
+              d="M-9 1C-10 -13 -4 -20 1 -20C8 -19 11 -8 9 5C7 16 3 20 -1 19C-7 17 -9 10 -9 1Z"
+              class="ink"
+            />
+            <path d="M-4 -12L2 -13L1 -5L-4 -4Z" class="cream" />
+          </g>
+        </g>
+        <path
+          d="M-47.3 -40.9C-48.3 -38.1 -50.9 -34.6 -53.7 -33.6C-56.4 -32.5 -61.3 -33.0 -63.8 -34.5C-66.4 -36.0 -68.5 -39.5 -69.1 -42.4C-69.7 -45.4 -69.2 -50.0 -67.2 -52.1C-65.2 -54.2 -60.3 -55.4 -57.1 -55.1C-53.9 -54.8 -49.7 -52.7 -48.1 -50.4C-46.4 -48.0 -46.4 -43.7 -47.3 -40.9Z"
+          class="cheek"
+        />
+        <path
+          d="M71.4 -44.7C70.5 -41.9 67.2 -38.6 64.4 -37.5C61.5 -36.5 56.8 -37.1 54.2 -38.5C51.5 -40.0 49.1 -43.5 48.6 -46.4C48.1 -49.3 48.9 -53.9 50.9 -55.9C53.0 -58.0 57.7 -59.0 60.9 -58.7C64.0 -58.4 68.0 -56.6 69.8 -54.2C71.5 -51.9 72.3 -47.5 71.4 -44.7Z"
+          class="cheek"
+        />
+        <path d="M-18 -44Q2 -32 22 -46Q4 -16 -18 -44Z" class="ink" />
+      </g>
+    </g>
+    <g transform="translate(806 386) scale(0.6)">
+      <g class="cup">
+        <g class="edge">
+          <path
+            class="ink"
+            d="M88 -136C148 -150 174 -120 164 -84C154 -48 122 -38 82 -44L86 -66C116 -64 134 -74 138 -96C140 -118 122 -120 90 -112Z"
+          />
+          <path class="ink" d="M-98 -154L98 -162L90 -58C82 -14 52 0 2 0C-54 2 -82 -14 -88 -54Z" />
+        </g>
+        <path
+          class="cream"
+          d="M88 -136C148 -150 174 -120 164 -84C154 -48 122 -38 82 -44L86 -66C116 -64 134 -74 138 -96C140 -118 122 -120 90 -112Z"
+        />
+        <path class="cream" d="M-98 -154L98 -162L90 -58C82 -14 52 0 2 0C-54 2 -82 -14 -88 -54Z" />
+        <path d="M-98 -154C-58 -178 58 -182 98 -162C62 -136 -58 -132 -98 -154Z" class="ink" />
+        <path
+          d="M-57.6 -151.0Q-17.4 -158.1 32 -164Q-18.2 -166.0 -58.4 -159.0Q-62.0 -154.6 -57.6 -151.0Z"
+          class="cheek"
+        />
+        <g class="eye left">
+          <g transform="translate(-34 -94) rotate(0) scale(1 1)">
+            <path
+              d="M-9 1C-10 -13 -4 -20 1 -20C8 -19 11 -8 9 5C7 16 3 20 -1 19C-7 17 -9 10 -9 1Z"
+              class="ink"
+            />
+            <path d="M-4 -12L2 -13L1 -5L-4 -4Z" class="cream" />
+          </g>
+        </g>
+        <g class="eye">
+          <g transform="translate(34 -97) rotate(0) scale(1 1)">
+            <path
+              d="M-9 1C-10 -13 -4 -20 1 -20C8 -19 11 -8 9 5C7 16 3 20 -1 19C-7 17 -9 10 -9 1Z"
+              class="ink"
+            />
+            <path d="M-4 -12L2 -13L1 -5L-4 -4Z" class="cream" />
+          </g>
+        </g>
+        <g class="wink"><path d="M-55 -88Q-34 -106 -13 -90Q-32 -124 -55 -88Z" class="ink" /></g>
+        <path
+          d="M-46.5 -58.1C-47.5 -54.7 -51.3 -50.4 -54.7 -49.2C-58.1 -48.0 -63.8 -49.0 -66.9 -50.8C-70.0 -52.6 -72.5 -56.9 -73.0 -60.2C-73.5 -63.5 -72.2 -68.0 -69.9 -70.6C-67.5 -73.2 -62.5 -75.7 -58.9 -75.6C-55.3 -75.4 -50.4 -72.4 -48.3 -69.5C-46.2 -66.6 -45.4 -61.4 -46.5 -58.1Z"
+          class="cheek"
+        />
+        <path
+          d="M73.5 -62.1C72.5 -58.9 68.5 -55.0 65.1 -53.8C61.7 -52.6 56.3 -53.3 53.3 -55.0C50.2 -56.8 47.2 -60.7 46.5 -64.1C45.9 -67.5 46.9 -73.0 49.3 -75.3C51.7 -77.7 57.4 -78.6 61.0 -78.2C64.6 -77.9 69.0 -75.8 71.1 -73.1C73.2 -70.4 74.5 -65.3 73.5 -62.1Z"
+          class="cheek"
+        />
+        <path d="M-24 -60Q0 -44 24 -62Q2 -26 -24 -60Z" class="ink" />
       </g>
     </g>
   </svg>
@@ -108,7 +171,7 @@ const BREW =
 }
 .line {
   fill: none;
-  stroke: #16130f;
+  stroke: #17130d;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -116,18 +179,23 @@ const BREW =
   stroke-width: 16;
 }
 .cream {
-  fill: #fdfbef;
+  fill: #fdfaee;
 }
 .ink {
-  fill: #16130f;
+  fill: #17130d;
+}
+.edge {
+  stroke: #17130d;
+  stroke-width: 20;
+  stroke-linejoin: round;
 }
 .cheek {
   fill: #ec5d3d;
 }
 .stream {
   fill: none;
-  stroke: #16130f;
-  stroke-width: 8.6;
+  stroke: #6b3a22;
+  stroke-width: 15;
   stroke-dasharray: 1 1;
   stroke-dashoffset: -1;
 }
@@ -154,17 +222,16 @@ const BREW =
   animation-timing-function: linear;
 }
 .kettle {
-  transform: translate(286px, -420px) scale(2.1);
+  transform: translate(381px, -330px) scale(1.15);
   animation-name: kettle;
   animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 .tilt {
-  transform-box: fill-box;
-  transform-origin: center;
+  transform-origin: 0 0;
   animation-name: tilt;
 }
 .cup {
-  transform-origin: 29.5px 97px;
+  transform-origin: 0 0;
   animation-name: cup;
 }
 .eye {
@@ -184,15 +251,6 @@ const BREW =
 .wave {
   animation: wave 2.4s linear infinite;
 }
-.steam {
-  animation: steam 4s ease-in-out infinite;
-}
-.steam:nth-child(2) {
-  animation-delay: -1.3s;
-}
-.steam:nth-child(3) {
-  animation-delay: -2.6s;
-}
 .rest,
 .rest * {
   animation-play-state: paused;
@@ -202,11 +260,11 @@ const BREW =
   0%,
   54%,
   100% {
-    transform: translate(286px, -420px) scale(2.1);
+    transform: translate(381px, -330px) scale(1.15);
   }
   8%,
   46% {
-    transform: translate(286px, 110px) scale(2.1);
+    transform: translate(381px, 252px) scale(1.15);
   }
 }
 @keyframes tilt {
@@ -218,10 +276,10 @@ const BREW =
   }
   13%,
   40% {
-    transform: rotate(16deg);
+    transform: rotate(20deg);
   }
 }
-/* leaves the tilted spout as one line, falls inside the e, then the last of it lands */
+/* leaves the tilted spout as one line, falls into the top of the e, then the last of it lands */
 @keyframes stream {
   0%,
   13% {
@@ -261,7 +319,7 @@ const BREW =
     transform: none;
   }
   47% {
-    transform: translateY(-9px) rotate(-6deg);
+    transform: translateY(-30px) rotate(-6deg);
   }
   50% {
     transform: rotate(3deg);
@@ -307,17 +365,6 @@ const BREW =
 @keyframes wave {
   to {
     transform: translateX(277px);
-  }
-}
-@keyframes steam {
-  0%,
-  100% {
-    transform: translateY(1.2px);
-    opacity: 0.55;
-  }
-  50% {
-    transform: translateY(-1.2px);
-    opacity: 1;
   }
 }
 </style>

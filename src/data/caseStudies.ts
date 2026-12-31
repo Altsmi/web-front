@@ -379,7 +379,7 @@ const brewSteps: StoryStep[] = [
           im: alive(
             brew(
               'faces',
-              'Six moods of the cup moving: hello, counting down, pouring, saved, shared, broken',
+              'The teapot says hello, counts down and pours. The cup is saved, shared and broken',
             ),
           ),
           col: 3,
@@ -388,7 +388,10 @@ const brewSteps: StoryStep[] = [
           drop: 0,
         },
         {
-          im: brew('roast', 'Three coffee bags, each with its recipe printed on the front'),
+          im: brew(
+            'roast',
+            'Three coffee bags, each with its own barista and the recipe printed on the front',
+          ),
           col: 3,
           span: 2,
           tall: 2,
@@ -418,7 +421,7 @@ const brewSteps: StoryStep[] = [
   {
     title: 'The solution',
     text: 'Now the next pour waits for your tap. Brew still counts the time, so the report can show which pour was early or late.',
-    side: brew('kettle4', 'The smiling kettle that pours with you'),
+    side: brew('kettle4', 'The smiling teapot pouring coffee into a small cup'),
     rows: [
       [
         {
@@ -432,15 +435,15 @@ const brewSteps: StoryStep[] = [
   },
   {
     title: 'The brand',
-    text: 'The cup shows what’s happening before you read a word. It counts down, pours with you, and looks broken when something fails.',
-    side: brew('icon4', 'The app icon: the cup on orange'),
+    text: 'The drawing shows what’s happening before you read a word. The teapot counts down and pours with you, and the cup cracks when something fails.',
+    side: brew('icon4', 'The app icon: the teapot on orange'),
     rows: [
       [
         {
           im: alive(
             brew(
               'made',
-              'The cup is drawn on guide lines, opens its eyes, and the word Brew appears beside it',
+              'The teapot is put together from five cut shapes, opens its eyes, and the word Brew appears beside it',
             ),
           ),
           col: 1,
@@ -452,7 +455,7 @@ const brewSteps: StoryStep[] = [
         {
           im: brew(
             'strip2',
-            'Five colours, Cream, Orange, Ink, Green and Sage, next to the typeface',
+            'Six colours, Cream, Orange, Ink, Sage, Pink and Coffee, next to the typeface',
           ),
           col: 0,
           span: 5,
@@ -461,12 +464,16 @@ const brewSteps: StoryStep[] = [
       ],
       [
         {
-          im: alive(brew('tower', 'One more: cups pile up, start to wobble and fall over')),
+          im: alive(
+            brew('tower', 'Sip it: a barista with a huge moustache drinks and the moustache lifts'),
+          ),
           col: 0,
           span: 2.5,
         },
         {
-          im: alive(brew('hop', 'The cup hops along the letters of the word slurp')),
+          im: alive(
+            brew('hop', 'Grind it: a small barista turns a big grinder with one very long arm'),
+          ),
           col: 2.5,
           span: 2.5,
         },
@@ -493,7 +500,7 @@ const brewSteps: StoryStep[] = [
           span: 2.5,
         },
         {
-          im: brew('site', 'The Brew website on a laptop with a big smiling cup'),
+          im: brew('site', 'The Brew website on a laptop with the teapot pouring a cup'),
           col: 2.5,
           span: 2.5,
         },
@@ -519,14 +526,14 @@ const brewSteps: StoryStep[] = [
     title: 'Marketing and result',
     text: 'All 6 baristas who saw Brew would download it. One has poured V60 for over 10 years, so it isn’t only for beginners.',
     text2:
-      'On the posters the cup wakes up as the brew time runs. Each shared cup can also bring a friend to Brew, with the recipe ready.',
+      'Each poster shows a barista doing one step, from grinding to serving. Each shared cup can also bring a friend to Brew, with the recipe ready.',
     rows: [
       [
         {
           im: alive(
             brew(
               'rise',
-              'Three posters: the cup sleeps at 0:00, squints at 1:30 and jumps awake at 2:45',
+              'Three posters: one barista pours, one smells the coffee and one runs to serve it',
             ),
           ),
           col: 1,
@@ -956,13 +963,13 @@ export const caseStudies: CaseStudy[] = [
     kind: 'Branding and UX/UI design',
     hero: brew(
       'banner',
-      'The Brew website on a laptop with a big smiling cup, next to the pour timer on a phone',
+      'The Brew website on a laptop with the teapot pouring a cup, next to the pour timer on a phone',
     ),
     liveBanner:
-      'The word Brew in big letters. A smiling kettle fills them with coffee, and a cup on top winks',
+      'The word Brew in big letters. A smiling teapot fills them with coffee, and a cup on top winks',
     card: brew(
       'tile',
-      'The Brew cup on an orange phone screen, above the words Brew something good',
+      'The Brew teapot on an orange phone screen, above the words Brew something good',
     ),
     summary:
       'Brew takes one pour-over from beans to cup, then lets you share it with your friends.',
@@ -1010,7 +1017,7 @@ export const caseStudies: CaseStudy[] = [
           [
             brew(
               'banner',
-              'The Brew website on a laptop with a big smiling cup, next to the pour timer on a phone',
+              'The Brew website on a laptop with the teapot pouring a cup, next to the pour timer on a phone',
             ),
           ],
           [brew('strip', 'Five cups and a kettle, each with its own face')],
