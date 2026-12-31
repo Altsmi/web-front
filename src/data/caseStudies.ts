@@ -362,7 +362,7 @@ const ninoxSteps: StoryStep[] = [
   },
 ]
 
-/** Brew: the finished app first, then the problem, the idea, the brand, how it works, the cups. */
+/** Brew: the finished app first, then the problem, the idea, the brand, how it works, the posters. */
 const brewSteps: StoryStep[] = [
   {
     rows: [
@@ -379,7 +379,7 @@ const brewSteps: StoryStep[] = [
           im: alive(
             brew(
               'faces',
-              'The teapot says hello, counts down and pours. The cup is saved, shared and broken',
+              'Six things the goose does: says hello, picks the beans, presses start, waits, honks and shares the bag',
             ),
           ),
           col: 3,
@@ -389,8 +389,8 @@ const brewSteps: StoryStep[] = [
         },
         {
           im: brew(
-            'roast',
-            'Three coffee bags, each with its own barista and the recipe printed on the front',
+            'coasters',
+            'Brew coasters: the logo on top of a stack, the honking goose leaning on it',
           ),
           col: 3,
           span: 2,
@@ -403,7 +403,10 @@ const brewSteps: StoryStep[] = [
   {
     title: 'The problem',
     text: 'Every barista pours at their own pace. In my first version the next pour started by itself, even if you weren’t ready for it.',
-    side: brew('early', 'Pour 2 is starting in three seconds, next to a worried, cracked cup'),
+    side: brew(
+      'early',
+      'Pour 2 is starting in three seconds, and the goose leans back in surprise',
+    ),
     rows: [
       [
         {
@@ -421,7 +424,7 @@ const brewSteps: StoryStep[] = [
   {
     title: 'The solution',
     text: 'Now the next pour waits for your tap. Brew still counts the time, so the report can show which pour was early or late.',
-    side: brew('kettle4', 'The smiling teapot pouring coffee into a small cup'),
+    side: brew('kettle4', 'The goose waiting on one leg with its eyes closed'),
     rows: [
       [
         {
@@ -435,15 +438,15 @@ const brewSteps: StoryStep[] = [
   },
   {
     title: 'The brand',
-    text: 'The drawing shows what’s happening before you read a word. The teapot counts down and pours with you, and the cup cracks when something fails.',
-    side: brew('icon4', 'The app icon: the teapot on orange'),
+    text: 'The goose comes from the gooseneck kettle. It waits on one leg during the timer and honks when a pour starts.',
+    side: brew('icon4', 'The app icon: the goose’s head on orange'),
     rows: [
       [
         {
           im: alive(
             brew(
               'made',
-              'The teapot is put together from five cut shapes, opens its eyes, and the word Brew appears beside it',
+              'The logo: the letters leave, the goose stands up, sits down again as the letter b, and the letters come back',
             ),
           ),
           col: 1,
@@ -455,7 +458,7 @@ const brewSteps: StoryStep[] = [
         {
           im: brew(
             'strip2',
-            'Six colours, Cream, Orange, Ink, Sage, Pink and Coffee, next to the typeface',
+            'Five colours, Cream, Orange, Ink, Sage and Pink, next to the typeface',
           ),
           col: 0,
           span: 5,
@@ -465,14 +468,17 @@ const brewSteps: StoryStep[] = [
       [
         {
           im: alive(
-            brew('tower', 'Sip it: a barista with a huge moustache drinks and the moustache lifts'),
+            brew('tower', 'Pick it: the goose bends down, takes a coffee bean and lifts it'),
           ),
           col: 0,
           span: 2.5,
         },
         {
           im: alive(
-            brew('hop', 'Grind it: a small barista turns a big grinder with one very long arm'),
+            brew(
+              'hop',
+              'Wait: the goose stands on one leg, 30 seconds for the coffee to let its gas out',
+            ),
           ),
           col: 2.5,
           span: 2.5,
@@ -500,7 +506,7 @@ const brewSteps: StoryStep[] = [
           span: 2.5,
         },
         {
-          im: brew('site', 'The Brew website on a laptop with the teapot pouring a cup'),
+          im: brew('site', 'The Brew website on a laptop with the goose beside the headline'),
           col: 2.5,
           span: 2.5,
         },
@@ -526,14 +532,14 @@ const brewSteps: StoryStep[] = [
     title: 'Marketing and result',
     text: 'All 6 baristas who saw Brew would download it. One has poured V60 for over 10 years, so it isn’t only for beginners.',
     text2:
-      'Each poster shows a barista doing one step, from grinding to serving. Each shared cup can also bring a friend to Brew, with the recipe ready.',
+      'Each poster shows the goose doing one step of the brew, from the pour to sharing it. Each shared cup can also bring a friend to Brew, with the recipe ready.',
     rows: [
       [
         {
           im: alive(
             brew(
               'rise',
-              'Three posters: one barista pours, one smells the coffee and one runs to serve it',
+              'Three posters: the goose honks, winds its neck in slow circles and brings a bag',
             ),
           ),
           col: 1,
@@ -548,7 +554,7 @@ const brewSteps: StoryStep[] = [
           span: 2.5,
         },
         {
-          im: brew('senth', 'A winking cup next to the message: August shared a cup'),
+          im: brew('senth', 'The goose with a bag next to the message: August shared a cup'),
           col: 2.5,
           span: 2.5,
         },
@@ -963,13 +969,13 @@ export const caseStudies: CaseStudy[] = [
     kind: 'Branding and UX/UI design',
     hero: brew(
       'banner',
-      'The Brew website on a laptop with the teapot pouring a cup, next to the pour timer on a phone',
+      'The Brew website on a laptop with the goose beside the headline, next to the pour timer on a phone',
     ),
     liveBanner:
-      'The word Brew in big letters. A smiling teapot fills them with coffee, and a cup on top winks',
+      'The Brew logo, where a black goose is the letter b. It honks and the other letters jump',
     card: brew(
       'tile',
-      'The Brew teapot on an orange phone screen, above the words Brew something good',
+      'The Brew goose on an orange phone screen, above the words Brew something good',
     ),
     summary:
       'Brew takes one pour-over from beans to cup, then lets you share it with your friends.',
@@ -1017,7 +1023,7 @@ export const caseStudies: CaseStudy[] = [
           [
             brew(
               'banner',
-              'The Brew website on a laptop with the teapot pouring a cup, next to the pour timer on a phone',
+              'The Brew website on a laptop with the goose beside the headline, next to the pour timer on a phone',
             ),
           ],
           [brew('strip', 'Five cups and a kettle, each with its own face')],

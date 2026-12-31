@@ -1,370 +1,122 @@
 <script setup lang="ts">
 /**
- * Brew's banner: the teapot pours the logo. The four letters start empty, fill with coffee from the
- * bottom up, and stay as the wordmark while the cup on top winks. Then they drain and it starts over.
- * It opens on the finished logo, which is also what people see with motion turned off.
- * Letters are Corben Bold, the teapot and cup are the hand-cut brand shapes.
+ * Brew's banner: the logo, where the goose is the letter b. It looks round, honks at the other three
+ * letters and they jump. One loop is 9 seconds, and it rests as the plain logo in between, which is
+ * also what people see with motion turned off.
  */
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import {
+  GOOSE_FEATHERS,
+  GOOSE_FRAMES,
+  GOOSE_FROM,
+  GOOSE_LETTERS,
+  GOOSE_SKIN,
+  GOOSE_WING,
+} from '../brewGoose'
 import { playing } from '../playback'
+import BrewGooseFace from './BrewGooseFace.vue'
 
 const props = defineProps<{ w: number; h: number; alt?: string; active: boolean }>()
 
-/** Drawn on 1108 x 666, the desktop banner. Taller slots get more orange above and below. */
+const LOOP = 9
+/** Drawn 1108 wide. Taller slots get more orange above and below. */
 const W = 1108
 const box = computed(() => {
   const h = (W * props.h) / props.w
-  return `0 ${(666 - h) / 2} ${W} ${h}`
+  return `0 ${-h / 2} ${W} ${h}`
 })
 
-/** 1000 units to the em, baseline at 0. */
-const BREW =
-  'M508 -438Q530 -438 543 -446Q557 -454 564 -469Q571 -484 574 -506Q576 -528 576 -555Q576 -584 573 -608Q569 -632 559 -648Q549 -665 533 -673Q516 -682 490 -682Q470 -682 458 -675Q447 -667 441 -655Q436 -642 435 -625Q434 -609 434 -591V-443Q437 -441 445 -440Q453 -439 467 -439Q482 -438 508 -438ZM508 -357Q482 -357 467 -356Q453 -355 445 -354Q437 -353 434 -352V-204Q434 -186 435 -169Q436 -153 441 -140Q447 -128 458 -120Q470 -113 490 -113Q516 -113 533 -122Q549 -130 559 -147Q569 -163 573 -187Q576 -210 576 -240Q576 -268 574 -289Q571 -311 564 -326Q557 -341 543 -349Q530 -357 508 -357ZM266 0Q208 0 164 -7Q119 -13 89 -27Q58 -41 42 -63Q26 -85 26 -115Q26 -127 32 -132Q38 -137 47 -140Q55 -143 65 -145Q75 -147 84 -154Q92 -160 98 -171Q104 -183 104 -205V-573Q104 -595 98 -607Q92 -619 84 -625Q75 -631 65 -633Q55 -636 47 -638Q38 -641 32 -646Q26 -651 26 -663Q26 -693 42 -715Q58 -737 89 -751Q119 -765 164 -771Q208 -778 266 -778H526Q608 -778 666 -769Q725 -761 764 -746Q804 -731 827 -711Q851 -691 864 -668Q876 -645 880 -620Q883 -595 883 -570Q883 -541 876 -519Q869 -497 856 -480Q843 -464 826 -452Q810 -441 791 -433Q772 -426 752 -422Q732 -418 713 -417Q748 -415 782 -404Q817 -394 844 -372Q872 -350 889 -313Q906 -277 906 -222Q906 -192 898 -164Q890 -135 870 -111Q851 -86 820 -66Q788 -45 742 -31Q695 -16 633 -8Q570 0 488 0ZM1317 -188Q1317 -168 1322 -157Q1328 -146 1336 -140Q1344 -134 1353 -132Q1362 -130 1370 -127Q1378 -125 1384 -120Q1389 -116 1389 -105Q1389 -49 1332 -25Q1274 0 1165 0Q1112 0 1072 -6Q1031 -12 1003 -25Q976 -38 961 -57Q947 -77 947 -105Q947 -116 952 -120Q958 -125 965 -127Q973 -130 982 -132Q992 -134 1000 -139Q1007 -145 1013 -156Q1018 -166 1018 -186V-447Q1018 -466 1013 -477Q1007 -488 1000 -493Q992 -499 982 -501Q973 -503 965 -505Q958 -508 952 -512Q947 -517 947 -528Q947 -556 961 -575Q976 -595 1003 -608Q1031 -621 1072 -627Q1112 -633 1165 -633Q1213 -633 1242 -623Q1271 -614 1288 -595Q1302 -604 1316 -612Q1331 -620 1348 -626Q1364 -632 1384 -636Q1403 -639 1427 -639Q1456 -639 1483 -633Q1510 -627 1531 -613Q1552 -599 1565 -577Q1577 -555 1577 -522Q1577 -500 1570 -480Q1562 -459 1548 -444Q1534 -428 1512 -418Q1490 -408 1462 -408Q1434 -408 1417 -417Q1401 -425 1393 -437Q1384 -449 1380 -464Q1375 -478 1371 -490Q1366 -502 1359 -511Q1351 -519 1336 -519Q1321 -519 1316 -515Q1311 -512 1311 -505Q1311 -496 1314 -482Q1318 -469 1318 -449ZM1979 -522Q1964 -522 1950 -515Q1937 -508 1927 -493Q1917 -479 1911 -456Q1905 -433 1905 -402H2061Q2061 -436 2056 -459Q2050 -482 2040 -496Q2030 -510 2014 -516Q1999 -522 1979 -522ZM1943 -647Q2009 -647 2061 -627Q2114 -608 2151 -574Q2188 -540 2207 -493Q2227 -447 2227 -394Q2227 -372 2221 -360Q2215 -348 2204 -342Q2192 -336 2176 -334Q2159 -333 2138 -333H1903Q1903 -279 1914 -246Q1925 -212 1945 -194Q1964 -175 1992 -169Q2019 -162 2052 -162Q2070 -162 2089 -166Q2107 -169 2125 -174Q2142 -180 2157 -186Q2171 -191 2181 -197Q2189 -201 2196 -201Q2208 -201 2214 -192Q2220 -182 2220 -170Q2220 -167 2220 -163Q2219 -160 2218 -156Q2204 -120 2179 -89Q2155 -59 2120 -36Q2085 -13 2039 0Q1993 12 1936 12Q1881 12 1836 -1Q1791 -14 1755 -37Q1718 -60 1691 -91Q1664 -123 1646 -159Q1627 -196 1618 -237Q1609 -277 1609 -318Q1609 -359 1619 -400Q1628 -441 1646 -478Q1665 -514 1693 -545Q1721 -576 1758 -599Q1795 -622 1841 -634Q1888 -647 1943 -647ZM3273 -548Q3273 -540 3268 -534Q3263 -527 3254 -521Q3246 -516 3236 -510Q3226 -504 3216 -499Q3206 -493 3198 -486Q3190 -480 3186 -472L2936 -4Q2933 1 2927 5Q2922 8 2916 8Q2905 8 2898 -4L2765 -237L2625 -4Q2622 1 2616 5Q2610 8 2604 8Q2593 8 2587 -4L2341 -444Q2331 -462 2318 -475Q2306 -487 2293 -495Q2281 -503 2270 -509Q2258 -514 2250 -520Q2241 -525 2235 -531Q2230 -537 2230 -547Q2230 -574 2246 -591Q2262 -608 2292 -617Q2323 -626 2367 -630Q2412 -633 2469 -633Q2486 -633 2508 -631Q2531 -630 2555 -626Q2579 -623 2602 -617Q2625 -611 2643 -601Q2661 -592 2672 -578Q2684 -565 2684 -547Q2684 -531 2677 -523Q2670 -515 2662 -510Q2654 -504 2648 -500Q2641 -495 2641 -486Q2641 -480 2645 -472L2708 -338L2771 -472Q2773 -476 2773 -479Q2773 -488 2764 -495Q2755 -501 2745 -508Q2734 -516 2726 -525Q2717 -534 2717 -548Q2717 -575 2725 -592Q2734 -608 2751 -617Q2769 -626 2795 -630Q2822 -633 2858 -633Q2886 -633 2907 -629Q2929 -625 2944 -616Q2958 -606 2966 -590Q2974 -573 2974 -547Q2957 -533 2944 -520Q2933 -509 2923 -497Q2914 -485 2914 -477Q2914 -474 2915 -472L2991 -338L3060 -472Q3062 -476 3062 -479Q3062 -488 3053 -494Q3044 -500 3034 -508Q3023 -515 3015 -524Q3006 -533 3006 -547Q3006 -572 3015 -589Q3024 -606 3043 -615Q3061 -625 3088 -629Q3116 -633 3152 -633Q3177 -633 3198 -630Q3220 -628 3236 -619Q3252 -611 3262 -594Q3272 -577 3273 -548Z'
+const t = ref(0)
+const running = computed(() => playing.value && props.active)
+let raf = 0
+let last = 0
+const tick = (now: number) => {
+  // after a hidden tab or a pause it goes on where it was
+  t.value = (t.value + Math.min(0.1, (now - last) / 1000)) % LOOP
+  last = now
+  raf = requestAnimationFrame(tick)
+}
+watch(
+  running,
+  (on) => {
+    cancelAnimationFrame(raf)
+    if (!on) return
+    last = performance.now()
+    raf = requestAnimationFrame(tick)
+  },
+  { immediate: true },
+)
+onBeforeUnmount(() => cancelAnimationFrame(raf))
+
+const frame = computed(() => {
+  const i = Math.round(t.value * 30) - GOOSE_FROM
+  return GOOSE_FRAMES[Math.min(GOOSE_FRAMES.length - 1, Math.max(0, i))]!
+})
+const face = computed(() => {
+  const [, x, y, r, side] = frame.value
+  return `translate(${x} ${y}) rotate(${r}) scale(${side} 1)`
+})
+const honking = computed(() => t.value > 2.05 && t.value < 2.72)
+const blink = computed(() => [0.35, 1.55, 4.4, 7].some((b) => t.value > b && t.value < b + 0.12))
+
+/** Each letter jumps a moment after the one before it, then lands and squashes a little. */
+const letters = computed(() =>
+  GOOSE_LETTERS.map(([d, x, mid], i) => {
+    const t0 = 2.1 + i * 0.075
+    const u = (t.value - t0) / 0.52
+    const l = (t.value - t0 - 0.52) / 0.22
+    const up = u > 0 && u < 1
+    const y = up ? -4 * u * (1 - u) * (120 - i * 10) : 0
+    const r = up ? Math.sin(u * Math.PI) * (7 - i * 2) : 0
+    const s = l > 0 && l < 1 ? 1 - 0.09 * Math.sin(l * Math.PI) : 1
+    return {
+      d,
+      move: `translate(${mid} ${232 + y}) rotate(${r}) scale(${2 - s} ${s}) translate(${x - mid} -232)`,
+    }
+  }),
+)
+/** Two short marks leave the open beak. */
+const marks = computed(() => {
+  const k = (t.value - 2.05) / 0.5
+  if (k <= 0 || k >= 1) return []
+  return [
+    [-34, -560],
+    [-10, -486],
+  ].map(([a, y]) => ({
+    move: `translate(${300 + k * 70} ${y! + a! * k * 1.2}) rotate(${a! + 8}) scale(${Math.sin(Math.PI * Math.min(1, k * 1.15))} 1)`,
+  }))
+})
 </script>
 
 <template>
-  <svg
-    class="pour"
-    :class="{ rest: !playing || !active }"
-    :viewBox="box"
-    role="img"
-    :aria-label="alt"
-  >
-    <clipPath id="brew-word">
-      <path transform="translate(47.9 590) scale(0.3068)" :d="BREW" />
-    </clipPath>
-    <path class="stream" d="M613 214C617 232 618 250 618 270V412" pathLength="1" />
-    <g clip-path="url(#brew-word)">
-      <rect class="cream" y="330" :width="W" height="280" />
-      <g class="level">
-        <path
-          class="wave ink"
-          d="M-277 350q69 -14 138.5 0t138.5 0t138.5 0t138.5 0t138.5 0t138.5 0t138.5 0t138.5 0t138.5 0t138.5 0t138.5 0V640H-277Z"
-        />
-      </g>
-    </g>
-    <path class="line" transform="translate(47.9 590) scale(0.3068)" :d="BREW" />
-
-    <g class="kettle">
-      <g class="tilt">
-        <g class="edge">
-          <path
-            class="ink"
-            d="M71.7 -26.7L75.6 -27.2L81.5 -27.9L89.2 -29.0L97.7 -30.5L106.4 -32.8L115.1 -36.4L123.2 -43.1L127.6 -52.7L128.6 -62.1L128.0 -71.1L126.7 -79.6L125.5 -87.1L125.0 -92.9L125.4 -96.4L127.0 -99.3L129.8 -102.6L133.3 -105.6L137.1 -108.2L140.9 -110.3L144.2 -111.8L146.2 -112.7L147.8 -112.9L150.8 -111.8L154.7 -109.4L158.7 -106.2L162.5 -102.7L166.0 -99.5L168.8 -97.4L172.9 -96.1L177.0 -96.6L180.3 -99.1L181.9 -102.9L181.4 -107.0L179.2 -110.6L177.0 -112.4L173.7 -115.3L169.4 -118.9L164.6 -122.9L159.1 -126.7L152.9 -129.8L145.8 -131.3L139.0 -130.6L132.7 -128.6L126.5 -125.5L120.7 -121.4L115.4 -116.4L110.7 -110.6L106.6 -103.6L104.2 -95.1L103.7 -86.0L104.0 -77.3L104.7 -69.1L105.0 -62.3L104.9 -57.9L104.8 -56.9L103.9 -56.3L100.0 -55.1L93.9 -54.2L86.8 -54.0L79.7 -54.0L73.1 -53.9L68.3 -53.3L62.1 -50.3L58.0 -45.0L57.1 -38.4L59.7 -32.1L65.0 -28.0Z"
-          />
-          <path
-            class="ink"
-            d="M-77.0 -103.7L-81.3 -103.9L-87.7 -105.0L-95.7 -106.5L-104.5 -107.7L-113.5 -108.1L-122.4 -106.3L-130.1 -100.5L-134.1 -91.7L-136.2 -81.3L-137.0 -69.6L-136.8 -57.4L-135.7 -45.6L-133.6 -35.0L-129.8 -26.0L-122.9 -19.5L-114.1 -16.1L-104.9 -14.7L-95.8 -14.6L-87.4 -15.0L-80.8 -15.4L-76.3 -15.3L-72.8 -15.8L-70.1 -18.2L-69.0 -21.7L-69.8 -25.2L-72.2 -27.9L-75.7 -28.7L-80.8 -29.0L-87.8 -29.0L-95.7 -29.1L-103.6 -29.5L-110.6 -30.4L-115.6 -32.0L-118.2 -34.0L-120.3 -38.9L-122.0 -47.5L-122.8 -58.0L-122.5 -69.0L-121.3 -79.2L-119.5 -87.3L-117.9 -91.5L-116.5 -92.6L-112.3 -93.6L-105.7 -93.5L-98.1 -92.5L-90.6 -90.8L-83.8 -89.2L-79.0 -88.3L-75.1 -89.1L-72.0 -91.5L-70.6 -95.1L-71.1 -98.9L-73.5 -102.0Z"
-          />
-          <path class="ink" d="M-84 -116L82 -122L92 -4L-92 0Z" />
-          <path class="ink" d="M-38 -118L-32 -144L34 -147L40 -120Z" />
-          <path
-            class="ink"
-            d="M-12 -160C-12 -168 -6 -174 1 -174C9 -174 15 -168 14 -160C14 -152 9 -147 1 -147C-6 -147 -12 -152 -12 -160Z"
-          />
-        </g>
-        <path
-          class="cream"
-          d="M71.7 -26.7L75.6 -27.2L81.5 -27.9L89.2 -29.0L97.7 -30.5L106.4 -32.8L115.1 -36.4L123.2 -43.1L127.6 -52.7L128.6 -62.1L128.0 -71.1L126.7 -79.6L125.5 -87.1L125.0 -92.9L125.4 -96.4L127.0 -99.3L129.8 -102.6L133.3 -105.6L137.1 -108.2L140.9 -110.3L144.2 -111.8L146.2 -112.7L147.8 -112.9L150.8 -111.8L154.7 -109.4L158.7 -106.2L162.5 -102.7L166.0 -99.5L168.8 -97.4L172.9 -96.1L177.0 -96.6L180.3 -99.1L181.9 -102.9L181.4 -107.0L179.2 -110.6L177.0 -112.4L173.7 -115.3L169.4 -118.9L164.6 -122.9L159.1 -126.7L152.9 -129.8L145.8 -131.3L139.0 -130.6L132.7 -128.6L126.5 -125.5L120.7 -121.4L115.4 -116.4L110.7 -110.6L106.6 -103.6L104.2 -95.1L103.7 -86.0L104.0 -77.3L104.7 -69.1L105.0 -62.3L104.9 -57.9L104.8 -56.9L103.9 -56.3L100.0 -55.1L93.9 -54.2L86.8 -54.0L79.7 -54.0L73.1 -53.9L68.3 -53.3L62.1 -50.3L58.0 -45.0L57.1 -38.4L59.7 -32.1L65.0 -28.0Z"
-        />
-        <path
-          class="cream"
-          d="M-77.0 -103.7L-81.3 -103.9L-87.7 -105.0L-95.7 -106.5L-104.5 -107.7L-113.5 -108.1L-122.4 -106.3L-130.1 -100.5L-134.1 -91.7L-136.2 -81.3L-137.0 -69.6L-136.8 -57.4L-135.7 -45.6L-133.6 -35.0L-129.8 -26.0L-122.9 -19.5L-114.1 -16.1L-104.9 -14.7L-95.8 -14.6L-87.4 -15.0L-80.8 -15.4L-76.3 -15.3L-72.8 -15.8L-70.1 -18.2L-69.0 -21.7L-69.8 -25.2L-72.2 -27.9L-75.7 -28.7L-80.8 -29.0L-87.8 -29.0L-95.7 -29.1L-103.6 -29.5L-110.6 -30.4L-115.6 -32.0L-118.2 -34.0L-120.3 -38.9L-122.0 -47.5L-122.8 -58.0L-122.5 -69.0L-121.3 -79.2L-119.5 -87.3L-117.9 -91.5L-116.5 -92.6L-112.3 -93.6L-105.7 -93.5L-98.1 -92.5L-90.6 -90.8L-83.8 -89.2L-79.0 -88.3L-75.1 -89.1L-72.0 -91.5L-70.6 -95.1L-71.1 -98.9L-73.5 -102.0Z"
-        />
-        <path class="cream" d="M-84 -116L82 -122L92 -4L-92 0Z" />
-        <path class="cream" d="M-38 -118L-32 -144L34 -147L40 -120Z" />
-        <path
-          class="ink"
-          d="M-12 -160C-12 -168 -6 -174 1 -174C9 -174 15 -168 14 -160C14 -152 9 -147 1 -147C-6 -147 -12 -152 -12 -160Z"
-        />
-        <path
-          d="M-33.9 -116.0Q-2.3 -115.4 36 -122Q-2.5 -121.3 -34.1 -122.0Q-37.0 -118.9 -33.9 -116.0Z"
-          class="ink"
-        />
-        <g class="eye">
-          <g transform="translate(-32 -74) rotate(0) scale(0.8 0.8)">
-            <path
-              d="M-9 1C-10 -13 -4 -20 1 -20C8 -19 11 -8 9 5C7 16 3 20 -1 19C-7 17 -9 10 -9 1Z"
-              class="ink"
-            />
-            <path d="M-4 -12L2 -13L1 -5L-4 -4Z" class="cream" />
-          </g>
-        </g>
-        <g class="eye">
-          <g transform="translate(34 -77) rotate(0) scale(0.8 0.8)">
-            <path
-              d="M-9 1C-10 -13 -4 -20 1 -20C8 -19 11 -8 9 5C7 16 3 20 -1 19C-7 17 -9 10 -9 1Z"
-              class="ink"
-            />
-            <path d="M-4 -12L2 -13L1 -5L-4 -4Z" class="cream" />
-          </g>
-        </g>
-        <path
-          d="M-47.3 -40.9C-48.3 -38.1 -50.9 -34.6 -53.7 -33.6C-56.4 -32.5 -61.3 -33.0 -63.8 -34.5C-66.4 -36.0 -68.5 -39.5 -69.1 -42.4C-69.7 -45.4 -69.2 -50.0 -67.2 -52.1C-65.2 -54.2 -60.3 -55.4 -57.1 -55.1C-53.9 -54.8 -49.7 -52.7 -48.1 -50.4C-46.4 -48.0 -46.4 -43.7 -47.3 -40.9Z"
-          class="cheek"
-        />
-        <path
-          d="M71.4 -44.7C70.5 -41.9 67.2 -38.6 64.4 -37.5C61.5 -36.5 56.8 -37.1 54.2 -38.5C51.5 -40.0 49.1 -43.5 48.6 -46.4C48.1 -49.3 48.9 -53.9 50.9 -55.9C53.0 -58.0 57.7 -59.0 60.9 -58.7C64.0 -58.4 68.0 -56.6 69.8 -54.2C71.5 -51.9 72.3 -47.5 71.4 -44.7Z"
-          class="cheek"
-        />
-        <path d="M-18 -44Q2 -32 22 -46Q4 -16 -18 -44Z" class="ink" />
-      </g>
-    </g>
-    <g transform="translate(806 386) scale(0.6)">
-      <g class="cup">
-        <g class="edge">
-          <path
-            class="ink"
-            d="M88 -136C148 -150 174 -120 164 -84C154 -48 122 -38 82 -44L86 -66C116 -64 134 -74 138 -96C140 -118 122 -120 90 -112Z"
-          />
-          <path class="ink" d="M-98 -154L98 -162L90 -58C82 -14 52 0 2 0C-54 2 -82 -14 -88 -54Z" />
-        </g>
-        <path
-          class="cream"
-          d="M88 -136C148 -150 174 -120 164 -84C154 -48 122 -38 82 -44L86 -66C116 -64 134 -74 138 -96C140 -118 122 -120 90 -112Z"
-        />
-        <path class="cream" d="M-98 -154L98 -162L90 -58C82 -14 52 0 2 0C-54 2 -82 -14 -88 -54Z" />
-        <path d="M-98 -154C-58 -178 58 -182 98 -162C62 -136 -58 -132 -98 -154Z" class="ink" />
-        <path
-          d="M-57.6 -151.0Q-17.4 -158.1 32 -164Q-18.2 -166.0 -58.4 -159.0Q-62.0 -154.6 -57.6 -151.0Z"
-          class="cheek"
-        />
-        <g class="eye left">
-          <g transform="translate(-34 -94) rotate(0) scale(1 1)">
-            <path
-              d="M-9 1C-10 -13 -4 -20 1 -20C8 -19 11 -8 9 5C7 16 3 20 -1 19C-7 17 -9 10 -9 1Z"
-              class="ink"
-            />
-            <path d="M-4 -12L2 -13L1 -5L-4 -4Z" class="cream" />
-          </g>
-        </g>
-        <g class="eye">
-          <g transform="translate(34 -97) rotate(0) scale(1 1)">
-            <path
-              d="M-9 1C-10 -13 -4 -20 1 -20C8 -19 11 -8 9 5C7 16 3 20 -1 19C-7 17 -9 10 -9 1Z"
-              class="ink"
-            />
-            <path d="M-4 -12L2 -13L1 -5L-4 -4Z" class="cream" />
-          </g>
-        </g>
-        <g class="wink"><path d="M-55 -88Q-34 -106 -13 -90Q-32 -124 -55 -88Z" class="ink" /></g>
-        <path
-          d="M-46.5 -58.1C-47.5 -54.7 -51.3 -50.4 -54.7 -49.2C-58.1 -48.0 -63.8 -49.0 -66.9 -50.8C-70.0 -52.6 -72.5 -56.9 -73.0 -60.2C-73.5 -63.5 -72.2 -68.0 -69.9 -70.6C-67.5 -73.2 -62.5 -75.7 -58.9 -75.6C-55.3 -75.4 -50.4 -72.4 -48.3 -69.5C-46.2 -66.6 -45.4 -61.4 -46.5 -58.1Z"
-          class="cheek"
-        />
-        <path
-          d="M73.5 -62.1C72.5 -58.9 68.5 -55.0 65.1 -53.8C61.7 -52.6 56.3 -53.3 53.3 -55.0C50.2 -56.8 47.2 -60.7 46.5 -64.1C45.9 -67.5 46.9 -73.0 49.3 -75.3C51.7 -77.7 57.4 -78.6 61.0 -78.2C64.6 -77.9 69.0 -75.8 71.1 -73.1C73.2 -70.4 74.5 -65.3 73.5 -62.1Z"
-          class="cheek"
-        />
-        <path d="M-24 -60Q0 -44 24 -62Q2 -26 -24 -60Z" class="ink" />
-      </g>
+  <svg class="logo" :viewBox="box" role="img" :aria-label="alt">
+    <g transform="translate(238.3 75.4) scale(0.45)" fill="#17130D">
+      <path v-for="l in letters" :key="l.d" :d="l.d" :transform="l.move" fill-rule="evenodd" />
+      <path :d="GOOSE_SKIN[frame[0]!]" fill-rule="evenodd" />
+      <path :d="GOOSE_WING" fill="#EC5D3D" />
+      <path v-for="d in GOOSE_FEATHERS" :key="d" :d="d" />
+      <BrewGooseFace
+        :transform="face"
+        ground="#EC5D3D"
+        beak="#FDFAEE"
+        :open="honking"
+        :shut="blink"
+      />
+      <path
+        v-for="(m, i) in marks"
+        :key="i"
+        :transform="m.move"
+        d="M0 -12C52 -24 104 -12 130 0C104 14 52 24 0 12Z"
+      />
     </g>
   </svg>
 </template>
 
 <style scoped>
-.pour {
+.logo {
   display: block;
   width: 100%;
   height: 100%;
   background: #ec5d3d;
-}
-.line {
-  fill: none;
-  stroke: #17130d;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.pour > .line {
-  stroke-width: 16;
-}
-.cream {
-  fill: #fdfaee;
-}
-.ink {
-  fill: #17130d;
-}
-.edge {
-  stroke: #17130d;
-  stroke-width: 20;
-  stroke-linejoin: round;
-}
-.cheek {
-  fill: #ec5d3d;
-}
-.stream {
-  fill: none;
-  stroke: #6b3a22;
-  stroke-width: 15;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: -1;
-}
-
-/* One loop is 14 seconds and starts at 9, on the finished logo. Written out in full: the build
-   turns an `animation` shorthand without a name into `none`. */
-.level,
-.stream,
-.kettle,
-.tilt,
-.cup,
-.wink,
-.eye {
-  animation-duration: 14s;
-  animation-delay: -9s;
-  animation-iteration-count: infinite;
-}
-.level {
-  transform: translateY(-20px);
-  animation-name: level;
-}
-.stream {
-  animation-name: stream;
-  animation-timing-function: linear;
-}
-.kettle {
-  transform: translate(381px, -330px) scale(1.15);
-  animation-name: kettle;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-}
-.tilt {
-  transform-origin: 0 0;
-  animation-name: tilt;
-}
-.cup {
-  transform-origin: 0 0;
-  animation-name: cup;
-}
-.eye {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation-name: blink;
-}
-.eye.left {
-  animation-name: eye-out;
-  animation-timing-function: step-end;
-}
-.wink {
-  opacity: 0;
-  animation-name: wink;
-  animation-timing-function: step-end;
-}
-.wave {
-  animation: wave 2.4s linear infinite;
-}
-.rest,
-.rest * {
-  animation-play-state: paused;
-}
-
-@keyframes kettle {
-  0%,
-  54%,
-  100% {
-    transform: translate(381px, -330px) scale(1.15);
-  }
-  8%,
-  46% {
-    transform: translate(381px, 252px) scale(1.15);
-  }
-}
-@keyframes tilt {
-  0%,
-  9%,
-  45%,
-  100% {
-    transform: none;
-  }
-  13%,
-  40% {
-    transform: rotate(20deg);
-  }
-}
-/* leaves the tilted spout as one line, falls into the top of the e, then the last of it lands */
-@keyframes stream {
-  0%,
-  13% {
-    stroke-dashoffset: 1;
-  }
-  15.5%,
-  40% {
-    stroke-dashoffset: 0;
-  }
-  42.5%,
-  100% {
-    stroke-dashoffset: -1;
-  }
-}
-@keyframes level {
-  0%,
-  15% {
-    transform: translateY(262px);
-    animation-timing-function: linear;
-  }
-  42%,
-  93% {
-    transform: translateY(-20px);
-    animation-timing-function: ease-in-out;
-  }
-  100% {
-    transform: translateY(262px);
-  }
-}
-@keyframes cup {
-  0%,
-  44%,
-  52%,
-  74%,
-  84%,
-  100% {
-    transform: none;
-  }
-  47% {
-    transform: translateY(-30px) rotate(-6deg);
-  }
-  50% {
-    transform: rotate(3deg);
-  }
-  76%,
-  82% {
-    transform: rotate(-6deg);
-  }
-}
-@keyframes blink {
-  0%,
-  25%,
-  26.6%,
-  100% {
-    transform: none;
-  }
-  25.8% {
-    transform: scaleY(0.1);
-  }
-}
-@keyframes eye-out {
-  0% {
-    opacity: 1;
-  }
-  75% {
-    opacity: 0;
-  }
-  83% {
-    opacity: 1;
-  }
-}
-@keyframes wink {
-  0% {
-    opacity: 0;
-  }
-  75% {
-    opacity: 1;
-  }
-  83% {
-    opacity: 0;
-  }
-}
-@keyframes wave {
-  to {
-    transform: translateX(277px);
-  }
 }
 </style>
