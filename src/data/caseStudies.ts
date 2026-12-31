@@ -389,8 +389,8 @@ const brewSteps: StoryStep[] = [
         },
         {
           im: brew(
-            'coasters',
-            'Brew coasters: the logo on top of a stack, the honking goose leaning on it',
+            'coasters-pile',
+            'A pile of Brew coasters: the logo in the middle, the goose waiting, honking and carrying a bag around it',
           ),
           col: 3,
           span: 2,
@@ -432,6 +432,17 @@ const brewSteps: StoryStep[] = [
           col: 1,
           span: 4,
           tall: 4,
+        },
+      ],
+      [
+        {
+          im: brew(
+            'recipe',
+            'A V60 for one in four steps, joined by one long goose neck: 18 g coffee, then water up to 36, 150 and 288 g',
+          ),
+          col: 0,
+          span: 5,
+          tall: 3,
         },
       ],
     ],
@@ -554,7 +565,10 @@ const brewSteps: StoryStep[] = [
           span: 2.5,
         },
         {
-          im: brew('senth', 'The goose with a bag next to the message: August shared a cup'),
+          im: brew(
+            'stickers',
+            'Six stickers: the goose honking, waiting and carrying a bag, the Brew logo, the word Honk and a coffee bean',
+          ),
           col: 2.5,
           span: 2.5,
         },
