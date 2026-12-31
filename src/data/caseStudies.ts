@@ -479,7 +479,7 @@ const brewSteps: StoryStep[] = [
       [
         {
           im: alive(
-            brew('tower', 'Pick it: the goose bends down, takes a coffee bean and lifts it'),
+            brew('pick', 'Pick it: the goose bends down, takes a coffee bean and lifts it'),
           ),
           col: 0,
           span: 2.5,
@@ -487,7 +487,7 @@ const brewSteps: StoryStep[] = [
         {
           im: alive(
             brew(
-              'hop',
+              'wait',
               'Wait: the goose stands on one leg, 30 seconds for the coffee to let its gas out',
             ),
           ),
@@ -549,7 +549,7 @@ const brewSteps: StoryStep[] = [
         {
           im: alive(
             brew(
-              'rise',
+              'prints',
               'Three posters: the goose honks, winds its neck in slow circles and brings a bag',
             ),
           ),
