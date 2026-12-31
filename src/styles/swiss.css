@@ -697,6 +697,10 @@ b {
   object-position: center top;
   transition: opacity 0.25s;
 }
+/* a still sits exactly on its picture box, the same one the caption strip uses */
+.lbimg > img {
+  position: absolute;
+}
 .lbplay {
   position: absolute;
   outline-offset: -3px;

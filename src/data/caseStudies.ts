@@ -192,7 +192,7 @@ const ninoxSteps: StoryStep[] = [
         {
           im: alive(
             nx(
-              'appflow',
+              'appfilm',
               'The Ninox icon opens a late invoice, one tap sends a reminder, and $1,850.00 comes in',
             ),
           ),
