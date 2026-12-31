@@ -104,13 +104,38 @@ export interface CaseStudy {
     /** Small print at the end of the page. */
     note?: string
     gallery: CaseImage[]
+    /** Tells the pictures as a story, part by part, instead of an even gallery. */
+    steps?: StoryStep[]
   }
   sections: CaseSection[]
 }
 
+/** One part of a story page: a title and a two-line text in the first column, pictures beside it. The opening part has neither. */
+export interface StoryStep {
+  title?: string
+  text?: string
+  /** A second text under the first, for parts without a small picture. */
+  text2?: string
+  /** A small picture under the text, so the first column is never empty. Phones skip it. */
+  side?: CaseImage
+  rows: StorySlot[][]
+}
+
+/**
+ * A picture on the desktop grid: first column (0 to 4), columns and rows it takes. Halves span 2.5.
+ * `drop` starts it that many rows lower, for two small pictures stacked beside a big one.
+ */
+export interface StorySlot {
+  im: CaseImage
+  col: number
+  span?: number
+  tall?: number
+  drop?: number
+}
+
 /** A Brew picture. */
 const brew = (name: string, alt: string): CaseImage => ({
-  src: `/projects/brew/brew-${name}.webp`,
+  src: `/projects/brew-goose/brew-${name}.webp`,
   alt,
 })
 
@@ -119,6 +144,17 @@ const nt = (name: string, alt: string): CaseImage => ({
   src: `/projects/not-telling/nt-${name}.webp`,
   alt,
 })
+
+/** A moving brand scene: one film per screen size, all closing on the frame they start with. */
+const alive = (image: CaseImage): CaseImage => {
+  const base = image.src.replace('.webp', '')
+  return {
+    ...image,
+    video: `${base}.mp4`,
+    videoTablet: `${base}-tablet.mp4`,
+    videoPhone: `${base}-phone.mp4`,
+  }
+}
 
 /** A Webbie picture. */
 const wb = (name: string, alt: string): CaseImage => ({
@@ -140,6 +176,806 @@ const nx = (name: string, alt: string): CaseImage => ({
   alt,
 })
 
+/** Ninox: the finished flow first, then the problem, the idea, the look, what testing changed, how it works, the desk. */
+const ninoxSteps: StoryStep[] = [
+  {
+    rows: [
+      [
+        {
+          im: {
+            ...nx(
+              'flow-wide',
+              'The send flow on a phone in three steps, next to the invoice it makes',
+            ),
+            video: '/projects/ninox/ninox-flow-wide.mp4',
+            videoTablet: '/projects/ninox/ninox-flow-tablet.mp4',
+            videoPhone: '/projects/ninox/ninox-flow-ph.mp4',
+          },
+          col: 0,
+          span: 5,
+          tall: 5,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The problem',
+    text: 'After a job Marcus has one hand free and no time to sign up. If the bill waits until evening, he forgets parts and hours.',
+    side: nx('ten', '10 people I talked with: 5 in trades, 5 freelancers'),
+    rows: [
+      [
+        {
+          im: nx(
+            'persona-marcus',
+            'Persona card: Marcus Vance, electrician, wants to send an itemized invoice in under 2 minutes',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: nx(
+            'tools',
+            'FreshBooks, Wave and Invoice Simple next to Ninox: steps before the first invoice, phone first, shows who owes you',
+          ),
+          col: 0,
+          span: 3,
+        },
+        {
+          im: nx(
+            'three',
+            'Three problems from the talks: sign up first, one hand free, who still owes me',
+          ),
+          col: 3,
+          span: 2,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The idea',
+    text: 'An account only makes sense once you have something to save. So Ninox asks after the invoice is sent, and you can say no.',
+    side: nx('three5', '3 of 5 testers saved an account after sending'),
+    rows: [
+      [
+        {
+          im: nx('after', 'The invoice is sent, then the phone offers to save it'),
+          col: 1,
+          span: 4,
+        },
+      ],
+      [
+        {
+          im: nx(
+            '22-sketches',
+            'Paper sketches of steps 1 to 3, with 3 versions of the items step',
+          ),
+          col: 0,
+          span: 3,
+        },
+        { im: nx('grey', 'Two grey wireframes, as tested in Maze'), col: 3, span: 2 },
+      ],
+    ],
+  },
+  {
+    title: 'The look',
+    text: 'Red is only used for late money, so you spot it without reading. The rest stays navy and white, so amounts come first.',
+    side: nx('app', 'The Ninox icon: a white n and a dot on navy'),
+    rows: [
+      [
+        { im: nx('col', 'Four colours: navy, late red, paid green and the page'), col: 1, span: 2 },
+        { im: nx('amount', 'The typeface in large: $1,850.00'), col: 3, span: 2 },
+      ],
+    ],
+  },
+  {
+    title: 'The testing',
+    text: '4 of 5 people struggled to change a rate, so small links became real buttons. Late invoices turned red to be seen first.',
+    side: nx('14', '14 seconds on average to find who was late'),
+    rows: [
+      [
+        {
+          im: nx('rate', 'The items step: tested with small links, final with buttons'),
+          col: 1,
+          span: 2,
+        },
+        {
+          im: nx('latedesk', 'The tested dashboard, where every row looked the same'),
+          col: 3,
+          span: 2,
+        },
+      ],
+      [
+        {
+          im: nx('latefinal', 'The final dashboard: late money in red with a Remind button'),
+          col: 0,
+          span: 3,
+        },
+        {
+          im: nx(
+            'said',
+            'A tester, paraphrased: I like that I can send an invoice without making an account',
+          ),
+          col: 3,
+          span: 2,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'How it works',
+    text: 'Your client gets a text with a link to view and pay. Hours go up and down with a tap, so there’s little to type on site.',
+    side: nx('text', 'The text a client gets: Vance Electric sent you an invoice for $1,850.00'),
+    rows: [
+      [
+        {
+          im: nx(
+            'userflow',
+            'The user flow in two lanes: on site with no account, then at the desk signed in, joined at the Save to Ninox question',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: nx(
+            'front',
+            'The website on a laptop: the first step of the invoice is already on it',
+          ),
+          col: 2,
+          span: 3,
+        },
+        { im: nx('check', 'Two phones: a late invoice and the client list'), col: 0, span: 2 },
+      ],
+    ],
+  },
+  {
+    title: 'At the desk',
+    text: 'Each invoice shows when it was sent, opened and reminded. So you know if a client forgot or never saw it before you call.',
+    side: nx('seen', 'Sent Sep 14, opened Sep 15, reminder sent Oct 5'),
+    rows: [
+      [
+        {
+          im: nx('remindnow', 'A laptop with the Remind Highland Park window'),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        { im: nx('one', 'A laptop with one late invoice and its activity'), col: 0, span: 3 },
+        { im: nx('who', 'A laptop with the client page of Highland Park'), col: 3, span: 2 },
+      ],
+      [
+        {
+          im: nx('all', 'The full invoice list on a laptop and a phone'),
+          col: 0,
+          span: 5,
+          tall: 5,
+        },
+      ],
+    ],
+  },
+]
+
+/** Brew: the finished app first, then the problem, the idea, the brand, how it works, the posters. */
+const brewSteps: StoryStep[] = [
+  {
+    rows: [
+      [
+        {
+          im: alive(
+            brew('tour', 'The app on a phone: pick a bean, start each pour, share the cup'),
+          ),
+          col: 0,
+          span: 3,
+          tall: 4,
+        },
+        {
+          im: alive(
+            brew(
+              'faces',
+              'Six things the goose does: says hello, picks the beans, presses start, waits, honks and shares the bag',
+            ),
+          ),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 0,
+        },
+        {
+          im: brew(
+            'coasters-pile',
+            'A pile of Brew coasters: the logo in the middle, the goose waiting, honking and carrying a bag around it',
+          ),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 2,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The problem',
+    text: 'Every barista pours at their own pace. In my first version the next pour started by itself, even if you weren’t ready for it.',
+    side: brew(
+      'early',
+      'Pour 2 is starting in three seconds, and the goose leans back in surprise',
+    ),
+    rows: [
+      [
+        {
+          im: brew(
+            'first',
+            'The first sketch moved on by itself. The final timer waits for your tap',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The solution',
+    text: 'Now the next pour waits for your tap. Brew still counts the time, so the report can show which pour was early or late.',
+    side: brew('kettle4', 'The goose waiting on one leg with its eyes closed'),
+    rows: [
+      [
+        {
+          im: brew('waits4', 'Three timer screens: bloom, pour 1 and pour 2'),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: brew(
+            'recipe',
+            'A V60 for one in four steps, joined by one long goose neck: 18 g coffee, then water up to 36, 150 and 288 g',
+          ),
+          col: 0,
+          span: 5,
+          tall: 3,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The brand',
+    text: 'The goose comes from the gooseneck kettle. It waits on one leg during the timer and honks when a pour starts.',
+    side: brew('icon4', 'The app icon: the goose’s head on orange'),
+    rows: [
+      [
+        {
+          im: alive(
+            brew(
+              'made',
+              'The logo: the letters leave, the goose stands up, sits down again as the letter b, and the letters come back',
+            ),
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: brew(
+            'strip2',
+            'Five colours, Cream, Orange, Ink, Sage and Pink, next to the typeface',
+          ),
+          col: 0,
+          span: 5,
+          tall: 2,
+        },
+      ],
+      [
+        {
+          im: alive(
+            brew('pick', 'Pick it: the goose bends down, takes a coffee bean and lifts it'),
+          ),
+          col: 0,
+          span: 2.5,
+        },
+        {
+          im: alive(
+            brew(
+              'wait',
+              'Wait: the goose stands on one leg, 30 seconds for the coffee to let its gas out',
+            ),
+          ),
+          col: 2.5,
+          span: 2.5,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'How it works',
+    text: 'Pick a bag, set the ratio and start each pour yourself. Every brew is saved, so you can look up a good one and repeat it.',
+    side: brew('report', 'The report: bloom 8 seconds early, pour 1 and pour 2 a little late'),
+    rows: [
+      [
+        {
+          im: alive(brew('pass', 'Open History and share a past brew with one tap')),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: brew('states', 'Three phones: no bags yet, the report, and a shared cup'),
+          col: 0,
+          span: 2.5,
+        },
+        {
+          im: brew('site', 'The Brew website on a laptop with the goose beside the headline'),
+          col: 2.5,
+          span: 2.5,
+        },
+      ],
+      [
+        {
+          im: brew(
+            'flow-map',
+            'The user flow: choose a bag, set the ratio, start each pour, read the report, share the cup',
+          ),
+          col: 0,
+          span: 3,
+        },
+        {
+          im: brew('bags', 'Two phones: one bag with its brews, and the history'),
+          col: 3,
+          span: 2,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'Marketing and result',
+    text: 'All 6 baristas who saw Brew would download it. One has poured V60 for over 10 years, so it isn’t only for beginners.',
+    text2:
+      'Each poster shows the goose doing one step of the brew, from the pour to sharing it. Each shared cup can also bring a friend to Brew, with the recipe ready.',
+    rows: [
+      [
+        {
+          im: alive(
+            brew(
+              'prints',
+              'Three posters: the goose honks, winds its neck in slow circles and brings a bag',
+            ),
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: brew('website', 'The website on a laptop and the report on a phone'),
+          col: 0,
+          span: 2.5,
+        },
+        {
+          im: brew(
+            'stickers',
+            'Six stickers: the goose honking, waiting and carrying a bag, the Brew logo, the word Honk and a coffee bean',
+          ),
+          col: 2.5,
+          span: 2.5,
+        },
+      ],
+    ],
+  },
+]
+
+/** Not Telling: the finished app first, then the problem, the idea, the brand, how it works, the posters. */
+const ntSteps: StoryStep[] = [
+  {
+    rows: [
+      [
+        {
+          im: alive(
+            nt('tour', 'The app on a phone: heads duck, a guess wins a seat, the ticket appears'),
+          ),
+          col: 0,
+          span: 3,
+          tall: 4,
+        },
+        {
+          im: alive(
+            nt(
+              'hush',
+              'Two heads start to give the film away, a third says Not telling! and they duck',
+            ),
+          ),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 0,
+        },
+        {
+          im: nt(
+            'admit',
+            'Rows of blue paper tickets around a dark one that says: You guessed, your seat is free',
+          ),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 2,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The problem',
+    text: 'Paying for a film you can’t name feels risky. What if you’ve seen it, or it has jump scares? The app checks before you pay.',
+    side: nt('whatfilm', 'What film is it? Not telling.'),
+    rows: [
+      [
+        {
+          im: nt(
+            'worries',
+            'Three phones: you’ve seen this one, things I avoid, and leaving early',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The solution',
+    text: 'In a cinema there’s always a head in the way. Here the heads cover the clue, and you say “Excuse me” to make them duck.',
+    side: nt('inway4', 'The clue Set on one boat behind two heads'),
+    rows: [
+      [
+        {
+          im: nt(
+            'steps',
+            'Five phones: the clue is blocked, they duck, whispers, a guess, a free seat',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The brand',
+    text: 'There’s a set of different heads, so every poster and screen can have its own crowd. Green is only for the button you need next.',
+    side: nt('icon4', 'The app icon: one round head on blue'),
+    rows: [
+      [
+        {
+          im: alive(
+            nt(
+              'made',
+              'A dark cinema screen opens, the name appears, different heads get in the way and one small white head stays: the logo',
+            ),
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: nt('strip2', 'Four colours, Beam, House, Screen and Exit, next to the typeface'),
+          col: 0,
+          span: 5,
+          tall: 2,
+        },
+      ],
+      [
+        { im: nt('crowd', 'A cinema crowd made of the different heads'), col: 0, span: 2.5 },
+        {
+          im: alive(
+            nt(
+              'crowded',
+              'A crowd under the words Somebody here knows. One white head pops up and winks',
+            ),
+          ),
+          col: 2.5,
+          span: 2.5,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'How it works',
+    text: 'There are three clues, one at a time. Guess from the first and your seat is free. Guess from the last and you still get popcorn.',
+    side: nt('prizes', 'First clue wins a free seat, second half off, third popcorn'),
+    rows: [
+      [
+        {
+          im: alive(
+            nt(
+              'book',
+              'Booking on a phone: read the clue, pick a seat, pay, and the ticket slides in',
+            ),
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: nt('booked', 'The booked page on a laptop and the ticket on a phone'),
+          col: 0,
+          span: 2.5,
+        },
+        { im: nt('dark2h', 'Two dark phones: picking a seat and the ticket'), col: 2.5, span: 2.5 },
+      ],
+      [
+        {
+          im: nt(
+            'wf-flow',
+            'The user flow: clues, check my list, pick a seat, pay and ticket, then the night itself',
+          ),
+          col: 0,
+          span: 2.5,
+        },
+        { im: nt('wf-win', 'Five wireframes of the guessing flow'), col: 2.5, span: 2.5 },
+      ],
+    ],
+  },
+  {
+    title: 'Marketing and result',
+    text: 'In one week Not Telling got a brand, an app and a website. The next step is a real screening, to see if people come back.',
+    text2:
+      'The posters are film reviews with every spoiler hidden behind a head. You learn how people felt, but not which film it was.',
+    rows: [
+      [
+        {
+          im: alive(
+            nt(
+              'reviews',
+              'Three posters with film reviews, different heads keep popping up in place of the spoilers',
+            ),
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: nt(
+            'posters',
+            'Three posters: Not Telling, We’re not telling you what’s on, Guess it and your seat is free',
+          ),
+          col: 0,
+          span: 2.5,
+        },
+        {
+          im: nt('site', 'The website on a laptop, its clue blocked by three heads'),
+          col: 2.5,
+          span: 2.5,
+        },
+      ],
+    ],
+  },
+]
+
+/** Webbie: the finished tool first, then the problem, the idea, the brand, how it works, the ads. */
+const webbieSteps: StoryStep[] = [
+  {
+    rows: [
+      [
+        {
+          im: alive(
+            wb('tour', 'Webbie finds four old replies on X, deletes three and keeps a copy'),
+          ),
+          col: 0,
+          span: 3,
+          tall: 4,
+        },
+        {
+          im: alive(
+            wb(
+              'swallow',
+              'A black bar with eyes slides over the words I hate Mondays, Greg and takes them away',
+            ),
+          ),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 0,
+        },
+        {
+          im: wb(
+            'paper',
+            'A newspaper with every line blacked out, except: You can take it back now',
+          ),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 2,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The problem',
+    text: 'You forget a post from 2016, but it still has your name on it. A new boss can read it before they even meet you.',
+    side: wb(
+      'post',
+      'A post from 2016: I am calling in sick tomorrow. I am not sick. Still online',
+    ),
+    rows: [
+      [
+        {
+          im: wb(
+            'isthisyou',
+            'Two phones: an old post about a fake sick day, and Doug from work asking “Is this you?”',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The solution',
+    text: 'Webbie reads your old posts the way a stranger would and marks the risky ones. Nothing is deleted until you say yes.',
+    side: wb('confirm', 'Webbie asks before deleting: Delete 14 posts from X? Your copy is saved'),
+    rows: [
+      [
+        {
+          im: wb(
+            'macbook',
+            'A laptop on X with Webbie open: four replies about work, marked in yellow',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'The brand',
+    text: 'People cross out words on paper to hide them. Webbie does the same with posts, and that crossed-out line became the logo.',
+    side: wb('addon', 'The add-on icon: the logo on a yellow square'),
+    rows: [
+      [
+        {
+          im: alive(
+            wb(
+              'made',
+              'A confession gets blacked out line by line, then the bars slide together and become the Webbie logo',
+            ),
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: wb(
+            'strip2',
+            'Three colours, yellow Highlighter, black Marker and light Paper, next to the typeface',
+          ),
+          col: 0,
+          span: 5,
+          tall: 2,
+        },
+      ],
+      [
+        {
+          im: wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
+          col: 0,
+          span: 2.5,
+        },
+        {
+          im: wb('fourcolours', 'The same poster in blue, green, orange and yellow. Yellow won'),
+          col: 2.5,
+          span: 2.5,
+        },
+      ],
+    ],
+  },
+  {
+    title: 'How it works',
+    text: 'Write what to find, like “me at karaoke”. Webbie searches posts and messages by context, and can even spot your nickname.',
+    side: wb('kitty', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
+    rows: [
+      [
+        {
+          im: {
+            ...wbFlow(
+              'chat-loop',
+              'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
+            ),
+            src: '/projects/webbie/wb-chat-wide.webp',
+            video: '/projects/webbie/wb-chat-wide.mp4',
+            videoTablet: '/projects/webbie/wb-chat-lead-tablet.mp4',
+          },
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: wb('copy', 'Two replies blacked out on X, and the saved copy beside them'),
+          col: 0,
+          span: 2.5,
+        },
+        {
+          im: wb(
+            'userflow',
+            'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
+          ),
+          col: 2.5,
+          span: 2.5,
+        },
+      ],
+      [
+        {
+          im: wbFlow('bots-loop', 'Webbie marks likely bots under a post on X, you cross them out'),
+          col: 2,
+          span: 3,
+        },
+        { im: wb('bot', '2,000 posts in one month: likely a bot'), col: 0, span: 2 },
+      ],
+    ],
+  },
+  {
+    title: 'Marketing and result',
+    text: 'In two weeks Webbie got a brand, designed flows for X and WhatsApp, and its first ads. People haven’t tested it yet.',
+    text2:
+      'The best part of each confession is hidden on purpose. The ads are made for people to stop, guess the words and see the name.',
+    rows: [
+      [
+        {
+          im: wb(
+            'billboard-sm',
+            'A lit yellow billboard in a dark subway station: Dear neighbours, sorry about the accordion, with black bars between the words',
+          ),
+          col: 1,
+          span: 4,
+          tall: 4,
+        },
+      ],
+      [
+        {
+          im: wb(
+            'wall3',
+            'Three posters glued to a concrete wall in the sun, yellow, black and white',
+          ),
+          col: 0,
+          span: 2.5,
+        },
+        {
+          im: alive(
+            wb(
+              'reels',
+              'An Instagram reel ad: an old post gets blacked out, then the bars become the Webbie logo',
+            ),
+          ),
+          col: 2.5,
+          span: 2.5,
+        },
+      ],
+    ],
+  },
+]
+
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'brew',
@@ -147,13 +983,13 @@ export const caseStudies: CaseStudy[] = [
     kind: 'Branding and UX/UI design',
     hero: brew(
       'banner',
-      'The Brew website on a laptop with a big smiling cup, next to the pour timer on a phone',
+      'The Brew website on a laptop with the goose beside the headline, next to the pour timer on a phone',
     ),
     liveBanner:
-      'The word Brew in big letters. A smiling kettle fills them with coffee, and a cup on top winks',
+      'The Brew logo, where a black goose is the letter b. It honks and the other letters jump',
     card: brew(
-      'tile',
-      'The Brew cup on an orange phone screen, above the words Brew something good',
+      'tile-neck',
+      'The Brew goose with its long neck wound into a spiral and a coffee bean in its beak',
     ),
     summary:
       'Brew takes one pour-over from beans to cup, then lets you share it with your friends.',
@@ -176,32 +1012,11 @@ export const caseStudies: CaseStudy[] = [
     brand: {
       story:
         'A great pour is hard to repeat if you can’t remember what you did. So Brew tracks every pour and gives you a detailed report, so you can repeat the perfect cup and share it with friends.\n**6 of 6 baristas said they’d download it for their own brews.**',
-      gallery: [
-        {
-          ...brew('flow', 'The app on a phone: pick a bean, start each pour, share the cup'),
-          video: '/projects/brew/brew-flow.mp4',
-        },
-        brew(
-          'flow-map',
-          'The user flow: choose a bag, set the ratio, start each pour, read the report, share the cup',
-        ),
-        brew('banner', 'The Brew website on a laptop, next to the pour timer on a phone'),
-        brew('cups', 'Six moods of the cup: hello, counting down, pouring, saved, shared, broken'),
-        brew('type', 'Three typefaces: Corben, Rubik and Space Mono'),
-        brew(
-          'posters',
-          'Three Brew posters: Brew something good, Start when you’re ready, and Pick it, pour it, share it',
-        ),
-        brew('app', 'Five phones: home, set the ratio, the pour, the report, cup shared'),
-        brew('beans', 'Four phones: your beans, one bag, adding a bag and your history'),
-        {
-          ...brew('share', 'Open History and share a past brew with one tap'),
-          video: '/projects/brew/brew-share.mp4',
-        },
-        brew('colour', 'Five colours: cream, orange, ink, green and sage'),
-        brew('pages', 'Two laptops: the home page and the pour report page'),
-        brew('website', 'The page You start every pour on a laptop, next to the report on a phone'),
-      ],
+      steps: brewSteps,
+      gallery: brewSteps.flatMap((s) => [
+        ...(s.side ? [s.side] : []),
+        ...s.rows.flat().map((x) => x.im),
+      ]),
     },
     sections: [
       {
@@ -214,7 +1029,7 @@ export const caseStudies: CaseStudy[] = [
                 'flow',
                 'The app on a phone: pick a bean, start each pour, read the report, share the cup',
               ),
-              video: '/projects/brew/brew-flow.mp4',
+              video: '/projects/brew-goose/brew-flow.mp4',
               caption: 'Pick it, pour it, share it',
             },
           ],
@@ -222,7 +1037,7 @@ export const caseStudies: CaseStudy[] = [
           [
             brew(
               'banner',
-              'The Brew website on a laptop with a big smiling cup, next to the pour timer on a phone',
+              'The Brew website on a laptop with the goose beside the headline, next to the pour timer on a phone',
             ),
           ],
           [brew('strip', 'Five cups and a kettle, each with its own face')],
@@ -330,7 +1145,7 @@ export const caseStudies: CaseStudy[] = [
           [
             {
               ...brew('share', 'Open History and share a past brew with one tap'),
-              video: '/projects/brew/brew-share.mp4',
+              video: '/projects/brew-goose/brew-share.mp4',
               caption: 'Share a past brew',
             },
           ],
@@ -413,6 +1228,16 @@ export const caseStudies: CaseStudy[] = [
     timeline: '4 weeks',
     tools: ['Figma', 'FigJam', 'Maze'],
     platform: 'Mobile web + desktop',
+    brand: {
+      story:
+        'Contractors want to bill right after a job, but most invoice apps make them sign up first. So Ninox lets you send in three steps and asks about an account after.\n**5 of 5 testers sent an invoice without help, in 1m 42s on average.**',
+      note: 'My own concept, tested on wireframes with 5 people per task. Next: test the final screens and design the page where the client pays.',
+      steps: ninoxSteps,
+      gallery: ninoxSteps.flatMap((s) => [
+        ...(s.side ? [s.side] : []),
+        ...s.rows.flat().map((x) => x.im),
+      ]),
+    },
     sections: [
       {
         label: 'Preview',
@@ -717,32 +1542,11 @@ export const caseStudies: CaseStudy[] = [
     brand: {
       story:
         'Going to the movies can feel predictable. So I kept the film a secret and made guessing it a game: fewer clues, bigger prize. You might even try a genre you’d never pick yourself.\n**Goal: 8 of 10 people who guess a film come back to guess again.**',
-      gallery: [
-        {
-          ...nt('flow', 'The app on a phone: heads duck, a guess wins a seat, the ticket appears'),
-          video: '/projects/not-telling/nt-flow.mp4',
-        },
-        nt(
-          'wf-flow',
-          'The user flow: clues, check my list, pick a seat, pay and ticket, then the night itself',
-        ),
-        nt('banner', 'The website on a laptop, next to the app on a phone saying Shhh, you got it'),
-        nt('color', 'Four colors: Beam, House, Screen and Exit'),
-        nt('game', 'One hint wins a free seat, two actors half off, a blurred still popcorn'),
-        nt('logo', 'A screen plus a head makes the Not Telling logo, above eight heads'),
-        nt(
-          'posters',
-          'Three posters: Not Telling behind two heads, We’re not telling you what’s on, and Guess it and your seat is free',
-        ),
-        nt('dark', 'Four phones in dark mode: seats, clue, ticket and the avoid list'),
-        nt(
-          'answers',
-          'Three phones: leave early, already seen it, and the list of things to avoid',
-        ),
-        nt('app', 'Five phones: the clue is blocked, they duck, whispers, a guess, a free seat'),
-        nt('booking', 'Two laptops: the clue page and the seat map'),
-        nt('booked', 'A laptop with the booked page and a phone with the ticket'),
-      ],
+      steps: ntSteps,
+      gallery: ntSteps.flatMap((s) => [
+        ...(s.side ? [s.side] : []),
+        ...s.rows.flat().map((x) => x.im),
+      ]),
     },
     sections: [
       {
@@ -930,7 +1734,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'webbie',
     title: 'Webbie',
     kind: 'Branding and UX/UI design',
-    hero: wb('hero', 'Webbie on a laptop, marking three Google results that are about you'),
+    hero: wb('macbook-x', 'Webbie open on a laptop, marking old replies on X'),
     liveBanner:
       'A wall of old posts. Black bars cover them until a few words are left: my boss can see all this, then and so can my mom too, then You can take it back now',
     card: wb('tile', 'The Webbie logo: five black bars on yellow, the top one with two eyes'),
@@ -950,33 +1754,11 @@ export const caseStudies: CaseStudy[] = [
       story:
         'Time changes us, but not our internet past. Webbie uses context to find old posts, messages and people mentioning you, even if they never use your name, and helps you delete them.\n**Nothing is deleted before your copy is saved.**',
       note: 'A concept. Every account is invented, and it’s not made with or by X, WhatsApp or Instagram.',
-      gallery: [
-        wb('marks', 'Five marks: find, check, save, delete and likely a bot'),
-        wbFlow(
-          'replies-loop',
-          'Webbie finds four old replies on X, deletes three and keeps a copy',
-        ),
-        wb(
-          'flow',
-          'The user flow: ask in your own words, check if it’s you, say yes, posts are deleted, you still have them',
-        ),
-        wb('poster', 'A poster with a blacked-out post and the line You can take it back now'),
-        wb('logo', 'The Webbie logo above its three colours: yellow, black and light grey'),
-        wbFlow(
-          'bots-loop',
-          'Webbie marks two likely bots under a post on X, then crosses them out',
-        ),
-        wbFlow(
-          'chat-loop',
-          'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
-        ),
-        wbFlow(
-          'reel-loop',
-          'An Instagram reel ad: an old post gets blacked out, then the bars become the Webbie logo',
-        ),
-        wb('check', 'Webbie asks “Is kitty you?” and shows why it thinks so'),
-        wb('laptop', 'Webbie on a laptop, marking three Google results that are about you'),
-      ],
+      steps: webbieSteps,
+      gallery: webbieSteps.flatMap((s) => [
+        ...(s.side ? [s.side] : []),
+        ...s.rows.flat().map((x) => x.im),
+      ]),
     },
     sections: [],
   },

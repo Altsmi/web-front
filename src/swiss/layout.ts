@@ -32,7 +32,7 @@ export const RY = (r: number) => 24 + 148 * r
 export type Act =
   | { to: string }
   | { href: string; ext?: boolean }
-  | { a: 'case' | 'close' | 'prev' | 'next' | 'mail' | 'play' }
+  | { a: 'case' | 'close' | 'prev' | 'next' | 'mail' }
   | { a: 'img' | 'thumb'; i: number }
 
 export type Kind = 'head' | 'lab' | 'card' | 'text' | 'btn' | 'mount' | 'link' | 'th' | 'lbimg'

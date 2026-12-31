@@ -156,7 +156,7 @@ const cls = computed(() => [it.value.cls, act.value ? 'act' : ''])
     />
     <LoopVideo
       v-else-if="it.video"
-      :class="{ wide: ratio(it.src ?? '') > 1.6 }"
+      :class="{ wide: ratio(it.src ?? '') > 1.39 }"
       :active="!covered"
       :src="it.video"
       :poster="it.src ?? ''"

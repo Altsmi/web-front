@@ -5,8 +5,7 @@
  */
 import { site } from '@/data/site'
 import * as about from '@/data/about'
-import { playing } from './playback'
-import type { CaseImage, CaseSection, CaseStudy } from '@/data/caseStudies'
+import type { CaseImage, CaseSection, CaseStudy, StorySlot } from '@/data/caseStudies'
 import {
   Page,
   RY,
@@ -96,9 +95,8 @@ const tagsOf = (c: CaseStudy) =>
 
 const bigValue = (v: string) => (v.length <= 2 ? 'big' : v.length <= 4 ? 'mid' : 'small')
 
-/** Stops or starts the looping videos. */
-const playLab = (L: Page, x: number, y: number, what = 'video') =>
-  L.lab(`${playing.value ? 'Pause' : 'Play'} ${what}`, x, y, 118, { act: { a: 'play' } })
+/** A picture across all five columns, three rows tall: steps in a line. */
+const isStrip = (x: StorySlot) => x.span === 5 && x.tall === 3
 
 /** Desktop pairs of an image-first page, three rows tall: a small picture and a wide one, then the other way round. */
 const GALLERY: [col: number, span: number][] = [
@@ -133,6 +131,12 @@ export function projectPage(
   const nextImg = next.banner ?? next.hero
   const v = c.outcome.value
   const vh = `<div class="disp six ${bigValue(v)}">${md(v)}</div>`
+  /** Heading and text of a part; a heading too long for one line gets a two-line strip and the text moves down. */
+  const stepText = (title: string, text: string, y: number, w: number) => {
+    const two = lines(title, w - 16, `700 ${L.P(32, 30, 26)}px "Hanken Grotesk"`) > 1
+    L.head(title, 24, y, w, two ? { h: 74.4, cls: 'two' } : {})
+    L.tx(md(text), 24, y + (two ? 98.8 : 74), w)
+  }
   if (mode === 'd') {
     // the pictures around the video take seven rows, four more than the plain layout
     let dy = clip ? 592 : 0
@@ -148,13 +152,29 @@ export function projectPage(
       })
     if (brand) {
       L.head('Story', 24, 468).tx(md(brand.story).replace('\n', '<br>'), 24, 542, 259)
-      playLab(L, 307, 25, 'motion')
       let r = 5
-      brand.gallery.forEach((im, k) => {
-        const [col, span] = GALLERY[k % GALLERY.length]!
-        img(im, 24 + col * 283, RY(r), span * 283 - 24, 420)
-        if (col + span === 5) r += 3
+      brand.steps?.forEach((s) => {
+        // a free row before each part groups its pictures
+        if (s.title) r++
+        if (s.title) stepText(s.title, s.text!, RY(r), 259)
+        if (s.text2) L.tx(md(s.text2), 24, RY(r + 2), 259)
+        // the side picture fills the first column under the four-line text, down to the end of the row
+        const top = 148 + 2 * SUB
+        img(s.side, 24, RY(r) + top, 259, (s.rows[0]?.[0]?.tall ?? 3) * 148 - 24 - top)
+        for (const row of s.rows) {
+          for (const { im, col, span = 1, tall = 3, drop = 0 } of row) {
+            img(im, 24 + col * 283, RY(r + drop), span * 283 - 24, tall * 148 - 24)
+          }
+          r += Math.max(...row.map((x) => (x.tall ?? 3) + (x.drop ?? 0)))
+        }
       })
+      if (!brand.steps)
+        brand.gallery.forEach((im, k) => {
+          const [col, span] = GALLERY[k % GALLERY.length]!
+          img(im, 24 + col * 283, RY(r), span * 283 - 24, 420)
+          if (col + span === 5) r += 3
+        })
+      if (brand.steps) r++
       dy = RY(r) - 1504
     } else {
       L.btn('Read the full case', 24, 468, 259, { a: 'case' })
@@ -171,7 +191,6 @@ export function projectPage(
         )
       if (clip) {
         // the flow first: the moving phone, its map and a strip, then a wide picture and a smaller one
-        playLab(L, 307, 25, c.liveBanner && 'motion')
         img(clip, 24, 1060, 542, 568)
         img(prev[0], 590, 1060, 825, 420)
         img(prev[1], 590, 1504, 825, 124)
@@ -212,14 +231,40 @@ export function projectPage(
       .card(metaHTML(c, 56), 24, 320, 246, 124)
     if (brand) {
       L.head('Story', 24, 468, 246).tx(md(brand.story).replace('\n', '<br>'), 294, 468, 516)
-      playLab(L, 24, 542.4, 'motion')
       let r = 4
-      for (const im of brand.gallery) {
+      const pic = (im: CaseImage) => {
         // closer to square: four rows instead of three
         const rows = !im.video && ratio(im.src) < 1.5 ? 4 : 3
         img(im, 24, RY(r), 786, rows * 148 - 24)
         r += rows
       }
+      if (!brand.steps) brand.gallery.forEach(pic)
+      brand.steps?.forEach((s) => {
+        const [first, ...others] = s.rows.flat()
+        const lead = first?.im
+        if (s.title) {
+          r++
+          // text and the side picture share the first column, the lead picture takes the other two
+          stepText(s.title, s.text!, RY(r), 246)
+          if (s.text2) L.tx(md(s.text2), 24, RY(r + 1) + 3 * SUB, 246)
+          img(s.side, 24, RY(r + 1) + 2 * SUB, 246, 272 - 2 * SUB)
+          img(lead, 294, RY(r), 516, 420)
+          r += 3
+        } else if (lead) pic(lead)
+        // halves and stacked pictures stay side by side, two rows tall; strips keep the full width
+        let left = true
+        others.forEach((x) => {
+          if (x.span === 2.5 || x.drop !== undefined) {
+            img(x.im, left ? 24 : 429, RY(r), 381, 272)
+            if (!left) r += 2
+            left = !left
+          } else if (x.tall === 2 || isStrip(x)) {
+            img(x.im, 24, RY(r), 786, 272)
+            r += 2
+          } else pic(x.im)
+        })
+      })
+      if (brand.steps) r++
       dy = RY(r) - 1208
     } else {
       L.btn('Read the full case', 24, 468, 246, { a: 'case' })
@@ -247,7 +292,6 @@ export function projectPage(
           246,
         )
       if (clip) {
-        playLab(L, 159, 24, c.liveBanner && 'motion')
         img(clip, 24, 764, 786, 568)
         img(prev[0], 24, 1356, 786, 420)
         img(prev[1], 24, 1800, 786, 124)
@@ -298,18 +342,30 @@ export function projectPage(
       y = step(y)
       if (Math.abs(((y - 24) % 148) - 124) < 0.5) y = step(y)
       headY = y
-      L.head(t, 16, y, 171)
+      // a title too long for the first column takes the full width
+      const long = lines(t, 155, '700 26px "Hanken Grotesk"') > 1
+      L.head(t, 16, y, long ? 358 : 171, long ? { cls: 'lt' } : {})
       y = step(y, 3)
     }
     if (brand) {
       head('Story')
-      playLab(L, 203, headY, 'motion')
       L.tx(md(brand.story).replace('\n', '<br>'), 16, y, 358)
       y = step(y, txN(brand.story, 358, P_BODY) + 1)
-      for (const im of brand.gallery) {
-        img(im, 16, y, 358, 272)
-        y = step(at(y + 272))
+      const pic = (im: CaseImage, h = 272) => {
+        img(im, 16, y, 358, h)
+        y = step(at(y + h))
       }
+      if (!brand.steps) brand.gallery.forEach((im) => pic(im))
+      brand.steps?.forEach((s) => {
+        if (s.title) head(s.title)
+        for (const t of [s.text, s.text2]) {
+          if (!t) continue
+          L.tx(md(t), 16, y, 358)
+          y = step(y, txN(t, 358, P_BODY) + 1)
+        }
+        // a strip of steps folds into two rows, so it needs the height
+        s.rows.flat().forEach((x) => pic(x.im, isStrip(x) ? 420 : 272))
+      })
     } else {
       L.btn('Read the full case', 16, y, 171, { a: 'case' })
         .add('lab', 16, step(y, 3), 171, 49.6, { html: md(caseLine(c)), cls: 's wrap' })
@@ -330,7 +386,6 @@ export function projectPage(
         )
       y = step(y, 6)
       head('Overview')
-      if (clip) playLab(L, 203, headY, c.liveBanner && 'motion')
       for (const p of story.slice(0, 3)) {
         L.tx(md(p), 16, y, 358)
         y = step(y, txN(p, 358, P_BODY) + 1)
@@ -534,7 +589,7 @@ export function casePanel(
       L.add('lab', x, y, w, 49.6, { html: md(t), cls: 's wrap' })
     else L.lab(t, x, y, w, { cls: 's' })
   }
-  /** A looping video of a phone: a tall slot, its name and the pause strip in the free column. */
+  /** A looping video of a phone: a tall slot, its name in the free column. */
   function clip(im: CaseImage) {
     const left = !two && imgSide++ % 2 === 0
     const x = two ? 16 : left ? 24 : 307
@@ -546,13 +601,11 @@ export function casePanel(
     r += rowsOf(568)
     if (two) {
       L.lab(im.caption ?? '', 16, RY(r), W, { cls: 's' })
-      playLab(L, 203, RY(r))
       r++
     } else {
       const cx = left ? 590 : 24
       const y = RY(r - rowsOf(568))
       L.lab(im.caption ?? '', cx, y, W, { cls: 's' })
-      playLab(L, cx, y + 2 * SUB)
     }
   }
   function images(row: CaseImage[]) {
