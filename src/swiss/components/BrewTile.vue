@@ -1,20 +1,35 @@
 <script setup lang="ts">
 /**
- * Brew's tile on the home page, drawn like the POUR poster: the goose's neck makes one big open loop.
- * It rests like that and blinks every 8 seconds. Under the pointer the neck winds on into a spiral,
- * then opens back to the loop; it always finishes. Touch screens have no hover, so there it plays
- * once each time the tile comes into view.
+ * Brew's tile on the home page, drawn like the POUR poster: the goose's neck makes one big open loop,
+ * winds on into a spiral, opens again, and so on. The home wall shows this tile more than once and
+ * swaps one for the other as it scrolls, so every copy is drawn from the same clock (brewClock.ts).
  * The still version is public/projects/brew-goose/brew-tile-pour.webp.
  */
-import { computed, onBeforeUnmount, onMounted, ref, useId, useTemplateRef } from 'vue'
+import { computed, useId, useTemplateRef } from 'vue'
 import { GOOSE_FACE, GOOSE_FEATHERS, GOOSE_HOLD, GOOSE_LEGS, GOOSE_WING } from '../brewGoose'
 import { POUR_BODY, POUR_DOTS, POUR_SKIN, POUR_WORD } from '../brewPour'
+import { useBrewClock } from '../brewClock'
 import { playing } from '../playback'
+
+const props = defineProps<{
+  /** False while something covers the home page. */
+  running: boolean
+}>()
 
 const INK = '#17130D'
 const ORANGE = '#EC5D3D'
 const GROUND = '#FDFAEE'
 const skin = useId()
+
+/* ---- one loop, in seconds: the open loop rests, winds up, holds, unwinds ---- */
+const REST = 1.4
+const WIND = 2.8
+const HOLD = 0.6
+const BLINK = 0.5
+const root = useTemplateRef<SVGSVGElement>('root')
+const time = useBrewClock(root, REST + WIND + HOLD + WIND, () => playing.value && props.running)
+/** Starts and stops without a jerk. */
+const ease = (t: number) => t * t * t * (t * (6 * t - 15) + 10)
 
 /* ---- the neck: straight up from the body, then a spiral that closes in ---- */
 const NECK_X = 88
@@ -30,7 +45,13 @@ const SPIRAL = Math.PI * 4
 const CURVES = 16
 const lengthAt = (angle: number) => R0 * angle - (CLOSE * angle * angle) / 2
 /** 0 is the open loop, 1 the spiral, measured along the neck so it moves evenly. */
-const wound = ref(0)
+const wound = computed(() => {
+  const t = time.value
+  if (t < REST) return 0
+  if (t < REST + WIND) return ease((t - REST) / WIND)
+  if (t < REST + WIND + HOLD) return 1
+  return 1 - ease((t - REST - WIND - HOLD) / WIND)
+})
 const angle = computed(() => {
   const long = lengthAt(LOOP) + (lengthAt(SPIRAL) - lengthAt(LOOP)) * wound.value
   return (R0 - Math.sqrt(R0 * R0 - 2 * CLOSE * long)) / CLOSE
@@ -62,44 +83,10 @@ const head = computed(() => {
   return `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${turn.toFixed(2)}) translate(0 -10) scale(-0.46 0.46)`
 })
 
-/* ---- one wind and unwind, in seconds ---- */
-const IN = 2.2
-const HOLD = 0.4
-const OUT = 2.2
-/** Starts and stops without a jerk. */
-const ease = (t: number) => t * t * t * (t * (6 * t - 15) + 10)
-
-let raf = 0
-function play() {
-  if (raf || !playing.value) return
-  const from = performance.now()
-  const step = (now: number) => {
-    const t = Math.max(0, now - from) / 1000
-    if (t < IN) wound.value = ease(t / IN)
-    else if (t < IN + HOLD) wound.value = 1
-    else wound.value = 1 - ease(Math.min(1, (t - IN - HOLD) / OUT))
-    raf = t < IN + HOLD + OUT ? requestAnimationFrame(step) : 0
-  }
-  raf = requestAnimationFrame(step)
-}
-
-const root = useTemplateRef<SVGSVGElement>('root')
-let piece: Element | null = null
-let seen: IntersectionObserver | undefined
-onMounted(() => {
-  piece = root.value!.closest('a')
-  if (matchMedia('(hover: hover)').matches) piece?.addEventListener('pointerenter', play)
-  else {
-    seen = new IntersectionObserver((e) => e.at(-1)!.isIntersecting && play(), { threshold: 0.7 })
-    seen.observe(root.value!)
-  }
-  piece?.addEventListener('focus', play)
-})
-onBeforeUnmount(() => {
-  cancelAnimationFrame(raf)
-  seen?.disconnect()
-  piece?.removeEventListener('pointerenter', play)
-  piece?.removeEventListener('focus', play)
+/* ---- a blink while the neck rests, the lid closing faster than it opens ---- */
+const lid = computed(() => {
+  const t = time.value - BLINK
+  return Math.max(0, Math.min(1, t < 0.1 ? t / 0.1 : 1 - (t - 0.2) / 0.16))
 })
 </script>
 
@@ -107,6 +94,10 @@ onBeforeUnmount(() => {
   <svg ref="root" class="brew" viewBox="-215 25 1310 960" aria-hidden="true">
     <clipPath :id="skin"><path :d="POUR_SKIN" /></clipPath>
     <g :fill="INK">
+      <!-- lets the neck widen softly into the body -->
+      <path
+        d="M53.5 590C53.5 660 47 700 46.8 750C46.5 800 50 829 77 854L100 756L126 685C124 672 122.5 640 122.5 590Z"
+      />
       <g transform="translate(183 770) scale(0.5)">
         <path v-for="d in GOOSE_LEGS" :key="d" :d="d" :fill="ORANGE" />
         <path :d="POUR_BODY" fill-rule="evenodd" />
@@ -114,8 +105,6 @@ onBeforeUnmount(() => {
         <path :d="GOOSE_WING" :fill="GROUND" />
         <path v-for="d in GOOSE_FEATHERS" :key="d" :d="d" />
       </g>
-      <!-- lets the neck widen softly into the body -->
-      <path d="M53 590C53 660 47 700 46.8 756L100 756L126 685C124 672 123 640 123 590Z" />
       <path
         :d="neck"
         fill="none"
@@ -130,12 +119,12 @@ onBeforeUnmount(() => {
         <path :d="GOOSE_FACE.lower" :fill="ORANGE" />
         <path :d="GOOSE_FACE.upper" :fill="ORANGE" />
         <path :d="GOOSE_FACE.nostril" />
-        <g class="eye">
+        <g v-if="lid < 1" :transform="`translate(0 ${-14 * lid}) scale(1 ${1 - 0.85 * lid})`">
           <path :d="GOOSE_FACE.eye" :fill="GROUND" />
           <path :d="GOOSE_FACE.pupil" />
         </g>
         <path
-          class="shut"
+          v-else
           d="M-42 -26C-32 -14 -12 -14 -2 -26"
           fill="none"
           :stroke="GROUND"
@@ -160,65 +149,6 @@ onBeforeUnmount(() => {
   .brew {
     box-sizing: border-box;
     padding-bottom: 26px;
-  }
-}
-.shut {
-  opacity: 0;
-  animation-name: shut;
-  animation-duration: 8s;
-  animation-iteration-count: infinite;
-}
-.eye {
-  transform-box: fill-box;
-  transform-origin: 50% 60%;
-  animation-name: eye;
-  animation-duration: 8s;
-  animation-iteration-count: infinite;
-}
-/* the lid closes in a tenth of a second and opens a little slower */
-@keyframes eye {
-  0%,
-  50% {
-    opacity: 1;
-    transform: scaleY(1);
-  }
-  51.2% {
-    opacity: 1;
-    transform: scaleY(0.2);
-  }
-  51.3%,
-  52.2% {
-    opacity: 0;
-    transform: scaleY(0.2);
-  }
-  52.3% {
-    opacity: 1;
-    transform: scaleY(0.2);
-  }
-  54%,
-  100% {
-    opacity: 1;
-    transform: scaleY(1);
-  }
-}
-@keyframes shut {
-  0%,
-  51.1% {
-    opacity: 0;
-  }
-  51.3%,
-  52.2% {
-    opacity: 1;
-  }
-  52.4%,
-  100% {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .eye,
-  .shut {
-    animation: none;
   }
 }
 </style>
