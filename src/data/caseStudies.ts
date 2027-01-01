@@ -182,18 +182,34 @@ const ninoxSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: {
-            ...nx(
-              'flow-wide',
-              'The send flow on a phone in three steps, next to the invoice it makes',
-            ),
-            video: '/projects/ninox/ninox-flow-wide.mp4',
-            videoTablet: '/projects/ninox/ninox-flow-tablet.mp4',
-            videoPhone: '/projects/ninox/ninox-flow-ph.mp4',
-          },
+          im: alive(
+            nx('tour', 'The send flow on a phone in three steps: the client, the items, send'),
+          ),
           col: 0,
-          span: 5,
-          tall: 5,
+          span: 3,
+          tall: 4,
+        },
+        {
+          im: alive(
+            nx(
+              'appfilm',
+              'The Ninox icon opens a late invoice, one tap sends a reminder, and $1,850.00 comes in',
+            ),
+          ),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 0,
+        },
+        {
+          im: nx(
+            'paidpile',
+            'White paper invoices around a green one: Highland Park paid $1,850.00',
+          ),
+          col: 3,
+          span: 2,
+          tall: 2,
+          drop: 2,
         },
       ],
     ],
@@ -225,7 +241,7 @@ const ninoxSteps: StoryStep[] = [
         },
         {
           im: nx(
-            'three',
+            'three2',
             'Three problems from the talks: sign up first, one hand free, who still owes me',
           ),
           col: 3,
@@ -266,7 +282,7 @@ const ninoxSteps: StoryStep[] = [
     rows: [
       [
         { im: nx('col', 'Four colours: navy, late red, paid green and the page'), col: 1, span: 2 },
-        { im: nx('amount', 'The typeface in large: $1,850.00'), col: 3, span: 2 },
+        { im: nx('amount2', 'The typeface in large: $1,850.00'), col: 3, span: 2 },
       ],
     ],
   },
@@ -295,7 +311,7 @@ const ninoxSteps: StoryStep[] = [
         },
         {
           im: nx(
-            'said',
+            'said2',
             'A tester, paraphrased: I like that I can send an invoice without making an account',
           ),
           col: 3,
@@ -584,7 +600,7 @@ const ntSteps: StoryStep[] = [
       [
         {
           im: alive(
-            nt('tour', 'The app on a phone: heads duck, a guess wins a seat, the ticket appears'),
+            nt('tour2', 'The app on a phone: heads duck, a guess wins a seat, the ticket appears'),
           ),
           col: 0,
           span: 3,
@@ -680,12 +696,7 @@ const ntSteps: StoryStep[] = [
       [
         { im: nt('crowd', 'A cinema crowd made of the different heads'), col: 0, span: 2.5 },
         {
-          im: alive(
-            nt(
-              'crowded',
-              'A crowd under the words Somebody here knows. One white head pops up and winks',
-            ),
-          ),
+          im: alive(nt('hand', 'A crowd under the words Somebody here knows. One hand goes up')),
           col: 2.5,
           span: 2.5,
         },
@@ -785,8 +796,8 @@ const webbieSteps: StoryStep[] = [
         {
           im: alive(
             wb(
-              'swallow',
-              'A black bar with eyes slides over the words I hate Mondays, Greg and takes them away',
+              'years',
+              'The year rolls back from 2026 to 2016, and a black bar with eyes slides over it',
             ),
           ),
           col: 3,
@@ -796,8 +807,8 @@ const webbieSteps: StoryStep[] = [
         },
         {
           im: wb(
-            'paper',
-            'A newspaper with every line blacked out, except: You can take it back now',
+            'deletekey',
+            'A black keyboard on yellow. The delete key is white, with the Webbie logo on it',
           ),
           col: 3,
           span: 2,
