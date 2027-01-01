@@ -519,7 +519,10 @@ const brewSteps: StoryStep[] = [
           span: 2.5,
         },
         {
-          im: brew('site', 'The Brew website on a laptop with the goose beside the headline'),
+          im: brew(
+            'home-laptop',
+            'The Brew website on a laptop with the whole goose beside the headline',
+          ),
           col: 2.5,
           span: 2.5,
         },
@@ -957,7 +960,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'Brew',
     kind: 'Branding and UX/UI design',
     hero: brew(
-      'banner',
+      'cover',
       'The Brew website on a laptop with the goose beside the headline, next to the pour timer on a phone',
     ),
     liveBanner:
@@ -1011,7 +1014,7 @@ export const caseStudies: CaseStudy[] = [
           [brew('trio', 'Three phones: set the ratio, follow the pour, read the report')],
           [
             brew(
-              'banner',
+              'cover',
               'The Brew website on a laptop with the goose beside the headline, next to the pour timer on a phone',
             ),
           ],
