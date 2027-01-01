@@ -19,9 +19,9 @@ import BrewGooseFace from './BrewGooseFace.vue'
 const props = defineProps<{ w: number; h: number; alt?: string; active: boolean }>()
 
 const LOOP = 9
-/** Brighter than the orange in the smaller pictures, because here it fills the whole screen. */
-const GROUND = '#FF6430'
-/** Drawn 1108 wide. Taller slots get more orange above and below. */
+const GROUND = '#FDFAEE'
+const ORANGE = '#EC5D3D'
+/** Drawn 1108 wide. Taller slots get more ground above and below. */
 const W = 1108
 const box = computed(() => {
   const h = (W * props.h) / props.w
@@ -102,7 +102,7 @@ const marks = computed(() => {
       <path :d="GOOSE_SKIN[frame[0]!]" fill-rule="evenodd" />
       <path :d="GOOSE_WING" :fill="GROUND" />
       <path v-for="d in GOOSE_FEATHERS" :key="d" :d="d" />
-      <BrewGooseFace :transform="face" :ground="GROUND" beak="#FDFAEE" :open="honk" :shut="blink" />
+      <BrewGooseFace :transform="face" :ground="GROUND" :beak="ORANGE" :open="honk" :shut="blink" />
       <path
         v-for="(m, i) in marks"
         :key="i"
