@@ -463,8 +463,8 @@ const brewSteps: StoryStep[] = [
       [
         {
           im: film(
-            'brew-made',
-            'The logo: the letters sink away, the goose stands up, sits down again as the letter b, and the letters rise back',
+            'brew-walk',
+            'The logo: the goose walks in from the right, sits down as the letter b, and the other letters rise beside it',
           ),
           col: 1,
           span: 4,
