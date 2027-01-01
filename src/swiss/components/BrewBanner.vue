@@ -19,7 +19,9 @@ import BrewGooseFace from './BrewGooseFace.vue'
 const props = defineProps<{ w: number; h: number; alt?: string; active: boolean }>()
 
 const LOOP = 9
-/** Drawn 1108 wide. Taller slots get more orange above and below. */
+const GROUND = '#FDFAEE'
+const ORANGE = '#EC5D3D'
+/** Drawn 1108 wide. Taller slots get more ground above and below. */
 const W = 1108
 const box = computed(() => {
   const h = (W * props.h) / props.w
@@ -49,14 +51,19 @@ watch(
 onBeforeUnmount(() => cancelAnimationFrame(raf))
 
 const frame = computed(() => {
-  const i = Math.round(t.value * 30) - GOOSE_FROM
+  const i = Math.round(t.value * 60) - GOOSE_FROM
   return GOOSE_FRAMES[Math.min(GOOSE_FRAMES.length - 1, Math.max(0, i))]!
 })
 const face = computed(() => {
   const [, x, y, r, side] = frame.value
   return `translate(${x} ${y}) rotate(${r}) scale(${side} 1)`
 })
-const honking = computed(() => t.value > 2.05 && t.value < 2.72)
+const soft = (k: number) => {
+  const c = Math.min(1, Math.max(0, k))
+  return c * c * (3 - 2 * c)
+}
+/** How far the beak is open: it opens fast with the honk and closes a little slower. */
+const honk = computed(() => soft((t.value - 2) / 0.13) * (1 - soft((t.value - 2.6) / 0.22)))
 const blink = computed(() => [0.35, 1.55, 4.4, 7].some((b) => t.value > b && t.value < b + 0.12))
 
 /** Each letter jumps a moment after the one before it, then lands and squashes a little. */
@@ -93,15 +100,9 @@ const marks = computed(() => {
     <g transform="translate(238.3 75.4) scale(0.45)" fill="#17130D">
       <path v-for="l in letters" :key="l.d" :d="l.d" :transform="l.move" fill-rule="evenodd" />
       <path :d="GOOSE_SKIN[frame[0]!]" fill-rule="evenodd" />
-      <path :d="GOOSE_WING" fill="#EC5D3D" />
+      <path :d="GOOSE_WING" :fill="GROUND" />
       <path v-for="d in GOOSE_FEATHERS" :key="d" :d="d" />
-      <BrewGooseFace
-        :transform="face"
-        ground="#EC5D3D"
-        beak="#FDFAEE"
-        :open="honking"
-        :shut="blink"
-      />
+      <BrewGooseFace :transform="face" :ground="GROUND" :beak="ORANGE" :open="honk" :shut="blink" />
       <path
         v-for="(m, i) in marks"
         :key="i"
@@ -117,6 +118,6 @@ const marks = computed(() => {
   display: block;
   width: 100%;
   height: 100%;
-  background: #ec5d3d;
+  background: v-bind(GROUND);
 }
 </style>

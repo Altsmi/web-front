@@ -156,18 +156,14 @@ const alive = (image: CaseImage): CaseImage => {
   }
 }
 
+/** The films the project pages play: 60 frames a second, in /projects/motion/, one per screen size. */
+const film = (name: string, alt: string): CaseImage =>
+  alive({ src: `/projects/motion/${name}.webp`, alt })
+
 /** A Webbie picture. */
 const wb = (name: string, alt: string): CaseImage => ({
   src: `/projects/webbie/wb-${name}.webp`,
   alt,
-})
-
-/** A Webbie flow on a real page: a wide video, one for tablets and a closer one for phones. */
-const wbFlow = (name: string, alt: string): CaseImage => ({
-  ...wb(name, alt),
-  video: `/projects/webbie/wb-${name}.mp4`,
-  videoPhone: `/projects/webbie/wb-${name}-phone.mp4`,
-  videoTablet: `/projects/webbie/wb-${name}-tablet.mp4`,
 })
 
 /** A Ninox picture. */
@@ -384,19 +380,15 @@ const brewSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: alive(
-            brew('tour', 'The app on a phone: pick a bean, start each pour, share the cup'),
-          ),
+          im: film('brew-tour', 'The app on a phone: pick a bean, start each pour, share the cup'),
           col: 0,
           span: 3,
           tall: 4,
         },
         {
-          im: alive(
-            brew(
-              'faces',
-              'Six things the goose does: says hello, picks the beans, presses start, waits, honks and shares the bag',
-            ),
+          im: film(
+            'brew-faces',
+            'Six things the goose does: says hello, picks the beans, presses start, waits, honks and shares the bag',
           ),
           col: 3,
           span: 2,
@@ -470,11 +462,9 @@ const brewSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: alive(
-            brew(
-              'made',
-              'The logo: the letters leave, the goose stands up, sits down again as the letter b, and the letters come back',
-            ),
+          im: film(
+            'brew-walk',
+            'The logo: the goose walks in from the right, sits down as the letter b, and the other letters rise beside it',
           ),
           col: 1,
           span: 4,
@@ -494,18 +484,14 @@ const brewSteps: StoryStep[] = [
       ],
       [
         {
-          im: alive(
-            brew('pick', 'Pick it: the goose bends down, takes a coffee bean and lifts it'),
-          ),
+          im: film('brew-pick', 'Pick it: the goose bends down, takes a coffee bean and lifts it'),
           col: 0,
           span: 2.5,
         },
         {
-          im: alive(
-            brew(
-              'wait',
-              'Wait: the goose stands on one leg, 30 seconds for the coffee to let its gas out',
-            ),
+          im: film(
+            'brew-wait',
+            'Wait: the goose stands on one leg, 30 seconds for the coffee to let its gas out',
           ),
           col: 2.5,
           span: 2.5,
@@ -520,7 +506,7 @@ const brewSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: alive(brew('pass', 'Open History and share a past brew with one tap')),
+          im: film('brew-pass', 'Open History and share a past brew with one tap'),
           col: 1,
           span: 4,
           tall: 4,
@@ -533,7 +519,10 @@ const brewSteps: StoryStep[] = [
           span: 2.5,
         },
         {
-          im: brew('site', 'The Brew website on a laptop with the goose beside the headline'),
+          im: brew(
+            'home-laptop',
+            'The Brew website on a laptop with the whole goose beside the headline',
+          ),
           col: 2.5,
           span: 2.5,
         },
@@ -563,11 +552,9 @@ const brewSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: alive(
-            brew(
-              'prints',
-              'Three posters: the goose honks, winds its neck in slow circles and brings a bag',
-            ),
+          im: film(
+            'brew-prints',
+            'Three posters: the goose honks, winds its neck in slow circles and brings a bag',
           ),
           col: 1,
           span: 4,
@@ -599,19 +586,18 @@ const ntSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: alive(
-            nt('tour2', 'The app on a phone: heads duck, a guess wins a seat, the ticket appears'),
+          im: film(
+            'nt-tour',
+            'The app on a phone: heads duck, a guess wins a seat, the ticket appears',
           ),
           col: 0,
           span: 3,
           tall: 4,
         },
         {
-          im: alive(
-            nt(
-              'hush',
-              'Two heads start to give the film away, a third says Not telling! and they duck',
-            ),
+          im: film(
+            'nt-hush',
+            'Two heads start to give the film away, a third says Not telling! and they duck',
           ),
           col: 3,
           span: 2,
@@ -674,11 +660,9 @@ const ntSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: alive(
-            nt(
-              'made',
-              'A dark cinema screen opens, the name appears, different heads get in the way and one small white head stays: the logo',
-            ),
+          im: film(
+            'nt-made',
+            'A dark cinema screen opens, the name appears, different heads get in the way and one small white head stays: the logo',
           ),
           col: 1,
           span: 4,
@@ -696,7 +680,7 @@ const ntSteps: StoryStep[] = [
       [
         { im: nt('crowd', 'A cinema crowd made of the different heads'), col: 0, span: 2.5 },
         {
-          im: alive(nt('hand', 'A crowd under the words Somebody here knows. One hand goes up')),
+          im: film('nt-hand', 'A crowd under the words Somebody here knows. One hand goes up'),
           col: 2.5,
           span: 2.5,
         },
@@ -710,11 +694,9 @@ const ntSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: alive(
-            nt(
-              'book',
-              'Booking on a phone: read the clue, pick a seat, pay, and the ticket slides in',
-            ),
+          im: film(
+            'nt-book',
+            'Booking on a phone: read the clue, pick a seat, pay, and the ticket slides in',
           ),
           col: 1,
           span: 4,
@@ -750,11 +732,9 @@ const ntSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: alive(
-            nt(
-              'reviews',
-              'Three posters with film reviews, different heads keep popping up in place of the spoilers',
-            ),
+          im: film(
+            'nt-reviews',
+            'Three posters with film reviews, different heads keep popping up in place of the spoilers',
           ),
           col: 1,
           span: 4,
@@ -786,19 +766,15 @@ const webbieSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: alive(
-            wb('tour', 'Webbie finds four old replies on X, deletes three and keeps a copy'),
-          ),
+          im: film('wb-tour', 'Webbie finds four old replies on X, deletes three and keeps a copy'),
           col: 0,
           span: 3,
           tall: 4,
         },
         {
-          im: alive(
-            wb(
-              'years',
-              'The year rolls back from 2026 to 2016, and a black bar with eyes slides over it',
-            ),
+          im: film(
+            'wb-years',
+            'The year rolls back from 2026 to 2016, and a black bar with eyes slides over it',
           ),
           col: 3,
           span: 2,
@@ -864,11 +840,9 @@ const webbieSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: alive(
-            wb(
-              'made',
-              'A confession gets blacked out line by line, then the bars slide together and become the Webbie logo',
-            ),
+          im: film(
+            'wb-made',
+            'A confession gets blacked out line by line, then the bars slide together and become the Webbie logo',
           ),
           col: 1,
           span: 4,
@@ -907,15 +881,10 @@ const webbieSteps: StoryStep[] = [
     rows: [
       [
         {
-          im: {
-            ...wbFlow(
-              'chat-loop',
-              'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
-            ),
-            src: '/projects/webbie/wb-chat-wide.webp',
-            video: '/projects/webbie/wb-chat-wide.mp4',
-            videoTablet: '/projects/webbie/wb-chat-lead-tablet.mp4',
-          },
+          im: film(
+            'wb-chat',
+            'Webbie takes back two messages in a WhatsApp group and asks a friend to delete one',
+          ),
           col: 1,
           span: 4,
           tall: 4,
@@ -938,7 +907,7 @@ const webbieSteps: StoryStep[] = [
       ],
       [
         {
-          im: wbFlow('bots-loop', 'Webbie marks likely bots under a post on X, you cross them out'),
+          im: film('wb-bots', 'Webbie marks likely bots under a post on X, you cross them out'),
           col: 2,
           span: 3,
         },
@@ -973,11 +942,9 @@ const webbieSteps: StoryStep[] = [
           span: 2.5,
         },
         {
-          im: alive(
-            wb(
-              'reels',
-              'An Instagram reel ad: an old post gets blacked out, then the bars become the Webbie logo',
-            ),
+          im: film(
+            'wb-reels',
+            'An Instagram reel ad: an old post gets blacked out, then the bars become the Webbie logo',
           ),
           col: 2.5,
           span: 2.5,
@@ -993,7 +960,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'Brew',
     kind: 'Branding and UX/UI design',
     hero: brew(
-      'banner',
+      'cover',
       'The Brew website on a laptop with the goose beside the headline, next to the pour timer on a phone',
     ),
     liveBanner:
@@ -1047,7 +1014,7 @@ export const caseStudies: CaseStudy[] = [
           [brew('trio', 'Three phones: set the ratio, follow the pour, read the report')],
           [
             brew(
-              'banner',
+              'cover',
               'The Brew website on a laptop with the goose beside the headline, next to the pour timer on a phone',
             ),
           ],

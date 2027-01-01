@@ -57,7 +57,7 @@ function open(e: MouseEvent) {
         background: it.live || it.soon ? undefined : edgeOf(it.thumb),
       }"
     >
-      <BrewTile v-if="it.live === 'brew'" />
+      <BrewTile v-if="it.live === 'brew'" :running="running" />
       <NinoxTile v-else-if="it.live === 'ninox'" :side="Math.min(w, h)" :running="running" />
       <NotTellingTile v-else-if="it.live === 'not-telling'" :wide="wide" />
       <WebbieTile v-else-if="it.live === 'webbie'" :running="running" />
